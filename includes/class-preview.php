@@ -142,7 +142,7 @@ final class Preview {
 		$base     = null === $base ? RBB_URL : $base;
 		$rbb      = Manifest::get( $slug );
 		$settings = self::settings( $slug, $overrides );
-		$theme    = in_array( $theme, [ 'dark', 'light' ], true ) ? $theme : self::theme( $slug, $settings );
+		$theme    = in_array( $theme, [ 'dark', 'light' ], true ) ? $theme : self::theme( $slug, $overrides ? $settings : null );
 		$layout   = Markup::layout( $rbb );
 		$css      = is_readable( RBB_DIR . 'assets/dist/rbb.css' ) ? 'assets/dist/rbb.css' : 'assets/css/rbb.css';
 		$config   = [

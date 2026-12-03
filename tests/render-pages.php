@@ -58,7 +58,7 @@ foreach ( Manifest::all() as $slug => $meta ) {
 		'label'    => $meta['label'],
 		'layout'   => $meta['layout'],
 		'category' => $meta['category'],
-		'theme'    => Preview::theme( $slug, Preview::settings( $slug, $overrides ) ),
+		'theme'    => Preview::theme( $slug, $overrides ? Preview::settings( $slug, $overrides ) : null ),
 	];
 }
 file_put_contents( "$out/index.json", json_encode( $index, JSON_PRETTY_PRINT ) );
