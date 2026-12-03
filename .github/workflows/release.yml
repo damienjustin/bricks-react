@@ -1,12 +1,23 @@
-# Publishes a GitHub release with the installable plugin zip whenever the
-# version in bricks-react-bits.php changes on main. Every site running the
-# plugin then sees the update in WordPress (and installs it automatically
-# when "Install automatically" is on in Settings › React Bits).
+# Every push to main publishes a release with the installable plugin zip.
+# The version is automatic: the one in bricks-react-bits.php if it is higher
+# than the latest release (npm run release -- minor/major), otherwise the
+# latest release + 1 patch. Every site running the plugin then gets the update
+# (installed automatically when "Install automatically" is on).
+# Pushes that only touch docs or tests do not publish anything.
+#
+# Private repository: sites read releases with a read-only token that this
+# workflow builds into the zip from the RBB_UPDATE_TOKEN secret (fine-grained
+# token, this repository only, "Contents: Read-only"). Without that secret
+# nothing is published, so no site ever gets a zip that cannot update.
 name: Release
 
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '**.md'
+      - 'tests/**'
+      - '.gitattributes'
   workflow_dispatch:
 
 permissions:
@@ -22,46 +33,62 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Read plugin version
+      - name: Bundle update token
+        id: token
+        run: |
+          if [ -n "$RBB_UPDATE_TOKEN" ]; then
+            printf "<?php\n// Read-only GitHub token for updates, added by the release workflow.\ndefined( 'ABSPATH' ) || exit;\nreturn '%s';\n" "$RBB_UPDATE_TOKEN" > includes/update-token.php
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          elif [ "$PRIVATE" = "true" ]; then
+            echo "::warning title=No release published::Add the RBB_UPDATE_TOKEN secret (Settings › Secrets and variables › Actions), then run this workflow again. See README."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          RBB_UPDATE_TOKEN: ${{ secrets.RBB_UPDATE_TOKEN }}
+          PRIVATE: ${{ github.event.repository.private }}
+
+      - name: Pick version
+        if: steps.token.outputs.ok == 'true'
         id: version
         run: |
-          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' bricks-react-bits.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
-          CONST=$(grep -m1 "define( 'RBB_VERSION'" bricks-react-bits.php | sed -E "s/.*'RBB_VERSION', '([^']+)'.*/\1/")
-          if [ "$VERSION" != "$CONST" ]; then
-            echo "::error::Header version ($VERSION) and RBB_VERSION ($CONST) differ. Use npm run release."
-            exit 1
-          fi
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          if gh release view "v$VERSION" >/dev/null 2>&1; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
+          HEADER=$(grep -m1 -E '^\s*\*\s*Version:' bricks-react-bits.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          LATEST=$(gh release list --limit 100 --json tagName --jq '.[].tagName' | sed 's/^v//' | sort -V | tail -1)
+          if [ -z "$LATEST" ] || [ "$(printf '%s\n%s\n' "$LATEST" "$HEADER" | sort -V | tail -1)" = "$HEADER" ] && [ "$HEADER" != "$LATEST" ]; then
+            VERSION=$HEADER
           else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
+            IFS=. read -r MA MI PA <<< "$LATEST"
+            VERSION="$MA.$MI.$((PA + 1))"
           fi
+          echo "Latest release: ${LATEST:-none} · header: $HEADER · publishing: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
         env:
           GH_TOKEN: ${{ github.token }}
 
       - uses: actions/setup-node@v4
-        if: steps.version.outputs.exists == 'false'
+        if: steps.token.outputs.ok == 'true'
         with:
           node-version: 22
           cache: npm
 
       - name: Build
-        if: steps.version.outputs.exists == 'false'
+        if: steps.token.outputs.ok == 'true'
         run: |
           npm ci
+          node tools/bump-version.mjs ${{ steps.version.outputs.version }} --no-build
           npm run build
 
       - name: Lint PHP
-        if: steps.version.outputs.exists == 'false'
+        if: steps.token.outputs.ok == 'true'
         run: find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l > /dev/null
 
       - name: Package
-        if: steps.version.outputs.exists == 'false'
+        if: steps.token.outputs.ok == 'true'
         run: npm run zip
 
       - name: Publish release
-        if: steps.version.outputs.exists == 'false'
+        if: steps.token.outputs.ok == 'true'
         run: |
           NOTES=$(git log -1 --pretty=%B)
           gh release create "v${{ steps.version.outputs.version }}" build/bricks-react-bits.zip \

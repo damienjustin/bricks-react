@@ -25,35 +25,34 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 
 ## Installation
 
-1. Ouvrez **Releases** sur GitHub et téléchargez `bricks-react-bits.zip` (le zip « Source code » ou « Download ZIP » fonctionne aussi, mais avec un nom de dossier moins propre).
+1. Ouvrez **Releases** sur GitHub et téléchargez `bricks-react-bits.zip`. Prenez bien ce fichier : c'est lui qui contient la clé de mise à jour (un « Download ZIP » du code fonctionne, mais ne se mettra pas à jour tout seul).
 2. WordPress → Extensions → Ajouter → Téléverser.
-3. Si le dépôt est privé : **Réglages → React Bits**, collez un token GitHub (voir plus bas). Il est aussi possible d'ajouter dans `wp-config.php` :
-   ```php
-   define( 'RBB_GITHUB_TOKEN', 'github_pat_…' );
-   ```
-4. Dans Bricks, cherchez « React Bits » dans le panneau des éléments.
+3. Dans Bricks, cherchez « React Bits » dans le panneau des éléments.
 
-### Token GitHub (dépôt privé)
+Rien à configurer sur les sites : la clé de lecture GitHub est intégrée à chaque zip de release (voir ci-dessous).
 
-GitHub → Settings → Developer settings → **Fine-grained tokens** → *Generate new token* :
-- *Repository access* : uniquement `damienjustin/bricks-react` ;
-- *Permissions* : **Contents : Read-only** (rien d'autre).
+### Mise en place unique : la clé de mise à jour
+
+Le dépôt est privé (la licence React Bits interdit de redistribuer les composants), donc les sites ont besoin d'une clé en lecture seule pour voir les releases. Vous la créez **une seule fois** ; la GitHub Action l'intègre ensuite automatiquement dans chaque zip.
+
+1. GitHub → Settings → Developer settings → **Fine-grained tokens** → *Generate new token* :
+   - *Expiration* : **No expiration** ;
+   - *Repository access* : *Only select repositories* → `damienjustin/bricks-react` ;
+   - *Permissions* → *Repository permissions* → **Contents : Read-only** (rien d'autre).
+2. Dans le dépôt : **Settings → Secrets and variables → Actions → New repository secret**, nom `RBB_UPDATE_TOKEN`, valeur : le token.
+3. **Actions → Release → Run workflow** pour publier la première release.
+
+Sans ce secret, l'Action ne publie rien (pour ne jamais diffuser un zip incapable de se mettre à jour). Une clé saisie dans *Réglages → React Bits* ou `define( 'RBB_GITHUB_TOKEN', '…' )` dans `wp-config.php` reste possible et passe devant la clé intégrée.
 
 ## Mises à jour sur tous les sites
 
-```bash
-npm run release -- patch
-```
+**Chaque push sur `main` publie une nouvelle version**, sans rien faire d'autre : la GitHub Action recompile le plugin, numérote la version (dernière release + 1, par exemple `1.0.4` → `1.0.5`) et publie le zip. Les sites la voient dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits) et, avec **Installer automatiquement** (activé par défaut), l'installent tout seuls.
+
+Les push qui ne touchent que la documentation (`*.md`) ou les tests ne publient rien. Pour un saut de version mineure ou majeure :
 
 ```bash
-git add -A && git commit -m "Release 1.0.1"
+npm run release -- minor
 ```
-
-```bash
-git push
-```
-
-`npm run release` accepte `patch`, `minor`, `major` ou un numéro précis, et recompile `assets/dist/` (versionné dans le dépôt, pour que même un simple téléchargement du code fonctionne). Au push sur `main`, la GitHub Action compile le plugin et publie la release `v1.0.1` avec le zip. Les sites la voient dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits). L'option **Installer automatiquement** est activée par défaut : chaque site s'installe la nouvelle version tout seul.
 
 ## Développement
 
@@ -72,7 +71,7 @@ npm run build
 | `npm run build` | Génère le manifeste et les classes, puis compile `assets/dist/` |
 | `npm run dev` | Compilation en continu |
 | `npm run zip` | Crée `build/bricks-react-bits.zip` |
-| `npm run release -- patch` | Incrémente la version partout |
+| `npm run release -- minor` | Fixe la prochaine version (minor, major ou x.y.z) et recompile |
 | `php tests/render-pages.php && node tests/check-pages.mjs` | Rend les 223 éléments et les vérifie dans Chromium (captures dans `tests/shots/`) |
 
 ### Architecture
@@ -84,7 +83,7 @@ includes/
   class-element.php           Classe de base commune à tous les éléments (contrôles, rendu)
   class-props.php             Réglages Bricks → props React (couleurs, images, répéteurs, données dynamiques…)
   class-assets.php            Chargeur JS (module ES) et CSS, uniquement si nécessaire
-  class-updater.php           Mises à jour depuis les releases GitHub (privé ou public)
+  class-updater.php           Mises à jour depuis les releases GitHub (clé intégrée au zip)
   class-settings.php          Réglages → React Bits
   generated/                  Manifeste et classes générés (ne pas éditer)
 src/

@@ -43,5 +43,5 @@ const readme = path.join(ROOT, 'readme.txt');
 if (fs.existsSync(readme)) {
   fs.writeFileSync(readme, fs.readFileSync(readme, 'utf8').replace(/^(Stable tag:\s*)[\d.]+/m, `$1${next}`));
 }
-execSync('npm run build', { cwd: ROOT, stdio: 'inherit' });
+if (!process.argv.includes('--no-build')) execSync('npm run build', { cwd: ROOT, stdio: 'inherit' });
 console.log(`\n${current} → ${next}\nNow: git add -A && git commit -m "Release ${next}" && git push`);

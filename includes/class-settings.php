@@ -33,12 +33,29 @@ final class Settings {
 		return isset( $opts[ $key ] ) ? $opts[ $key ] : null;
 	}
 
-	/** GitHub token: wp-config constant first (never stored in the database), then the setting. */
+	/**
+	 * GitHub token: wp-config constant, then the setting, then the read-only
+	 * token the release workflow builds into each zip (so sites need no setup).
+	 */
 	public static function token() {
 		if ( defined( 'RBB_GITHUB_TOKEN' ) && RBB_GITHUB_TOKEN ) {
 			return (string) RBB_GITHUB_TOKEN;
 		}
-		return (string) self::get( 'github_token' );
+		$own = (string) self::get( 'github_token' );
+		if ( '' !== $own ) {
+			return $own;
+		}
+		return self::bundled_token();
+	}
+
+	/** Token built into the release zip by .github/workflows/release.yml. */
+	public static function bundled_token() {
+		$file = RBB_DIR . 'includes/update-token.php';
+		if ( ! is_readable( $file ) ) {
+			return '';
+		}
+		$token = include $file;
+		return is_string( $token ) ? trim( $token ) : '';
 	}
 
 	public static function menu() {
@@ -93,7 +110,8 @@ final class Settings {
 		}
 		$opts         = array_merge( self::$defaults, (array) get_option( self::OPTION, [] ) );
 		$from_const   = defined( 'RBB_GITHUB_TOKEN' ) && RBB_GITHUB_TOKEN;
-		$has_token    = '' !== self::token();
+		$has_token    = '' !== (string) self::get( 'github_token' );
+		$bundled      = '' !== self::bundled_token();
 		$release      = Updater::latest( false );
 		$check_url    = wp_nonce_url( admin_url( 'options-general.php?page=' . self::PAGE . '&rbb-check=1' ), 'rbb-check' );
 		$bricks_ready = class_exists( '\Bricks\Elements' );
@@ -153,6 +171,8 @@ final class Settings {
 						<td>
 							<?php if ( $from_const ) : ?>
 								<p><?php esc_html_e( 'Set in wp-config.php (RBB_GITHUB_TOKEN).', 'bricks-react-bits' ); ?></p>
+							<?php elseif ( $bundled && ! $has_token ) : ?>
+								<p><?php esc_html_e( 'Built into this version of the plugin: nothing to do.', 'bricks-react-bits' ); ?></p>
 							<?php else : ?>
 								<input id="rbb-token" type="password" autocomplete="off" class="regular-text" name="<?php echo esc_attr( self::OPTION ); ?>[github_token]" value="<?php echo $has_token ? esc_attr( str_repeat( '•', 12 ) ) : ''; ?>">
 								<?php if ( $has_token ) : ?>
