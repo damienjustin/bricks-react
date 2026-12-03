@@ -140,7 +140,7 @@ export default {
     slots: { mode: 'named', props: ['firstContent', 'secondContent'] },
     children: [imageChild(13, 'First content'), imageChild(14, 'Second content')]
   },
-  ImageTrail: { layout: 'fill', props: { items: { kind: 'images', label: 'Images' } } },
+  ImageTrail: { layout: 'fill', props: { items: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5, 6, 7, 8].map(n => IMG(n + 10)) } } },
   LaserFlow: { layout: 'fill', props: { surfaceRef: false } },
   LogoLoop: {
     layout: 'block',
@@ -153,7 +153,7 @@ export default {
       )
     }
   },
-  OrbitImages: { layout: 'block', props: { images: { kind: 'images', label: 'Images' }, centerContent: html('Center content') } },
+  OrbitImages: { layout: 'block', props: { images: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5, 6].map(n => IMG(n + 20)) }, centerContent: html('Center content') } },
   PixelTrail: { layout: 'fill', props: { gooeyFilter: false, easingFunction: false } },
   StickerPeel: { layout: 'block', props: { initialPosition: false, imageSrc: { kind: 'image', fallback: IMG(43) } } },
   GradualBlur: { layout: 'overlay', props: { container: false } },
@@ -174,7 +174,7 @@ export default {
     }
   },
   BorderGlow: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Border Glow') },
-  BounceCards: { props: { images: { kind: 'images', label: 'Images' }, transformStyles: { kind: 'strings', label: 'Card transforms' } } },
+  BounceCards: { props: { images: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5].map(n => IMG(n + 30)) }, transformStyles: { kind: 'strings', label: 'Card transforms' } } },
   BubbleMenu: {
     layout: 'block',
     props: {
@@ -225,7 +225,15 @@ export default {
     props: {
       items: items(
         { icon: F.icon(), label: F.text('Label'), href: F.link(), active: F.bool('Active'), badge: F.text('Badge'), separator: F.bool('Separator before') },
-        { title: 'label' }
+        {
+          title: 'label',
+          default: [
+            ['Home', 'ti-home', { active: true }],
+            ['Archive', 'ti-archive', { badge: '3' }],
+            ['Profile', 'ti-user', {}],
+            ['Settings', 'ti-settings', { separator: true }]
+          ].map(([label, i, extra]) => ({ label, icon: { library: 'themify', icon: i }, ...extra }))
+        }
       ),
       'items[].menu': false,
       spring: { kind: 'struct', fields: { mass: F.number('Spring mass'), stiffness: F.number('Spring stiffness'), damping: F.number('Spring damping') } }
@@ -235,7 +243,15 @@ export default {
   DriftWall: { layout: 'fill', props: { items: items({ image: F.image(), title: F.text('Title'), href: F.link() }, { title: 'title' }) } },
   ElasticSlider: { props: { leftIcon: icon('Left icon'), rightIcon: icon('Right icon'), ticks: { kind: 'smart' } } },
   FlexCarousel: { props: { items: items({ src: F.image(), title: F.text('Title'), subtitle: F.text('Subtitle'), alt: F.text('Alt text') }, { title: 'title' }) } },
-  FlowingMenu: { layout: 'fill', props: { items: items({ text: F.text('Text'), link: F.link(), image: F.image(), marquee: F.text('Marquee text'), meta: F.text('Meta') }, { title: 'text' }) } },
+  FlowingMenu: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { text: F.text('Text'), link: F.link(), image: F.image(), marquee: F.text('Marquee text'), meta: F.text('Meta') },
+        { title: 'text', default: ['Mojave', 'Sonoma', 'Monterey', 'Sequoia'].map((text, i) => ({ text, image: { url: IMG(i + 50), external: true } })) }
+      )
+    }
+  },
   FluidGlass: {
     layout: 'fill',
     props: {
@@ -254,7 +270,15 @@ export default {
   GlassSurface: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Glass Surface'), props: { backdrop: false, mixBlendMode: { kind: 'select', options: BLEND } } },
   GooeyNav: { props: { items: items({ label: F.text('Label'), href: F.link(), icon: F.icon() }, { title: 'label' }) } },
   InfiniteMenu: { layout: 'fill', props: { renderInfo: false, items: items({ image: F.image(), title: F.text('Title'), description: F.text('Description'), link: F.link() }, { title: 'title' }) } },
-  InfiniteSpiral: { layout: 'fill', props: { items: items({ src: F.image(), label: F.text('Label'), alt: F.text('Alt text'), href: F.link() }, { title: 'label' }) } },
+  InfiniteSpiral: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { src: F.image(), label: F.text('Label'), alt: F.text('Alt text'), href: F.link() },
+        { title: 'label', default: [1, 2, 3, 4, 5, 6, 7, 8].map(n => ({ label: `Image ${n}`, src: { url: IMG(n + 60), external: true } })) }
+      )
+    }
+  },
   Lanyard: { layout: 'fill' },
   LineSidebar: { props: { items: { kind: 'strings', label: 'Items' }, defaultActive: { kind: 'number' } } },
   MagicBento: {
@@ -276,7 +300,11 @@ export default {
       columns: { kind: 'smart' },
       items: items(
         { img: F.image(), title: F.text('Title'), description: F.text('Description'), alt: F.text('Alt text'), url: F.link(), height: F.number('Height'), span: F.number('Column span') },
-        { title: 'title', autoId: 'id' }
+        {
+          title: 'title',
+          autoId: 'id',
+          default: [400, 250, 600, 350, 500, 300, 450, 280, 520].map((height, i) => ({ title: `Image ${i + 1}`, img: { url: IMG(i + 70), external: true }, height }))
+        }
       )
     }
   },

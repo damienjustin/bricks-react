@@ -13898,7 +13898,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Images',
-				'description' => 'Leave empty to show the demo images.',
+				'description' => 'Image URLs shown in the trail, in order. Leave empty to show the demo images.',
 				'type' => 'image-gallery',
 			],
 			'size' => [
@@ -14051,6 +14051,34 @@ return [
 		'props' => [
 			'items' => [
 				'kind' => 'images',
+				'demo' => [
+					'images' => [
+						[
+							'url' => 'https://picsum.photos/seed/rbb11/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb12/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb13/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb14/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb15/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb16/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb17/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb18/800/800',
+						],
+					],
+				],
 			],
 			'size' => [
 				'kind' => 'smart',
@@ -14445,7 +14473,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Logos',
-				'description' => 'Logos to show. Each item is either { node } for any React node, like an icon, or { src, alt } for an image. Both accept an optional title, href and hoverColor, the brand color a logo takes on when hovered. Leave empty to show the demo content.',
+				'description' => 'Logos to show. Each item is either { node } for any React node, like an icon, or { src, alt } for an image. Both accept an optional title, href and hoverColor, the brand color a logo takes on when hovered.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -16099,7 +16127,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Images',
-				'description' => 'Leave empty to show the demo images.',
+				'description' => 'Images that travel along the path, as URLs or objects with their own alt text. Leave empty to show the demo images.',
 				'type' => 'image-gallery',
 			],
 			'altPrefix' => [
@@ -16426,6 +16454,28 @@ return [
 		'props' => [
 			'images' => [
 				'kind' => 'images',
+				'demo' => [
+					'images' => [
+						[
+							'url' => 'https://picsum.photos/seed/rbb21/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb22/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb23/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb24/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb25/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb26/800/800',
+						],
+					],
+				],
 			],
 			'altPrefix' => [
 				'kind' => 'text',
@@ -20121,7 +20171,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The panels to render. Each needs an image, and optionally a label, link and alt text. Leave empty to show the demo content.',
+				'description' => 'The panels to render. Each needs an image, and optionally a label, link and alt text.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -20416,7 +20466,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The rows to show. Strings become plain rows. Objects can add an icon or image, a description and a label on the right. Leave empty to show the demo content.',
+				'description' => 'The rows to show. Strings become plain rows. Objects can add an icon or image, a description and a label on the right.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -20872,7 +20922,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Images',
-				'description' => 'Leave empty to show the demo images.',
+				'description' => 'Images for the cards, from left to right. Leave empty to show the demo images.',
 				'type' => 'image-gallery',
 			],
 			'containerWidth' => [
@@ -21052,6 +21102,25 @@ return [
 		'props' => [
 			'images' => [
 				'kind' => 'images',
+				'demo' => [
+					'images' => [
+						[
+							'url' => 'https://picsum.photos/seed/rbb31/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb32/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb33/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb34/800/800',
+						],
+						[
+							'url' => 'https://picsum.photos/seed/rbb35/800/800',
+						],
+					],
+				],
 			],
 			'containerWidth' => [
 				'kind' => 'number',
@@ -21176,7 +21245,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Custom menu items; each = { label, href, ariaLabel?, rotation?, hoverStyles?: { bgColor?, textColor? } }. Leave empty to show the demo content.',
+				'description' => 'Custom menu items; each = { label, href, ariaLabel?, rotation?, hoverStyles?: { bgColor?, textColor? } }.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -21313,7 +21382,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The cards in the menu. Give a card a bgColor to tint it, and links without an href render as buttons. Leave empty to show the demo content.',
+				'description' => 'The cards in the menu. Give a card a bgColor to tint it, and links without an href render as buttons.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -21628,7 +21697,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Cards to show when no children are passed. Each item takes title, image, icon and alt. Leave empty to show the demo content.',
+				'description' => 'Cards to show when no children are passed. Each item takes title, image, icon and alt.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -21942,7 +22011,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Cards to show. Objects with image, icon, title, description and alt get the built-in card, strings are used as image URLs and React elements are rendered as they are. Leave empty to show the demo content.',
+				'description' => 'Cards to show. Objects with image, icon, title, description and alt get the built-in card, strings are used as image URLs and React elements are rendered as they are.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -22239,7 +22308,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The cards to show. Each item takes image, title, subtitle, accent and url. With a url the whole card becomes a link. Leave empty to show the demo content.',
+				'description' => 'The cards to show. Each item takes image, title, subtitle, accent and url. With a url the whole card becomes a link.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -22551,7 +22620,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Images placed around the ring. The alt text is announced to screen readers, the title and optional subtitle are shown by captions. Passing a new list of the same length crossfades each card to its new image. Leave empty to show the demo content.',
+				'description' => 'Images placed around the ring. The alt text is announced to screen readers, the title and optional subtitle are shown by captions. Passing a new list of the same length crossfades each card to its new image.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -22941,7 +23010,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Images to show. `text` is the title under each card, `description` appears under the title when a card is open and `alt` names the image for screen readers. Leave empty to show the demo content.',
+				'description' => 'Images to show. `text` is the title under each card, `description` appears under the title when a card is open and `alt` names the image for screen readers.',
 				'type' => 'repeater',
 				'titleProperty' => 'text',
 				'fields' => [
@@ -24122,7 +24191,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Slides to display. Pass image URLs or objects with an image URL and alt text. Leave empty to show the demo content.',
+				'description' => 'Slides to display. Pass image URLs or objects with an image URL and alt text.',
 				'type' => 'repeater',
 				'fields' => [
 					'image' => [
@@ -24418,7 +24487,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The apps in the dock. Each item takes an icon, label and onClick, plus optional className, active (an open app, shown with a dot), badge (a number, text, or true for a plain dot) and menu. Add { separator: true } to divide groups. Leave empty to show the demo content.',
+				'description' => 'The apps in the dock. Each item takes an icon, label and onClick, plus optional className, active (an open app, shown with a dot), badge (a number, text, or true for a plain dot) and menu. Add { separator: true } to divide groups.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -24445,6 +24514,43 @@ return [
 					'separator' => [
 						'label' => 'Separator before',
 						'type' => 'checkbox',
+					],
+				],
+				'default' => [
+					[
+						'id' => 'rbb0',
+						'label' => 'Home',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-home',
+						],
+						'active' => true,
+					],
+					[
+						'id' => 'rbb1',
+						'label' => 'Archive',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-archive',
+						],
+						'badge' => '3',
+					],
+					[
+						'id' => 'rbb2',
+						'label' => 'Profile',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-user',
+						],
+					],
+					[
+						'id' => 'rbb3',
+						'label' => 'Settings',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-settings',
+						],
+						'separator' => true,
 					],
 				],
 			],
@@ -24659,6 +24765,43 @@ return [
 						'type' => 'checkbox',
 					],
 				],
+				'demo' => [
+					[
+						'id' => 'rbb0',
+						'label' => 'Home',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-home',
+						],
+						'active' => true,
+					],
+					[
+						'id' => 'rbb1',
+						'label' => 'Archive',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-archive',
+						],
+						'badge' => '3',
+					],
+					[
+						'id' => 'rbb2',
+						'label' => 'Profile',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-user',
+						],
+					],
+					[
+						'id' => 'rbb3',
+						'label' => 'Settings',
+						'icon' => [
+							'library' => 'themify',
+							'icon' => 'ti-settings',
+						],
+						'separator' => true,
+					],
+				],
 			],
 			'position' => [
 				'kind' => 'select',
@@ -24744,7 +24887,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Images',
-				'description' => 'Leave empty to show the demo images.',
+				'description' => 'Array of image URLs (strings) or image objects with src and optional alt text',
 				'type' => 'image-gallery',
 			],
 			'fit' => [
@@ -24985,7 +25128,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Tiles to display. Each item has { image, title?, href? }. Leave empty to show the demo content.',
+				'description' => 'Tiles to display. Each item has { image, title?, href? }.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -25732,7 +25875,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Images shown in the row. Each keeps its natural aspect ratio unless fit is set. The alt text is announced to screen readers, the title and optional subtitle are shown above the row. Leave empty to show the demo content.',
+				'description' => 'Images shown in the row. Each keeps its natural aspect ratio unless fit is set. The alt text is announced to screen readers, the title and optional subtitle are shown above the row.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -26091,7 +26234,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Menu rows. marquee changes the text that scrolls in the band and meta adds a note at the end of the row. Leave empty to show the demo content.',
+				'description' => 'Menu rows. marquee changes the text that scrolls in the band and meta adds a note at the end of the row.',
 				'type' => 'repeater',
 				'titleProperty' => 'text',
 				'fields' => [
@@ -26114,6 +26257,40 @@ return [
 					'meta' => [
 						'label' => 'Meta',
 						'type' => 'text',
+					],
+				],
+				'default' => [
+					[
+						'id' => 'rbb0',
+						'text' => 'Mojave',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb50/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb1',
+						'text' => 'Sonoma',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb51/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb2',
+						'text' => 'Monterey',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb52/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb3',
+						'text' => 'Sequoia',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb53/800/800',
+							'external' => true,
+						],
 					],
 				],
 			],
@@ -26354,6 +26531,40 @@ return [
 					],
 					'meta' => [
 						'type' => 'text',
+					],
+				],
+				'demo' => [
+					[
+						'id' => 'rbb0',
+						'text' => 'Mojave',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb50/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb1',
+						'text' => 'Sonoma',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb51/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb2',
+						'text' => 'Monterey',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb52/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb3',
+						'text' => 'Sequoia',
+						'image' => [
+							'url' => 'https://picsum.photos/seed/rbb53/800/800',
+							'external' => true,
+						],
 					],
 				],
 			],
@@ -26869,7 +27080,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Images for the posters. Each one is cropped to fill its poster, and they repeat to fill the view. Leave empty to show the demo content.',
+				'description' => 'Images for the posters. Each one is cropped to fill its poster, and they repeat to fill the view.',
 				'type' => 'repeater',
 				'fields' => [
 					'image' => [
@@ -27189,7 +27400,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'What the folder holds, up to 6. Each item can be a string, { title, description }, { image, title, alt }, { content } or a React element. Leave empty to show the demo content.',
+				'description' => 'What the folder holds, up to 6. Each item can be a string, { title, description }, { image, title, alt }, { content } or a React element.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -27543,7 +27754,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Icons to show. Each item takes an icon, a label and a color, plus an optional href, target, onClick, id and className. Color is a preset name (blue, purple, red, indigo, orange, green, teal, pink, graphite, silver) or any CSS color or gradient. Leave empty to show the demo content.',
+				'description' => 'Icons to show. Each item takes an icon, a label and a color, plus an optional href, target, onClick, id and className. Color is a preset name (blue, purple, red, indigo, orange, green, teal, pink, graphite, silver) or any CSS color or gradient.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -28209,7 +28420,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The navigation items. Items without an href render as buttons. Leave empty to show the demo content.',
+				'description' => 'The navigation items. Items without an href render as buttons.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -28706,7 +28917,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Items to show. They repeat around the sphere when there are fewer items than tiles. Leave empty to show the demo content.',
+				'description' => 'Items to show. They repeat around the sphere when there are fewer items than tiles.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -28966,7 +29177,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Images shown in the spiral. Objects may also include alt, href, target, label and id. Leave empty to show the demo content.',
+				'description' => 'Images shown in the spiral. Objects may also include alt, href, target, label and id.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -28985,6 +29196,72 @@ return [
 					'href' => [
 						'label' => 'Link',
 						'type' => 'link',
+					],
+				],
+				'default' => [
+					[
+						'id' => 'rbb0',
+						'label' => 'Image 1',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb61/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb1',
+						'label' => 'Image 2',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb62/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb2',
+						'label' => 'Image 3',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb63/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb3',
+						'label' => 'Image 4',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb64/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb4',
+						'label' => 'Image 5',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb65/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb5',
+						'label' => 'Image 6',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb66/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb6',
+						'label' => 'Image 7',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb67/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb7',
+						'label' => 'Image 8',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb68/800/800',
+							'external' => true,
+						],
 					],
 				],
 			],
@@ -29197,6 +29474,72 @@ return [
 					],
 					'href' => [
 						'type' => 'link',
+					],
+				],
+				'demo' => [
+					[
+						'id' => 'rbb0',
+						'label' => 'Image 1',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb61/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb1',
+						'label' => 'Image 2',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb62/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb2',
+						'label' => 'Image 3',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb63/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb3',
+						'label' => 'Image 4',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb64/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb4',
+						'label' => 'Image 5',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb65/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb5',
+						'label' => 'Image 6',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb66/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb6',
+						'label' => 'Image 7',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb67/800/800',
+							'external' => true,
+						],
+					],
+					[
+						'id' => 'rbb7',
+						'label' => 'Image 8',
+						'src' => [
+							'url' => 'https://picsum.photos/seed/rbb68/800/800',
+							'external' => true,
+						],
 					],
 				],
 			],
@@ -29830,7 +30173,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Cards to show. Each takes label, title, description, icon, image, visual, content, href, onClick, colSpan and rowSpan. Leave empty to show the demo content.',
+				'description' => 'Cards to show. Each takes label, title, description, icon, image, visual, content, href, onClick, colSpan and rowSpan.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -30153,7 +30496,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Tiles to show. Give width and height to lay out instantly, otherwise the image is measured. span makes a tile cover more columns. Leave empty to show the demo content.',
+				'description' => 'Tiles to show. Give width and height to lay out instantly, otherwise the image is measured. span makes a tile cover more columns.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -30186,6 +30529,89 @@ return [
 						'label' => 'Column span',
 						'type' => 'number',
 						'step' => 0.1,
+					],
+				],
+				'default' => [
+					[
+						'id' => 'rbb0',
+						'title' => 'Image 1',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb70/800/800',
+							'external' => true,
+						],
+						'height' => 400,
+					],
+					[
+						'id' => 'rbb1',
+						'title' => 'Image 2',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb71/800/800',
+							'external' => true,
+						],
+						'height' => 250,
+					],
+					[
+						'id' => 'rbb2',
+						'title' => 'Image 3',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb72/800/800',
+							'external' => true,
+						],
+						'height' => 600,
+					],
+					[
+						'id' => 'rbb3',
+						'title' => 'Image 4',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb73/800/800',
+							'external' => true,
+						],
+						'height' => 350,
+					],
+					[
+						'id' => 'rbb4',
+						'title' => 'Image 5',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb74/800/800',
+							'external' => true,
+						],
+						'height' => 500,
+					],
+					[
+						'id' => 'rbb5',
+						'title' => 'Image 6',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb75/800/800',
+							'external' => true,
+						],
+						'height' => 300,
+					],
+					[
+						'id' => 'rbb6',
+						'title' => 'Image 7',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb76/800/800',
+							'external' => true,
+						],
+						'height' => 450,
+					],
+					[
+						'id' => 'rbb7',
+						'title' => 'Image 8',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb77/800/800',
+							'external' => true,
+						],
+						'height' => 280,
+					],
+					[
+						'id' => 'rbb8',
+						'title' => 'Image 9',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb78/800/800',
+							'external' => true,
+						],
+						'height' => 520,
 					],
 				],
 			],
@@ -30386,6 +30812,89 @@ return [
 					],
 				],
 				'autoId' => 'id',
+				'demo' => [
+					[
+						'id' => 'rbb0',
+						'title' => 'Image 1',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb70/800/800',
+							'external' => true,
+						],
+						'height' => 400,
+					],
+					[
+						'id' => 'rbb1',
+						'title' => 'Image 2',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb71/800/800',
+							'external' => true,
+						],
+						'height' => 250,
+					],
+					[
+						'id' => 'rbb2',
+						'title' => 'Image 3',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb72/800/800',
+							'external' => true,
+						],
+						'height' => 600,
+					],
+					[
+						'id' => 'rbb3',
+						'title' => 'Image 4',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb73/800/800',
+							'external' => true,
+						],
+						'height' => 350,
+					],
+					[
+						'id' => 'rbb4',
+						'title' => 'Image 5',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb74/800/800',
+							'external' => true,
+						],
+						'height' => 500,
+					],
+					[
+						'id' => 'rbb5',
+						'title' => 'Image 6',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb75/800/800',
+							'external' => true,
+						],
+						'height' => 300,
+					],
+					[
+						'id' => 'rbb6',
+						'title' => 'Image 7',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb76/800/800',
+							'external' => true,
+						],
+						'height' => 450,
+					],
+					[
+						'id' => 'rbb7',
+						'title' => 'Image 8',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb77/800/800',
+							'external' => true,
+						],
+						'height' => 280,
+					],
+					[
+						'id' => 'rbb8',
+						'title' => 'Image 9',
+						'img' => [
+							'url' => 'https://picsum.photos/seed/rbb78/800/800',
+							'external' => true,
+						],
+						'height' => 520,
+					],
+				],
 			],
 			'columns' => [
 				'kind' => 'smart',
@@ -30819,7 +31328,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Slides to morph between. Each item is an image URL with an optional caption. Leave empty to show the demo content.',
+				'description' => 'Slides to morph between. Each item is an image URL with an optional caption.',
 				'type' => 'repeater',
 				'titleProperty' => 'caption',
 				'fields' => [
@@ -31344,7 +31853,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The navigation links. Items without an href render as buttons. Leave empty to show the demo content.',
+				'description' => 'The navigation links. Items without an href render as buttons.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -33681,7 +34190,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Menu items rendered inside the panel. Leave empty to show the demo content.',
+				'description' => 'Menu items rendered inside the panel.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -33703,7 +34212,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Social items',
-				'description' => 'Social links displayed in the menu panel. Leave empty to show the demo content.',
+				'description' => 'Social links displayed in the menu panel.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -34056,7 +34565,6 @@ return [
 						'type' => 'editor',
 					],
 				],
-				'description' => 'Leave empty to show the demo content.',
 			],
 		],
 		'props' => [
@@ -43305,7 +43813,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Tile content. Image URLs and paths render as photos, other strings as text, and JSX as is. Items repeat to fill the wall. Leave empty to show the demo content.',
+				'description' => 'Tile content. Image URLs and paths render as photos, other strings as text, and JSX as is. Items repeat to fill the wall.',
 				'type' => 'repeater',
 				'fields' => [
 					'image' => [
@@ -58567,7 +59075,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Sections: label plus children (value, label, icon), or a leaf with a value. A section with children folds; a leaf selects. Leave empty to show the demo content.',
+				'description' => 'Sections: label plus children (value, label, icon), or a leaf with a value. A section with children folds; a leaf selects.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -61160,7 +61668,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Options',
-				'description' => 'The rows. A string is both value and label; a tag shows muted at the right. Leave empty to show the demo content.',
+				'description' => 'The rows. A string is both value and label; a tag shows muted at the right.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -61725,7 +62233,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'The chips. A string is both value and label. Leave empty to show the demo content.',
+				'description' => 'The chips. A string is both value and label.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [
@@ -63028,7 +63536,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Sources',
-				'description' => 'Rows of the @ menu and the plus button: key, name, description, icon (a Hugeicons icon or any node), and attach: true for the row that adds files. Leave empty to show the demo content.',
+				'description' => 'Rows of the @ menu and the plus button: key, name, description, icon (a Hugeicons icon or any node), and attach: true for the row that adds files.',
 				'type' => 'repeater',
 				'titleProperty' => 'name',
 				'fields' => [
@@ -63058,7 +63566,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Commands',
-				'description' => 'Rows of the / menu: key, name (with the slash), description. Leave empty to show the demo content.',
+				'description' => 'Rows of the / menu: key, name (with the slash), description.',
 				'type' => 'repeater',
 				'titleProperty' => 'name',
 				'fields' => [
@@ -63080,7 +63588,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Models',
-				'description' => 'Rows of the model picker: key, name, tag. An empty list hides the picker. Leave empty to show the demo content.',
+				'description' => 'Rows of the model picker: key, name, tag. An empty list hides the picker.',
 				'type' => 'repeater',
 				'titleProperty' => 'name',
 				'fields' => [
@@ -64064,6 +64572,28 @@ return [
 						'type' => 'icon',
 					],
 				],
+				'demo' => [
+					[
+						'id' => 'rbb0',
+						'value' => 'day',
+						'label' => 'Day',
+					],
+					[
+						'id' => 'rbb1',
+						'value' => 'week',
+						'label' => 'Week',
+					],
+					[
+						'id' => 'rbb2',
+						'value' => 'month',
+						'label' => 'Month',
+					],
+					[
+						'id' => 'rbb3',
+						'value' => 'year',
+						'label' => 'Year',
+					],
+				],
 			],
 			'value' => [
 				'kind' => 'text',
@@ -64410,7 +64940,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Items',
-				'description' => 'Rows to render, top to bottom. Each item needs a unique id. Leave empty to show the demo content.',
+				'description' => 'Rows to render, top to bottom. Each item needs a unique id.',
 				'type' => 'repeater',
 				'titleProperty' => 'title',
 				'fields' => [
@@ -66161,7 +66691,7 @@ return [
 				'tab' => 'content',
 				'group' => 'rbbContent',
 				'label' => 'Actions',
-				'description' => 'The drawer, outermost first. Each has id, label, an optional icon, an optional color for secondary actions, dismiss to fold the row when pressed, and onSelect. The first is the full-swipe action and always folds the row. Leave empty to show the demo content.',
+				'description' => 'The drawer, outermost first. Each has id, label, an optional icon, an optional color for secondary actions, dismiss to fold the row when pressed, and onSelect. The first is the full-swipe action and always folds the row.',
 				'type' => 'repeater',
 				'titleProperty' => 'label',
 				'fields' => [

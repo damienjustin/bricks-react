@@ -294,7 +294,7 @@ function buildControl(name, spec, p, group) {
       out[`${name}__url`] = { ...base, type: 'text', label: `${label} (video or external URL)`, description: 'Takes precedence over the image when filled. Supports dynamic data.' };
       break;
     case 'images':
-      out[name] = { ...base, type: 'image-gallery', description: 'Leave empty to show the demo images.' };
+      out[name] = { ...base, type: 'image-gallery', ...(spec.demo ? { description: `${description ? description + ' ' : ''}Leave empty to show the demo images.` } : {}) };
       break;
     case 'link':
       out[name] = { ...base, type: 'link' };
@@ -326,7 +326,7 @@ function buildControl(name, spec, p, group) {
         ...(spec.title ? { titleProperty: spec.title } : {}),
         fields,
         ...(Array.isArray(def) && def.length ? { default: def.map((row, i) => ({ id: `rbb${i}`, ...row })) } : {}),
-        description: `${description ? description + ' ' : ''}${Array.isArray(def) && def.length ? '' : 'Leave empty to show the demo content.'}`.trim()
+        ...(description ? { description } : {})
       };
       break;
     }
@@ -387,6 +387,9 @@ for (const c of components) {
       }
     }
     if (spec.fallback) map.fallback = spec.fallback;
+    // Demo content used while the setting was never saved (elements need something to show).
+    if (spec.kind === 'items' && Array.isArray(spec.default) && spec.default.length) map.demo = spec.default.map((row, i) => ({ id: `rbb${i}`, ...row }));
+    if (spec.kind === 'images' && Array.isArray(spec.demo)) map.demo = { images: spec.demo.map(url => ({ url })) };
     if (spec.kind === 'select' && spec.options.every(o => typeof o === 'number')) map.numeric = true;
     if (spec.kind === 'select' && spec.multiple) map.multiple = true;
     if (spec.kind === 'color') colorPaths.push(name);

@@ -139,7 +139,8 @@ abstract class Element extends \Bricks\Element {
 		Assets::enqueue();
 
 		// Icon fonts picked in icon controls (Bricks only auto-loads them for its own elements).
-		$encoded = wp_json_encode( $this->settings );
+		$demos   = array_filter( array_column( $this->rbb['props'], 'demo' ) );
+		$encoded = wp_json_encode( [ $this->settings, $demos ] );
 		if ( $encoded && false !== strpos( $encoded, '"library":"' ) ) {
 			$handles = [
 				'fontawesome' => [ 'bricks-font-awesome-6', 'bricks-font-awesome-6-brands', 'bricks-font-awesome' ],

@@ -67,8 +67,13 @@ final class Props {
 			return isset( $settings[ $name ] ) ? self::image( $settings[ $name ], $element ) : null;
 		}
 		if ( ! array_key_exists( $name, $settings ) ) {
-			// Unchecked Bricks checkboxes are simply absent.
-			return 'bool' === $kind ? false : null;
+			if ( ! empty( $map['demo'] ) ) {
+				// Repeater or gallery never filled in: show the demo content, as on reactbits.dev.
+				$settings[ $name ] = $map['demo'];
+			} else {
+				// Unchecked Bricks checkboxes are simply absent.
+				return 'bool' === $kind ? false : null;
+			}
 		}
 
 		$raw = $settings[ $name ];

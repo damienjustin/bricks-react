@@ -139,6 +139,10 @@ same(
 );
 same( 'action link', [ 'url' => 'https://go.test', 'newTab' => true, 'delay' => 600 ], $p['$action'] );
 
+$demo = [ 'props' => [ 'slides' => [ 'kind' => 'items', 'fields' => [ 'title' => [ 'type' => 'text' ] ], 'demo' => [ [ 'id' => 'rbb0', 'title' => 'Demo' ] ] ], 'pics' => [ 'kind' => 'images', 'demo' => [ 'images' => [ [ 'url' => 'https://cdn.test/d.jpg' ] ] ] ] ] ];
+same( 'demo content while never filled in', [ 'slides' => [ [ 'title' => 'Demo' ] ], 'pics' => [ 'https://cdn.test/d.jpg' ] ], Props::build( $demo, [] ) );
+same( 'own content replaces the demo', [ [ 'title' => 'Mine' ] ], Props::build( $demo, [ 'slides' => [ [ 'title' => 'Mine' ] ] ] )['slides'] );
+
 $empty = Props::build( $config, [] );
 same( 'empty settings: only booleans and fallbacks', [ 'loop', 'paused', 'model' ], array_keys( $empty ) );
 
