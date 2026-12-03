@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url';
 import overrides from '../manifest/overrides.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const THEMES_FILE = path.join(ROOT, 'manifest/themes.json');
+const MEASURED_THEMES = fs.existsSync(THEMES_FILE) ? JSON.parse(fs.readFileSync(THEMES_FILE, 'utf8')) : {};
 const components = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/components.json'), 'utf8'));
 
 const CATEGORY = {
@@ -415,7 +417,9 @@ for (const c of components) {
     ...(o.children ? { children: o.children } : {}),
     ...(o.action ? { action: o.action } : {}),
     // Backdrop of the dashboard preview: what the component is designed for.
+    // manifest/themes.json holds what `npm run previews` measured (light text on light, etc.).
     theme:
+      MEASURED_THEMES[slug] ||
       ['background', 'cursor', 'fill'].includes(layout) ||
       JSON.stringify(Object.fromEntries(Object.entries(controls).filter(([, c]) => 'default' in c).map(([k, c]) => [k, c.default]))).includes('"dark"')
         ? 'dark'

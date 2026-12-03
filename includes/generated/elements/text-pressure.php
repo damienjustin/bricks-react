@@ -36,7 +36,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
 			'label' => 'Font URL',
-			'description' => 'Stylesheet URL that loads the variable font. The font needs width, weight and italic axes.',
+			'description' => 'Stylesheet of another variable font, with width and weight axes. Leave empty to use Roboto Flex, shipped with the plugin (nothing is loaded from Google).',
 			'type' => 'text',
 		],
 		'textColor' => [

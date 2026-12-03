@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 'runtime' => 'runtime.js',
-'core' => ['chunks/core-Cra3v0h1.js', 'chunks/react-F6ly4Gw8.js', 'chunks/helpers-CUz_VXi_.js'],
+'core' => ['chunks/core-Keily5AT.js', 'chunks/react-F6ly4Gw8.js', 'chunks/helpers-CUz_VXi_.js'],
 'elements' => [
 	'ascii-text' => [
 	'js' => ['chunks/ASCIIText-DOtC5opt.js'],
@@ -119,7 +119,7 @@ return [
 	'css' => ['chunks/TextLoop-BGQ3R7xd.css']
 ],
 	'text-pressure' => [
-	'js' => ['chunks/TextPressure-7KH0xpNy.js'],
+	'js' => ['chunks/TextPressure-BcdJUwx4.js', 'chunks/fonts-CLkeK5jt.js'],
 	'css' => []
 ],
 	'text-type' => [
@@ -131,8 +131,8 @@ return [
 	'css' => ['chunks/TrueFocus-jgGIbI7T.css']
 ],
 	'variable-proximity' => [
-	'js' => ['chunks/VariableProximity-Bzz5w3K7.js'],
-	'css' => ['chunks/VariableProximity-ChqBNas1.css']
+	'js' => ['chunks/VariableProximity-VGlxeRH0.js'],
+	'css' => ['chunks/VariableProximity-CEKzz_vs.css']
 ],
 	'warp-text' => [
 	'js' => ['chunks/WarpText-Bs9lmpPx.js', 'chunks/ogl-tz4nA_Zi.js'],
@@ -335,7 +335,7 @@ return [
 	'css' => ['chunks/CircularCarousel-B7zyHc2-.css']
 ],
 	'circular-gallery' => [
-	'js' => ['chunks/CircularGallery-CfaVZPv4.js'],
+	'js' => ['chunks/CircularGallery-CnitfKpZ.js', 'chunks/fonts-CLkeK5jt.js'],
 	'css' => ['chunks/CircularGallery-CNpdB9jD.css']
 ],
 	'counter' => [
@@ -355,7 +355,7 @@ return [
 	'css' => ['chunks/DepthCarousel-BR_AV3PG.css']
 ],
 	'dock' => [
-	'js' => ['chunks/Dock-Bbi1bn_Q.js'],
+	'js' => ['chunks/Dock-DKLgVCpP.js'],
 	'css' => ['chunks/Dock-B1iIgtxZ.css']
 ],
 	'dome-gallery' => [

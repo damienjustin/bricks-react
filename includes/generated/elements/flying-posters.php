@@ -37,6 +37,50 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb51/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb52/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb53/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb54/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb55/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb5',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb56/800/800',
+						'external' => true,
+					],
+				],
+			],
 		],
 		'planeWidth' => [
 			'tab' => 'content',
@@ -251,6 +295,50 @@ return [
 				],
 				'alt' => [
 					'type' => 'text',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb51/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb52/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb53/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb54/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb55/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb5',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb56/800/800',
+						'external' => true,
+					],
 				],
 			],
 		],

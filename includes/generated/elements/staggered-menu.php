@@ -84,6 +84,40 @@ return [
 					'type' => 'link',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Home',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'About',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Services',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Contact',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
 		],
 		'socialItems' => [
 			'tab' => 'content',
@@ -100,6 +134,32 @@ return [
 				'link' => [
 					'label' => 'Link',
 					'type' => 'link',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Instagram',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'LinkedIn',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Dribbble',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
 				],
 			],
 		],
@@ -200,6 +260,40 @@ return [
 					'type' => 'link',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Home',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'About',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Services',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Contact',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
 		],
 		'socialItems' => [
 			'kind' => 'items',
@@ -211,6 +305,32 @@ return [
 					'type' => 'link',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Instagram',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'LinkedIn',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Dribbble',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
 		],
 		'displaySocials' => [
 			'kind' => 'bool',
@@ -220,6 +340,7 @@ return [
 		],
 		'logoUrl' => [
 			'kind' => 'image',
+			'fallback' => 'assets/img/logo-light.svg',
 		],
 		'menuButtonColor' => [
 			'kind' => 'color',

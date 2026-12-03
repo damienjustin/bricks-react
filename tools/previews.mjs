@@ -2,6 +2,12 @@
  * Dashboard thumbnails: photographs every element in Chromium and writes
  * assets/previews/<slug>.webp (560×350).
  *
+ * Each element is shot three ways: at rest, while the pointer is still moving
+ * (cursor trails), and on the opposite backdrop. The fullest picture wins;
+ * small elements are cropped around their content. When the opposite
+ * backdrop wins (light text on a light page…), manifest/themes.json records
+ * it and `npm run generate` uses it for the dashboard's live preview too.
+ *
  * Usage: npm run previews [-- slug-filter]
  * Needs PHP, Python 3 with Pillow, and Playwright's Chromium. Works offline:
  * remote images are replaced by local stand-ins (tools/fixture-photos.py).
@@ -39,6 +45,8 @@ const server = http.createServer((req, res) => {
 await new Promise(r => server.listen(0, r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
+// Layouts whose backdrop is a choice (backgrounds and fills paint their own).
+const FLIPPABLE = ['block', 'inline', 'text', 'overlay'];
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rbb-previews-'));
 fs.mkdirSync(OUT, { recursive: true });
@@ -51,7 +59,12 @@ async function shoot(p) {
     const url = route.request().url();
     if (url.startsWith(base)) return route.continue();
     if (route.request().resourceType() === 'image' || /\.(jpe?g|png|webp|avif)(\?|$)/i.test(url)) {
-      return route.fulfill({ path: path.join(PHOTOS, photos[hash(url) % photos.length]), contentType: 'image/jpeg' });
+      // CORS header: WebGL components upload these photos as textures.
+      return route.fulfill({
+        path: path.join(PHOTOS, photos[hash(url) % photos.length]),
+        contentType: 'image/jpeg',
+        headers: { 'Access-Control-Allow-Origin': '*' }
+      });
     }
     return route.abort();
   });
@@ -65,9 +78,24 @@ async function shoot(p) {
       await page.waitForTimeout(45);
     }
     await page.waitForTimeout(1400);
-    const file = path.join(tmp, `${p.slug}.png`);
-    await page.screenshot({ path: file });
-    return file;
+    await page.screenshot({ path: path.join(tmp, `${p.slug}.rest.png`) });
+    // Pointer still moving: trails and cursor effects are visible.
+    for (let i = 0; i <= 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      await page.mouse.move(480 + Math.cos(a) * 200, 300 + Math.sin(a) * 120);
+      await page.waitForTimeout(16);
+    }
+    await page.screenshot({ path: path.join(tmp, `${p.slug}.motion.png`) });
+    if (FLIPPABLE.includes(p.layout)) {
+      await page.mouse.move(-10, -10);
+      await page.evaluate(dark => {
+        document.documentElement.className = 'rbb-preview rbb-preview--' + (dark ? 'dark' : 'light');
+        document.body.style.background = dark ? '#0b0b10' : '#f4f4f5';
+        document.body.style.color = dark ? '#f4f4f5' : '#111';
+      }, p.theme !== 'dark');
+      await page.waitForTimeout(500);
+      await page.screenshot({ path: path.join(tmp, `${p.slug}.flip.png`) });
+    }
   } finally {
     await page.close();
   }
@@ -91,16 +119,17 @@ await Promise.all(
 await browser.close();
 server.close();
 
-execFileSync('python3', ['-c', `
-import sys, os
-from PIL import Image
-src, out = sys.argv[1], sys.argv[2]
-for f in sorted(os.listdir(src)):
-    im = Image.open(os.path.join(src, f)).convert('RGB').resize((560, 350), Image.LANCZOS)
-    im.save(os.path.join(out, f[:-4] + '.webp'), 'WEBP', quality=72, method=6)
-`, tmp, OUT]);
+const themesFile = path.join(ROOT, 'manifest/themes.json');
+const themes = fs.existsSync(themesFile) ? JSON.parse(fs.readFileSync(themesFile, 'utf8')) : {};
+const picked = JSON.parse(
+  execFileSync('python3', [path.join(ROOT, 'tools/previews-pick.py'), tmp, OUT, JSON.stringify(Object.fromEntries(pages.map(p => [p.slug, p.theme])))]).toString()
+);
+for (const [slug, theme] of Object.entries(picked)) themes[slug] = theme;
+fs.writeFileSync(themesFile, JSON.stringify(Object.fromEntries(Object.entries(themes).sort()), null, 2) + '\n');
 fs.rmSync(tmp, { recursive: true, force: true });
 
 const size = fs.readdirSync(OUT).reduce((s, f) => s + fs.statSync(path.join(OUT, f)).size, 0);
+const flipped = Object.entries(picked).filter(([slug, theme]) => pages.find(p => p.slug === slug).theme !== theme);
+if (flipped.length) console.log(`\nBackdrop switched for ${flipped.map(([s]) => s).join(', ')}: run npm run generate.`);
 console.log(`\n${pages.length - failed.length} thumbnails in assets/previews (${(size / 1024 / 1024).toFixed(1)} MB total)`);
 if (failed.length) console.log('Failed:\n' + failed.join('\n'));

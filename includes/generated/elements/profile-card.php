@@ -20,7 +20,7 @@ return [
 		'avatarUrl' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Avatar URL',
+			'label' => 'Avatar',
 			'description' => 'Portrait shown on the card.',
 			'type' => 'image',
 		],
@@ -209,6 +209,7 @@ return [
 	'props' => [
 		'avatarUrl' => [
 			'kind' => 'image',
+			'fallback' => 'https://picsum.photos/seed/rbb81/800/800',
 		],
 		'iconUrl' => [
 			'kind' => 'image',

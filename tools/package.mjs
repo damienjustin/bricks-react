@@ -25,6 +25,8 @@ const FILES = [
   'assets/css',
   'assets/dist',
   'assets/models',
+  'assets/img',
+  'assets/licenses',
   'assets/admin',
   'assets/previews',
   'languages',

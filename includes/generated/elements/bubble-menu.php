@@ -128,6 +128,7 @@ return [
 	'props' => [
 		'logo' => [
 			'kind' => 'image',
+			'fallback' => 'assets/img/logo-dark.svg',
 		],
 		'menuAriaLabel' => [
 			'kind' => 'text',

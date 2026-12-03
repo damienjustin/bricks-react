@@ -143,7 +143,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
 			'label' => 'Font URL',
-			'description' => 'Font to load for the titles. Accepts a stylesheet URL (e.g. a Google Fonts link) or a font file (.woff2, .woff, .ttf, .otf). The loaded family replaces the family in `font`.',
+			'description' => 'Font for the titles: a stylesheet URL or a font file (.woff2, .woff, .ttf, .otf). Its family replaces the one in Font. Leave empty to use Figtree, shipped with the plugin.',
 			'type' => 'text',
 		],
 		'showTitles' => [

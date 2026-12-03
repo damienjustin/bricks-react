@@ -41,6 +41,44 @@ return [
 					'type' => 'link',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb60/800/800',
+						'external' => true,
+					],
+					'title' => 'Studio',
+					'description' => 'Drag the sphere to explore.',
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb61/800/800',
+						'external' => true,
+					],
+					'title' => 'Journal',
+					'description' => 'Drag the sphere to explore.',
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb62/800/800',
+						'external' => true,
+					],
+					'title' => 'Atelier',
+					'description' => 'Drag the sphere to explore.',
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb63/800/800',
+						'external' => true,
+					],
+					'title' => 'Archive',
+					'description' => 'Drag the sphere to explore.',
+				],
+			],
 		],
 		'count' => [
 			'tab' => 'content',
@@ -204,6 +242,44 @@ return [
 				],
 				'link' => [
 					'type' => 'link',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb60/800/800',
+						'external' => true,
+					],
+					'title' => 'Studio',
+					'description' => 'Drag the sphere to explore.',
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb61/800/800',
+						'external' => true,
+					],
+					'title' => 'Journal',
+					'description' => 'Drag the sphere to explore.',
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb62/800/800',
+						'external' => true,
+					],
+					'title' => 'Atelier',
+					'description' => 'Drag the sphere to explore.',
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb63/800/800',
+						'external' => true,
+					],
+					'title' => 'Archive',
+					'description' => 'Drag the sphere to explore.',
 				],
 			],
 		],

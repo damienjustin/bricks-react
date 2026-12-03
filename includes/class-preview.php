@@ -72,14 +72,14 @@ final class Preview {
 	/** Light or dark backdrop, whichever the component is designed for. */
 	public static function theme( $slug, $settings = null ) {
 		$meta = Manifest::meta( $slug );
-		if ( null === $settings && isset( $meta['theme'] ) ) {
-			return $meta['theme']; // Precomputed from the defaults by tools/generate.mjs.
-		}
-		$rbb      = Manifest::get( $slug );
-		$settings = null === $settings ? self::settings( $slug ) : $settings;
-		if ( in_array( Markup::layout( $rbb ), [ 'background', 'cursor', 'fill' ], true ) ) {
+		// Precomputed by tools/generate.mjs from the layout, the defaults and the measured previews.
+		if ( isset( $meta['theme'] ) && 'dark' === $meta['theme'] ) {
 			return 'dark';
 		}
+		if ( null === $settings ) {
+			return isset( $meta['theme'] ) ? $meta['theme'] : 'light';
+		}
+		// A "dark" option picked in the settings asks for a dark backdrop.
 		return false !== strpos( (string) wp_json_encode( $settings ), '"dark"' ) ? 'dark' : 'light';
 	}
 
@@ -158,16 +158,20 @@ final class Preview {
 			. '<style>'
 			. 'html,body{margin:0;height:100%}'
 			. 'body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:' . ( $dark ? '#0b0b10;color:#f4f4f5' : '#f4f4f5;color:#111' ) . ';-webkit-font-smoothing:antialiased}'
-			. 'main{min-height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:center;padding:32px;box-sizing:border-box;position:relative}'
+			. '.rbb-stage{min-height:100%;display:flex;flex-direction:column;align-items:stretch;justify-content:center;text-align:center;padding:32px;box-sizing:border-box;position:relative}'
 			. '.brxe-heading{margin:0;font-size:clamp(28px,5vw,44px);line-height:1.1;text-align:center}'
 			. '.rbb--text{font-size:clamp(32px,6vw,56px);font-weight:700;line-height:1.1;text-align:center}'
 			. '.rbb--inline{align-self:center}'
 			. '.brxe-block{padding:24px 32px}.brxe-button{display:inline-block;padding:10px 18px;border-radius:999px;background:#fff;color:#111;font-weight:600}'
 			. '.rbb--background{align-items:center;justify-content:center}'
-			. ( in_array( $layout, [ 'fill', 'background' ], true ) ? 'main{padding:0}.rbb--fill,.rbb--background{flex:1;min-height:100vh}' : '' )
+			. ( in_array( $layout, [ 'fill', 'background' ], true ) ? '.rbb-stage{padding:0}.rbb--fill,.rbb--background{flex:1;min-height:100vh}' : '' )
+			// Overlays (blur, grain) act on the content below them: show some.
+			. ( 'overlay' === $layout ? '.rbb-sample{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:18px;padding:48px 48px 28px;text-align:left;pointer-events:none}.rbb-sample b{font-size:clamp(36px,7vw,72px);line-height:1}.rbb-sample i{display:block;height:14px;border-radius:7px;background:currentColor;opacity:.18}' : '' )
 			. '</style>'
 			. '<script>window.rbbConfig=' . wp_json_encode( $config ) . ';window.rbbMount=function(){};</script>'
-			. '</head><body><main>' . self::element( $slug, $settings ) . '</main>'
+			. '</head><body><main class="rbb-stage">'
+			. ( 'overlay' === $layout ? '<div class="rbb-sample" aria-hidden="true"><b>' . esc_html( $rbb['label'] ) . '</b><i></i><i style="width:86%"></i><i style="width:92%"></i><i style="width:64%"></i><i></i><i style="width:78%"></i><i style="width:88%"></i><i style="width:58%"></i></div>' : '' )
+			. self::element( $slug, $settings ) . '</main>'
 			. '<script type="module" src="' . esc_url( $base . 'assets/dist/runtime.js' ) . '"></script>'
 			. '</body></html>';
 		return $page;

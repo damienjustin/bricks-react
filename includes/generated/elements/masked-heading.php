@@ -44,12 +44,12 @@ return [
 				'video' => 'Video',
 			],
 			'inline' => true,
-			'default' => 'video',
+			'default' => 'image',
 		],
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src',
+			'label' => 'Image or video',
 			'description' => 'Image or video URL.',
 			'type' => 'image',
 		],
@@ -298,6 +298,7 @@ return [
 		],
 		'src' => [
 			'kind' => 'image',
+			'fallback' => 'https://picsum.photos/seed/rbb80/800/800',
 		],
 		'poster' => [
 			'kind' => 'image',

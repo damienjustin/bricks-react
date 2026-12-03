@@ -22,6 +22,7 @@ return [
 			'label' => 'Label',
 			'description' => 'The text content to display.',
 			'type' => 'textarea',
+			'default' => 'Move your cursor across this text',
 		],
 		'fromFontVariationSettings' => [
 			'tab' => 'content',

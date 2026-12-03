@@ -42,6 +42,74 @@ return [
 					'type' => 'link',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Files',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-files',
+					],
+					'color' => [
+						'raw' => 'blue',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Books',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-book',
+					],
+					'color' => [
+						'raw' => 'purple',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Health',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-heart',
+					],
+					'color' => [
+						'raw' => 'red',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Weather',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-cloud',
+					],
+					'color' => [
+						'raw' => 'indigo',
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Notes',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-pencil',
+					],
+					'color' => [
+						'raw' => 'orange',
+					],
+				],
+				[
+					'id' => 'rbb5',
+					'label' => 'Stats',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-bar-chart',
+					],
+					'color' => [
+						'raw' => 'green',
+					],
+				],
+			],
 		],
 		'size' => [
 			'tab' => 'content',
@@ -274,6 +342,74 @@ return [
 				],
 				'href' => [
 					'type' => 'link',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Files',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-files',
+					],
+					'color' => [
+						'raw' => 'blue',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Books',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-book',
+					],
+					'color' => [
+						'raw' => 'purple',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Health',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-heart',
+					],
+					'color' => [
+						'raw' => 'red',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Weather',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-cloud',
+					],
+					'color' => [
+						'raw' => 'indigo',
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Notes',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-pencil',
+					],
+					'color' => [
+						'raw' => 'orange',
+					],
+				],
+				[
+					'id' => 'rbb5',
+					'label' => 'Stats',
+					'icon' => [
+						'library' => 'themify',
+						'icon' => 'ti-bar-chart',
+					],
+					'color' => [
+						'raw' => 'green',
+					],
 				],
 			],
 		],

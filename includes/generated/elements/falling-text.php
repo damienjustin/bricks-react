@@ -22,12 +22,13 @@ return [
 			'group' => 'rbbContent',
 			'label' => 'Text',
 			'description' => 'The text that falls apart.',
-			'type' => 'text',
+			'type' => 'textarea',
+			'default' => 'Hover here and watch every word drop. Then grab them and throw them around.',
 		],
 		'highlightWords' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Highlight words',
+			'label' => 'Highlighted words',
 			'description' => 'Words that start with any of these strings get the accent color, or the accent tile in the tiles variant.',
 			'type' => 'repeater',
 			'titleProperty' => 'text',
@@ -35,6 +36,16 @@ return [
 				'text' => [
 					'label' => 'Text',
 					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'text' => 'drop',
+				],
+				[
+					'id' => 'rbb1',
+					'text' => 'throw',
 				],
 			],
 		],
