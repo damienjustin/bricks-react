@@ -1,0 +1,14 @@
+# GitHub's "Download ZIP" / "Source code" archives contain only the plugin itself
+# (git clone still gets everything).
+/.github            export-ignore
+/src                export-ignore
+/tools              export-ignore
+/tests              export-ignore
+/manifest           export-ignore
+/vendor/react-bits/src export-ignore
+/package.json       export-ignore
+/package-lock.json  export-ignore
+/tsconfig.json      export-ignore
+/vite.config.ts     export-ignore
+/.gitignore         export-ignore
+/.gitattributes     export-ignore

@@ -61,6 +61,11 @@ final class Assets {
 		return str_replace( " type='text/javascript'", '', $tag );
 	}
 
+	/** False when installed from source without running the build. */
+	public static function is_built() {
+		return file_exists( RBB_DIR . 'assets/dist/runtime.js' );
+	}
+
 	public static function is_builder() {
 		return function_exists( 'bricks_is_builder_iframe' ) && bricks_is_builder_iframe();
 	}

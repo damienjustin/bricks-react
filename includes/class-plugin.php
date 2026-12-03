@@ -55,7 +55,7 @@ final class Plugin {
 
 	/** Installed from the source code instead of a release zip: the compiled scripts are missing. */
 	public function missing_build_notice() {
-		if ( file_exists( RBB_DIR . 'assets/dist/runtime.js' ) || ! current_user_can( 'activate_plugins' ) ) {
+		if ( Assets::is_built() || ! current_user_can( 'activate_plugins' ) ) {
 			return;
 		}
 		echo '<div class="notice notice-error"><p>';

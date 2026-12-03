@@ -200,6 +200,11 @@ abstract class Element extends \Bricks\Element {
 
 		$html .= '</' . $tag . '>';
 
+		if ( ! Assets::is_built() && function_exists( 'current_user_can' ) && current_user_can( 'edit_posts' ) ) {
+			// Only editors see this: the plugin was installed without its compiled scripts.
+			$html .= '<div class="rbb-error">' . esc_html__( 'React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release.', 'bricks-react-bits' ) . '</div>';
+		}
+
 		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes and fallback escaped above, children rendered by Bricks.
 	}
 

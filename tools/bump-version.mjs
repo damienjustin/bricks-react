@@ -1,11 +1,13 @@
 /**
- * Sets the plugin version everywhere, ready to commit and push.
+ * Sets the plugin version everywhere and rebuilds assets/dist (committed, so a
+ * plain download of the repository works too), ready to commit and push.
  * Usage: npm run release -- patch | minor | major | 1.4.0
  *
  * Pushing the commit to main makes the GitHub workflow publish the release,
  * and every site picks the update up.
  */
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -41,4 +43,5 @@ const readme = path.join(ROOT, 'readme.txt');
 if (fs.existsSync(readme)) {
   fs.writeFileSync(readme, fs.readFileSync(readme, 'utf8').replace(/^(Stable tag:\s*)[\d.]+/m, `$1${next}`));
 }
-console.log(`${current} → ${next}\nNow: git commit -am "Release ${next}" && git push`);
+execSync('npm run build', { cwd: ROOT, stdio: 'inherit' });
+console.log(`\n${current} → ${next}\nNow: git add -A && git commit -m "Release ${next}" && git push`);

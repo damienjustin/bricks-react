@@ -25,7 +25,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 
 ## Installation
 
-1. Ouvrez **Releases** sur GitHub et téléchargez `bricks-react-bits.zip` (pas le « Source code » : il ne contient pas les fichiers compilés).
+1. Ouvrez **Releases** sur GitHub et téléchargez `bricks-react-bits.zip` (le zip « Source code » ou « Download ZIP » fonctionne aussi, mais avec un nom de dossier moins propre).
 2. WordPress → Extensions → Ajouter → Téléverser.
 3. Si le dépôt est privé : **Réglages → React Bits**, collez un token GitHub (voir plus bas). Il est aussi possible d'ajouter dans `wp-config.php` :
    ```php
@@ -46,14 +46,14 @@ npm run release -- patch
 ```
 
 ```bash
-git commit -am "Release 1.0.1"
+git add -A && git commit -m "Release 1.0.1"
 ```
 
 ```bash
 git push
 ```
 
-`npm run release` accepte `patch`, `minor`, `major` ou un numéro précis. Au push sur `main`, la GitHub Action compile le plugin et publie la release `v1.0.1` avec le zip. Les sites la voient dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits). L'option **Installer automatiquement** est activée par défaut : chaque site s'installe la nouvelle version tout seul.
+`npm run release` accepte `patch`, `minor`, `major` ou un numéro précis, et recompile `assets/dist/` (versionné dans le dépôt, pour que même un simple téléchargement du code fonctionne). Au push sur `main`, la GitHub Action compile le plugin et publie la release `v1.0.1` avec le zip. Les sites la voient dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits). L'option **Installer automatiquement** est activée par défaut : chaque site s'installe la nouvelle version tout seul.
 
 ## Développement
 
