@@ -32,7 +32,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -48,7 +48,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -64,7 +64,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -80,7 +80,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -96,7 +96,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -112,7 +112,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -128,7 +128,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -160,7 +160,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -176,7 +176,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -192,7 +192,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -208,7 +208,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -256,7 +256,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -272,7 +272,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -288,7 +288,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -304,7 +304,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -320,7 +320,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -336,7 +336,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -352,7 +352,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -367,7 +367,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -384,7 +384,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -400,7 +400,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -416,7 +416,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -448,7 +448,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -480,7 +480,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -496,7 +496,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -512,7 +512,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'text',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -528,7 +528,7 @@ return [
 		'icon' => 'ti-text',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -545,7 +545,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -578,7 +578,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -723,7 +723,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -756,7 +756,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -789,7 +789,7 @@ return [
 		'icon' => 'ti-bolt',
 		'layout' => 'overlay',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -853,7 +853,7 @@ return [
 		'icon' => 'ti-bolt',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -870,7 +870,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -933,7 +933,7 @@ return [
 		'icon' => 'ti-bolt',
 		'layout' => 'overlay',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -948,7 +948,7 @@ return [
 		'icon' => 'ti-bolt',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -965,7 +965,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'named',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -998,7 +998,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'named',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1096,7 +1096,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1176,7 +1176,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1209,7 +1209,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1225,7 +1225,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1257,7 +1257,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1352,7 +1352,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1367,7 +1367,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1384,7 +1384,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1400,7 +1400,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1463,7 +1463,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1479,7 +1479,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1575,7 +1575,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1591,7 +1591,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1607,7 +1607,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1717,7 +1717,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1782,7 +1782,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1832,7 +1832,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'list',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1849,7 +1849,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'action' => 'onClick',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1929,7 +1929,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3009,7 +3009,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3041,7 +3041,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3057,7 +3057,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3089,7 +3089,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3106,7 +3106,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => true,
 		'slots' => 'named',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3139,7 +3139,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3156,7 +3156,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'action' => 'onCommit',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3172,7 +3172,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3189,7 +3189,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'action' => 'onHold',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3205,7 +3205,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3221,7 +3221,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3237,7 +3237,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3253,7 +3253,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3269,7 +3269,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3285,7 +3285,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3302,7 +3302,7 @@ return [
 		'layout' => 'block',
 		'nestable' => true,
 		'slots' => 'wrap',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3318,7 +3318,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3334,7 +3334,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3350,7 +3350,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'block',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3366,7 +3366,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'action' => 'onDone',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3383,7 +3383,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'action' => 'onSend',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3431,7 +3431,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3463,7 +3463,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3479,7 +3479,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3496,7 +3496,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'action' => 'onTear',
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3528,7 +3528,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3544,7 +3544,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
-		'theme' => 'dark',
+		'theme' => 'light',
 		'keywords' => [
 			'react bits',
 			'react',

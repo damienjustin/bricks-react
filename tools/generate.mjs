@@ -420,10 +420,10 @@ for (const c of components) {
     // manifest/themes.json holds what `npm run previews` measured (light text on light, etc.).
     theme:
       MEASURED_THEMES[slug] ||
-      ['background', 'cursor', 'fill'].includes(layout) ||
+      (['background', 'cursor', 'fill'].includes(layout) ||
       JSON.stringify(Object.fromEntries(Object.entries(controls).filter(([, c]) => 'default' in c).map(([k, c]) => [k, c.default]))).includes('"dark"')
         ? 'dark'
-        : 'light',
+        : 'light'),
     keywords: ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
     groups,
     controls,
