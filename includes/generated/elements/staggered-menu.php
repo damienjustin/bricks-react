@@ -1,0 +1,240 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
+	],
+	'controls' => [
+		'position' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Position',
+			'description' => 'Anchor position for the menu panel (left or right side).',
+			'type' => 'select',
+			'options' => [
+				'left' => 'Left',
+				'right' => 'Right',
+			],
+			'inline' => true,
+			'default' => 'right',
+		],
+		'colors' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Colors',
+			'description' => 'Colors used for staggered underlay layers.',
+			'type' => 'repeater',
+			'titleProperty' => 'label',
+			'fields' => [
+				'color' => [
+					'label' => 'Color',
+					'type' => 'color',
+				],
+				'label' => [
+					'label' => 'Name (optional)',
+					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'color' => [
+						'hex' => '#b497cf',
+					],
+					'label' => '#B497CF',
+				],
+				[
+					'id' => 'rbb1',
+					'color' => [
+						'hex' => '#5227ff',
+					],
+					'label' => '#5227FF',
+				],
+			],
+		],
+		'items' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Items',
+			'description' => 'Menu items rendered inside the panel.',
+			'type' => 'repeater',
+			'titleProperty' => 'label',
+			'fields' => [
+				'label' => [
+					'label' => 'Label',
+					'type' => 'text',
+				],
+				'ariaLabel' => [
+					'label' => 'Aria label',
+					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+			],
+		],
+		'socialItems' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Social items',
+			'description' => 'Social links displayed in the menu panel.',
+			'type' => 'repeater',
+			'titleProperty' => 'label',
+			'fields' => [
+				'label' => [
+					'label' => 'Label',
+					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+			],
+		],
+		'displaySocials' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Display socials',
+			'description' => 'Whether to display the social links section.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'displayItemNumbering' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Display item numbering',
+			'description' => 'Whether to show numbering for menu items.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'logoUrl' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo',
+			'description' => 'Path to the logo image.',
+			'type' => 'image',
+		],
+		'menuButtonColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Menu button color',
+			'description' => 'Color of the menu toggle button when closed.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#ffffff',
+			],
+		],
+		'openMenuButtonColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Open menu button color',
+			'description' => 'Color of the menu toggle button when open.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#fff',
+			],
+		],
+		'accentColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Accent color',
+			'description' => 'Hover accent color for menu items.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#5227ff',
+			],
+		],
+		'changeMenuColorOnOpen' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Change menu color on open',
+			'description' => 'Whether to animate the button color when opening/closing.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'closeOnClickAway' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Close on click away',
+			'description' => 'Whether to close the menu when clicking outside.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+	],
+	'props' => [
+		'position' => [
+			'kind' => 'select',
+		],
+		'colors' => [
+			'kind' => 'colors',
+		],
+		'items' => [
+			'kind' => 'items',
+			'fields' => [
+				'label' => [
+					'type' => 'text',
+				],
+				'ariaLabel' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+			],
+		],
+		'socialItems' => [
+			'kind' => 'items',
+			'fields' => [
+				'label' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+			],
+		],
+		'displaySocials' => [
+			'kind' => 'bool',
+		],
+		'displayItemNumbering' => [
+			'kind' => 'bool',
+		],
+		'logoUrl' => [
+			'kind' => 'image',
+		],
+		'menuButtonColor' => [
+			'kind' => 'color',
+		],
+		'openMenuButtonColor' => [
+			'kind' => 'color',
+		],
+		'accentColor' => [
+			'kind' => 'color',
+		],
+		'changeMenuColorOnOpen' => [
+			'kind' => 'bool',
+		],
+		'closeOnClickAway' => [
+			'kind' => 'bool',
+		],
+	],
+];

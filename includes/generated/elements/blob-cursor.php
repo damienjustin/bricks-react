@@ -1,0 +1,317 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
+	],
+	'controls' => [
+		'material' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Material',
+			'description' => 'What the blob is made of. Chrome is liquid metal, jelly a glossy colored gel, pearl an iridescent shell and ink a flat goo.',
+			'type' => 'select',
+			'options' => [
+				'chrome' => 'Chrome',
+				'jelly' => 'Jelly',
+				'pearl' => 'Pearl',
+				'ink' => 'Ink',
+			],
+			'inline' => true,
+			'default' => 'chrome',
+		],
+		'color' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Color',
+			'description' => 'Color of the blob. Tints the reflections on chrome and pearl, and fills jelly and ink.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#3b82f6',
+			],
+		],
+		'blend' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Blend',
+			'description' => 'How the blob mixes with the page under it. Difference with a white ink blob inverts whatever it covers.',
+			'type' => 'select',
+			'options' => [
+				'normal' => 'Normal',
+				'difference' => 'Difference',
+				'exclusion' => 'Exclusion',
+				'multiply' => 'Multiply',
+				'screen' => 'Screen',
+				'overlay' => 'Overlay',
+			],
+			'inline' => true,
+			'default' => 'normal',
+		],
+		'size' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Size',
+			'description' => 'Diameter of the main blob in pixels.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 140,
+		],
+		'morph' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Morph',
+			'description' => 'How far the blob drifts from a perfect sphere, from 0 for a round bead to 1 for a restless, shapeshifting puddle.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'morphSpeed' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Morph speed',
+			'description' => 'How fast the shape keeps changing, from 0 for a frozen shape to 1 for a boiling one.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.4,
+		],
+		'depth' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Depth',
+			'description' => 'How tall the liquid stands, from 0 for a flat puddle to 1 for a full, round bead.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'trail' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Trail',
+			'description' => 'How many links the liquid tail has, from 0 for no tail to 16 for a long tail that curves along your path.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 16,
+		],
+		'lag' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Lag',
+			'description' => 'How lazily the blob follows the pointer, from 0 for tight to 1 for slow and floaty.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 0.55,
+		],
+		'goo' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Goo',
+			'description' => 'How thick and syrupy the liquid is where the tail and droplets meet the blob, from 0 for crisp to 1 for gooey.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'stretch' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Stretch',
+			'description' => 'How far the blob pulls out into a teardrop as it moves, from 0 for short to 1 for a long comet.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.6,
+		],
+		'wobble' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Wobble',
+			'description' => 'How bouncy and jelly-like it is when it stops, turns or gets clicked.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'drip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Drip',
+			'description' => 'How many droplets fling off the tail on fast moves. They stay on the page until they dry up or the blob soaks them back up.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'shine' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Shine',
+			'description' => 'Strength of the highlights and reflections.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'splash' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Splash',
+			'description' => 'Clicking bursts droplets out of the blob. They fly off the page and the blob grows back.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'splashCount' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Splash count',
+			'description' => 'How many droplets each click throws out, from 1 to 32.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 6,
+		],
+		'splashSpeed' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Splash speed',
+			'description' => 'How fast the droplets fly, from 0 for a gentle spill to 1 for a hard burst.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'splashSize' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Splash size',
+			'description' => 'Size of the droplets relative to the blob. Bigger droplets take more of the blob with them.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'splashGravity' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Splash gravity',
+			'description' => 'Pulls the droplets down as they fly, from 0 for straight lines to 1 for a heavy arc.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'regrow' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Regrow',
+			'description' => 'How quickly the blob grows back to full size after a splash.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'shadow' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Shadow',
+			'description' => 'Casts a soft shadow under the blob so it sits on the page.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'hideCursor' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Hide cursor',
+			'description' => 'Hides the system cursor over the area so the blob becomes the cursor.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+	],
+	'props' => [
+		'material' => [
+			'kind' => 'select',
+		],
+		'color' => [
+			'kind' => 'color',
+		],
+		'blend' => [
+			'kind' => 'select',
+		],
+		'size' => [
+			'kind' => 'number',
+		],
+		'morph' => [
+			'kind' => 'number',
+		],
+		'morphSpeed' => [
+			'kind' => 'number',
+		],
+		'depth' => [
+			'kind' => 'number',
+		],
+		'trail' => [
+			'kind' => 'number',
+		],
+		'lag' => [
+			'kind' => 'number',
+		],
+		'goo' => [
+			'kind' => 'number',
+		],
+		'stretch' => [
+			'kind' => 'number',
+		],
+		'wobble' => [
+			'kind' => 'number',
+		],
+		'drip' => [
+			'kind' => 'number',
+		],
+		'shine' => [
+			'kind' => 'number',
+		],
+		'splash' => [
+			'kind' => 'bool',
+		],
+		'splashCount' => [
+			'kind' => 'number',
+		],
+		'splashSpeed' => [
+			'kind' => 'number',
+		],
+		'splashSize' => [
+			'kind' => 'number',
+		],
+		'splashGravity' => [
+			'kind' => 'number',
+		],
+		'regrow' => [
+			'kind' => 'number',
+		],
+		'shadow' => [
+			'kind' => 'bool',
+		],
+		'hideCursor' => [
+			'kind' => 'bool',
+		],
+	],
+];

@@ -24,15 +24,33 @@ abstract class Element extends \Bricks\Element {
 	/** Bricks calls window.rbbMount() after rendering this element in the builder. */
 	public $scripts = [ 'rbbMount' ];
 
-	/** @var array Manifest entry. */
+	/**
+	 * Manifest entry. Starts as the light index entry: Bricks instantiates every
+	 * registered element on each request, so controls and prop mapping are
+	 * only loaded (see rbb()) when this element is edited or rendered.
+	 *
+	 * @var array
+	 */
 	protected $rbb = [];
 
+	/** @var bool Whether $rbb holds the full entry. */
+	private $rbb_full = false;
+
 	public function __construct( $element = null ) {
-		$this->rbb      = Manifest::get( $this->name );
+		$this->rbb      = Manifest::meta( $this->name );
 		$this->category = isset( $this->rbb['category'] ) ? $this->rbb['category'] : $this->category;
 		$this->icon     = isset( $this->rbb['icon'] ) ? $this->rbb['icon'] : $this->icon;
 		$this->nestable = ! empty( $this->rbb['nestable'] );
 		parent::__construct( $element );
+	}
+
+	/** Full manifest entry (controls, props, children), loaded on first use. */
+	protected function rbb() {
+		if ( ! $this->rbb_full ) {
+			$this->rbb      = Manifest::get( $this->name );
+			$this->rbb_full = true;
+		}
+		return $this->rbb;
 	}
 
 	public function get_label() {
@@ -48,7 +66,8 @@ abstract class Element extends \Bricks\Element {
 	}
 
 	public function set_control_groups() {
-		foreach ( (array) ( isset( $this->rbb['groups'] ) ? $this->rbb['groups'] : [] ) as $key => $title ) {
+		$rbb = $this->rbb();
+		foreach ( (array) ( isset( $rbb['groups'] ) ? $rbb['groups'] : [] ) as $key => $title ) {
 			$this->control_groups[ $key ] = [
 				'title' => esc_html( $title ),
 				'tab'   => 'content',
@@ -62,8 +81,9 @@ abstract class Element extends \Bricks\Element {
 
 	public function set_controls() {
 		$layout = $this->layout();
+		$rbb    = $this->rbb();
 
-		if ( 'text' === $layout && ! isset( $this->rbb['controls']['tag'] ) ) {
+		if ( 'text' === $layout && ! isset( $rbb['controls']['tag'] ) ) {
 			$this->controls['rbbTag'] = [
 				'tab'         => 'content',
 				'group'       => 'rbbContent',
@@ -86,7 +106,7 @@ abstract class Element extends \Bricks\Element {
 			];
 		}
 
-		foreach ( (array) $this->rbb['controls'] as $key => $control ) {
+		foreach ( (array) $rbb['controls'] as $key => $control ) {
 			$this->controls[ $key ] = $control;
 		}
 
@@ -132,14 +152,16 @@ abstract class Element extends \Bricks\Element {
 	}
 
 	public function get_nestable_children() {
-		return isset( $this->rbb['children'] ) ? $this->rbb['children'] : [];
+		$rbb = $this->rbb();
+		return isset( $rbb['children'] ) ? $rbb['children'] : [];
 	}
 
 	public function enqueue_scripts() {
 		Assets::enqueue();
 
 		// Icon fonts picked in icon controls (Bricks only auto-loads them for its own elements).
-		$demos   = array_filter( array_column( $this->rbb['props'], 'demo' ) );
+		$rbb     = $this->rbb();
+		$demos   = array_filter( array_column( $rbb['props'], 'demo' ) );
 		$encoded = wp_json_encode( [ $this->settings, $demos ] );
 		if ( $encoded && false !== strpos( $encoded, '"library":"' ) ) {
 			$handles = [
@@ -161,81 +183,20 @@ abstract class Element extends \Bricks\Element {
 
 	public function render() {
 		$settings = is_array( $this->settings ) ? $this->settings : [];
-		$layout   = $this->layout();
-		$slug     = substr( $this->name, 4 );
-		$props    = Props::build( $this->rbb, $settings, $this );
+		$rbb      = $this->rbb();
 
-		$classes = [ 'rbb', 'rbb--' . $layout ];
-		if ( ! empty( $this->rbb['slots'] ) ) {
-			$classes[] = 'rbb--slots';
-			$classes[] = 'rbb--slots-' . $this->rbb['slots'];
-		}
-		$this->set_attribute( '_root', 'class', $classes );
+		$this->set_attribute( '_root', 'class', Markup::classes( $rbb ) );
+		$children = $this->nestable && class_exists( '\Bricks\Frontend' ) ? \Bricks\Frontend::render_children( $this ) : ( $this->nestable ? '' : null );
 
-		$load = ! empty( $settings['rbbLoad'] ) ? $settings['rbbLoad'] : ( in_array( $layout, [ 'cursor', 'overlay' ], true ) ? 'eager' : 'lazy' );
-
-		$data = sprintf(
-			' data-rbb="%1$s" data-rbb-label="%2$s" data-rbb-props="%3$s"%4$s%5$s',
-			esc_attr( $slug ),
-			esc_attr( $this->get_label() ),
-			esc_attr( wp_json_encode( (object) $props, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ),
-			'eager' === $load ? ' data-rbb-load="eager"' : '',
-			! empty( $settings['rbbMotion'] ) ? ' data-rbb-motion="keep"' : ''
-		);
-
-		$tag = 'div';
-		if ( 'text' === $layout && ! empty( $settings['rbbTag'] ) && preg_match( '/^(div|h[1-6]|p|span)$/', $settings['rbbTag'] ) ) {
-			$tag = $settings['rbbTag'];
-		}
-		$mount_tag = 'text' === $layout || 'inline' === $layout ? 'span' : 'div';
-		$aria      = in_array( $layout, [ 'background', 'cursor', 'overlay' ], true ) ? ' aria-hidden="true"' : '';
-
-		$html  = '<' . $tag . ' ' . $this->render_attributes( '_root' ) . $data . '>';
-		$html .= '<' . $mount_tag . ' class="rbb-mount"' . $aria . '>' . $this->fallback( $props, $tag ) . '</' . $mount_tag . '>';
-
-		if ( $this->nestable ) {
-			$children = class_exists( '\Bricks\Frontend' ) ? \Bricks\Frontend::render_children( $this ) : '';
-			$class    = 'background' === $layout ? 'rbb-content' : 'rbb-children';
-			$html    .= '<div class="' . $class . '">' . $children . '</div>';
-		}
-
-		$html .= '</' . $tag . '>';
+		// First element of the page: inline CSS and preloads (front end only).
+		$html  = Assets::page_head( $rbb['slug'], Markup::is_eager( $rbb, $settings ) );
+		$html .= Markup::render( $rbb, $settings, $this->render_attributes( '_root' ), $children, $this );
 
 		if ( ! Assets::is_built() && function_exists( 'current_user_can' ) && current_user_can( 'edit_posts' ) ) {
 			// Only editors see this: the plugin was installed without its compiled scripts.
 			$html .= '<div class="rbb-error">' . esc_html__( 'React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release.', 'bricks-react-bits' ) . '</div>';
 		}
 
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- attributes and fallback escaped above, children rendered by Bricks.
-	}
-
-	/**
-	 * Server-rendered content shown until React takes over: real text for
-	 * search engines and no layout shift for text animations.
-	 */
-	protected function fallback( array $props, $root_tag = 'div' ) {
-		if ( 'text' !== $this->layout() ) {
-			return '';
-		}
-		$text = '';
-		foreach ( [ 'text', 'children', 'sentence', 'label', 'marqueeText', 'texts', 'words' ] as $key ) {
-			if ( empty( $props[ $key ] ) ) {
-				continue;
-			}
-			$text = is_array( $props[ $key ] ) ? (string) reset( $props[ $key ] ) : (string) $props[ $key ];
-			break;
-		}
-		if ( '' === $text ) {
-			return '';
-		}
-		$tag = ! empty( $props['tag'] ) && preg_match( '/^(h[1-6]|p|span|div)$/', $props['tag'] ) ? $props['tag'] : 'span';
-		if ( ! empty( $props['as'] ) && preg_match( '/^(h[1-6]|p|span|div)$/', $props['as'] ) ) {
-			$tag = $props['as'];
-		}
-		// Block tags inside <p>/<span> would break the HTML parser's nesting.
-		if ( in_array( $root_tag, [ 'p', 'span' ], true ) ) {
-			$tag = 'span';
-		}
-		return '<' . $tag . ' class="rbb-fallback">' . esc_html( $text ) . '</' . $tag . '>';
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Markup, children rendered by Bricks.
 	}
 }

@@ -140,8 +140,8 @@ final class Updater {
 			'name'          => 'React Bits for Bricks',
 			'slug'          => self::SLUG,
 			'version'       => $version,
-			'author'        => 'damienjustin',
-			'homepage'      => 'https://github.com/' . RBB_GITHUB_REPO,
+			'author'        => '<a href="' . esc_url( Admin::AUTHOR_URL ) . '">Bloomin</a>',
+			'homepage'      => Admin::AUTHOR_URL,
 			'requires'      => '6.3',
 			'requires_php'  => '7.4',
 			'last_updated'  => is_array( $release ) ? $release['date'] : '',
@@ -209,7 +209,7 @@ final class Updater {
 		self::latest();
 		delete_site_transient( 'update_plugins' );
 		wp_update_plugins();
-		wp_safe_redirect( admin_url( 'options-general.php?page=' . Settings::PAGE ) );
+		wp_safe_redirect( Admin::url( Admin::SETTINGS ) );
 		exit;
 	}
 }

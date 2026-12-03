@@ -1,0 +1,471 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
+	],
+	'controls' => [
+		'images' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Images',
+			'description' => 'Images that travel along the path, as URLs or objects with their own alt text. Leave empty to show the demo images.',
+			'type' => 'image-gallery',
+		],
+		'altPrefix' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Alt prefix',
+			'description' => 'Prefix for the alt text of images given as plain URLs.',
+			'type' => 'text',
+			'default' => 'Orbiting image',
+		],
+		'shape' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Shape',
+			'description' => 'Shape of the path the images follow.',
+			'type' => 'select',
+			'options' => [
+				'ellipse' => 'Ellipse',
+				'circle' => 'Circle',
+				'square' => 'Square',
+				'rectangle' => 'Rectangle',
+				'triangle' => 'Triangle',
+				'star' => 'Star',
+				'heart' => 'Heart',
+				'infinity' => 'Infinity',
+				'wave' => 'Wave',
+				'custom' => 'Custom',
+			],
+			'inline' => true,
+			'default' => 'ellipse',
+		],
+		'customPath' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Custom path',
+			'description' => 'Your own SVG path, drawn in a baseWidth by baseWidth space. Used when shape is custom.',
+			'type' => 'text',
+		],
+		'baseWidth' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Base width',
+			'description' => 'Size of the coordinate space for the radii, the item size and custom paths.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 1400,
+		],
+		'radiusX' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Radius x',
+			'description' => 'Horizontal radius for the ellipse, rectangle, infinity and wave.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 340,
+		],
+		'radiusY' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Radius y',
+			'description' => 'Vertical radius for the ellipse, rectangle, infinity and wave.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 80,
+		],
+		'radius' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Radius',
+			'description' => 'Radius for the circle, square, triangle, star and heart.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 160,
+		],
+		'starPoints' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Star points',
+			'description' => 'Number of points on the star.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 5,
+		],
+		'starInnerRatio' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Star inner ratio',
+			'description' => 'Inner radius of the star as a fraction of the outer one.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'rotation' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Rotation',
+			'description' => 'Rotation of the whole path in degrees. Images stay upright.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => -8,
+		],
+		'duration' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Duration',
+			'description' => 'Seconds for one full lap.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 30,
+		],
+		'itemSize' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Item size',
+			'description' => 'Size of each image, in the same units as the radii.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 90,
+		],
+		'direction' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Direction',
+			'description' => 'Which way the images travel.',
+			'type' => 'select',
+			'options' => [
+				'normal' => 'Normal',
+				'reverse' => 'Reverse',
+			],
+			'inline' => true,
+			'default' => 'normal',
+		],
+		'fill' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Fill',
+			'description' => 'Spreads the images evenly around the whole path. Turn it off to make them follow each other in a train.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'depth' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Depth',
+			'description' => 'Sense of depth, from 0 to 1. Images at the back get smaller, dimmer and pass behind the center content, and images at the front grow and pass in front of it.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.6,
+		],
+		'alignToPath' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Align to path',
+			'description' => 'Turns each image to follow the curve instead of staying upright.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'itemRadius' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Item radius',
+			'description' => 'Corner radius of the images, in the same units as itemSize, or any CSS length. Half of itemSize makes circles. Accepts a number, true/false or text.',
+			'type' => 'text',
+			'inline' => true,
+			'default' => '14',
+		],
+		'shadow' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Shadow',
+			'description' => 'Strength of the soft shadow under each image, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.3,
+		],
+		'hoverScale' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Hover scale',
+			'description' => 'How much an image grows when hovered.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 1.08,
+		],
+		'hoverSpeed' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Hover speed',
+			'description' => 'Speed while the orbit is hovered, as a fraction of the normal speed. 0 pauses it and 1 keeps full speed.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.3,
+		],
+		'draggable' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Draggable',
+			'description' => 'Lets people drag or swipe sideways to spin the orbit, and fling it.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'clickToFront' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Click to front',
+			'description' => 'Clicking an image glides it around to the front.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'showPath' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show path',
+			'description' => 'Draws the path the images follow.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'pathColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Path color',
+			'description' => 'Color of the path line.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'rgb' => 'rgba(128,128,128,0.35)',
+			],
+		],
+		'pathWidth' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Path width',
+			'description' => 'Width of the path line in pixels.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 2,
+		],
+		'pathDash' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Path dash',
+			'description' => 'Dash length of the path line in pixels. 0 draws a solid line.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'easing' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Easing',
+			'description' => 'Easing applied to each lap.',
+			'type' => 'select',
+			'options' => [
+				'linear' => 'Linear',
+				'easeIn' => 'Ease in',
+				'easeOut' => 'Ease out',
+				'easeInOut' => 'Ease in out',
+			],
+			'inline' => true,
+			'default' => 'linear',
+		],
+		'paused' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Paused',
+			'description' => 'Stops the orbit. Dragging still works.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'intro' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Intro',
+			'description' => 'Images fan out from the front around the path, and the line draws in, when the orbit first comes into view.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'centerContent' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Center content',
+			'description' => 'Content in the middle of the orbit. With depth, images pass behind and in front of it.',
+			'type' => 'textarea',
+		],
+		'width' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Width',
+			'description' => 'Width of the container. The orbit scales to fit. Accepts a number, true/false or text.',
+			'type' => 'text',
+			'inline' => true,
+			'default' => '100%',
+		],
+		'height' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Height',
+			'description' => 'Height of the container. Auto matches the shape of the orbit, any other value fits the orbit inside. Accepts a number, true/false or text.',
+			'type' => 'text',
+			'inline' => true,
+			'default' => 'auto',
+		],
+	],
+	'props' => [
+		'images' => [
+			'kind' => 'images',
+			'demo' => [
+				'images' => [
+					[
+						'url' => 'https://picsum.photos/seed/rbb21/800/800',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/rbb22/800/800',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/rbb23/800/800',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/rbb24/800/800',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/rbb25/800/800',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/rbb26/800/800',
+					],
+				],
+			],
+		],
+		'altPrefix' => [
+			'kind' => 'text',
+		],
+		'shape' => [
+			'kind' => 'select',
+		],
+		'customPath' => [
+			'kind' => 'text',
+		],
+		'baseWidth' => [
+			'kind' => 'number',
+		],
+		'radiusX' => [
+			'kind' => 'number',
+		],
+		'radiusY' => [
+			'kind' => 'number',
+		],
+		'radius' => [
+			'kind' => 'number',
+		],
+		'starPoints' => [
+			'kind' => 'number',
+		],
+		'starInnerRatio' => [
+			'kind' => 'number',
+		],
+		'rotation' => [
+			'kind' => 'number',
+		],
+		'duration' => [
+			'kind' => 'number',
+		],
+		'itemSize' => [
+			'kind' => 'number',
+		],
+		'direction' => [
+			'kind' => 'select',
+		],
+		'fill' => [
+			'kind' => 'bool',
+		],
+		'depth' => [
+			'kind' => 'number',
+		],
+		'alignToPath' => [
+			'kind' => 'bool',
+		],
+		'itemRadius' => [
+			'kind' => 'smart',
+		],
+		'shadow' => [
+			'kind' => 'number',
+		],
+		'hoverScale' => [
+			'kind' => 'number',
+		],
+		'hoverSpeed' => [
+			'kind' => 'number',
+		],
+		'draggable' => [
+			'kind' => 'bool',
+		],
+		'clickToFront' => [
+			'kind' => 'bool',
+		],
+		'showPath' => [
+			'kind' => 'bool',
+		],
+		'pathColor' => [
+			'kind' => 'color',
+		],
+		'pathWidth' => [
+			'kind' => 'number',
+		],
+		'pathDash' => [
+			'kind' => 'number',
+		],
+		'easing' => [
+			'kind' => 'select',
+		],
+		'paused' => [
+			'kind' => 'bool',
+		],
+		'intro' => [
+			'kind' => 'bool',
+		],
+		'centerContent' => [
+			'kind' => 'html',
+		],
+		'width' => [
+			'kind' => 'smart',
+		],
+		'height' => [
+			'kind' => 'smart',
+		],
+	],
+];

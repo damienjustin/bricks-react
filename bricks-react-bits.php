@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       React Bits for Bricks
- * Plugin URI:        https://github.com/damienjustin/bricks-react
- * Description:       Every React Bits component (text animations, animations, components, backgrounds, micro interactions) as a native, drag-and-drop Bricks Builder element. Self-contained: React and all libraries are bundled and loaded only where used.
+ * Plugin URI:        https://bloomin.agency
+ * Description:       Every React Bits component as a native, drag-and-drop Bricks Builder element, with a dashboard to turn each one on or off. Self-contained: React and all libraries are bundled and loaded only where used. By Bloomin.
  * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
- * Author:            damienjustin
- * Author URI:        https://github.com/damienjustin
+ * Author:            Bloomin
+ * Author URI:        https://bloomin.agency
  * License:           Private use — see LICENSE (React Bits components: MIT + Commons Clause)
  * Text Domain:       bricks-react-bits
  * Update URI:        https://github.com/damienjustin/bricks-react
@@ -30,8 +30,12 @@ if ( ! defined( 'RBB_GITHUB_REPO' ) ) {
 
 require_once RBB_DIR . 'includes/class-manifest.php';
 require_once RBB_DIR . 'includes/class-props.php';
+require_once RBB_DIR . 'includes/class-markup.php';
 require_once RBB_DIR . 'includes/class-assets.php';
 require_once RBB_DIR . 'includes/class-settings.php';
+require_once RBB_DIR . 'includes/class-usage.php';
+require_once RBB_DIR . 'includes/class-preview.php';
+require_once RBB_DIR . 'includes/class-admin.php';
 require_once RBB_DIR . 'includes/class-updater.php';
 require_once RBB_DIR . 'includes/class-plugin.php';
 

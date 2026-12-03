@@ -25,6 +25,9 @@ const FILES = [
   'assets/css',
   'assets/dist',
   'assets/models',
+  'assets/admin',
+  'assets/previews',
+  'languages',
   ['vendor/react-bits/LICENSE.md', 'licenses/react-bits-LICENSE.md']
 ];
 

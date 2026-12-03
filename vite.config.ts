@@ -22,6 +22,7 @@ export default defineConfig(({ mode }) => ({
     target: 'es2020',
     sourcemap: false,
     cssCodeSplit: true,
+    manifest: true,
     modulePreload: { polyfill: false },
     chunkSizeWarningLimit: 1500,
     reportCompressedSize: false,

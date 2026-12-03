@@ -1,0 +1,106 @@
+<?php
+/**
+ * HTML of a React Bits element, shared by the Bricks element (front end and
+ * builder) and the dashboard's live preview.
+ *
+ * @package BricksReactBits
+ */
+
+namespace BricksReactBits;
+
+defined( 'ABSPATH' ) || exit;
+
+final class Markup {
+
+	/** Layouts whose root is display: contents (no box of their own). */
+	const BOXLESS = [ 'cursor', 'overlay' ];
+
+	/** Root classes, merged by Bricks with its own (brxe-…, user classes). */
+	public static function classes( array $rbb ) {
+		$classes = [ 'rbb', 'rbb--' . self::layout( $rbb ) ];
+		if ( ! empty( $rbb['slots'] ) ) {
+			$classes[] = 'rbb--slots';
+			$classes[] = 'rbb--slots-' . $rbb['slots'];
+		}
+		return $classes;
+	}
+
+	public static function layout( array $rbb ) {
+		return isset( $rbb['layout'] ) ? $rbb['layout'] : 'block';
+	}
+
+	/** Whether the element starts loading right away instead of near the viewport. */
+	public static function is_eager( array $rbb, array $settings ) {
+		if ( ! empty( $settings['rbbLoad'] ) ) {
+			return 'eager' === $settings['rbbLoad'];
+		}
+		return in_array( self::layout( $rbb ), self::BOXLESS, true );
+	}
+
+	/**
+	 * @param array       $rbb        Full manifest entry.
+	 * @param array       $settings   Element settings.
+	 * @param string      $root_attrs Rendered root attributes, including classes().
+	 * @param string|null $children   Children HTML for nestable elements, null otherwise.
+	 * @param object|null $element    Bricks element (dynamic data context).
+	 * @return string
+	 */
+	public static function render( array $rbb, array $settings, $root_attrs, $children = null, $element = null ) {
+		$layout = self::layout( $rbb );
+		$slug   = isset( $rbb['slug'] ) ? $rbb['slug'] : '';
+		$props  = Props::build( $rbb, $settings, $element );
+
+		$data = sprintf(
+			' data-rbb="%1$s" data-rbb-label="%2$s" data-rbb-props="%3$s"%4$s%5$s',
+			esc_attr( $slug ),
+			esc_attr( isset( $rbb['label'] ) ? $rbb['label'] : $slug ),
+			esc_attr( wp_json_encode( (object) $props, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) ),
+			self::is_eager( $rbb, $settings ) ? ' data-rbb-load="eager"' : '',
+			! empty( $settings['rbbMotion'] ) ? ' data-rbb-motion="keep"' : ''
+		);
+
+		$tag = 'div';
+		if ( 'text' === $layout && ! empty( $settings['rbbTag'] ) && preg_match( '/^(div|h[1-6]|p|span)$/', $settings['rbbTag'] ) ) {
+			$tag = $settings['rbbTag'];
+		}
+		$mount_tag = 'text' === $layout || 'inline' === $layout ? 'span' : 'div';
+		$aria      = in_array( $layout, [ 'background', 'cursor', 'overlay' ], true ) ? ' aria-hidden="true"' : '';
+
+		$html  = '<' . $tag . ' ' . trim( $root_attrs ) . $data . '>';
+		$html .= '<' . $mount_tag . ' class="rbb-mount"' . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
+		if ( null !== $children ) {
+			$html .= '<div class="' . ( 'background' === $layout ? 'rbb-content' : 'rbb-children' ) . '">' . $children . '</div>';
+		}
+		return $html . '</' . $tag . '>';
+	}
+
+	/**
+	 * Server-rendered content shown until React takes over: real text for
+	 * search engines and no layout shift for text animations.
+	 */
+	private static function fallback( $layout, array $props, $root_tag ) {
+		if ( 'text' !== $layout ) {
+			return '';
+		}
+		$text = '';
+		foreach ( [ 'text', 'children', 'sentence', 'label', 'marqueeText', 'texts', 'words' ] as $key ) {
+			if ( empty( $props[ $key ] ) ) {
+				continue;
+			}
+			$text = is_array( $props[ $key ] ) ? (string) reset( $props[ $key ] ) : (string) $props[ $key ];
+			break;
+		}
+		if ( '' === $text ) {
+			return '';
+		}
+		$tag = ! empty( $props['tag'] ) && preg_match( '/^(h[1-6]|p|span|div)$/', $props['tag'] ) ? $props['tag'] : 'span';
+		if ( ! empty( $props['as'] ) && preg_match( '/^(h[1-6]|p|span|div)$/', $props['as'] ) ) {
+			$tag = $props['as'];
+		}
+		// Block tags inside <p>/<span> would break the HTML parser's nesting.
+		if ( in_array( $root_tag, [ 'p', 'span' ], true ) ) {
+			$tag = 'span';
+		}
+		return '<' . $tag . ' class="rbb-fallback">' . esc_html( $text ) . '</' . $tag . '>';
+	}
+}

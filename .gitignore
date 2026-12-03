@@ -6,3 +6,4 @@ tests/results.json
 .DS_Store
 *.log
 includes/update-token.php
+tests/fixtures/

@@ -11,32 +11,70 @@ defined( 'ABSPATH' ) || exit;
 
 final class Manifest {
 
-	/** @var array<string, array>|null */
-	private static $elements = null;
+	/** @var array<string, array>|null Light index (generated/index.php). */
+	private static $index = null;
+
+	/** @var array<string, array> Full entries loaded so far. */
+	private static $full = [];
 
 	/** @var array<string, string>|null */
 	private static $categories = null;
 
 	/**
-	 * All elements, keyed by slug (element name without the `rbb-` prefix).
+	 * Every element's light entry (label, category, layout…), keyed by slug.
+	 * Controls and prop mapping are not included: see get().
 	 *
 	 * @return array<string, array>
 	 */
 	public static function all() {
-		if ( null === self::$elements ) {
-			self::$elements = require RBB_DIR . 'includes/generated/manifest.php';
+		if ( null === self::$index ) {
+			// Kept as the opcache-shared array: never modified, so never copied.
+			self::$index = require RBB_DIR . 'includes/generated/index.php';
 		}
-		return self::$elements;
+		return self::$index;
+	}
+
+	/** Strips the `rbb-` prefix of a Bricks element name. */
+	public static function slug( $name ) {
+		return 0 === strpos( (string) $name, 'rbb-' ) ? substr( $name, 4 ) : (string) $name;
 	}
 
 	/**
+	 * Light entry of one element.
+	 *
+	 * @param string $slug Element slug, with or without the `rbb-` prefix.
+	 * @return array
+	 */
+	public static function meta( $slug ) {
+		$all  = self::all();
+		$slug = self::slug( $slug );
+		if ( ! isset( $all[ $slug ] ) ) {
+			return [];
+		}
+		$entry         = $all[ $slug ];
+		$entry['slug'] = $slug;
+		return $entry;
+	}
+
+	/**
+	 * Full entry of one element: light entry plus groups, controls, props and
+	 * default children. Loaded from its own file, only when needed.
+	 *
 	 * @param string $slug Element slug, with or without the `rbb-` prefix.
 	 * @return array
 	 */
 	public static function get( $slug ) {
-		$slug = 0 === strpos( $slug, 'rbb-' ) ? substr( $slug, 4 ) : $slug;
-		$all  = self::all();
-		return isset( $all[ $slug ] ) ? $all[ $slug ] : [];
+		$slug = self::slug( $slug );
+		if ( isset( self::$full[ $slug ] ) ) {
+			return self::$full[ $slug ];
+		}
+		$meta = self::meta( $slug );
+		if ( ! $meta || ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
+			return [];
+		}
+		$detail = require RBB_DIR . 'includes/generated/elements/' . $slug . '.php';
+		self::$full[ $slug ] = array_merge( $meta, is_array( $detail ) ? $detail : [] );
+		return self::$full[ $slug ];
 	}
 
 	/**

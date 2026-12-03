@@ -1,0 +1,357 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
+	],
+	'controls' => [
+		'color' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Color',
+			'description' => 'Color of the sweep and the contacts.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#3ef09a',
+			],
+		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'description' => 'Fills the canvas behind the radar. Leave it transparent to let the page show through.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'raw' => 'transparent',
+			],
+		],
+		'mode' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Mode',
+			'description' => 'A rotating beam, or sonar rings that expand from the center.',
+			'type' => 'select',
+			'options' => [
+				'sweep' => 'Sweep',
+				'pulse' => 'Pulse',
+			],
+			'inline' => true,
+			'default' => 'sweep',
+		],
+		'speed' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Speed',
+			'description' => 'Speed of the sweep. Negative values sweep counterclockwise.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'trail' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Trail',
+			'description' => 'How long the afterglow lingers behind the sweep, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 0.35,
+		],
+		'scale' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Scale',
+			'description' => 'Size of the radar, relative to the shorter side of the view.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.9,
+		],
+		'ringCount' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Ring count',
+			'description' => 'Number of range rings.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 6,
+		],
+		'spokeCount' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Spoke count',
+			'description' => 'Number of faint bearing lines. 0 hides them.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 12,
+		],
+		'ticks' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Ticks',
+			'description' => 'Shows the bearing scale around the edge.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'targets' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Targets',
+			'description' => 'Number of moving contacts the sweep picks up, up to 16.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 6,
+		],
+		'clutter' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Clutter',
+			'description' => 'Amount of speckled returns the sweep lights up, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 0.35,
+		],
+		'glow' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Glow',
+			'description' => 'Strength of the soft light around the beam and contacts.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'brightness' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Brightness',
+			'description' => 'Overall brightness.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'gridOpacity' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Grid opacity',
+			'description' => 'Opacity of the rings, ticks and lines, from 0 to 2.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'lineWidth' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Line width',
+			'description' => 'Width of the grid lines in px.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'tilt' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Tilt',
+			'description' => 'Tilts the radar back in perspective like a floor, in degrees.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'centerX' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Center x',
+			'description' => 'Horizontal position of the radar center, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'centerY' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Center y',
+			'description' => 'Vertical position of the radar center, from 0 at the top to 1 at the bottom.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'mouseInteraction' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Mouse interaction',
+			'description' => 'Lights up the grid near the cursor, and the sweep picks the cursor up as a contact.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'intro' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Intro',
+			'description' => 'Draws the rings in and starts the sweep on mount.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'grain' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Grain',
+			'description' => 'Strength of the film grain.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 0.03,
+		],
+		'fade' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Fade',
+			'description' => 'Fades the edges into the page, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'opacity' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Opacity',
+			'description' => 'Opacity of the whole effect.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'lightMode' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Light mode',
+			'description' => 'Draws the radar as ink for light backgrounds.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'paused' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Paused',
+			'description' => 'Freezes the animation.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'dpr' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Dpr',
+			'description' => 'Maximum device pixel ratio, capped at 2.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+		],
+	],
+	'props' => [
+		'color' => [
+			'kind' => 'color',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'mode' => [
+			'kind' => 'select',
+		],
+		'speed' => [
+			'kind' => 'number',
+		],
+		'trail' => [
+			'kind' => 'number',
+		],
+		'scale' => [
+			'kind' => 'number',
+		],
+		'ringCount' => [
+			'kind' => 'number',
+		],
+		'spokeCount' => [
+			'kind' => 'number',
+		],
+		'ticks' => [
+			'kind' => 'bool',
+		],
+		'targets' => [
+			'kind' => 'number',
+		],
+		'clutter' => [
+			'kind' => 'number',
+		],
+		'glow' => [
+			'kind' => 'number',
+		],
+		'brightness' => [
+			'kind' => 'number',
+		],
+		'gridOpacity' => [
+			'kind' => 'number',
+		],
+		'lineWidth' => [
+			'kind' => 'number',
+		],
+		'tilt' => [
+			'kind' => 'number',
+		],
+		'centerX' => [
+			'kind' => 'number',
+		],
+		'centerY' => [
+			'kind' => 'number',
+		],
+		'mouseInteraction' => [
+			'kind' => 'bool',
+		],
+		'intro' => [
+			'kind' => 'bool',
+		],
+		'grain' => [
+			'kind' => 'number',
+		],
+		'fade' => [
+			'kind' => 'number',
+		],
+		'opacity' => [
+			'kind' => 'number',
+		],
+		'lightMode' => [
+			'kind' => 'bool',
+		],
+		'paused' => [
+			'kind' => 'bool',
+		],
+		'dpr' => [
+			'kind' => 'number',
+		],
+	],
+];

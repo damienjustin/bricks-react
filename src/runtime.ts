@@ -57,6 +57,16 @@ function scan(root: ParentNode = document) {
 let pending: MutationRecord[] = [];
 let scheduled = false;
 
+/**
+ * Inside a mounted component: React's own DOM work, never a new element.
+ * Not in the builder, where Bricks edits children that React has adopted.
+ */
+const insideMount = (n: Node) => {
+  if (config.builder) return false;
+  const el = n.nodeType === 1 ? (n as Element) : n.parentElement;
+  return !!el?.closest('.rbb-mount');
+};
+
 function flush() {
   scheduled = false;
   const records = pending;
@@ -68,6 +78,7 @@ function flush() {
       if (el.getAttribute('data-rbb-state') === 'mounted') void loadCore().then(c => c.refresh(el));
       continue;
     }
+    if (insideMount(r.target)) continue;
     r.addedNodes.forEach(n => {
       if (n.nodeType === 1 && ((n as Element).matches(SELECTOR) || (n as Element).firstElementChild)) scan(n as Element);
     });
@@ -77,8 +88,9 @@ function flush() {
 }
 
 new MutationObserver(records => {
-  pending.push(...records);
-  if (!scheduled) {
+  // Text and canvas animations mutate their own subtree every frame: drop those records right away.
+  for (const r of records) if (r.type === 'attributes' || !insideMount(r.target)) pending.push(r);
+  if (pending.length && !scheduled) {
     scheduled = true;
     requestAnimationFrame(flush);
   }

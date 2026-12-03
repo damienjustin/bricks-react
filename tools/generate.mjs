@@ -1,6 +1,7 @@
 /**
  * Turns manifest/components.json (+ manifest/overrides.mjs) into:
- *   includes/generated/manifest.php   Bricks controls and prop mapping, one entry per element
+ *   includes/generated/index.php      Element index (label, category, layout…)
+ *   includes/generated/elements/*.php Bricks controls and prop mapping, one file per element
  *   src/generated/registry.ts         lazy import map and runtime metadata for the front end
  *
  * Usage: node tools/generate.mjs
@@ -413,6 +414,12 @@ for (const c of components) {
     ...(o.slots ? { slots: o.slots.mode } : {}),
     ...(o.children ? { children: o.children } : {}),
     ...(o.action ? { action: o.action } : {}),
+    // Backdrop of the dashboard preview: what the component is designed for.
+    theme:
+      ['background', 'cursor', 'fill'].includes(layout) ||
+      JSON.stringify(Object.fromEntries(Object.entries(controls).filter(([, c]) => 'default' in c).map(([k, c]) => [k, c.default]))).includes('"dark"')
+        ? 'dark'
+        : 'light',
     keywords: ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
     groups,
     controls,
@@ -462,8 +469,21 @@ const header = `<?php
 defined( 'ABSPATH' ) || exit;
 
 `;
-fs.mkdirSync(path.join(ROOT, 'includes/generated'), { recursive: true });
-fs.writeFileSync(path.join(ROOT, 'includes/generated/manifest.php'), `${header}return ${toPhp(php)};\n`);
+// Light index, loaded on every request (registration, dashboard), and one
+// file per element with its controls and prop mapping, loaded only when that
+// element is used or edited.
+const DETAIL = ['groups', 'controls', 'props', 'children'];
+const genDir = path.join(ROOT, 'includes/generated');
+fs.rmSync(path.join(genDir, 'elements'), { recursive: true, force: true });
+fs.rmSync(path.join(genDir, 'manifest.php'), { force: true });
+fs.mkdirSync(path.join(genDir, 'elements'), { recursive: true });
+const index = {};
+for (const [slug, entry] of Object.entries(php)) {
+  index[slug] = Object.fromEntries(Object.entries(entry).filter(([k]) => !DETAIL.includes(k)));
+  const detail = Object.fromEntries(Object.entries(entry).filter(([k]) => DETAIL.includes(k)));
+  fs.writeFileSync(path.join(genDir, 'elements', `${slug}.php`), `${header}return ${toPhp(detail)};\n`);
+}
+fs.writeFileSync(path.join(genDir, 'index.php'), `${header}return ${toPhp(index)};\n`);
 fs.writeFileSync(
   path.join(ROOT, 'includes/generated/categories.php'),
   `${header}return ${toPhp(Object.fromEntries(Object.values(CATEGORY).map(c => [c.key, c.label])))};\n`
