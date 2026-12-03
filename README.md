@@ -1,0 +1,119 @@
+# React Bits for Bricks
+
+Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, mises à jour automatiques depuis GitHub.
+
+| Catégorie Bricks | Éléments | Exemples |
+| --- | --- | --- |
+| React Bits · Text | 33 | Split Text, Blur Text, Shiny Text, Gradient Text, Text Type, Scroll Reveal… |
+| React Bits · Animations | 39 | Magnet, Click Spark, Star Border, Splash Cursor, Logo Loop, Pixel Transition… |
+| React Bits · Components | 48 | Dock, Carousel, Masonry, Magic Bento, Stack, Card Swap, Circular Gallery… |
+| React Bits · Backgrounds | 68 | Aurora, Silk, Galaxy, Hyperspeed, Particles, Liquid Ether, Beams… |
+| React Bits · Micro | 35 | Hold Button, Squish Switch, Jelly Radio, Peek Rating, Swipe Toast… |
+
+## Ce que fait le plugin
+
+- **Aucune installation externe.** React 19, GSAP, Motion, three.js, OGL… sont compilés dans le plugin. Rien à installer sur le site, pas de CDN.
+- **Rapide.** Une page sans élément React Bits ne charge rien. Sinon, un chargeur de 2 Ko (1 Ko en gzip) charge React et **uniquement** le code des composants présents, au moment où ils approchent de l'écran (lazy loading réglable). three.js (700 Ko) n'est téléchargé que sur les pages qui utilisent un composant 3D.
+- **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
+- **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
+- **Couleurs globales Bricks** (`var(--…)`), `hsl()`, `oklch()`… sont converties pour les composants WebGL qui n'acceptent que l'hexadécimal.
+- **Données dynamiques Bricks** (`{post_title}`, ACF, Meta Box…) dans les textes, images et liens.
+- **Éléments imbriquables.** Les fonds (Aurora, Silk…) acceptent des éléments Bricks par-dessus. Les wrappers (Magnet, Star Border, Fade Content, Spotlight Card…) enveloppent n'importe quel élément Bricks. Stack, Scroll Stack, Flip Card et Pixel Transition prennent leurs cartes et faces dans les enfants Bricks.
+- **SEO.** Le texte des animations de texte est rendu côté serveur (balise HTML au choix), puis remplacé par l'animation. Le contenu imbriqué reste le HTML de Bricks.
+- **Accessibilité.** Une option respecte « réduire les animations » (contenu statique pour ces visiteurs).
+- **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
+
+## Installation
+
+1. Ouvrez **Releases** sur GitHub et téléchargez `bricks-react-bits.zip` (pas le « Source code » : il ne contient pas les fichiers compilés).
+2. WordPress → Extensions → Ajouter → Téléverser.
+3. Si le dépôt est privé : **Réglages → React Bits**, collez un token GitHub (voir plus bas). Il est aussi possible d'ajouter dans `wp-config.php` :
+   ```php
+   define( 'RBB_GITHUB_TOKEN', 'github_pat_…' );
+   ```
+4. Dans Bricks, cherchez « React Bits » dans le panneau des éléments.
+
+### Token GitHub (dépôt privé)
+
+GitHub → Settings → Developer settings → **Fine-grained tokens** → *Generate new token* :
+- *Repository access* : uniquement `damienjustin/bricks-react` ;
+- *Permissions* : **Contents : Read-only** (rien d'autre).
+
+## Mises à jour sur tous les sites
+
+```bash
+npm run release -- patch
+```
+
+```bash
+git commit -am "Release 1.0.1"
+```
+
+```bash
+git push
+```
+
+`npm run release` accepte `patch`, `minor`, `major` ou un numéro précis. Au push sur `main`, la GitHub Action compile le plugin et publie la release `v1.0.1` avec le zip. Les sites la voient dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits). L'option **Installer automatiquement** est activée par défaut : chaque site s'installe la nouvelle version tout seul.
+
+## Développement
+
+Prérequis : Node 20+ et PHP 7.4+.
+
+```bash
+npm install
+```
+
+```bash
+npm run build
+```
+
+| Commande | Rôle |
+| --- | --- |
+| `npm run build` | Génère le manifeste et les classes, puis compile `assets/dist/` |
+| `npm run dev` | Compilation en continu |
+| `npm run zip` | Crée `build/bricks-react-bits.zip` |
+| `npm run release -- patch` | Incrémente la version partout |
+| `php tests/render-pages.php && node tests/check-pages.mjs` | Rend les 223 éléments et les vérifie dans Chromium (captures dans `tests/shots/`) |
+
+### Architecture
+
+```
+bricks-react-bits.php         Point d'entrée du plugin
+includes/
+  class-plugin.php            Enregistre les éléments et catégories Bricks
+  class-element.php           Classe de base commune à tous les éléments (contrôles, rendu)
+  class-props.php             Réglages Bricks → props React (couleurs, images, répéteurs, données dynamiques…)
+  class-assets.php            Chargeur JS (module ES) et CSS, uniquement si nécessaire
+  class-updater.php           Mises à jour depuis les releases GitHub (privé ou public)
+  class-settings.php          Réglages → React Bits
+  generated/                  Manifeste et classes générés (ne pas éditer)
+src/
+  runtime.ts                  Chargeur : détecte les éléments, lazy loading, builder
+  core.tsx                    Monte React, slots Bricks, couleurs, liens
+  adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper…)
+manifest/
+  components.json             Props extraits de React Bits (nom, type, défaut, description)
+  overrides.mjs               Ajustements manuels (répéteurs, imbrication, mise en page)
+vendor/react-bits/            Sources TypeScript de React Bits
+tools/                        Extraction, génération, packaging, version
+```
+
+### Mettre à jour React Bits
+
+```bash
+git clone --depth 1 https://github.com/DavidHDev/react-bits.git /tmp/react-bits
+```
+
+```bash
+rm -rf vendor/react-bits/src && cp -r /tmp/react-bits/src/ts-default vendor/react-bits/src
+```
+
+```bash
+npm run extract -- /tmp/react-bits && npm run build
+```
+
+Les nouveaux composants et props apparaissent automatiquement. Les cas particuliers (répéteurs, imbrication) se règlent dans `manifest/overrides.mjs`.
+
+## Licence
+
+Les composants appartiennent à React Bits (David Haz), sous licence **MIT + Commons Clause** (`vendor/react-bits/LICENSE.md`) : vous pouvez les utiliser dans des sites et produits, y compris commerciaux, mais **pas vendre ni redistribuer les composants eux-mêmes**, même regroupés ou portés sous une autre forme. Gardez donc ce dépôt et le zip privés, réservés à vos propres sites et à ceux de vos clients, sans vendre le plugin.

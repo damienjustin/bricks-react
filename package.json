@@ -1,0 +1,40 @@
+{
+  "name": "bricks-react-bits",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "React Bits components as native Bricks Builder elements.",
+  "scripts": {
+    "extract": "node tools/extract-props.mjs",
+    "generate": "node tools/generate.mjs",
+    "build": "npm run generate && vite build",
+    "dev": "vite build --watch --mode development",
+    "zip": "node tools/package.mjs",
+    "release": "node tools/bump-version.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "2.1.2",
+    "@hugeicons/core-free-icons": "4.3.3",
+    "@hugeicons/react": "1.1.10",
+    "@react-three/drei": "10.7.6",
+    "@react-three/fiber": "9.3.0",
+    "@use-gesture/react": "10.3.1",
+    "gsap": "3.13.0",
+    "matter-js": "0.20.0",
+    "motion": "12.23.21",
+    "ogl": "1.0.11",
+    "react": "19.1.1",
+    "react-dom": "19.1.1",
+    "three": "0.180.0",
+    "vgpu": "0.3.1"
+  },
+  "devDependencies": {
+    "@types/matter-js": "^0.19.8",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.180.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.7.3",
+    "vite": "^6.0.0"
+  }
+}

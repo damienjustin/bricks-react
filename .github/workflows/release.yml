@@ -1,0 +1,71 @@
+# Publishes a GitHub release with the installable plugin zip whenever the
+# version in bricks-react-bits.php changes on main. Every site running the
+# plugin then sees the update in WordPress (and installs it automatically
+# when "Install automatically" is on in Settings › React Bits).
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Read plugin version
+        id: version
+        run: |
+          VERSION=$(grep -m1 -E '^\s*\*\s*Version:' bricks-react-bits.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
+          CONST=$(grep -m1 "define( 'RBB_VERSION'" bricks-react-bits.php | sed -E "s/.*'RBB_VERSION', '([^']+)'.*/\1/")
+          if [ "$VERSION" != "$CONST" ]; then
+            echo "::error::Header version ($VERSION) and RBB_VERSION ($CONST) differ. Use npm run release."
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - uses: actions/setup-node@v4
+        if: steps.version.outputs.exists == 'false'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          npm ci
+          npm run build
+
+      - name: Lint PHP
+        if: steps.version.outputs.exists == 'false'
+        run: find . -name '*.php' -not -path './node_modules/*' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l > /dev/null
+
+      - name: Package
+        if: steps.version.outputs.exists == 'false'
+        run: npm run zip
+
+      - name: Publish release
+        if: steps.version.outputs.exists == 'false'
+        run: |
+          NOTES=$(git log -1 --pretty=%B)
+          gh release create "v${{ steps.version.outputs.version }}" build/bricks-react-bits.zip \
+            --title "v${{ steps.version.outputs.version }}" \
+            --notes "$NOTES"
+        env:
+          GH_TOKEN: ${{ github.token }}

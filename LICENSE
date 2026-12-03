@@ -1,0 +1,16 @@
+React Bits for Bricks
+Copyright (c) damienjustin. All rights reserved.
+
+The plugin code (PHP, loader, adapters, build tools) is provided for private use
+on the owner's websites and on websites built for the owner's clients.
+
+This plugin bundles the React Bits components by David Haz, licensed under
+MIT + Commons Clause (see licenses/react-bits-LICENSE.md, or
+vendor/react-bits/LICENSE.md in the source repository). Under that license the
+components may be used in websites and products, including commercial ones, but
+the components themselves may not be sold, sublicensed or redistributed, alone,
+in a bundle or as a ported version. Do not sell or publicly distribute this plugin.
+
+Bundled libraries keep their own licenses: React (MIT), GSAP (Standard "no
+charge" license), Motion (MIT), three.js (MIT), OGL (Unlicense), matter-js (MIT),
+@react-three/fiber and drei (MIT), @use-gesture (MIT), Hugeicons free icons (MIT).

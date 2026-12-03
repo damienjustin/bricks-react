@@ -1,0 +1,495 @@
+/**
+ * Turns manifest/components.json (+ manifest/overrides.mjs) into:
+ *   includes/generated/manifest.php   Bricks controls and prop mapping, one entry per element
+ *   src/generated/registry.ts         lazy import map and runtime metadata for the front end
+ *
+ * Usage: node tools/generate.mjs
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import overrides from '../manifest/overrides.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const components = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/components.json'), 'utf8'));
+
+const CATEGORY = {
+  TextAnimations: { key: 'rbb-text', label: 'React Bits · Text', icon: 'ti-text', layout: 'text' },
+  Animations: { key: 'rbb-animations', label: 'React Bits · Animations', icon: 'ti-bolt', layout: 'fill' },
+  Components: { key: 'rbb-components', label: 'React Bits · Components', icon: 'ti-layout-grid2', layout: 'block' },
+  Backgrounds: { key: 'rbb-backgrounds', label: 'React Bits · Backgrounds', icon: 'ti-paint-roller', layout: 'background' },
+  Micro: { key: 'rbb-micro', label: 'React Bits · Micro', icon: 'ti-hand-point-up', layout: 'inline' }
+};
+
+const GROUPS = {
+  rbbContent: 'Content',
+  rbbAppearance: 'Appearance',
+  rbbAnimation: 'Animation',
+  rbbInteraction: 'Interaction',
+  rbbSettings: 'Settings'
+};
+
+/* ───────────── helpers ───────────── */
+
+const kebab = s =>
+  s
+    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1-$2')
+    .toLowerCase();
+const words = s =>
+  s
+    .replace(/\[\]\./g, ' ')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .trim();
+const title = s => {
+  const w = words(s);
+  return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase().replace(/\b(ui|url|id|rgb|ascii|crt|svg|css|dpr|fps|cta|3d)\b/g, m => m.toUpperCase());
+};
+const labelOf = name => words(name).replace(/\b(Ascii|Crt)\b/g, m => m.toUpperCase());
+
+const isColor = v =>
+  typeof v === 'string' &&
+  /^(#[0-9a-f]{3,8}|rgba?\(|hsla?\(|oklch\(|transparent$|var\(--|white$|black$|red$|blue$|green$|currentColor$)/i.test(v.trim());
+
+const COLOR_NAME = /[cC]olou?r|^tint$|Tint$|^ink$|Ink$|^paper$|Paper$|^background$|Bg$|^bg|Fill$|^fill$|Stroke$|Glow$/;
+
+function colorDefault(v) {
+  if (typeof v !== 'string' || !v) return undefined;
+  const s = v.trim();
+  if (/^#[0-9a-f]{3,8}$/i.test(s)) return { hex: s.toLowerCase() };
+  if (/^rgba?\(/i.test(s)) return { rgb: s };
+  if (/^hsla?\(/i.test(s)) return { hsl: s };
+  return { raw: s };
+}
+
+function decimals(n) {
+  const s = String(n);
+  if (s.includes('e-')) return Number(s.split('e-')[1]);
+  return s.includes('.') ? s.split('.')[1].length : 0;
+}
+
+const COUNT_NAME = /count|Count|columns|rows|layers|stars|strands|iterations|Iterations|copies|Copies|repeat|echoes|levels|points|Points|sides|gridSize|decimals|visible|Index|index|samples|octaves|Cards|cards|padTo|segments|lines|Lines|arcs|ripples|blades|Ms$|fps|maxAge|Rows|Columns|ticks/;
+
+function numberStep(name, def) {
+  if (typeof def !== 'number' || !Number.isFinite(def)) return COUNT_NAME.test(name) ? 1 : 0.1;
+  const d = decimals(def);
+  if (d > 0) return Math.max(Number((10 ** -Math.min(d, 3)).toFixed(3)), 0.001);
+  if (COUNT_NAME.test(name) || Math.abs(def) >= 10) return 1;
+  return 0.1;
+}
+
+function groupOf(name, kind) {
+  if (['textarea', 'children', 'html', 'image', 'images', 'items', 'strings', 'link', 'media', 'icon'].includes(kind)) return 'rbbContent';
+  if (/^(text|label|title|sentence|words|texts|src|image|tag|as|prefix|suffix|placeholder|name|handle|status|caption|logo|content|description|url|href|alt|done|error|action|stub|shortcut|separator|marquee|cta|value|default)/i.test(name)) return 'rbbContent';
+  if (/hover|Hover|mouse|Mouse|pointer|Pointer|cursor|Cursor|click|Click|drag|Drag|interactive|Interactive|follow|Follow|touch|Touch|magnet|Magnet|tilt|Tilt|gyro|repel|Repel|parallax|Parallax|press|Press|grab/.test(name)) return 'rbbInteraction';
+  if (/speed|Speed|duration|Duration|delay|Delay|ease|Ease|easing|Easing|stagger|Stagger|loop|Loop|trigger|Trigger|intro|Intro|direction|Direction|animat|Animat|interval|Interval|autoplay|Autoplay|effect|Effect|fps|bounce|Bounce|damping|Damping|stiffness|Stiffness|spring|Spring|smoothing|Smoothing|paused|idle|Idle|scroll|Scroll|time|Time|spin|Spin|rotation|Rotation|velocity|Velocity|wobble|reveal|Reveal|once|Once|threshold|rootMargin|start|Start|end|End/.test(name)) return 'rbbAnimation';
+  if (kind === 'color' || kind === 'colors' || /size|Size|width|Width|height|Height|radius|Radius|gap|Gap|font|Font|weight|Weight|opacity|Opacity|thickness|Thickness|scale|Scale|blur|Blur|glow|Glow|shadow|Shadow|theme|variant|Variant|shape|Shape|layout|Layout|columns|spacing|Spacing|border|Border|align|Align|frame|Frame|style|Style|mode|Mode|finish|preset|Preset|intensity|Intensity|contrast|brightness|saturation|grayscale|dim|fade|Fade/.test(name)) return 'rbbAppearance';
+  return 'rbbSettings';
+}
+
+const SKIP_NAME = /^(className|style|ref|key|\.\.\.rest)$|ClassName$/;
+const SKIP_TYPE = /=>|\bFunction\b|\bfunction\b|RefObject|\bRef</;
+
+/** Picks the initial value shown in the builder: the demo value when it fits, else the documented default. */
+function pickDefault(p, check) {
+  // Demo sliders use 0 for "automatic": keep the documented default then.
+  if (p.demo === 0 && p.default !== undefined && p.default !== 0 && check(p.default)) return p.default;
+  if (p.demo !== undefined && p.demo !== null && check(p.demo)) return p.demo;
+  if (p.default !== undefined && p.default !== null && check(p.default)) return p.default;
+  return undefined;
+}
+
+/** Literal options from a type string such as `'a' | "b" | 3`. */
+function literalOptions(t) {
+  if (!t) return [];
+  const parts = t.split('|').map(x => x.trim()).filter(Boolean);
+  const out = [];
+  for (const part of parts) {
+    const m = part.match(/^(['"])(.*)\1$/);
+    if (m) out.push(m[2]);
+    else if (/^-?\d+(\.\d+)?$/.test(part)) out.push(Number(part));
+  }
+  return out;
+}
+
+const CSS_OPTIONS = {
+  textAlign: ['left', 'center', 'right', 'justify'],
+  objectFit: ['cover', 'contain', 'fill', 'none', 'scale-down'],
+  mixBlendMode: ['normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn', 'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity']
+};
+
+/** Guesses the control kind of a documented prop. Returns null to hide it. */
+function guess(p) {
+  const doc = (p.type || '').trim();
+  let t = (p.srcType || '').trim();
+  // An unresolved alias (e.g. `MagnetSpring`) says less than the documented type.
+  if (!t || /^[A-Z]\w*$/.test(t)) t = doc || t;
+  // `string | ((t: number) => number)`: keep the string form.
+  t = t.replace(/\s*\|\s*\(\([^)]*\)\s*=>[^)]*\)/g, '').trim();
+  const n = p.name;
+  if (SKIP_NAME.test(n) || / /.test(n) || n.includes('[]')) return null;
+
+  const css = (t + ' ' + doc).match(/CSSProperties\['(\w+)'\]/);
+  if (css) {
+    if (CSS_OPTIONS[css[1]]) return { kind: 'select', options: CSS_OPTIONS[css[1]], default: pickDefault(p, v => typeof v === 'string') };
+    return { kind: 'smart', default: pickDefault(p, v => ['string', 'number'].includes(typeof v)) };
+  }
+  if (/^(tag|as)$/.test(n) && /ElementType/.test(t + doc)) {
+    return { kind: 'select', options: ['div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span'], default: pickDefault(p, v => typeof v === 'string') };
+  }
+
+  let options = (p.options || []).filter(o => o !== '');
+  if (options.length < 2) options = literalOptions(t).length >= 2 ? literalOptions(t) : literalOptions(doc);
+  if (options.length >= 2) {
+    return { kind: 'select', options, default: pickDefault(p, v => options.includes(v)) };
+  }
+
+  if (SKIP_TYPE.test(t)) return null;
+  if (/CSSProperties|HTMLAttributes|ElementType|HTMLElement|\bElement\b|Intl\.|Handler\b/.test(t + ' ' + doc)) return null;
+  if (t === 'boolean' || doc === 'boolean') return { kind: 'bool', default: pickDefault(p, v => typeof v === 'boolean') };
+  if (t === 'number' || doc === 'number') {
+    const def = pickDefault(p, v => typeof v === 'number' || (typeof v === 'string' && /^-?\d*\.?\d+$/.test(v.trim())));
+    return { kind: 'number', default: def === undefined ? undefined : Number(def) };
+  }
+  if (/^on[A-Z]/.test(n) && !/^string$/.test(t)) return null;
+  if (/ReactNode|ReactElement/.test(t + doc)) {
+    if (/icon/i.test(n)) return { kind: 'icon' };
+    return { kind: 'html', default: pickDefault(p, v => typeof v === 'string') };
+  }
+
+  const tupleColors = /^\[string(, ?string)+\]$/.test(t) || /^\[string(, ?string)+\]$/.test(doc);
+  if (/^(string\[\]|Array<string( \| number)?>|string\[\] \| null|\(string \| number\)\[\])$/.test(t) || /^string\[\]/.test(doc) || tupleColors) {
+    const def = pickDefault(p, v => Array.isArray(v) && v.every(x => typeof x === 'string'));
+    if (COLOR_NAME.test(n) || /^colors|Colors$|gradient|palette|Stops$/i.test(n) || (def && def.length && def.every(isColor))) {
+      return { kind: 'colors', default: def };
+    }
+    if (/image|images|img/i.test(n)) return { kind: 'images' };
+    return { kind: 'strings', default: def };
+  }
+  if (/^\[number(, ?number)+\]$/.test(t) || /^\[number(, ?number)+\]$/.test(doc)) {
+    if (!/^\[number/.test(t)) t = doc;
+    const count = t.split(',').length;
+    const keys = count === 2 ? ['x', 'y'] : count === 3 ? ['x', 'y', 'z'] : Array.from({ length: count }, (_, i) => String(i));
+    const def = pickDefault(p, v => Array.isArray(v) && v.length === count);
+    return {
+      kind: 'struct',
+      array: true,
+      fields: Object.fromEntries(keys.map((k, i) => [k, { type: 'number', label: `${title(n)} ${k.toUpperCase()}`, default: def?.[i] }]))
+    };
+  }
+  const struct = t.match(/^\{\s*((?:\w+\??\s*:\s*number\s*[;,]?\s*)+)\}$/) || doc.match(/^\{\s*((?:\w+\??\s*:\s*number\s*[;,]?\s*)+)\}$/);
+  if (struct) {
+    const keys = [...struct[1].matchAll(/(\w+)\??\s*:/g)].map(m => m[1]);
+    const def = pickDefault(p, v => v && typeof v === 'object' && !Array.isArray(v));
+    return {
+      kind: 'struct',
+      fields: Object.fromEntries(keys.map(k => [k, { type: 'number', label: `${title(n)} ${title(k)}`, default: def?.[k] }]))
+    };
+  }
+  if (/^(string \| number|number \| string|boolean \| number|number \| boolean|string \| false|number \| number\[\]|number \| null)$/.test(t)) {
+    return { kind: 'smart', default: pickDefault(p, v => ['string', 'number', 'boolean'].includes(typeof v)) };
+  }
+  if (/^string\b/.test(t) || /^string\b/.test(doc) || /^'?[a-z-]+'?$/.test(t) === false && /string/.test(t)) {
+    const def = pickDefault(p, v => typeof v === 'string');
+    if (/fontUrl|fontFamily|Font$|charset|Charset|characters|Chars$|rootMargin|ease$|easing|Ease$|path$|^d$|selector|Selector|Settings$/.test(n)) return { kind: 'text', default: def };
+    if (COLOR_NAME.test(n) || isColor(def)) return { kind: 'color', default: def };
+    if (/^(src|image|imageSrc|img|imageUrl|avatarUrl|iconUrl|miniAvatarUrl|frontImage|backImage|strapImage|poster|logoUrl|backgroundImage|texture|textureUrl|mask|maskImage)$/.test(n)) return { kind: 'image', default: def };
+    if (/^(href|link|url|logoHref)$/.test(n)) return { kind: 'link' };
+    if (/^(text|description|sentence|content|label)$/.test(n) && (def || '').length > 40) return { kind: 'textarea', default: def };
+    return { kind: 'text', default: def };
+  }
+  return null;
+}
+
+/* ───────────── controls ───────────── */
+
+function fieldControl(key, f) {
+  const c = { label: f.label || title(key) };
+  switch (f.type) {
+    case 'image':
+      return { ...c, type: 'image' };
+    case 'link':
+      return { ...c, type: 'link' };
+    case 'color':
+      return { ...c, type: 'color', ...(f.default ? { default: colorDefault(f.default) } : {}) };
+    case 'number':
+      return { ...c, type: 'number', step: f.step ?? 0.1, ...(f.default !== undefined ? { default: f.default } : {}) };
+    case 'checkbox':
+      return { ...c, type: 'checkbox' };
+    case 'icon':
+      return { ...c, type: 'icon' };
+    case 'select':
+      return { ...c, type: 'select', options: Object.fromEntries(f.options.map(o => [o, o === '' ? '—' : title(o)])) };
+    case 'textarea':
+    case 'linklist':
+      return { ...c, type: 'textarea' };
+    case 'editor':
+      return { ...c, type: 'editor' };
+    default:
+      return { ...c, type: 'text', ...(f.default !== undefined ? { default: f.default } : {}) };
+  }
+}
+
+function buildControl(name, spec, p, group) {
+  const label = spec.label || title(name);
+  const description = spec.description || (p?.description ? p.description.replace(/\s+/g, ' ').slice(0, 300) : undefined);
+  const base = { tab: 'content', group, label, ...(description ? { description } : {}) };
+  const out = {};
+  const def = spec.default;
+  switch (spec.kind) {
+    case 'text':
+    case 'children':
+      out[name] = { ...base, type: name === 'children' || (typeof def === 'string' && def.length > 40) ? 'textarea' : 'text', ...(def !== undefined && def !== '' ? { default: String(def) } : {}) };
+      break;
+    case 'textarea':
+    case 'html':
+      out[name] = { ...base, type: 'textarea', ...(def ? { default: String(def) } : {}) };
+      break;
+    case 'number':
+      out[name] = { ...base, type: 'number', step: numberStep(name, def), inline: true, ...(typeof def === 'number' ? { default: def } : {}) };
+      break;
+    case 'bool':
+      out[name] = { ...base, type: 'checkbox', inline: true, ...(def === true ? { default: true } : {}) };
+      break;
+    case 'select': {
+      const opts = Object.fromEntries(spec.options.map(o => [String(o), typeof o === 'number' ? String(o) : title(String(o))]));
+      out[name] = {
+        ...base,
+        type: 'select',
+        options: opts,
+        inline: !spec.multiple,
+        ...(spec.multiple ? { multiple: true } : {}),
+        ...(def !== undefined && def !== '' ? { default: Array.isArray(def) ? def.map(String) : String(def) } : {})
+      };
+      break;
+    }
+    case 'color':
+      out[name] = { ...base, type: 'color', inline: true, ...(colorDefault(def) ? { default: colorDefault(def) } : {}) };
+      break;
+    case 'colors':
+      out[name] = {
+        ...base,
+        type: 'repeater',
+        titleProperty: 'label',
+        fields: { color: { label: 'Color', type: 'color' }, label: { label: 'Name (optional)', type: 'text' } },
+        ...(Array.isArray(def) && def.length ? { default: def.map((c, i) => ({ id: `rbb${i}`, color: colorDefault(c), label: c })) } : {})
+      };
+      break;
+    case 'strings':
+      out[name] = {
+        ...base,
+        type: 'repeater',
+        titleProperty: 'text',
+        fields: { text: { label: 'Text', type: 'text' } },
+        ...(Array.isArray(def) && def.length ? { default: def.map((text, i) => ({ id: `rbb${i}`, text: String(text) })) } : {})
+      };
+      break;
+    case 'image':
+      out[name] = { ...base, type: 'image', ...(def && /^https?:/.test(def) ? { default: { url: def, external: true } } : {}) };
+      break;
+    case 'media':
+      out[name] = { ...base, type: 'image', label: `${label} (image)` };
+      out[`${name}__url`] = { ...base, type: 'text', label: `${label} (video or external URL)`, description: 'Takes precedence over the image when filled. Supports dynamic data.' };
+      break;
+    case 'images':
+      out[name] = { ...base, type: 'image-gallery', description: 'Leave empty to show the demo images.' };
+      break;
+    case 'link':
+      out[name] = { ...base, type: 'link' };
+      break;
+    case 'icon':
+      out[name] = { ...base, type: 'icon' };
+      break;
+    case 'smart':
+      out[name] = {
+        ...base,
+        type: 'text',
+        inline: true,
+        ...(def !== undefined && def !== '' ? { default: String(def) } : {}),
+        description: `${description ? description + ' ' : ''}Accepts a number, true/false or text.`
+      };
+      break;
+    case 'struct':
+      for (const [k, f] of Object.entries(spec.fields)) {
+        const fc = fieldControl(k, f);
+        out[`${name}__${k}`] = { ...base, ...fc, label: f.label || `${label} ${title(k)}`, inline: true, ...(f.type === 'number' ? { step: numberStep(k, f.default) } : {}) };
+        delete out[`${name}__${k}`].description;
+      }
+      break;
+    case 'items': {
+      const fields = Object.fromEntries(Object.entries(spec.fields).map(([k, f]) => [k, fieldControl(k, f)]));
+      out[name] = {
+        ...base,
+        type: 'repeater',
+        ...(spec.title ? { titleProperty: spec.title } : {}),
+        fields,
+        ...(Array.isArray(def) && def.length ? { default: def.map((row, i) => ({ id: `rbb${i}`, ...row })) } : {}),
+        description: `${description ? description + ' ' : ''}${Array.isArray(def) && def.length ? '' : 'Leave empty to show the demo content.'}`.trim()
+      };
+      break;
+    }
+    default:
+      throw new Error(`Unknown kind ${spec.kind} for ${name}`);
+  }
+  return out;
+}
+
+/* ───────────── main ───────────── */
+
+const php = {};
+const registry = [];
+const skipped = [];
+const adaptersDir = path.join(ROOT, 'src/adapters');
+
+for (const c of components) {
+  const o = overrides[c.name] || {};
+  const cat = CATEGORY[c.category];
+  const slug = kebab(c.name);
+  const layout = o.layout || cat.layout;
+  const controls = {};
+  const props = {};
+  const colorPaths = [];
+  const nodePaths = [];
+  const used = new Set();
+
+  const documented = new Map(c.props.map(p => [p.name, p]));
+  const names = [...new Set([...c.props.map(p => p.name), ...Object.keys(o.props || {})])];
+
+  for (const name of names) {
+    const p = documented.get(name);
+    const ov = o.props?.[name];
+    if (ov === false) continue;
+    let spec = guess(p || { name, type: '' });
+    if (ov) spec = { ...(spec || {}), ...ov, default: ov.default !== undefined ? ov.default : ov.kind && spec?.kind !== ov.kind ? undefined : spec?.default };
+    if (!spec || !spec.kind) {
+      if (p) skipped.push(`${c.name}.${name}: ${p.srcType || p.type}`);
+      continue;
+    }
+    if (name === 'children' && o.slots) continue;
+    const group = groupOf(name, spec.kind);
+    used.add(group);
+    Object.assign(controls, buildControl(name, spec, p, group));
+
+    const map = { kind: spec.kind };
+    if (spec.kind === 'struct') {
+      map.fields = Object.fromEntries(Object.entries(spec.fields).map(([k, f]) => [k, f.type]));
+      if (spec.array) map.array = true;
+    }
+    if (spec.kind === 'items') {
+      map.fields = Object.fromEntries(Object.entries(spec.fields).map(([k, f]) => [k, { type: f.type, ...(f.path ? { path: f.path } : {}), ...(f.as ? { as: f.as } : {}) }]));
+      if (spec.autoId) map.autoId = spec.autoId;
+      for (const [k, f] of Object.entries(spec.fields)) {
+        const target = f.path || k;
+        if (f.type === 'color') colorPaths.push(`${name}.*.${target}`);
+        if (f.type === 'icon' || f.type === 'editor') nodePaths.push(`${name}.*.${target}`);
+      }
+    }
+    if (spec.fallback) map.fallback = spec.fallback;
+    if (spec.kind === 'select' && spec.options.every(o => typeof o === 'number')) map.numeric = true;
+    if (spec.kind === 'select' && spec.multiple) map.multiple = true;
+    if (spec.kind === 'color') colorPaths.push(name);
+    if (spec.kind === 'colors') colorPaths.push(`${name}.*`);
+    if (spec.kind === 'icon' || spec.kind === 'html') nodePaths.push(name);
+    if (spec.kind === 'children') map.kind = 'text';
+    props[name] = map;
+  }
+
+  const adapter = o.adapter && fs.existsSync(path.join(adaptersDir, `${c.name}.tsx`));
+  if (o.adapter && !adapter) throw new Error(`Missing adapter src/adapters/${c.name}.tsx`);
+
+  const groups = Object.fromEntries(Object.entries(GROUPS).filter(([k]) => used.has(k)));
+  php[slug] = {
+    component: c.name,
+    label: labelOf(c.name),
+    category: cat.key,
+    icon: cat.icon,
+    layout,
+    nestable: Boolean(o.slots) || layout === 'background',
+    ...(o.slots ? { slots: o.slots.mode } : {}),
+    ...(o.children ? { children: o.children } : {}),
+    ...(o.action ? { action: o.action } : {}),
+    keywords: ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
+    groups,
+    controls,
+    props
+  };
+
+  registry.push({
+    slug,
+    name: c.name,
+    importPath: adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
+    meta: {
+      layout,
+      ...(colorPaths.length ? { colors: colorPaths } : {}),
+      ...(nodePaths.length ? { nodes: nodePaths } : {}),
+      ...(o.slots ? { slots: o.slots } : {}),
+      ...(o.action ? { action: o.action } : {}),
+      ...(['cursor', 'overlay'].includes(layout) ? { eager: true } : {})
+    }
+  });
+}
+
+/* ───────────── write PHP ───────────── */
+
+function toPhp(v, indent = '') {
+  const next = indent + '\t';
+  if (v === null || v === undefined) return 'null';
+  if (typeof v === 'boolean') return v ? 'true' : 'false';
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : '0';
+  if (typeof v === 'string') return `'${v.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+  if (Array.isArray(v)) {
+    if (!v.length) return '[]';
+    return `[\n${v.map(x => `${next}${toPhp(x, next)}`).join(',\n')},\n${indent}]`;
+  }
+  const entries = Object.entries(v).filter(([, x]) => x !== undefined);
+  if (!entries.length) return '[]';
+  return `[\n${entries.map(([k, x]) => `${next}${toPhp(k)} => ${toPhp(x, next)}`).join(',\n')},\n${indent}]`;
+}
+
+const header = `<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run \`npm run generate\`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+`;
+fs.mkdirSync(path.join(ROOT, 'includes/generated'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'includes/generated/manifest.php'), `${header}return ${toPhp(php)};\n`);
+fs.writeFileSync(
+  path.join(ROOT, 'includes/generated/categories.php'),
+  `${header}return ${toPhp(Object.fromEntries(Object.values(CATEGORY).map(c => [c.key, c.label])))};\n`
+);
+
+const pascal = slug => slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('_');
+fs.writeFileSync(
+  path.join(ROOT, 'includes/generated/elements.php'),
+  header.replace("defined( 'ABSPATH' ) || exit;\n", "namespace BricksReactBits\\Elements;\n\ndefined( 'ABSPATH' ) || exit;\n") +
+    Object.keys(php)
+      .map(slug => `final class ${pascal(slug)} extends \\BricksReactBits\\Element {\n\tpublic $name = 'rbb-${slug}';\n}\n`)
+      .join('\n')
+);
+
+/* ───────────── write registry ───────────── */
+
+const ts = `/* GENERATED FILE — do not edit by hand (run \`npm run generate\`). */
+import type { Registry } from '../types';
+
+export const registry: Registry = {
+${registry
+  .map(r => `  '${r.slug}': { load: () => import('${r.importPath}'), meta: ${JSON.stringify(r.meta)} }`)
+  .join(',\n')}
+};
+`;
+fs.mkdirSync(path.join(ROOT, 'src/generated'), { recursive: true });
+fs.writeFileSync(path.join(ROOT, 'src/generated/registry.ts'), ts);
+
+const controlCount = Object.values(php).reduce((n, e) => n + Object.keys(e.controls).length, 0);
+console.log(`Generated ${registry.length} elements, ${controlCount} controls.`);
+if (process.argv.includes('--verbose') && skipped.length) console.log('Hidden props:\n  ' + skipped.join('\n  '));
+else if (skipped.length) console.log(`${skipped.length} props hidden (run with --verbose to list them).`);

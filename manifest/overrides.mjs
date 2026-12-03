@@ -1,0 +1,449 @@
+/**
+ * Hand-written knowledge the automatic prop mapping cannot guess.
+ *
+ * Per component:
+ *   layout   text | block | inline | fill | background | cursor | overlay
+ *   slots    how Bricks child elements reach React:
+ *              { mode: 'wrap' }                     all children become `children`
+ *              { mode: 'list', prop: 'cards' }      each child becomes one array entry
+ *              { mode: 'named', props: [...] }      child N goes to prop N
+ *   children default Bricks children inserted with the element (nestable only)
+ *   adapter  true when src/adapters/<Name>.tsx wraps the component
+ *   action   callback prop fired when the visitor "uses" the element; adds a Link control
+ *   props    per prop: false to hide it, or a control spec ({ kind, ... }) replacing the guess
+ */
+
+const IMG = n => `https://picsum.photos/seed/rbb${n}/800/800`;
+
+const block = (text = 'Drop any Bricks element here') => [
+  {
+    name: 'block',
+    label: 'Content',
+    children: [{ name: 'text-basic', settings: { text } }]
+  }
+];
+const imageChild = (n, label = 'Image') => ({
+  name: 'image',
+  label,
+  settings: { image: { url: IMG(n), external: true }, _width: '100%' }
+});
+
+const childrenText = (def, label = 'Text') => ({ kind: 'children', label, default: def });
+const icon = (label = 'Icon') => ({ kind: 'icon', label });
+const html = (label, def) => ({ kind: 'html', label, default: def });
+const tags = (def = 'div', list = ['div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p', 'span']) => ({
+  kind: 'select',
+  options: list,
+  default: def
+});
+const items = (fields, extra = {}) => ({ kind: 'items', fields, ...extra });
+const BLEND = [
+  'normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn',
+  'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity'
+];
+
+/* Repeater field shorthands */
+const F = {
+  text: label => ({ type: 'text', label }),
+  area: label => ({ type: 'textarea', label }),
+  image: (label = 'Image') => ({ type: 'image', label }),
+  link: (label = 'Link') => ({ type: 'link', label }),
+  color: label => ({ type: 'color', label }),
+  number: label => ({ type: 'number', label }),
+  bool: label => ({ type: 'checkbox', label }),
+  icon: (label = 'Icon') => ({ type: 'icon', label }),
+  select: (label, options) => ({ type: 'select', label, options })
+};
+
+export default {
+  /* ───────────────────────── Text animations ───────────────────────── */
+  DecryptedText: { props: { text: { kind: 'text', default: 'Hover me to decrypt!' } } },
+  BlurText: { props: { animationFrom: false, animationTo: false, easing: false } },
+  CircularText: { props: { children: false, text: { kind: 'text', default: 'REACT*BITS*COMPONENTS*' } } },
+  CountUp: { props: { to: { kind: 'number', default: 100 } } },
+  Shuffle: { props: { text: { kind: 'text', default: 'React Bits' }, textAlign: { kind: 'select', options: ['left', 'center', 'right', 'justify'] } } },
+  EchoText: { props: { tint: { kind: 'color' } } },
+  FallingText: { layout: 'fill' },
+  FuzzyText: { props: { children: childrenText('404') } },
+  GlitchText: { props: { children: childrenText('React Bits') } },
+  ShinyText: { props: { text: { kind: 'text', default: 'Just some shiny text!' } } },
+  GradientText: { props: { children: childrenText('Add a splash of color!') } },
+  RotatingText: {
+    props: {
+      initial: false,
+      animate: false,
+      exit: false,
+      transition: false,
+      texts: { kind: 'strings', label: 'Words', default: ['React', 'Bits', 'Is', 'Cool!'] }
+    }
+  },
+  ScrambledText: {
+    props: {
+      children: childrenText(
+        'Once you hover over me, you will see the effects in action! You can customize the radius, speed, and scramble characters.'
+      )
+    }
+  },
+  ScrollFloat: { props: { children: childrenText('React Bits') } },
+  ScrollReveal: {
+    props: {
+      children: childrenText(
+        'When does a man die? When he is hit by a bullet? No! When he suffers a disease? No! When he ate a soup made out of a poisonous mushroom? No! A man dies when he is forgotten!'
+      )
+    }
+  },
+  ScrollVelocity: {
+    props: {
+      texts: { kind: 'strings', label: 'Rows', default: ['React Bits', 'Scroll Down'] },
+      separator: { kind: 'text' },
+      velocityMapping: false
+    }
+  },
+  SplitText: { props: { from: false, to: false, textAlign: { kind: 'select', options: ['left', 'center', 'right', 'justify'] } } },
+  TextCursor: { layout: 'fill' },
+  TextPressure: { layout: 'fill' },
+  TextType: {
+    props: {
+      text: { kind: 'strings', label: 'Sentences', default: ['Text typing effect', 'for your websites', 'Happy coding!'] },
+      as: tags('div'),
+      cursorCharacter: { kind: 'text' }
+    }
+  },
+  VariableProximity: { props: { label: { kind: 'textarea' } } },
+  ASCIIText: { layout: 'fill' },
+  ParticleText: { layout: 'fill' },
+  MetallicPaint: { layout: 'fill' },
+  CurvedLoop: { layout: 'block' },
+  TextLoop: { layout: 'block' },
+  WarpText: { layout: 'block' },
+
+  /* ───────────────────────── Animations ───────────────────────── */
+  AnimatedContent: { layout: 'block', slots: { mode: 'wrap' }, children: block('I animate into view'), props: { container: false, scrub: { kind: 'smart' } } },
+  FadeContent: { layout: 'block', slots: { mode: 'wrap' }, children: block('I fade into view'), props: { container: false, blur: { kind: 'smart' }, scrub: { kind: 'smart' } } },
+  ClickSpark: { layout: 'block', slots: { mode: 'wrap' }, children: block('Click anywhere in here'), props: { sparkColor: { kind: 'color' } } },
+  ElectricBorder: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Electric border') },
+  GlareHover: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Hover me') },
+  Magnet: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Star React Bits on GitHub!') },
+  StarBorder: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Star Border'), props: { as: tags('div', ['div', 'button', 'a', 'span', 'section']) } },
+  CursorGrid: { layout: 'fill', slots: { mode: 'wrap' }, children: block('Move your cursor') },
+  GlowCursor: { layout: 'fill', slots: { mode: 'wrap' }, children: block('Move your cursor') },
+  SwarmCursor: { layout: 'fill', slots: { mode: 'wrap' }, children: block('Move your cursor') },
+  ShapeBlur: { layout: 'fill', slots: { mode: 'wrap' }, children: [] },
+  ScrollExpand: { layout: 'fill', slots: { mode: 'wrap' }, children: block('Content revealed after the media expands'), props: { src: { kind: 'media' } } },
+  PixelSwap: {
+    layout: 'block',
+    slots: { mode: 'named', props: ['firstContent', 'secondContent'] },
+    children: [imageChild(11, 'First content'), imageChild(12, 'Second content')]
+  },
+  PixelTransition: {
+    layout: 'block',
+    slots: { mode: 'named', props: ['firstContent', 'secondContent'] },
+    children: [imageChild(13, 'First content'), imageChild(14, 'Second content')]
+  },
+  ImageTrail: { layout: 'fill', props: { items: { kind: 'images', label: 'Images' } } },
+  LaserFlow: { layout: 'fill', props: { surfaceRef: false } },
+  LogoLoop: {
+    layout: 'block',
+    adapter: true,
+    props: {
+      renderItem: false,
+      logos: items(
+        { src: F.image('Logo image'), node: F.icon('…or icon'), text: F.text('…or text'), title: F.text('Title'), alt: F.text('Alt text'), href: F.link(), hoverColor: F.color('Hover color') },
+        { title: 'title' }
+      )
+    }
+  },
+  OrbitImages: { layout: 'block', props: { images: { kind: 'images', label: 'Images' }, centerContent: html('Center content') } },
+  PixelTrail: { layout: 'fill', props: { gooeyFilter: false, easingFunction: false } },
+  StickerPeel: { layout: 'block', props: { initialPosition: false, imageSrc: { kind: 'image', fallback: IMG(43) } } },
+  GradualBlur: { layout: 'overlay', props: { container: false } },
+  Noise: { layout: 'overlay' },
+  Crosshair: { layout: 'cursor', props: { containerRef: false } },
+  TargetCursor: { layout: 'cursor', props: { container: false } },
+  BlobCursor: { layout: 'cursor' },
+  GhostCursor: { layout: 'cursor', props: { mixBlendMode: { kind: 'select', options: BLEND } } },
+  SplashCursor: { layout: 'cursor' },
+  ElectricLogo: { layout: 'fill', props: { onRender: false } },
+
+  /* ───────────────────────── Components ───────────────────────── */
+  AccordionGallery: { props: { items: items({ image: F.image(), label: F.text('Label'), link: F.link(), alt: F.text('Alt text') }, { title: 'label' }) } },
+  AnimatedList: {
+    props: {
+      renderItem: false,
+      items: items({ title: F.text('Title'), description: F.text('Description'), meta: F.text('Meta'), image: F.image(), icon: F.icon() }, { title: 'title' })
+    }
+  },
+  BorderGlow: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Border Glow') },
+  BounceCards: { props: { images: { kind: 'images', label: 'Images' }, transformStyles: { kind: 'strings', label: 'Card transforms' } } },
+  BubbleMenu: {
+    layout: 'block',
+    props: {
+      logo: { kind: 'image', label: 'Logo' },
+      items: items(
+        { label: F.text('Label'), href: F.link(), ariaLabel: F.text('Aria label'), rotation: F.number('Rotation'), hoverBg: { ...F.color('Hover background'), path: 'hoverStyles.bgColor' }, hoverText: { ...F.color('Hover text'), path: 'hoverStyles.textColor' } },
+        { title: 'label' }
+      )
+    }
+  },
+  CardNav: {
+    layout: 'block',
+    props: {
+      logo: { kind: 'image', label: 'Logo' },
+      linkComponent: false,
+      open: false,
+      items: items(
+        { label: F.text('Label'), description: F.text('Description'), bgColor: F.color('Background'), textColor: F.color('Text color'), links: { type: 'linklist', label: 'Links (one per line: Label | URL)' } },
+        { title: 'label' }
+      ),
+      cta: { kind: 'struct', fields: { label: { type: 'text', label: 'CTA label' }, href: { type: 'link', label: 'CTA link' } } }
+    }
+  },
+  CardSwap: {
+    props: {
+      children: false,
+      ref: false,
+      items: items({ title: F.text('Title'), image: F.image(), icon: F.icon(), alt: F.text('Alt text') }, { title: 'title' })
+    }
+  },
+  Carousel: { props: { items: items({ title: F.text('Title'), description: F.text('Description'), image: F.image(), icon: F.icon(), alt: F.text('Alt text') }, { title: 'title' }) } },
+  ChromaGrid: {
+    props: {
+      items: items(
+        { image: F.image(), title: F.text('Title'), subtitle: F.text('Subtitle'), url: F.link(), accent: F.color('Accent'), borderColor: F.color('Border color'), alt: F.text('Alt text') },
+        { title: 'title' }
+      )
+    }
+  },
+  CircularCarousel: { layout: 'fill', props: { items: items({ src: F.image(), title: F.text('Title'), subtitle: F.text('Subtitle'), alt: F.text('Alt text') }, { title: 'title' }) } },
+  CircularGallery: { layout: 'fill', props: { items: items({ image: F.image(), text: F.text('Text'), description: F.text('Description'), alt: F.text('Alt text') }, { title: 'text' }) } },
+  Counter: { props: { format: false, prefix: { kind: 'text' }, suffix: { kind: 'text' }, digitStyle: false } },
+  CurvedInput: { props: { icon: icon() } },
+  DecayCard: { layout: 'inline', slots: { mode: 'wrap' }, children: [] },
+  DepthCarousel: { props: { items: items({ image: F.image(), alt: F.text('Alt text') }) } },
+  Dock: { layout: 'fill',
+    adapter: true,
+    props: {
+      items: items(
+        { icon: F.icon(), label: F.text('Label'), href: F.link(), active: F.bool('Active'), badge: F.text('Badge'), separator: F.bool('Separator before') },
+        { title: 'label' }
+      ),
+      'items[].menu': false,
+      spring: { kind: 'struct', fields: { mass: F.number('Spring mass'), stiffness: F.number('Spring stiffness'), damping: F.number('Spring damping') } }
+    }
+  },
+  DomeGallery: { layout: 'fill', props: { images: { kind: 'images', label: 'Images' } } },
+  DriftWall: { layout: 'fill', props: { items: items({ image: F.image(), title: F.text('Title'), href: F.link() }, { title: 'title' }) } },
+  ElasticSlider: { props: { leftIcon: icon('Left icon'), rightIcon: icon('Right icon'), ticks: { kind: 'smart' } } },
+  FlexCarousel: { props: { items: items({ src: F.image(), title: F.text('Title'), subtitle: F.text('Subtitle'), alt: F.text('Alt text') }, { title: 'title' }) } },
+  FlowingMenu: { layout: 'fill', props: { items: items({ text: F.text('Text'), link: F.link(), image: F.image(), marquee: F.text('Marquee text'), meta: F.text('Meta') }, { title: 'text' }) } },
+  FluidGlass: {
+    layout: 'fill',
+    props: {
+      children: false,
+      src: { kind: 'image', label: 'Image' },
+      shapes: { kind: 'select', multiple: true, options: ['lens', 'cube', 'bar', 'pill', 'drop', 'ring', 'star', 'heart'] }
+    }
+  },
+  FlyingPosters: { layout: 'fill', props: { items: items({ image: F.image(), link: F.link(), alt: F.text('Alt text') }) } },
+  Folder: { props: { children: false, items: items({ title: F.text('Title'), description: F.text('Description'), image: F.image(), alt: F.text('Alt text') }, { title: 'title' }) } },
+  GlassIcons: { layout: 'fill',
+    props: {
+      items: items({ icon: F.icon(), label: F.text('Label'), color: F.color('Color'), href: F.link() }, { title: 'label' })
+    }
+  },
+  GlassSurface: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Glass Surface'), props: { backdrop: false, mixBlendMode: { kind: 'select', options: BLEND } } },
+  GooeyNav: { props: { items: items({ label: F.text('Label'), href: F.link(), icon: F.icon() }, { title: 'label' }) } },
+  InfiniteMenu: { layout: 'fill', props: { renderInfo: false, items: items({ image: F.image(), title: F.text('Title'), description: F.text('Description'), link: F.link() }, { title: 'title' }) } },
+  InfiniteSpiral: { layout: 'fill', props: { items: items({ src: F.image(), label: F.text('Label'), alt: F.text('Alt text'), href: F.link() }, { title: 'label' }) } },
+  Lanyard: { layout: 'fill' },
+  LineSidebar: { props: { items: { kind: 'strings', label: 'Items' }, defaultActive: { kind: 'number' } } },
+  MagicBento: {
+    props: {
+      'items[].visual': false,
+      'items[].content': false,
+      items: items(
+        {
+          label: F.text('Label'), title: F.text('Title'), description: F.text('Description'), icon: F.icon(), image: F.image(),
+          visual: F.select('Visual', ['', 'analytics', 'dashboard', 'collaboration', 'automation', 'integration', 'security']),
+          href: F.link(), colSpan: F.number('Column span'), rowSpan: F.number('Row span')
+        },
+        { title: 'title' }
+      )
+    }
+  },
+  Masonry: { layout: 'fill',
+    props: {
+      columns: { kind: 'smart' },
+      items: items(
+        { img: F.image(), title: F.text('Title'), description: F.text('Description'), alt: F.text('Alt text'), url: F.link(), height: F.number('Height'), span: F.number('Column span') },
+        { title: 'title', autoId: 'id' }
+      )
+    }
+  },
+  ModelViewer: {
+    layout: 'block',
+    props: {
+      ref: false,
+      url: { kind: 'text', label: 'Model URL (.glb / .gltf / .obj)', fallback: 'assets/models/sunglasses.glb' },
+      environment: { kind: 'select', label: 'Environment (lighting)', description: 'Lighting presets are downloaded from the pmndrs CDN when the model is shown; choose None to stay fully self-hosted.' }
+    }
+  },
+  MorphSlider: { layout: 'fill', props: { items: items({ image: F.image(), caption: F.text('Caption') }, { title: 'caption' }) } },
+  OptionWheel: { layout: 'fill', props: { items: { kind: 'strings', label: 'Options' } } },
+  PillNav: {
+    layout: 'block',
+    props: {
+      logo: { kind: 'image', label: 'Logo' },
+      linkComponent: false,
+      items: items({ label: F.text('Label'), href: F.link(), icon: F.icon(), ariaLabel: F.text('Aria label') }, { title: 'label' })
+    }
+  },
+  PixelCard: { layout: 'inline', slots: { mode: 'wrap' }, children: [], props: { colors: { kind: 'colors' } } },
+  ReflectiveCard: { layout: 'inline', slots: { mode: 'wrap' }, children: [] },
+  ScrollStack: {
+    adapter: true,
+    layout: 'block',
+    slots: { mode: 'list', prop: 'children' },
+    children: [1, 2, 3].map(n => ({ name: 'block', label: `Card ${n}`, children: [{ name: 'heading', settings: { text: `Card ${n}` } }] }))
+  },
+  SpecularButton: { layout: 'inline', action: 'onClick', props: { children: childrenText('Get started', 'Label'), onClick: false } },
+  SpotlightCard: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Spotlight Card'), props: { '...rest': false } },
+  Stack: {
+    layout: 'fill',
+    slots: { mode: 'list', prop: 'cards' },
+    children: [1, 2, 3, 4].map(n => imageChild(20 + n, `Card ${n}`))
+  },
+  StaggeredMenu: {
+    layout: 'fill',
+    props: {
+      logoUrl: { kind: 'image', label: 'Logo' },
+      items: items({ label: F.text('Label'), ariaLabel: F.text('Aria label'), link: F.link() }, { title: 'label' }),
+      socialItems: items({ label: F.text('Label'), link: F.link() }, { title: 'label' })
+    }
+  },
+  Stepper: {
+    adapter: true,
+    props: {
+      children: false,
+      'Step title': false,
+      'Step description': false,
+      'Step icon': false,
+      backButtonProps: false,
+      nextButtonProps: false,
+      completedContent: html('Completed content'),
+      steps: items({ title: F.text('Title'), description: F.text('Description'), content: { type: 'editor', label: 'Content' } }, { title: 'title' })
+    }
+  },
+  TiltedCard: {
+    props: {
+      children: false,
+      TiltedCardLayer: false,
+      imageSrc: { kind: 'image', label: 'Image' },
+      overlayContent: html('Overlay content'),
+      backContent: html('Back content')
+    }
+  },
+
+  /* ───────────────────────── Backgrounds ───────────────────────── */
+  Dither: { props: { waveColor: { kind: 'color' }, backgroundColor: { kind: 'color' } } },
+  FaultyTerminal: { props: { dither: { kind: 'smart' } } },
+  FloatingLines: {
+    props: {
+      enabledWaves: { kind: 'select', multiple: true, options: ['top', 'middle', 'bottom'] },
+      lineCount: { kind: 'smart' },
+      lineDistance: { kind: 'smart' },
+      mixBlendMode: { kind: 'select', options: BLEND }
+    }
+  },
+  GridMotion: {
+    adapter: true,
+    props: { items: items({ image: F.image(), text: F.text('…or text') }) }
+  },
+  GridDistortion: { props: { imageSrc: { kind: 'image', fallback: IMG(41) } } },
+  Iridescence: { props: { color: { kind: 'color' } } },
+  Prism: { props: { offset: { kind: 'struct', fields: { x: F.number('Offset X'), y: F.number('Offset Y') } } } },
+  PrismaticBurst: { props: { offset: { kind: 'struct', fields: { x: F.number('Offset X'), y: F.number('Offset Y') } } } },
+  Threads: { props: { color: { kind: 'color' }, accentColor: { kind: 'color' } } },
+
+  /* ───────────────────────── Micro interactions ───────────────────────── */
+  BellToggle: { props: { icon: icon() } },
+  BranchedMenu: {
+    props: {
+      defaultOpen: { kind: 'smart' },
+      items: items(
+        { label: F.text('Label'), value: F.text('Value'), children: { type: 'linklist', label: 'Sub items (one per line: Label | value)', as: 'value' } },
+        { title: 'label' }
+      )
+    }
+  },
+  CallChip: { props: { icon: { kind: 'select', options: ['terminal', 'file', 'search', 'edit'] } } },
+  DodgeField: { props: { children: childrenText('Catch me'), taunts: { kind: 'strings', label: 'Taunts' } } },
+  FlipCard: {
+    layout: 'inline',
+    slots: { mode: 'named', props: ['front', 'back'] },
+    children: [
+      { name: 'block', label: 'Front', children: [{ name: 'heading', settings: { text: 'Front', tag: 'h3' } }] },
+      { name: 'block', label: 'Back', children: [{ name: 'text-basic', settings: { text: 'Back side' } }] }
+    ]
+  },
+  FlyingButton: { layout: 'block', action: 'onClick', props: { children: childrenText('Send', 'Label') } },
+  FolderFloat: { props: { items: { kind: 'strings', label: 'Items' } } },
+  FuseButton: { layout: 'inline', action: 'onCommit', props: { icon: icon() } },
+  GlideSelect: { props: { options: items({ value: F.text('Value'), label: F.text('Label'), tag: F.text('Tag') }, { title: 'label' }) } },
+  HoldButton: {
+    layout: 'inline',
+    action: 'onHold',
+    props: { children: childrenText('Hold to confirm', 'Label'), doneLabel: { kind: 'text' }, icon: icon(), doneIcon: icon('Done icon') }
+  },
+  JellyRadio: { props: { items: items({ value: F.text('Value'), label: F.text('Label'), icon: F.icon(), disabled: F.bool('Disabled') }, { title: 'label' }) } },
+  PeekRating: { props: { icon: icon(), labels: { kind: 'strings', label: 'Labels' } } },
+  PromptBar: {
+    props: {
+      sources: items({ key: F.text('Key'), name: F.text('Name'), description: F.text('Description'), icon: F.icon(), attach: F.bool('Attach') }, { title: 'name' }),
+      commands: items({ key: F.text('Key'), name: F.text('Name'), description: F.text('Description') }, { title: 'name' }),
+      models: items({ key: F.text('Key'), name: F.text('Name'), tag: F.text('Tag') }, { title: 'name' }),
+      efforts: { kind: 'strings', label: 'Efforts' }
+    }
+  },
+  PaperCrumple: { layout: 'block', props: { src: { kind: 'image', fallback: IMG(42) } } },
+  PulseHeart: { props: { icon: { kind: 'select', options: ['heart', 'star', 'thumb'] } } },
+  RefineFrame: { layout: 'block', slots: { mode: 'wrap' }, children: block('Refine me'), props: { labels: false } },
+  RubberSegment: {
+    props: {
+      items: items(
+        { value: F.text('Value'), label: F.text('Label'), icon: F.icon() },
+        { title: 'label', default: ['Day', 'Week', 'Month', 'Year'].map(l => ({ value: l.toLowerCase(), label: l })) }
+      ),
+      defaultValue: { kind: 'text', default: 'week' }
+    }
+  },
+  Shredder: {
+    layout: 'block',
+    adapter: true,
+    props: {
+      renderItem: false,
+      items: items({ title: F.text('Title'), text: F.text('Text'), image: F.image() }, { title: 'title' }),
+      surfaceColor: { kind: 'color', label: 'Row color', default: '#1f1f23' },
+      textColor: { kind: 'color', label: 'Text color', default: '#fafafa' }
+    }
+  },
+  SlideCommit: { layout: 'inline', action: 'onDone', props: { label: { kind: 'text' }, doneLabel: { kind: 'text' }, errorLabel: { kind: 'text' }, icon: icon() } },
+  SlingButton: { layout: 'inline', action: 'onSend', props: { children: childrenText('Send', 'Label') } },
+  SpringCheck: { layout: 'inline', props: { label: { kind: 'text' } } },
+  StatusMark: { layout: 'inline', props: { label: { kind: 'text' } } },
+  SwipeRow: {
+    props: {
+      children: html('Row content', 'Swipe me left'),
+      actions: items({ actionId: { type: 'text', label: 'Action ID', path: 'id' }, label: F.text('Label'), icon: F.icon(), color: F.color('Color'), dismiss: F.bool('Dismiss row') }, { title: 'label' })
+    }
+  },
+  SwipeToast: { props: { title: { kind: 'text' }, description: { kind: 'text' }, actionLabel: { kind: 'text' }, icon: icon() } },
+  TearTicket: { layout: 'block', action: 'onTear', props: { children: html('Ticket', 'Admit one'), stub: html('Stub', 'No. 001') } },
+  ThoughtLine: { props: { glyph: { kind: 'select', options: ['sparkle', 'dot', 'none'] }, steps: { kind: 'strings', label: 'Steps' }, renderLabel: false } },
+  WarmTooltip: {
+    layout: 'inline',
+    slots: { mode: 'wrap', single: true },
+    children: [{ name: 'button', settings: { text: 'Hover me' } }],
+    props: { content: { kind: 'text', default: 'Tooltip content' }, shortcut: { kind: 'text' }, children: false, WarmTooltipGroup: false }
+  }
+};

@@ -1,0 +1,146 @@
+<?php
+/**
+ * Unit checks of Props: Bricks control values → React props.
+ * Usage: php tests/props-test.php
+ */
+// phpcs:disable
+
+define( 'ABSPATH', __DIR__ . '/' );
+define( 'RBB_URL', 'https://site.test/wp-content/plugins/bricks-react-bits/' );
+function esc_url_raw( $s ) { return filter_var( $s, FILTER_SANITIZE_URL ); }
+function esc_attr( $s ) { return htmlspecialchars( (string) $s, ENT_QUOTES ); }
+function wp_strip_all_tags( $s ) { return strip_tags( $s ); }
+function wp_kses_post( $s ) { return preg_replace( '#<script.*?</script>#is', '', $s ); }
+function wp_get_attachment_image_url( $id, $size ) { return "https://site.test/uploads/$id-$size.jpg"; }
+function get_permalink( $id ) { return "https://site.test/?p=$id"; }
+function get_the_ID() { return 1; }
+function sanitize_key( $s ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( $s ) ); }
+function sanitize_title( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $s ) ), '-' ); }
+function get_term() { return null; }
+function is_wp_error() { return false; }
+require dirname( __DIR__ ) . '/includes/class-props.php';
+
+use BricksReactBits\Props;
+
+$fails = 0;
+function same( $label, $expected, $actual ) {
+	global $fails;
+	if ( $expected === $actual ) {
+		echo "✓ $label\n";
+		return;
+	}
+	++$fails;
+	echo "✗ $label\n  expected: " . json_encode( $expected ) . "\n  actual:   " . json_encode( $actual ) . "\n";
+}
+
+$config = [
+	'props' => [
+		'text'     => [ 'kind' => 'text' ],
+		'speed'    => [ 'kind' => 'number' ],
+		'count'    => [ 'kind' => 'number' ],
+		'loop'     => [ 'kind' => 'bool' ],
+		'paused'   => [ 'kind' => 'bool' ],
+		'grid'     => [ 'kind' => 'select', 'numeric' => true ],
+		'mode'     => [ 'kind' => 'select' ],
+		'waves'    => [ 'kind' => 'select', 'multiple' => true ],
+		'color'    => [ 'kind' => 'color' ],
+		'global'   => [ 'kind' => 'color' ],
+		'colors'   => [ 'kind' => 'colors' ],
+		'words'    => [ 'kind' => 'strings' ],
+		'image'    => [ 'kind' => 'image' ],
+		'gallery'  => [ 'kind' => 'images' ],
+		'href'     => [ 'kind' => 'link' ],
+		'scrub'    => [ 'kind' => 'smart' ],
+		'lines'    => [ 'kind' => 'smart' ],
+		'offset'   => [ 'kind' => 'struct', 'array' => true, 'fields' => [ 'x' => 'number', 'y' => 'number' ] ],
+		'spring'   => [ 'kind' => 'struct', 'fields' => [ 'mass' => 'number', 'damping' => 'number' ] ],
+		'model'    => [ 'kind' => 'text', 'fallback' => 'assets/models/sunglasses.glb' ],
+		'content'  => [ 'kind' => 'html' ],
+		'items'    => [
+			'kind'   => 'items',
+			'autoId' => 'id',
+			'fields' => [
+				'title' => [ 'type' => 'text' ],
+				'img'   => [ 'type' => 'image' ],
+				'url'   => [ 'type' => 'link' ],
+				'bg'    => [ 'type' => 'color', 'path' => 'hoverStyles.bgColor' ],
+				'links' => [ 'type' => 'linklist' ],
+			],
+		],
+	],
+	'action' => 'onClick',
+];
+
+$settings = [
+	'text'         => 'Tom &amp; Jerry <b>bold</b>',
+	'speed'        => '1.5',
+	'count'        => '12',
+	'loop'         => true,
+	'grid'         => '4',
+	'mode'         => 'wave',
+	'waves'        => [ 'top', 'bottom' ],
+	'color'        => [ 'hex' => '#ff0000', 'rgb' => 'rgba(255, 0, 0, 0.5)' ],
+	'global'       => [ 'id' => 'abc', 'name' => 'Primary', 'raw' => 'var(--bricks-color-abc)' ],
+	'colors'       => [ [ 'color' => [ 'hex' => '#111111' ] ], [ 'color' => [] ], [ 'color' => [ 'hex' => '#222222' ] ] ],
+	'words'        => [ [ 'text' => 'One' ], [ 'text' => '' ], [ 'text' => 'Two' ] ],
+	'image'        => [ 'id' => 7, 'size' => 'large' ],
+	'gallery'      => [ 'images' => [ [ 'id' => 1 ], [ 'url' => 'https://cdn.test/a.jpg' ] ], 'size' => 'medium' ],
+	'href'         => [ 'type' => 'internal', 'postId' => 42 ],
+	'scrub'        => 'true',
+	'lines'        => '4, 6, 8',
+	'offset__x'    => '0.2',
+	'offset__y'    => '-1',
+	'spring__mass' => '2',
+	'content'      => '<p>Hi</p><script>alert(1)</script>',
+	'items'        => [
+		[ 'id' => 'r1', 'title' => 'First', 'img' => [ 'url' => 'https://cdn.test/1.jpg' ], 'url' => [ 'type' => 'external', 'url' => 'https://x.test' ], 'bg' => [ 'hex' => '#000000' ], 'links' => "Docs | https://docs.test\nBlog" ],
+		[ 'id' => 'r2', 'title' => '' ],
+	],
+	'rbbLink'      => [ 'type' => 'external', 'url' => 'https://go.test', 'newTab' => true ],
+	'rbbLinkDelay' => '600',
+];
+
+$p = Props::build( $config, $settings );
+
+same( 'text: tags stripped, entities decoded', 'Tom & Jerry bold', $p['text'] );
+same( 'number: float', 1.5, $p['speed'] );
+same( 'number: int', 12, $p['count'] );
+same( 'bool: checked', true, $p['loop'] );
+same( 'bool: unchecked (absent) is false', false, $p['paused'] );
+same( 'select: numeric', 4, $p['grid'] );
+same( 'select: string', 'wave', $p['mode'] );
+same( 'select: multiple', [ 'top', 'bottom' ], $p['waves'] );
+same( 'color: rgb preferred over hex', 'rgba(255, 0, 0, 0.5)', $p['color'] );
+same( 'color: global palette variable', 'var(--bricks-color-abc)', $p['global'] );
+same( 'colors: empty rows skipped', [ '#111111', '#222222' ], $p['colors'] );
+same( 'strings: empty rows skipped', [ 'One', 'Two' ], $p['words'] );
+same( 'image: attachment at chosen size', 'https://site.test/uploads/7-large.jpg', $p['image'] );
+same( 'gallery: ids and external urls', [ 'https://site.test/uploads/1-medium.jpg', 'https://cdn.test/a.jpg' ], $p['gallery'] );
+same( 'link: internal post', 'https://site.test/?p=42', $p['href'] );
+same( 'smart: boolean', true, $p['scrub'] );
+same( 'smart: number list', [ 4, 6, 8 ], $p['lines'] );
+same( 'struct: tuple', [ 0.2, -1 ], $p['offset'] );
+same( 'struct: partial object', [ 'mass' => 2 ], $p['spring'] );
+same( 'fallback asset for empty required prop', RBB_URL . 'assets/models/sunglasses.glb', $p['model'] );
+same( 'html: sanitised', '<p>Hi</p>', $p['content'] );
+same(
+	'items: fields, nested path, link list, auto id, empty rows dropped',
+	[
+		[
+			'title'       => 'First',
+			'img'         => 'https://cdn.test/1.jpg',
+			'url'         => 'https://x.test',
+			'hoverStyles' => [ 'bgColor' => '#000000' ],
+			'links'       => [ [ 'label' => 'Docs', 'href' => 'https://docs.test' ], [ 'label' => 'Blog' ] ],
+			'id'          => '1',
+		],
+	],
+	$p['items']
+);
+same( 'action link', [ 'url' => 'https://go.test', 'newTab' => true, 'delay' => 600 ], $p['$action'] );
+
+$empty = Props::build( $config, [] );
+same( 'empty settings: only booleans and fallbacks', [ 'loop', 'paused', 'model' ], array_keys( $empty ) );
+
+echo $fails ? "\n$fails failing\n" : "\nAll good\n";
+exit( $fails ? 1 : 0 );
