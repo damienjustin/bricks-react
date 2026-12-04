@@ -1,0 +1,512 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"X-Domain: bricks-react-bits\n"
+
+#: includes/class-admin.php:44
+msgid "React Bits for Bricks"
+msgstr ""
+
+#: includes/class-admin.php:45
+msgid "React Bits"
+msgstr ""
+
+#: includes/class-admin.php:52
+msgid "Elements"
+msgstr ""
+
+#: includes/class-admin.php:53
+msgid "Settings"
+msgstr ""
+
+#: includes/class-admin.php:78
+msgid "React Bits for Bricks, a plugin by %s."
+msgstr ""
+
+#: includes/class-admin.php:137
+msgid "Version %s available"
+msgstr ""
+
+#: includes/class-admin.php:140
+msgid "Up to date"
+msgstr ""
+
+#: includes/class-admin.php:146
+msgid "A plugin by"
+msgstr ""
+
+#: includes/class-admin.php:150
+msgid "React Bits sections"
+msgstr ""
+
+#: includes/class-admin.php:166
+msgid "Bricks is not the active theme: the elements show up in the builder once it is."
+msgstr ""
+
+#: includes/class-admin.php:169
+msgid "Loading elements…"
+msgstr ""
+
+#: includes/class-admin.php:171
+msgid "This page needs JavaScript."
+msgstr ""
+
+#: includes/class-admin.php:234
+msgid "Text"
+msgstr ""
+
+#: includes/class-admin.php:235
+msgid "Animations"
+msgstr ""
+
+#: includes/class-admin.php:236
+msgid "Components"
+msgstr ""
+
+#: includes/class-admin.php:237
+msgid "Backgrounds"
+msgstr ""
+
+#: includes/class-admin.php:238
+msgid "Micro interactions"
+msgstr ""
+
+#: includes/class-admin.php:247
+msgid "Wraps any Bricks element you drop inside it."
+msgstr ""
+
+#: includes/class-admin.php:248
+msgid "Its cards or faces are Bricks elements you drop inside it."
+msgstr ""
+
+#: includes/class-admin.php:251
+msgid "Text animation. The text is also output as HTML, for search engines."
+msgstr ""
+
+#: includes/class-admin.php:252
+msgid "Full-width component."
+msgstr ""
+
+#: includes/class-admin.php:253
+msgid "Compact component, sized by its content."
+msgstr ""
+
+#: includes/class-admin.php:254
+msgid "Fills its container: give it a height in Bricks."
+msgstr ""
+
+#: includes/class-admin.php:255
+msgid "Animated background: drop any Bricks element on top of it."
+msgstr ""
+
+#: includes/class-admin.php:256
+msgid "Cursor effect over the whole page."
+msgstr ""
+
+#: includes/class-admin.php:257
+msgid "Layer on top of its container."
+msgstr ""
+
+#: includes/class-admin.php:266
+msgid "Global element or component"
+msgstr ""
+
+#: includes/class-admin.php:277
+msgid "(no title)"
+msgstr ""
+
+#: includes/class-admin.php:286
+msgid "%1$s of %2$s elements on"
+msgstr ""
+
+#: includes/class-admin.php:287
+msgid "Turn off what you do not use: the Bricks panel stays short and light."
+msgstr ""
+
+#: includes/class-admin.php:288
+msgid "In use on your site"
+msgstr ""
+
+#: includes/class-admin.php:289
+msgid "Elements found in your pages, templates and global elements."
+msgstr ""
+
+#: includes/class-admin.php:290
+msgid "Search an element"
+msgstr ""
+
+#: includes/class-admin.php:291
+msgid "All"
+msgstr ""
+
+#: includes/class-admin.php:292
+msgid "Show"
+msgstr ""
+
+#: includes/class-admin.php:293
+msgid "Every element"
+msgstr ""
+
+#: includes/class-admin.php:294
+msgid "Enabled"
+msgstr ""
+
+#: includes/class-admin.php:295
+msgid "Disabled"
+msgstr ""
+
+#: includes/class-admin.php:296
+msgid "In use"
+msgstr ""
+
+#: includes/class-admin.php:297
+msgid "Never used"
+msgstr ""
+
+#: includes/class-admin.php:298
+msgid "Bulk actions"
+msgstr ""
+
+#: includes/class-admin.php:299
+msgid "Turn on the elements shown"
+msgstr ""
+
+#: includes/class-admin.php:300
+msgid "Turn off the elements shown"
+msgstr ""
+
+#: includes/class-admin.php:301
+msgid "Turn off every unused element"
+msgstr ""
+
+#: includes/class-admin.php:302
+msgid "%s elements"
+msgstr ""
+
+#: includes/class-admin.php:303
+msgid "%s element"
+msgstr ""
+
+#: includes/class-admin.php:304
+msgid "No element matches “%s”."
+msgstr ""
+
+#: includes/class-admin.php:305
+msgid "No element here."
+msgstr ""
+
+#: includes/class-admin.php:306
+msgid "Clear the filters"
+msgstr ""
+
+#: includes/class-admin.php:307
+msgid "Used on %s page"
+msgstr ""
+
+#: includes/class-admin.php:308
+msgid "Used on %s pages"
+msgstr ""
+
+#: includes/class-admin.php:309
+msgid "Preview"
+msgstr ""
+
+#: includes/class-admin.php:310
+msgid "Turn on %s"
+msgstr ""
+
+#: includes/class-admin.php:311
+msgid "On"
+msgstr ""
+
+#: includes/class-admin.php:312
+msgid "Off"
+msgstr ""
+
+#: includes/class-admin.php:313
+msgid "Live preview"
+msgstr ""
+
+#: includes/class-admin.php:314
+msgid "Light"
+msgstr ""
+
+#: includes/class-admin.php:315
+msgid "Dark"
+msgstr ""
+
+#: includes/class-admin.php:316
+msgid "Replay"
+msgstr ""
+
+#: includes/class-admin.php:317
+msgid "Open in a new tab"
+msgstr ""
+
+#: includes/class-admin.php:318
+msgid "Close"
+msgstr ""
+
+#: includes/class-admin.php:319
+msgid "Previous element"
+msgstr ""
+
+#: includes/class-admin.php:320
+msgid "Next element"
+msgstr ""
+
+#: includes/class-admin.php:321
+msgid "Available in the Bricks builder"
+msgstr ""
+
+#: includes/class-admin.php:322
+msgid "Hidden from the Bricks builder"
+msgstr ""
+
+#: includes/class-admin.php:323
+msgid "Used on"
+msgstr ""
+
+#: includes/class-admin.php:324
+msgid "Not used on your site yet."
+msgstr ""
+
+#: includes/class-admin.php:325
+msgid "and %s more"
+msgstr ""
+
+#: includes/class-admin.php:326
+msgid "Shown with its default settings. Everything can be changed in the Bricks panel."
+msgstr ""
+
+#: includes/class-admin.php:327
+msgid "Turn off an element in use?"
+msgstr ""
+
+#: includes/class-admin.php:328
+msgid "%1$s is used on %2$s. Once off, it disappears from those pages until you turn it back on."
+msgstr ""
+
+#: includes/class-admin.php:329
+msgid "%s of these elements are in use. Once off, they disappear from your pages until you turn them back on."
+msgstr ""
+
+#: includes/class-admin.php:330
+msgid "Turn off"
+msgstr ""
+
+#: includes/class-admin.php:331
+msgid "Cancel"
+msgstr ""
+
+#: includes/class-admin.php:332
+msgid "Saved"
+msgstr ""
+
+#: includes/class-admin.php:333
+msgid "%s turned off"
+msgstr ""
+
+#: includes/class-admin.php:334
+msgid "%s turned on"
+msgstr ""
+
+#: includes/class-admin.php:335
+msgid "Could not save. Check your connection and try again."
+msgstr ""
+
+#: includes/class-admin.php:336
+msgid "1 page"
+msgstr ""
+
+#: includes/class-admin.php:337
+msgid "%s pages"
+msgstr ""
+
+#: includes/class-element.php:77
+msgid "Loading & behaviour"
+msgstr ""
+
+#: includes/class-element.php:90
+msgid "HTML tag"
+msgstr ""
+
+#: includes/class-element.php:105
+msgid "Wrapper tag, for SEO and document outline."
+msgstr ""
+
+#: includes/class-element.php:117
+msgid "Link"
+msgstr ""
+
+#: includes/class-element.php:119
+msgid "Opened when the visitor completes the interaction."
+msgstr ""
+
+#: includes/class-element.php:124
+msgid "Link delay (ms)"
+msgstr ""
+
+#: includes/class-element.php:128
+msgid "Lets the animation finish before navigating."
+msgstr ""
+
+#: includes/class-element.php:135
+msgid "Load"
+msgstr ""
+
+#: includes/class-element.php:139
+msgid "When near the viewport"
+msgstr ""
+
+#: includes/class-element.php:140
+msgid "Immediately"
+msgstr ""
+
+#: includes/class-element.php:143
+msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
+msgstr ""
+
+#: includes/class-element.php:148
+msgid "Keep animated for reduced motion"
+msgstr ""
+
+#: includes/class-element.php:150
+msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
+msgstr ""
+
+#: includes/class-element.php:197
+msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
+msgstr ""
+
+#: includes/class-plugin.php:76
+msgid "React Bits for Bricks: compiled assets are missing. Install the plugin from the bricks-react-bits.zip file of a GitHub release (or run “npm run build”)."
+msgstr ""
+
+#: includes/class-preview.php:39
+msgid "You are not allowed to do this."
+msgstr ""
+
+#: includes/class-preview.php:44
+msgid "Unknown element."
+msgstr ""
+
+#: includes/class-settings.php:128
+msgid "React Bits settings"
+msgstr ""
+
+#: includes/class-settings.php:135
+msgid "Performance"
+msgstr ""
+
+#: includes/class-settings.php:136
+msgid "Components load only on the pages that use them, when they come near the screen. Out of view, animations stop drawing."
+msgstr ""
+
+#: includes/class-settings.php:138
+msgid "Lazy-load distance"
+msgstr ""
+
+#: includes/class-settings.php:141
+msgid "A component starts loading when it is this close to the screen."
+msgstr ""
+
+#: includes/class-settings.php:145
+msgid "Accessibility"
+msgstr ""
+
+#: includes/class-settings.php:148
+msgid "Respect “reduced motion”: visitors who ask their system for less motion get static content (text stays readable, backgrounds are not started)."
+msgstr ""
+
+#: includes/class-settings.php:154
+msgid "Updates"
+msgstr ""
+
+#: includes/class-settings.php:159
+msgid "New versions are published on GitHub (%s) and show up in Dashboard › Updates like any plugin."
+msgstr ""
+
+#: includes/class-settings.php:165
+msgid "Install automatically"
+msgstr ""
+
+#: includes/class-settings.php:168
+msgid "Install new versions in the background as soon as WordPress sees them (checked twice a day)."
+msgstr ""
+
+#: includes/class-settings.php:172
+msgid "Status"
+msgstr ""
+
+#: includes/class-settings.php:175
+msgid "Installed: %s"
+msgstr ""
+
+#: includes/class-settings.php:178
+msgid "Could not reach GitHub: %s"
+msgstr ""
+
+#: includes/class-settings.php:180
+msgid "Latest version: %s"
+msgstr ""
+
+#: includes/class-settings.php:182
+msgid "Not checked yet."
+msgstr ""
+
+#: includes/class-settings.php:185
+msgid "Check now"
+msgstr ""
+
+#: includes/class-settings.php:189
+msgid "GitHub key"
+msgstr ""
+
+#: includes/class-settings.php:192
+msgid "Set in wp-config.php (RBB_GITHUB_TOKEN)."
+msgstr ""
+
+#: includes/class-settings.php:194
+msgid "Built into this version of the plugin: nothing to do."
+msgstr ""
+
+#: includes/class-settings.php:198
+msgid "Remove"
+msgstr ""
+
+#: includes/class-settings.php:200
+msgid "Only needed for a version installed without its key: a fine-grained GitHub token with read-only “Contents” access to the repository."
+msgstr ""
+
+#: includes/class-settings.php:207
+msgid "Save changes"
+msgstr ""
+
+#: includes/class-settings.php:215
+msgid "Components by React Bits (reactbits.dev), MIT + Commons Clause: use them in your websites and products, do not resell or redistribute the components themselves."
+msgstr ""
+
+#: includes/class-updater.php:62
+msgid "no release found, or the repository is private and no token is set"
+msgstr ""
+
+#: includes/class-updater.php:63
+msgid "no release found, or the token cannot read this repository"
+msgstr ""
+
+#: includes/class-updater.php:66
+msgid "GitHub answered HTTP %d"
+msgstr ""
+
+#: includes/class-updater.php:137
+msgid "See the GitHub releases."
+msgstr ""
+
+#: includes/class-updater.php:150
+msgid "All React Bits components as native Bricks Builder elements."
+msgstr ""
+
+#: includes/class-updater.php:186
+msgid "Could not prepare the update folder."
+msgstr ""

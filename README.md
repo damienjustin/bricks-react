@@ -1,6 +1,8 @@
 # React Bits for Bricks
 
-Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, mises à jour automatiques depuis GitHub.
+Un plugin [Bloomin](https://bloomin.agency).
+
+Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
 
 | Catégorie Bricks | Éléments | Exemples |
 | --- | --- | --- |
@@ -13,7 +15,14 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 ## Ce que fait le plugin
 
 - **Aucune installation externe.** React 19, GSAP, Motion, three.js, OGL… sont compilés dans le plugin. Rien à installer sur le site, pas de CDN.
-- **Rapide.** Une page sans élément React Bits ne charge rien. Sinon, un chargeur de 2 Ko (1 Ko en gzip) charge React et **uniquement** le code des composants présents, au moment où ils approchent de l'écran (lazy loading réglable). three.js (700 Ko) n'est téléchargé que sur les pages qui utilisent un composant 3D.
+- **Rapide.** Une page sans élément React Bits ne charge rien. Sinon :
+  - un chargeur de 2 Ko charge React et **uniquement** le code des composants présents, au moment où ils approchent de l'écran (distance réglable) ; three.js (700 Ko) n'est téléchargé que sur les pages qui utilisent un composant 3D ;
+  - le CSS (2 Ko) est intégré à la page avec le premier élément : aucune requête bloquante, aucun décalage de mise en page ;
+  - le chargeur et React sont préchargés en parallèle (`modulepreload`), ainsi que le code des éléments qui démarrent tout de suite (curseurs, calques) ;
+  - **hors de l'écran, les animations WebGL arrêtent de dessiner** : le GPU et la batterie se reposent, l'animation reprend en revenant ;
+  - les polices de React Bits (Roboto Flex, Figtree) sont livrées avec le plugin : aucune requête vers Google Fonts (RGPD, bloqueurs de pub) ;
+  - côté PHP, seul un index léger (64 Ko) est lu à chaque requête ; les réglages d'un élément ne sont chargés que s'il est utilisé ; les éléments désactivés ne sont pas enregistrés du tout.
+- **Tableau de bord** (menu *React Bits*). Les 223 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
 - **Couleurs globales Bricks** (`var(--…)`), `hsl()`, `oklch()`… sont converties pour les composants WebGL qui n'acceptent que l'hexadécimal.
@@ -71,6 +80,8 @@ npm run build
 | `npm run build` | Génère le manifeste et les classes, puis compile `assets/dist/` |
 | `npm run dev` | Compilation en continu |
 | `npm run zip` | Crée `build/bricks-react-bits.zip` |
+| `npm run previews` | Refait les miniatures du tableau de bord (`assets/previews/`) dans Chromium |
+| `npm run i18n` | Extrait les textes (`languages/*.pot`) et compile les traductions `.po` en `.mo` |
 | `npm run release -- minor` | Fixe la prochaine version (minor, major ou x.y.z) et recompile |
 | `php tests/render-pages.php && node tests/check-pages.mjs` | Rend les 223 éléments et les vérifie dans Chromium (captures dans `tests/shots/`) |
 
@@ -82,10 +93,17 @@ includes/
   class-plugin.php            Enregistre les éléments et catégories Bricks
   class-element.php           Classe de base commune à tous les éléments (contrôles, rendu)
   class-props.php             Réglages Bricks → props React (couleurs, images, répéteurs, données dynamiques…)
-  class-assets.php            Chargeur JS (module ES) et CSS, uniquement si nécessaire
+  class-assets.php            Chargeur JS (module ES), CSS intégré, préchargements
+  class-markup.php            HTML d'un élément (partagé par Bricks et l'aperçu)
+  class-admin.php             Menu React Bits : tableau de bord des éléments
+  class-preview.php           Page d'aperçu en direct d'un élément
+  class-usage.php             Où chaque élément est utilisé dans Bricks
   class-updater.php           Mises à jour depuis les releases GitHub (clé intégrée au zip)
   class-settings.php          Réglages → React Bits
-  generated/                  Manifeste et classes générés (ne pas éditer)
+  generated/                  Index, réglages par élément et classes générés (ne pas éditer)
+assets/admin/                 Tableau de bord (CSS et JS sans dépendance)
+assets/previews/              Miniatures des éléments (WebP)
+languages/                    Traductions (français inclus)
 src/
   runtime.ts                  Chargeur : détecte les éléments, lazy loading, builder
   core.tsx                    Monte React, slots Bricks, couleurs, liens

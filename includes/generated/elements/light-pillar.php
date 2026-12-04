@@ -1,0 +1,323 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
+	],
+	'controls' => [
+		'topColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Top color',
+			'description' => 'Color of the lower, denser part of the pillar.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#5227ff',
+			],
+		],
+		'bottomColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Bottom color',
+			'description' => 'Color the light fades into toward the top.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#ff9ffc',
+			],
+		],
+		'intensity' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Intensity',
+			'description' => 'Overall brightness.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'glowAmount' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Glow amount',
+			'description' => 'How much light the strands gather. Higher values burn brighter and whiter.',
+			'type' => 'number',
+			'step' => 0.001,
+			'inline' => true,
+			'default' => 0.002,
+		],
+		'bloom' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Bloom',
+			'description' => 'Soft halo around the brightest strands, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'pillarWidth' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Pillar width',
+			'description' => 'Width of the pillar.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 3,
+		],
+		'pillarHeight' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Pillar height',
+			'description' => 'Vertical stretch of the strands. Higher values pack them tighter.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.4,
+		],
+		'pillarRotation' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Pillar rotation',
+			'description' => 'Tilts the pillar, in degrees.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 25,
+		],
+		'twist' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Twist',
+			'description' => 'How much the strands swirl around each other.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.4,
+		],
+		'detail' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Detail',
+			'description' => 'Layers of turbulence in the strands, from 1 to 6. Fewer layers are smoother and faster.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 4,
+		],
+		'rotationSpeed' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Rotation speed',
+			'description' => 'How fast the pillar turns. Also drives the overall animation speed.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.3,
+		],
+		'flow' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Flow',
+			'description' => 'How fast the light streams along the pillar, relative to the rotation.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'noiseIntensity' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Noise intensity',
+			'description' => 'Strength of the film grain.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.5,
+		],
+		'interactive' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Interactive',
+			'description' => 'The pillar leans, drifts and turns toward the cursor.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'clickPulse' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Click pulse',
+			'description' => 'Clicking sends a surge of light racing up the pillar.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'intro' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Intro',
+			'description' => 'The pillar ignites from the bottom and widens when it first appears.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'fade' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Fade',
+			'description' => 'Fades the edges into the page, from 0 to 1.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'quality' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Quality',
+			'description' => 'Render resolution of the light. The pillar is soft, so lower settings look almost the same.',
+			'type' => 'select',
+			'options' => [
+				'low' => 'Low',
+				'medium' => 'Medium',
+				'high' => 'High',
+			],
+			'inline' => true,
+			'default' => 'high',
+		],
+		'resolution' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Resolution',
+			'description' => 'Exact render scale relative to the element size, from 0.25 to 2. Overrides quality.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+		],
+		'mixBlendMode' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Mix blend mode',
+			'description' => 'CSS blend mode for the canvas. Screen lets the page show through the dark areas.',
+			'type' => 'select',
+			'options' => [
+				'normal' => 'Normal',
+				'multiply' => 'Multiply',
+				'screen' => 'Screen',
+				'overlay' => 'Overlay',
+				'darken' => 'Darken',
+				'lighten' => 'Lighten',
+				'color-dodge' => 'Color dodge',
+				'color-burn' => 'Color burn',
+				'hard-light' => 'Hard light',
+				'soft-light' => 'Soft light',
+				'difference' => 'Difference',
+				'exclusion' => 'Exclusion',
+				'hue' => 'Hue',
+				'saturation' => 'Saturation',
+				'color' => 'Color',
+				'luminosity' => 'Luminosity',
+			],
+			'inline' => true,
+			'default' => 'screen',
+		],
+		'lightMode' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Light mode',
+			'description' => 'Draws the pillar as colored light on a white background.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'paused' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Paused',
+			'description' => 'Freezes the animation.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+	],
+	'props' => [
+		'topColor' => [
+			'kind' => 'color',
+		],
+		'bottomColor' => [
+			'kind' => 'color',
+		],
+		'intensity' => [
+			'kind' => 'number',
+		],
+		'glowAmount' => [
+			'kind' => 'number',
+		],
+		'bloom' => [
+			'kind' => 'number',
+		],
+		'pillarWidth' => [
+			'kind' => 'number',
+		],
+		'pillarHeight' => [
+			'kind' => 'number',
+		],
+		'pillarRotation' => [
+			'kind' => 'number',
+		],
+		'twist' => [
+			'kind' => 'number',
+		],
+		'detail' => [
+			'kind' => 'number',
+		],
+		'rotationSpeed' => [
+			'kind' => 'number',
+		],
+		'flow' => [
+			'kind' => 'number',
+		],
+		'noiseIntensity' => [
+			'kind' => 'number',
+		],
+		'interactive' => [
+			'kind' => 'bool',
+		],
+		'clickPulse' => [
+			'kind' => 'bool',
+		],
+		'intro' => [
+			'kind' => 'bool',
+		],
+		'fade' => [
+			'kind' => 'number',
+		],
+		'quality' => [
+			'kind' => 'select',
+		],
+		'resolution' => [
+			'kind' => 'number',
+		],
+		'mixBlendMode' => [
+			'kind' => 'select',
+		],
+		'lightMode' => [
+			'kind' => 'bool',
+		],
+		'paused' => [
+			'kind' => 'bool',
+		],
+	],
+];

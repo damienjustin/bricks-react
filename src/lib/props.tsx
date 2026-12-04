@@ -42,6 +42,8 @@ export function resolveColor(value: unknown, scope: Element): unknown {
   if (typeof value !== 'string') return value;
   const v = value.trim();
   if (!v || HEX.test(v)) return v;
+  // currentColor is the element's text colour: a canvas would read it as black.
+  if (/^(currentcolor|inherit)$/i.test(v)) return resolveColor(getComputedStyle(scope).color || '#000', scope);
   const key = v.startsWith('var(') ? '' : v;
   if (key && cache.has(key)) return cache.get(key);
 

@@ -6,6 +6,7 @@ import { Component, createElement, type ErrorInfo, type ReactNode } from 'react'
 import { createRoot, type Root } from 'react-dom/client';
 import { registry } from './generated/registry';
 import { Slot } from './lib/Slot';
+import { installGpuSaver } from './lib/gpu-saver';
 import { clean, mapPath, navigate, resolveColor, toNode } from './lib/props';
 import type { ActionLink, Meta } from './types';
 
@@ -18,6 +19,8 @@ interface Mounted {
 }
 
 const mounted = new Map<HTMLElement, Mounted>();
+
+installGpuSaver();
 
 class Boundary extends Component<{ slug: string; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };

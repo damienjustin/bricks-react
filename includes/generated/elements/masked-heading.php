@@ -1,0 +1,373 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
+	],
+	'controls' => [
+		'text' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text',
+			'description' => 'Heading copy.',
+			'type' => 'text',
+			'default' => 'Designed in the details',
+		],
+		'tag' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Tag',
+			'description' => 'Element the heading renders as, so it can carry the right semantics.',
+			'type' => 'text',
+			'default' => 'h2',
+		],
+		'mediaType' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Media type',
+			'description' => 'Whether the source showing through the letters is an image or a looping muted video. Videos stay paused for people who prefer reduced motion.',
+			'type' => 'select',
+			'options' => [
+				'image' => 'Image',
+				'video' => 'Video',
+			],
+			'inline' => true,
+			'default' => 'image',
+		],
+		'src' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Image or video',
+			'description' => 'Image or video URL.',
+			'type' => 'image',
+		],
+		'poster' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Poster',
+			'description' => 'Poster frame used while a video loads.',
+			'type' => 'image',
+		],
+		'reveal' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Reveal',
+			'description' => 'Entrance style: words rise into place, letters grow in one after another, the letters draw together while the heading pulls into focus, a wipe sweeps across, or the whole block fades up.',
+			'type' => 'select',
+			'options' => [
+				'rise' => 'Rise',
+				'scale' => 'Scale',
+				'blur' => 'Blur',
+				'wipe' => 'Wipe',
+				'fade' => 'Fade',
+				'none' => 'None',
+			],
+			'inline' => true,
+			'default' => 'scale',
+		],
+		'trigger' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Trigger',
+			'description' => 'When the entrance runs.',
+			'type' => 'select',
+			'options' => [
+				'view' => 'View',
+				'mount' => 'Mount',
+				'hover' => 'Hover',
+			],
+			'inline' => true,
+			'default' => 'view',
+		],
+		'duration' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Duration',
+			'description' => 'Entrance duration, in seconds.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1.1,
+		],
+		'stagger' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Stagger',
+			'description' => 'Delay between words, in seconds, for the rise reveal. The scale reveal steps letter by letter at about a third of it.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 0.09,
+		],
+		'spotlight' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Spotlight',
+			'description' => 'Dims and desaturates the media except for a soft pool of light that eases after the pointer. Without a pointer, the light wanders slowly across the letters.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'spotlightRadius' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Spotlight radius',
+			'description' => 'Radius of the spotlight, in px.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 180,
+		],
+		'outline' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Outline',
+			'description' => 'Draws a thin stroke around every letter. It is visible before the entrance, so the media fills the outlines as it arrives.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'outlineColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Outline color',
+			'description' => 'Color of the outline. Leave empty to follow the surrounding text color.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'outlineWidth' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Outline width',
+			'description' => 'Thickness of the outline, in px.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'fillScale' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Fill scale',
+			'description' => 'How far the media is zoomed past the heading. The overscan is what parallax travels into.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 1.25,
+		],
+		'parallax' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Parallax',
+			'description' => 'How far the media slides under the letters as the pointer moves, in px.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 26,
+		],
+		'drift' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Drift',
+			'description' => 'Amplitude of the slow idle motion, in px. 0 holds the media still.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 18,
+		],
+		'hoverZoom' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Hover zoom',
+			'description' => 'Extra zoom the media eases into while the pointer is over the heading. 0.1 is 10% closer.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'brightness' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Brightness',
+			'description' => 'Brightness of the media.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'saturation' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Saturation',
+			'description' => 'Saturation of the media.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 1,
+		],
+		'grayscale' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Grayscale',
+			'description' => 'Render the media in black and white.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'tint' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Tint',
+			'description' => 'Colorizes the media in one color while keeping its light and shadow, like a duotone print. Leave empty for the original colors.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'align' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Align',
+			'description' => 'Text alignment.',
+			'type' => 'select',
+			'options' => [
+				'left' => 'Left',
+				'center' => 'Center',
+				'right' => 'Right',
+			],
+			'inline' => true,
+			'default' => 'center',
+		],
+		'weight' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Weight',
+			'description' => 'Font weight.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 700,
+		],
+		'tracking' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Tracking',
+			'description' => 'Letter spacing, in em.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => -0.03,
+		],
+		'lineHeight' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Line height',
+			'description' => 'Line height.',
+			'type' => 'number',
+			'step' => 0.01,
+			'inline' => true,
+			'default' => 1.06,
+		],
+		'textScale' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text scale',
+			'description' => 'Type size as a fraction of the container width, so the heading stays responsive.',
+			'type' => 'number',
+			'step' => 0.001,
+			'inline' => true,
+			'default' => 0.115,
+		],
+	],
+	'props' => [
+		'text' => [
+			'kind' => 'text',
+		],
+		'tag' => [
+			'kind' => 'text',
+		],
+		'mediaType' => [
+			'kind' => 'select',
+		],
+		'src' => [
+			'kind' => 'image',
+			'fallback' => 'https://picsum.photos/seed/rbb80/800/800',
+		],
+		'poster' => [
+			'kind' => 'image',
+		],
+		'reveal' => [
+			'kind' => 'select',
+		],
+		'trigger' => [
+			'kind' => 'select',
+		],
+		'duration' => [
+			'kind' => 'number',
+		],
+		'stagger' => [
+			'kind' => 'number',
+		],
+		'spotlight' => [
+			'kind' => 'bool',
+		],
+		'spotlightRadius' => [
+			'kind' => 'number',
+		],
+		'outline' => [
+			'kind' => 'bool',
+		],
+		'outlineColor' => [
+			'kind' => 'color',
+		],
+		'outlineWidth' => [
+			'kind' => 'number',
+		],
+		'fillScale' => [
+			'kind' => 'number',
+		],
+		'parallax' => [
+			'kind' => 'number',
+		],
+		'drift' => [
+			'kind' => 'number',
+		],
+		'hoverZoom' => [
+			'kind' => 'number',
+		],
+		'brightness' => [
+			'kind' => 'number',
+		],
+		'saturation' => [
+			'kind' => 'number',
+		],
+		'grayscale' => [
+			'kind' => 'bool',
+		],
+		'tint' => [
+			'kind' => 'color',
+		],
+		'align' => [
+			'kind' => 'select',
+		],
+		'weight' => [
+			'kind' => 'number',
+		],
+		'tracking' => [
+			'kind' => 'number',
+		],
+		'lineHeight' => [
+			'kind' => 'number',
+		],
+		'textScale' => [
+			'kind' => 'number',
+		],
+	],
+];

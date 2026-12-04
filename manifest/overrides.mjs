@@ -63,7 +63,13 @@ export default {
   CountUp: { props: { to: { kind: 'number', default: 100 } } },
   Shuffle: { props: { text: { kind: 'text', default: 'React Bits' }, textAlign: { kind: 'select', options: ['left', 'center', 'right', 'justify'] } } },
   EchoText: { props: { tint: { kind: 'color' } } },
-  FallingText: { layout: 'fill' },
+  FallingText: {
+    layout: 'fill',
+    props: {
+      text: { kind: 'text', default: 'Hover here and watch every word drop. Then grab them and throw them around.' },
+      highlightWords: { kind: 'strings', label: 'Highlighted words', default: ['drop', 'throw'] }
+    }
+  },
   FuzzyText: { props: { children: childrenText('404') } },
   GlitchText: { props: { children: childrenText('React Bits') } },
   ShinyText: { props: { text: { kind: 'text', default: 'Just some shiny text!' } } },
@@ -101,7 +107,10 @@ export default {
   },
   SplitText: { props: { from: false, to: false, textAlign: { kind: 'select', options: ['left', 'center', 'right', 'justify'] } } },
   TextCursor: { layout: 'fill' },
-  TextPressure: { layout: 'fill' },
+  TextPressure: {
+    layout: 'fill',
+    props: { fontUrl: { kind: 'text', description: 'Stylesheet of another variable font, with width and weight axes. Leave empty to use Roboto Flex, shipped with the plugin (nothing is loaded from Google).' } }
+  },
   TextType: {
     props: {
       text: { kind: 'strings', label: 'Sentences', default: ['Text typing effect', 'for your websites', 'Happy coding!'] },
@@ -109,7 +118,7 @@ export default {
       cursorCharacter: { kind: 'text' }
     }
   },
-  VariableProximity: { props: { label: { kind: 'textarea' } } },
+  VariableProximity: { props: { label: { kind: 'textarea', default: 'Move your cursor across this text' } } },
   ASCIIText: { layout: 'fill' },
   ParticleText: { layout: 'fill' },
   MetallicPaint: { layout: 'fill' },
@@ -155,7 +164,7 @@ export default {
   },
   OrbitImages: { layout: 'block', props: { images: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5, 6].map(n => IMG(n + 20)) }, centerContent: html('Center content') } },
   PixelTrail: { layout: 'fill', props: { gooeyFilter: false, easingFunction: false } },
-  StickerPeel: { layout: 'block', props: { initialPosition: false, imageSrc: { kind: 'image', fallback: IMG(43) } } },
+  StickerPeel: { layout: 'fill', props: { initialPosition: false, imageSrc: { kind: 'image', fallback: IMG(43) } } },
   GradualBlur: { layout: 'overlay', props: { container: false } },
   Noise: { layout: 'overlay' },
   Crosshair: { layout: 'cursor', props: { containerRef: false } },
@@ -176,9 +185,9 @@ export default {
   BorderGlow: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Border Glow') },
   BounceCards: { props: { images: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5].map(n => IMG(n + 30)) }, transformStyles: { kind: 'strings', label: 'Card transforms' } } },
   BubbleMenu: {
-    layout: 'block',
+    layout: 'fill',
     props: {
-      logo: { kind: 'image', label: 'Logo' },
+      logo: { kind: 'image', label: 'Logo', fallback: 'assets/img/logo-dark.svg' },
       items: items(
         { label: F.text('Label'), href: F.link(), ariaLabel: F.text('Aria label'), rotation: F.number('Rotation'), hoverBg: { ...F.color('Hover background'), path: 'hoverStyles.bgColor' }, hoverText: { ...F.color('Hover text'), path: 'hoverStyles.textColor' } },
         { title: 'label' }
@@ -215,7 +224,7 @@ export default {
     }
   },
   CircularCarousel: { layout: 'fill', props: { items: items({ src: F.image(), title: F.text('Title'), subtitle: F.text('Subtitle'), alt: F.text('Alt text') }, { title: 'title' }) } },
-  CircularGallery: { layout: 'fill', props: { items: items({ image: F.image(), text: F.text('Text'), description: F.text('Description'), alt: F.text('Alt text') }, { title: 'text' }) } },
+  CircularGallery: { layout: 'fill', props: { fontUrl: { kind: 'text', description: 'Font for the titles: a stylesheet URL or a font file (.woff2, .woff, .ttf, .otf). Its family replaces the one in Font. Leave empty to use Figtree, shipped with the plugin.' }, items: items({ image: F.image(), text: F.text('Text'), description: F.text('Description'), alt: F.text('Alt text') }, { title: 'text' }) } },
   Counter: { props: { format: false, prefix: { kind: 'text' }, suffix: { kind: 'text' }, digitStyle: false } },
   CurvedInput: { props: { icon: icon() } },
   DecayCard: { layout: 'inline', slots: { mode: 'wrap' }, children: [] },
@@ -260,16 +269,53 @@ export default {
       shapes: { kind: 'select', multiple: true, options: ['lens', 'cube', 'bar', 'pill', 'drop', 'ring', 'star', 'heart'] }
     }
   },
-  FlyingPosters: { layout: 'fill', props: { items: items({ image: F.image(), link: F.link(), alt: F.text('Alt text') }) } },
+  FlyingPosters: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { image: F.image(), link: F.link(), alt: F.text('Alt text') },
+        { default: [1, 2, 3, 4, 5, 6].map(n => ({ image: { url: IMG(n + 50), external: true } })) }
+      )
+    }
+  },
   Folder: { props: { children: false, items: items({ title: F.text('Title'), description: F.text('Description'), image: F.image(), alt: F.text('Alt text') }, { title: 'title' }) } },
   GlassIcons: { layout: 'fill',
     props: {
-      items: items({ icon: F.icon(), label: F.text('Label'), color: F.color('Color'), href: F.link() }, { title: 'label' })
+      items: items(
+        { icon: F.icon(), label: F.text('Label'), color: { ...F.color('Color'), description: 'Any CSS color, or one of the glass gradients: blue, purple, red, indigo, orange, green, teal, pink, graphite, silver.' }, href: F.link() },
+        {
+          title: 'label',
+          default: [
+            ['Files', 'ti-files', 'blue'],
+            ['Books', 'ti-book', 'purple'],
+            ['Health', 'ti-heart', 'red'],
+            ['Weather', 'ti-cloud', 'indigo'],
+            ['Notes', 'ti-pencil', 'orange'],
+            ['Stats', 'ti-bar-chart', 'green']
+          ].map(([label, i, color]) => ({ label, icon: { library: 'themify', icon: i }, color: { raw: color } }))
+        }
+      )
     }
   },
   GlassSurface: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Glass Surface'), props: { backdrop: false, mixBlendMode: { kind: 'select', options: BLEND } } },
   GooeyNav: { props: { items: items({ label: F.text('Label'), href: F.link(), icon: F.icon() }, { title: 'label' }) } },
-  InfiniteMenu: { layout: 'fill', props: { renderInfo: false, items: items({ image: F.image(), title: F.text('Title'), description: F.text('Description'), link: F.link() }, { title: 'title' }) } },
+  InfiniteMenu: {
+    layout: 'fill',
+    props: {
+      renderInfo: false,
+      items: items(
+        { image: F.image(), title: F.text('Title'), description: F.text('Description'), link: F.link() },
+        {
+          title: 'title',
+          default: ['Studio', 'Journal', 'Atelier', 'Archive'].map((title, i) => ({
+            image: { url: IMG(i + 60), external: true },
+            title,
+            description: 'Drag the sphere to explore.'
+          }))
+        }
+      )
+    }
+  },
   InfiniteSpiral: {
     layout: 'fill',
     props: {
@@ -344,9 +390,15 @@ export default {
   StaggeredMenu: {
     layout: 'fill',
     props: {
-      logoUrl: { kind: 'image', label: 'Logo' },
-      items: items({ label: F.text('Label'), ariaLabel: F.text('Aria label'), link: F.link() }, { title: 'label' }),
-      socialItems: items({ label: F.text('Label'), link: F.link() }, { title: 'label' })
+      logoUrl: { kind: 'image', label: 'Logo', fallback: 'assets/img/logo-light.svg' },
+      items: items(
+        { label: F.text('Label'), ariaLabel: F.text('Aria label'), link: F.link() },
+        { title: 'label', default: ['Home', 'About', 'Services', 'Contact'].map(label => ({ label, link: { type: 'external', url: '#' } })) }
+      ),
+      socialItems: items(
+        { label: F.text('Label'), link: F.link() },
+        { title: 'label', default: ['Instagram', 'LinkedIn', 'Dribbble'].map(label => ({ label, link: { type: 'external', url: '#' } })) }
+      )
     }
   },
   Stepper: {
@@ -467,6 +519,8 @@ export default {
   },
   SwipeToast: { props: { title: { kind: 'text' }, description: { kind: 'text' }, actionLabel: { kind: 'text' }, icon: icon() } },
   TearTicket: { layout: 'block', action: 'onTear', props: { children: html('Ticket', 'Admit one'), stub: html('Stub', 'No. 001') } },
+  MaskedHeading: { props: { mediaType: { kind: 'select', default: 'image' }, src: { kind: 'image', label: 'Image or video', fallback: IMG(80) } } },
+  ProfileCard: { props: { avatarUrl: { kind: 'image', label: 'Avatar', fallback: IMG(81) } } },
   ThoughtLine: { props: { glyph: { kind: 'select', options: ['sparkle', 'dot', 'none'] }, steps: { kind: 'strings', label: 'Steps' }, renderLabel: false } },
   WarmTooltip: {
     layout: 'inline',

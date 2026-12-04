@@ -24,13 +24,22 @@ final class Plugin {
 	private function __construct() {
 		Assets::init();
 		Updater::init();
+		Usage::init();
+		add_action( 'rest_api_init', [ 'BricksReactBits\\Admin', 'routes' ] );
 		if ( is_admin() ) {
 			Settings::init();
+			Admin::init();
+			Preview::init();
 		}
+		add_action( 'init', [ $this, 'load_translations' ], 1 );
 		// Bricks registers its own elements on init (10).
 		add_action( 'init', [ $this, 'register_elements' ], 11 );
 		add_filter( 'bricks/builder/i18n', [ $this, 'categories' ] );
 		add_action( 'admin_notices', [ $this, 'missing_build_notice' ] );
+	}
+
+	public function load_translations() {
+		load_plugin_textdomain( 'bricks-react-bits', false, dirname( RBB_BASENAME ) . '/languages' );
 	}
 
 	public function register_elements() {
@@ -39,8 +48,13 @@ final class Plugin {
 		}
 		require_once RBB_DIR . 'includes/class-element.php';
 
-		$file = RBB_DIR . 'includes/generated/elements.php';
+		// Elements turned off in the dashboard are not registered at all: lighter builder, less work per request.
+		$file     = RBB_DIR . 'includes/generated/elements.php';
+		$disabled = array_flip( Settings::disabled() );
 		foreach ( array_keys( Manifest::all() ) as $slug ) {
+			if ( isset( $disabled[ $slug ] ) ) {
+				continue;
+			}
 			\Bricks\Elements::register_element( $file, 'rbb-' . $slug, Manifest::class_name( $slug ) );
 		}
 	}

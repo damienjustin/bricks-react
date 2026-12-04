@@ -7,10 +7,12 @@
   "scripts": {
     "extract": "node tools/extract-props.mjs",
     "generate": "node tools/generate.mjs",
-    "build": "npm run generate && vite build",
+    "build": "node tools/generate.mjs && vite build && node tools/postbuild.mjs",
     "dev": "vite build --watch --mode development",
     "zip": "node tools/package.mjs",
-    "release": "node tools/bump-version.mjs"
+    "release": "node tools/bump-version.mjs",
+    "previews": "node tools/previews.mjs",
+    "i18n": "node tools/i18n.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

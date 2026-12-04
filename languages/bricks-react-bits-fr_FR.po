@@ -1,0 +1,387 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: bricks-react-bits\n"
+
+msgid "React Bits for Bricks"
+msgstr "React Bits for Bricks"
+
+msgid "React Bits"
+msgstr "React Bits"
+
+msgid "Elements"
+msgstr "Éléments"
+
+msgid "Settings"
+msgstr "Réglages"
+
+msgid "React Bits for Bricks, a plugin by %s."
+msgstr "React Bits for Bricks, un plugin %s."
+
+msgid "Version %s available"
+msgstr "Version %s disponible"
+
+msgid "Up to date"
+msgstr "À jour"
+
+msgid "A plugin by"
+msgstr "Un plugin"
+
+msgid "React Bits sections"
+msgstr "Sections de React Bits"
+
+msgid "Bricks is not the active theme: the elements show up in the builder once it is."
+msgstr "Bricks n'est pas le thème actif : les éléments apparaîtront dans le builder dès qu'il le sera."
+
+msgid "Loading elements…"
+msgstr "Chargement des éléments…"
+
+msgid "This page needs JavaScript."
+msgstr "Cette page a besoin de JavaScript."
+
+msgid "Text"
+msgstr "Texte"
+
+msgid "Animations"
+msgstr "Animations"
+
+msgid "Components"
+msgstr "Composants"
+
+msgid "Backgrounds"
+msgstr "Fonds"
+
+msgid "Micro interactions"
+msgstr "Micro-interactions"
+
+msgid "Wraps any Bricks element you drop inside it."
+msgstr "Enveloppe n'importe quel élément Bricks que tu glisses dedans."
+
+msgid "Its cards or faces are Bricks elements you drop inside it."
+msgstr "Ses cartes ou ses faces sont des éléments Bricks que tu glisses dedans."
+
+msgid "Text animation. The text is also output as HTML, for search engines."
+msgstr "Animation de texte. Le texte reste lisible en HTML pour les moteurs de recherche."
+
+msgid "Full-width component."
+msgstr "Composant pleine largeur."
+
+msgid "Compact component, sized by its content."
+msgstr "Composant compact, à la taille de son contenu."
+
+msgid "Fills its container: give it a height in Bricks."
+msgstr "Remplit son conteneur : donne-lui une hauteur dans Bricks."
+
+msgid "Animated background: drop any Bricks element on top of it."
+msgstr "Fond animé : tu peux poser n'importe quel élément Bricks par-dessus."
+
+msgid "Cursor effect over the whole page."
+msgstr "Effet de curseur sur toute la page."
+
+msgid "Layer on top of its container."
+msgstr "Calque posé sur son conteneur."
+
+msgid "Global element or component"
+msgstr "Élément global ou composant"
+
+msgid "(no title)"
+msgstr "(sans titre)"
+
+msgid "%1$s of %2$s elements on"
+msgstr "%1$s éléments actifs sur %2$s"
+
+msgid "Turn off what you do not use: the Bricks panel stays short and light."
+msgstr "Désactive ce dont tu ne te sers pas : le panneau de Bricks reste court et léger."
+
+msgid "In use on your site"
+msgstr "utilisés sur ton site"
+
+msgid "Elements found in your pages, templates and global elements."
+msgstr "Repérés dans tes pages, tes templates et tes éléments globaux."
+
+msgid "Search an element"
+msgstr "Rechercher un élément"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "Show"
+msgstr "Afficher"
+
+msgid "Every element"
+msgstr "Tous les éléments"
+
+msgid "Enabled"
+msgstr "Activés"
+
+msgid "Disabled"
+msgstr "Désactivés"
+
+msgid "On"
+msgstr "Activé"
+
+msgid "Off"
+msgstr "Désactivé"
+
+msgid "In use"
+msgstr "Utilisés"
+
+msgid "Never used"
+msgstr "Jamais utilisés"
+
+msgid "Bulk actions"
+msgstr "Actions groupées"
+
+msgid "Turn on the elements shown"
+msgstr "Activer les éléments affichés"
+
+msgid "Turn off the elements shown"
+msgstr "Désactiver les éléments affichés"
+
+msgid "Turn off every unused element"
+msgstr "Désactiver tout ce qui n'est pas utilisé"
+
+msgid "%s elements"
+msgstr "%s éléments"
+
+msgid "%s element"
+msgstr "%s élément"
+
+msgid "No element matches “%s”."
+msgstr "Aucun élément ne correspond à « %s »."
+
+msgid "No element here."
+msgstr "Aucun élément ici."
+
+msgid "Clear the filters"
+msgstr "Effacer les filtres"
+
+msgid "Used on %s page"
+msgstr "Utilisé sur %s page"
+
+msgid "Used on %s pages"
+msgstr "Utilisé sur %s pages"
+
+msgid "Preview"
+msgstr "Aperçu"
+
+msgid "Turn on %s"
+msgstr "Activer %s"
+
+msgid "Live preview"
+msgstr "Aperçu en direct"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Replay"
+msgstr "Rejouer"
+
+msgid "Open in a new tab"
+msgstr "Ouvrir dans un nouvel onglet"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "Previous element"
+msgstr "Élément précédent"
+
+msgid "Next element"
+msgstr "Élément suivant"
+
+msgid "Available in the Bricks builder"
+msgstr "Disponible dans le builder Bricks"
+
+msgid "Hidden from the Bricks builder"
+msgstr "Masqué dans le builder Bricks"
+
+msgid "Used on"
+msgstr "Utilisé sur"
+
+msgid "Not used on your site yet."
+msgstr "Pas encore utilisé sur ton site."
+
+msgid "and %s more"
+msgstr "et %s de plus"
+
+msgid "Shown with its default settings. Everything can be changed in the Bricks panel."
+msgstr "Affiché avec ses réglages par défaut. Tu peux tout changer dans le panneau de Bricks."
+
+msgid "Turn off an element in use?"
+msgstr "Désactiver un élément utilisé ?"
+
+msgid "%1$s is used on %2$s. Once off, it disappears from those pages until you turn it back on."
+msgstr "%1$s est utilisé sur %2$s. Une fois désactivé, il disparaît de ces pages jusqu'à ce que tu le réactives."
+
+msgid "%s of these elements are in use. Once off, they disappear from your pages until you turn them back on."
+msgstr "%s de ces éléments sont utilisés. Une fois désactivés, ils disparaissent de tes pages jusqu'à ce que tu les réactives."
+
+msgid "Turn off"
+msgstr "Désactiver"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Saved"
+msgstr "Enregistré"
+
+msgid "%s turned off"
+msgstr "%s désactivé"
+
+msgid "%s turned on"
+msgstr "%s activé"
+
+msgid "Could not save. Check your connection and try again."
+msgstr "Impossible d'enregistrer. Vérifie ta connexion et réessaie."
+
+msgid "1 page"
+msgstr "1 page"
+
+msgid "%s pages"
+msgstr "%s pages"
+
+msgid "Loading & behaviour"
+msgstr "Chargement et comportement"
+
+msgid "HTML tag"
+msgstr "Balise HTML"
+
+msgid "Wrapper tag, for SEO and document outline."
+msgstr "Balise qui entoure le texte, pour le référencement et la structure de la page."
+
+msgid "Link"
+msgstr "Lien"
+
+msgid "Opened when the visitor completes the interaction."
+msgstr "Ouvert quand le visiteur termine l'interaction."
+
+msgid "Link delay (ms)"
+msgstr "Délai avant le lien (ms)"
+
+msgid "Lets the animation finish before navigating."
+msgstr "Laisse l'animation se terminer avant de changer de page."
+
+msgid "Load"
+msgstr "Chargement"
+
+msgid "When near the viewport"
+msgstr "À l'approche de l'écran"
+
+msgid "Immediately"
+msgstr "Immédiatement"
+
+msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
+msgstr "Le chargement différé garde tes pages rapides : le code du composant n'est téléchargé qu'au moment où il va être vu."
+
+msgid "Keep animated for reduced motion"
+msgstr "Garder l'animation avec « réduire les animations »"
+
+msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
+msgstr "Utile seulement si « Respecter la réduction des animations » est activé dans React Bits › Réglages."
+
+msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
+msgstr "React Bits : les scripts compilés manquent (assets/dist). Installe le fichier bricks-react-bits.zip d'une release GitHub."
+
+msgid "React Bits for Bricks: compiled assets are missing. Install the plugin from the bricks-react-bits.zip file of a GitHub release (or run “npm run build”)."
+msgstr "React Bits for Bricks : les fichiers compilés manquent. Installe le plugin avec le fichier bricks-react-bits.zip d'une release GitHub (ou lance « npm run build »)."
+
+msgid "You are not allowed to do this."
+msgstr "Tu n'as pas les droits pour faire ça."
+
+msgid "Unknown element."
+msgstr "Élément inconnu."
+
+msgid "React Bits settings"
+msgstr "Réglages de React Bits"
+
+msgid "Performance"
+msgstr "Performance"
+
+msgid "Components load only on the pages that use them, when they come near the screen. Out of view, animations stop drawing."
+msgstr "Les composants se chargent seulement sur les pages qui les utilisent, quand ils approchent de l'écran. Hors de vue, les animations arrêtent de dessiner."
+
+msgid "Lazy-load distance"
+msgstr "Distance de chargement"
+
+msgid "A component starts loading when it is this close to the screen."
+msgstr "Un composant commence à charger quand il est à cette distance de l'écran."
+
+msgid "Accessibility"
+msgstr "Accessibilité"
+
+msgid "Respect “reduced motion”: visitors who ask their system for less motion get static content (text stays readable, backgrounds are not started)."
+msgstr "Respecter la réduction des animations : les visiteurs qui l'ont demandée à leur système voient un contenu statique (le texte reste lisible, les fonds ne démarrent pas)."
+
+msgid "Updates"
+msgstr "Mises à jour"
+
+msgid "New versions are published on GitHub (%s) and show up in Dashboard › Updates like any plugin."
+msgstr "Les nouvelles versions sont publiées sur GitHub (%s) et apparaissent dans Tableau de bord › Mises à jour comme pour n'importe quel plugin."
+
+msgid "Install automatically"
+msgstr "Installer automatiquement"
+
+msgid "Install new versions in the background as soon as WordPress sees them (checked twice a day)."
+msgstr "Installe les nouvelles versions en arrière-plan dès que WordPress les voit (vérification deux fois par jour)."
+
+msgid "Status"
+msgstr "État"
+
+msgid "Installed: %s"
+msgstr "Installée : %s"
+
+msgid "Could not reach GitHub: %s"
+msgstr "GitHub injoignable : %s"
+
+msgid "Latest version: %s"
+msgstr "Dernière version : %s"
+
+msgid "Not checked yet."
+msgstr "Pas encore vérifié."
+
+msgid "Check now"
+msgstr "Vérifier maintenant"
+
+msgid "GitHub key"
+msgstr "Clé GitHub"
+
+msgid "Set in wp-config.php (RBB_GITHUB_TOKEN)."
+msgstr "Définie dans wp-config.php (RBB_GITHUB_TOKEN)."
+
+msgid "Built into this version of the plugin: nothing to do."
+msgstr "Intégrée à cette version du plugin : rien à faire."
+
+msgid "Remove"
+msgstr "Supprimer"
+
+msgid "Only needed for a version installed without its key: a fine-grained GitHub token with read-only “Contents” access to the repository."
+msgstr "Utile seulement pour une version installée sans sa clé : un token GitHub « fine-grained » avec l'accès « Contents » en lecture seule sur le dépôt."
+
+msgid "Save changes"
+msgstr "Enregistrer"
+
+msgid "Components by React Bits (reactbits.dev), MIT + Commons Clause: use them in your websites and products, do not resell or redistribute the components themselves."
+msgstr "Composants de React Bits (reactbits.dev), sous licence MIT + Commons Clause : tu peux les utiliser dans tes sites et tes produits, mais pas revendre ni redistribuer les composants eux-mêmes."
+
+msgid "no release found, or the repository is private and no token is set"
+msgstr "aucune release trouvée, ou le dépôt est privé et aucune clé n'est définie"
+
+msgid "no release found, or the token cannot read this repository"
+msgstr "aucune release trouvée, ou la clé ne peut pas lire ce dépôt"
+
+msgid "GitHub answered HTTP %d"
+msgstr "GitHub a répondu HTTP %d"
+
+msgid "See the GitHub releases."
+msgstr "Voir les releases GitHub."
+
+msgid "All React Bits components as native Bricks Builder elements."
+msgstr "Tous les composants React Bits en éléments natifs de Bricks Builder."
+
+msgid "Could not prepare the update folder."
+msgstr "Impossible de préparer le dossier de mise à jour."
