@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: gallery labels as props, data-hx-part hooks for the Bricks Style tab.
 'use client'
 import React, {
   useCallback,
@@ -51,6 +52,9 @@ export interface GsapFlipCardProps {
   captionLineStagger?: number;
   onClose?: () => void;
   className?: string;
+  /** Bricks: screen-reader labels. {count} and {n} stand for the number of images and the image's number. */
+  openLabel?: string;
+  imageLabel?: string;
 }
 
 
@@ -166,6 +170,8 @@ const GsapFlipCard = ({
   captionLineStagger = 0.07,
   onClose,
   className = "",
+  openLabel = "Open gallery - {count} images",
+  imageLabel = "Image {n}",
 }: GsapFlipCardProps) => {
   const reducedMotion = usePrefersReducedMotion();
 
@@ -485,7 +491,7 @@ const GsapFlipCard = ({
       >
         <div className="min-h-svh px-[5vw] py-[8vw] flex flex-col gap-[6vw]">
           {showCounter && (
-            <div className="text-[3vw] tracking-[0.02em]">
+            <div data-hx-part="counter" className="text-[3vw] tracking-[0.02em]">
               <span className="font-semibold">
                 {String(heroSlotLabel).padStart(2, "0")}
               </span>
@@ -498,7 +504,7 @@ const GsapFlipCard = ({
 
           {heroItem && (
             <div
-
+              data-hx-part="card"
               className="relative w-full flex-1 min-h-[45svh] overflow-hidden bg-[#d8d8d4] shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)]"
               style={{ borderRadius: rounded }}
             >
@@ -514,18 +520,20 @@ const GsapFlipCard = ({
           <div ref={contentRef} className="max-lg:pb-[3vh]">
             <h2
               data-card-text
+              data-hx-part="title"
               className="h-[19vw] py-1  max-md:h-[17.85vw] overflow- text-[7vw]  max-md:text-[8.5vw] leading-[1.2] m-0 font-normal tracking-[-0.02em]"
             >
               {activeContent.title}
             </h2>
             <p
               data-card-text
+              data-hx-part="meta"
               className="h-[6vw] max-md:h-[5.25vw] leading-[1.5] overflow-hidden text-[3vw] max-md:text-[3.5vw] mt-[3vw] mb-[4vw]"
               style={{ color: mutedColor }}
             >
               {activeContent.meta}
             </p>
-            <p data-card-text className="h-[21.12vw] max-md:h-[31.35vw] overflow-hidden text-[3.2vw] max-md:text-[3.8vw] leading-[1.65] m-0">
+            <p data-card-text data-hx-part="description" className="h-[21.12vw] max-md:h-[31.35vw] overflow-hidden text-[3.2vw] max-md:text-[3.8vw] leading-[1.65] m-0">
               {activeContent.description}
             </p>
             <div
@@ -540,6 +548,7 @@ const GsapFlipCard = ({
             >
               <p
                 data-card-text
+                data-hx-part="caption"
                 className="text-[3vw] text-left max-md:text-left max-md:w-[80%] max-md:text-[4vw] w-[80%]  m-0  leading-normal"
               >
                 {activeContent.caption}
@@ -556,7 +565,8 @@ const GsapFlipCard = ({
                   key={item.id ?? itemIndex}
                   type="button"
                   onClick={() => select(itemIndex)}
-                  aria-label={item.alt ?? item.caption ?? `Image ${itemIndex + 1}`}
+                  aria-label={item.alt ?? item.caption ?? imageLabel.replace("{n}", String(itemIndex + 1))}
+                  data-hx-part="card"
                   className="relative p-0 border-none overflow-hidden aspect-4/5 w-full bg-[#d8d8d4] [-webkit-tap-highlight-color:transparent]"
                   style={{ borderRadius: rounded * 0.6 }}
                 >
@@ -583,6 +593,7 @@ const GsapFlipCard = ({
     >
       {showCounter && (
         <div
+          data-hx-part="counter"
           className="absolute top-[2.22vw] left-[2.78vw] text-[0.9vw] tracking-[0.02em] z-60"
           style={chromeStyle}
         >
@@ -609,14 +620,15 @@ const GsapFlipCard = ({
         >
           <h2
               data-card-text
+            data-hx-part="title"
             className="h-[8vw] overflow-hidden text-[3.2vw] leading-[1.05] font-normal tracking-[-0.02em] m-0"
           >
             {activeContent.title}
           </h2>
-          <p data-card-text className="h-[2.7vw] leading-[1.5] overflow-hidden text-[0.9vw] mt-[0.97vw]  mx-0" style={{ color: mutedColor }}>
+          <p data-card-text data-hx-part="meta" className="h-[2.7vw] leading-[1.5] overflow-hidden text-[0.9vw] mt-[0.97vw]  mx-0" style={{ color: mutedColor }}>
             {activeContent.meta}
           </p>
-          <p data-card-text className="h-[9.6vw] overflow-hidden text-[0.97vw] leading-[1.65] m-0">{activeContent.description}</p>
+          <p data-card-text data-hx-part="description" className="h-[9.6vw] overflow-hidden text-[0.97vw] leading-[1.65] m-0">{activeContent.description}</p>
           <div
             className="overflow-hidden mt-[1vw]"
             style={{ height: `${CAPTION_LINE_VW * captionLines}vw` }}
@@ -624,6 +636,7 @@ const GsapFlipCard = ({
 
             <p
               data-card-text
+              data-hx-part="caption"
               className="text-[1vw] w-[80%] text-left leading-[1.3]  m-0 "
             >
               {activeContent.caption}
@@ -642,9 +655,10 @@ const GsapFlipCard = ({
               onClick={() => (opened ? select(itemIndex) : open())}
               aria-label={
                 opened
-                  ? item.alt ?? item.caption ?? `Image ${itemIndex + 1}`
-                  : `Open gallery - ${items.length} images`
+                  ? item.alt ?? item.caption ?? imageLabel.replace("{n}", String(itemIndex + 1))
+                  : openLabel.replace("{count}", String(items.length))
               }
+              data-hx-part="card"
               aria-current={(opened && isHero) || undefined}
               tabIndex={!opened ? (itemIndex === order[0] ? 0 : -1) : isHero ? -1 : 0}
               className={`p-0 border-none bg-[#d8d8d4] overflow-hidden shadow-[0_18px_40px_-24px_rgba(0,0,0,0.45)] [-webkit-tap-highlight-color:transparent] ${

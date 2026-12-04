@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: heading, text, button and grid colour as props, for Bricks.
 
 "use client";
 
@@ -302,6 +303,13 @@ function drawCapsule(
 }
 
 interface GooeyCounterProps {
+ /** Bricks: texts and grid. {max} in the description stands for the last number. */
+ title?: string;
+ description?: string;
+ showHeader?: boolean;
+ buttonLabel?: string;
+ showButton?: boolean;
+ gridColor?: string;
  maxValue?: number;
  gridSize?: number;
  roundedness?: number;
@@ -317,6 +325,12 @@ export default function GooeyCounter({
  duration = 1,
  blobColor = "#111111",
  backgroundColor = "#d1d1d1",
+ title = "Gooey Counter",
+ description = "Gooey Counter is a morphing counter which counts from 0 to {max}",
+ showHeader = true,
+ buttonLabel = "Reset",
+ showButton = true,
+ gridColor = GRID_STROKE,
 }: GooeyCounterProps) {
  const canvasRef = useRef<any>(null);
  const stateRef = useRef<GooeyState | null>(null);
@@ -536,7 +550,7 @@ export default function GooeyCounter({
    ctx.drawImage(offscreen, 0, 0, vw, vh);
    ctx.restore();
 
-   ctx.strokeStyle = GRID_STROKE;
+   ctx.strokeStyle = gridColor;
    ctx.lineWidth = 0.5;
    for (let x = originX; x <= originX + gridW; x += cell) {
     ctx.beginPath(); ctx.moveTo(x, originY); ctx.lineTo(x, originY + gridH); ctx.stroke();
@@ -560,18 +574,20 @@ export default function GooeyCounter({
    window.removeEventListener("resize", resize);
    reduceMotionMq?.removeEventListener?.("change", onReduceMotionChange);
   };
- }, [gooeyFilterId, maxValue, gridSize, roundedness, duration, blobColor, backgroundColor]);
+ }, [gooeyFilterId, maxValue, gridSize, roundedness, duration, blobColor, backgroundColor, gridColor]);
 
  return (
   <div style={{ position: "fixed", inset: 0, background: backgroundColor }}>
+    {showHeader && (
     <div className="w-full h-fit gap-[0.5vw]  text-black relative z-4 flex flex-col items-center justify-center max-lg:text-center max-lg:px-[7vw] max-lg:gap-[3vw] pt-19 max-lg:pt-20 max-md:pt-22 ">
       <h1 className="text-[4vw] max-md:text-[9vw] max-lg:text-[7vw]">
-        Gooey Counter
+        {title}
       </h1>
       <p className="text-sm max-lg:text-lg max-md:text-sm max-lg:w-[80%] mx-auto">
-        Gooey Counter is a morphing counter which counts from 0 to {Math.round(clampNumber(maxValue, 2, MAX_COUNTER_VALUE, DEFAULT_MAX_VALUE))}
+        {description.replace("{max}", String(Math.round(clampNumber(maxValue, 2, MAX_COUNTER_VALUE, DEFAULT_MAX_VALUE))))}
       </p>
     </div>
+    )}
    <svg width="0" height="0" aria-hidden="true" focusable="false" style={{ position: "absolute" }}>
     <defs>
      <filter id={gooeyFilterId} x="-50%" y="-50%" width="200%" height="200%" colorInterpolationFilters="sRGB">
@@ -583,13 +599,15 @@ export default function GooeyCounter({
     </defs>
    </svg>
    <canvas ref={canvasRef} className=" h-[75%]! w-[80%]!  max-md:h-full! max-lg:w-[80%]! max-lg:h-[60%]! top-[53%] max-md:top-[62%] left-1/2 -translate-y-1/2 absolute -translate-x-1/2  "  />
+   {showButton && (
    <button
     onClick={() => stateRef.current?.start?.()}
     className="absolute bottom-8 cursor-pointer left-1/2 -translate-x-1/2 py-[0.7vw] px-[1.5vw] text-black bg-white rounded-[0.4vw] max-lg:px-[5vw] max-lg:py-[1.5vw] max-lg:rounded-[1.5vw] max-lg:bottom-24 max-md:bottom-15 max-md:text-[4.5vw] max-lg:text-[3vw]"
 
    >
-    Reset
+    {buttonLabel}
    </button>
+   )}
   </div>
  );
 }

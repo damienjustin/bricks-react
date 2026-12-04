@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: label, state texts, tip, custom icon, click action and palette colours as props, for Bricks.
 "use client";
 
 import { MotionConfig, type Variants, LazyMotion, domMin, m, useAnimation, AnimatePresence, motion, useMotionValue, useAnimationFrame } from "motion/react";
@@ -788,7 +789,7 @@ const TONES: Record<
 }
 
 // Shows the icon at rest, and plays it while the button is hovered
-function ButtonIcon({ icon, hovered }: { icon: AnimatedButtonIcon; hovered: boolean }) {
+function ButtonIcon({ icon, hovered, custom }: { icon: AnimatedButtonIcon; hovered: boolean; custom?: React.ReactNode }) {
   const search = React.useRef<SearchIconHandle>(null)
   const settings = React.useRef<SettingsIconHandle>(null)
   const reduceMotion = usePrefersReducedMotion()
@@ -799,6 +800,17 @@ function ButtonIcon({ icon, hovered }: { icon: AnimatedButtonIcon; hovered: bool
     else handle?.stopAnimation()
   }, [hovered, icon])
 
+  // Bricks: an icon of the site's own slides through like the arrow
+  if (custom && icon !== "none") {
+    const glyph = "absolute inset-0 flex items-center justify-center transition-transform duration-(--dur)"
+    if (reduceMotion) return <span aria-hidden className="flex size-5 items-center justify-center">{custom}</span>
+    return (
+      <span aria-hidden className="relative flex size-5 overflow-hidden">
+        <span className={cn(glyph, "group-data-[active=true]/animated-button:translate-x-full")}>{custom}</span>
+        <span className={cn(glyph, "-translate-x-full group-data-[active=true]/animated-button:translate-x-0")}>{custom}</span>
+      </span>
+    )
+  }
   if (icon === "search") return <SearchIcon ref={search} size={20} isAnimated={false} />
   if (icon === "settings") return <SettingsIcon ref={settings} size={20} isAnimated={false} />
   if (icon !== "arrow") return null
@@ -887,10 +899,12 @@ function StatusSlot({
   status,
   icon,
   hovered,
+  custom,
 }: {
   status: AnimatedButtonStatus
   icon: AnimatedButtonIcon
   hovered: boolean
+  custom?: React.ReactNode
 }) {
   const reduceMotion = usePrefersReducedMotion()
   const roll = {
@@ -900,7 +914,7 @@ function StatusSlot({
     transition: { type: "spring" as const, duration: 0.5, bounce: 0.2 },
   }
 
-  if (status === "idle") return <ButtonIcon icon={icon} hovered={hovered} />
+  if (status === "idle") return <ButtonIcon icon={icon} hovered={hovered} custom={custom} />
 
   return (
     <span className="relative flex size-5 shrink-0">
@@ -1037,6 +1051,7 @@ function AnimatedButton({
   surface = "filled",
   tone = "primary",
   icon = "arrow",
+  customIcon,
   iconPosition = "end",
   shimmerText = false,
   rollingText = false,
@@ -1062,7 +1077,7 @@ function AnimatedButton({
   ref,
   ...props
 }: Omit<React.ComponentProps<"button">, "children" | "color"> &
-  Partial<AnimatedButtonMotion> & { children: string }) {
+  Partial<AnimatedButtonMotion> & { children: string; customIcon?: React.ReactNode }) {
   const [hovered, setHovered] = React.useState(false)
   const [pressed, setPressed] = React.useState(false)
   const [height, setHeight] = React.useState(56)
@@ -1359,7 +1374,9 @@ function AnimatedButton({
               )}
             </span>
 
-            <StatusSlot status={status} icon={icon} hovered={hovered} />
+            <span data-hx-part="icon" className="contents">
+              <StatusSlot status={status} icon={icon} hovered={hovered} custom={customIcon} />
+            </span>
           </span>
 
         </button>
@@ -1484,7 +1501,30 @@ const HOVER_TIPS: Record<AnimatedButtonVariant, string> = {
   "border-draw": "hover over it to see the border draw itself around the button.",
 }
 
-function ButtonDemo(props: Partial<ControlValues>) {
+type ButtonContent = {
+  /** Text of the button. */
+  label?: string
+  /** Texts shown while loading and once done. */
+  loadingText?: string
+  successText?: string
+  /** Line under the button; empty: the demo's tip for the chosen effect. */
+  tip?: string
+  showTip?: boolean
+  customIcon?: React.ReactNode
+  /** Fired on click (Bricks: the element's link). */
+  onClick?: () => void
+}
+
+function ButtonDemo({
+  label = "Hover me",
+  loadingText = "Loading",
+  successText = "Success",
+  tip,
+  showTip = false,
+  customIcon,
+  onClick,
+  ...props
+}: Partial<ControlValues> & ButtonContent) {
   const panel = useDemoControls(props)
   const { values } = panel
   const [simulated, setSimulated] = React.useState<AnimatedButtonStatus>("idle")
@@ -1519,25 +1559,35 @@ function ButtonDemo(props: Partial<ControlValues>) {
           magnetic={values.magnetic}
           pressFeedback={values.pressFeedback}
           status={status}
-          loadingText={values.showLoadingState ? "Loading" : undefined}
-          successText={values.showLoadingState ? "Success" : undefined}
-          onClick={simulate}
+          loadingText={values.showLoadingState ? loadingText : undefined}
+          successText={values.showLoadingState ? successText : undefined}
+          onClick={() => {
+            simulate()
+            onClick?.()
+          }}
           iconPosition={values.iconPosition as AnimatedButtonIconPosition}
           icon={values.icon as AnimatedButtonIcon}
           rounded={values.rounded as AnimatedButtonRounded}
           duration={values.duration}
           stagger={values.stagger}
+          customIcon={customIcon}
         >
-          Hover me
+          {label}
         </AnimatedButton>
       </div>
       {/* The tip follows the chosen effect and whether clicking shows the loading state */}
-      <p className="text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
-        Tip: {HOVER_TIPS[values.variant as AnimatedButtonVariant] ?? HOVER_TIPS["dot-fill"]}{" "}
-        {values.showLoadingState
-          ? "Click it to see the loading and success state."
-          : "Turn on Show loading state to see it load when clicked."}
-      </p>
+      {showTip && (
+        <p className="hx-tip text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
+          {tip ?? (
+            <>
+              Tip: {HOVER_TIPS[values.variant as AnimatedButtonVariant] ?? HOVER_TIPS["dot-fill"]}{" "}
+              {values.showLoadingState
+                ? "Click it to see the loading and success state."
+                : "Turn on Show loading state to see it load when clicked."}
+            </>
+          )}
+        </p>
+      )}
 
     </div>
   )
@@ -1562,14 +1612,44 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedButtonSetProps extends Partial<ControlValues> {
+// Bricks: palette colours set on the element win over the theme's
+const PALETTE_PROPS = {
+  backgroundColor: "background",
+  foregroundColor: "foreground",
+  primaryColor: "primary",
+  primaryForegroundColor: "primary-foreground",
+  mutedColor: "muted",
+  mutedForegroundColor: "muted-foreground",
+  borderColor: "border",
+  ringColor: "ring",
+  destructiveColor: "destructive",
+  destructiveForegroundColor: "destructive-foreground",
+  successColor: "success",
+  successForegroundColor: "success-foreground",
+  warningColor: "warning",
+  warningForegroundColor: "warning-foreground",
+  infoColor: "info",
+  infoForegroundColor: "info-foreground",
+} as const;
+type PaletteProps = { [K in keyof typeof PALETTE_PROPS]?: string };
+
+function withPalette<T extends { style: React.CSSProperties }>(themed: T, colors: Record<string, unknown>): T {
+  const style: Record<string, unknown> = { ...themed.style };
+  for (const [prop, token] of Object.entries(PALETTE_PROPS)) {
+    const value = colors[prop];
+    if (typeof value === "string" && value) style[`--hx-${token}`] = value;
+  }
+  return { ...themed, style: style as React.CSSProperties };
+}
+
+export interface AnimatedButtonSetProps extends Partial<ControlValues>, ButtonContent, PaletteProps {
   theme?: AnimatedButtonSetTheme;
   mode?: AnimatedButtonSetMode;
   className?: string;
 }
 
 export default function AnimatedButtonSet({ theme = "spotify", mode = "dark", className, ...props }: AnimatedButtonSetProps) {
-  const themed = themeProps(theme, mode);
+  const themed = withPalette(themeProps(theme, mode), props);
   return (
     <ThemeContext.Provider value={themed}>
       <div {...themed} className={cn("w-full text-(--hx-foreground) motion-reduce:**:transition-none in-data-pc-rm:**:transition-none in-data-pc-rm:**:animate-none [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
