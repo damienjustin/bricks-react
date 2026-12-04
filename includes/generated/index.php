@@ -3176,6 +3176,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
+		'action' => 'onCatch',
 		'theme' => 'light',
 		'keywords' => [
 			'react bits',
@@ -3568,6 +3569,7 @@ return [
 		'icon' => 'ti-hand-point-up',
 		'layout' => 'inline',
 		'nestable' => false,
+		'action' => 'onAction',
 		'theme' => 'light',
 		'keywords' => [
 			'react bits',

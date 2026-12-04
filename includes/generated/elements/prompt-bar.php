@@ -28,15 +28,11 @@ return [
 		'sources' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Sources',
+			'label' => 'Sources (+ and @ menu)',
 			'description' => 'Rows of the @ menu and the plus button: key, name, description, icon (a Hugeicons icon or any node), and attach: true for the row that adds files.',
 			'type' => 'repeater',
 			'titleProperty' => 'name',
 			'fields' => [
-				'key' => [
-					'label' => 'Key',
-					'type' => 'text',
-				],
 				'name' => [
 					'label' => 'Name',
 					'type' => 'text',
@@ -50,23 +46,52 @@ return [
 					'type' => 'icon',
 				],
 				'attach' => [
-					'label' => 'Attach',
+					'label' => 'Attach files',
 					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'name' => 'Photos & files',
+					'description' => 'Upload from this device',
+					'attach' => true,
+				],
+				[
+					'id' => 'rbb1',
+					'name' => 'Web search',
+					'description' => 'Live results',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => 'Sales data',
+					'description' => 'Revenue and churn',
+				],
+				[
+					'id' => 'rbb3',
+					'name' => 'Documents',
+					'description' => 'Specs, notes, briefs',
+				],
+				[
+					'id' => 'rbb4',
+					'name' => 'Mail',
+					'description' => 'Read and draft mail',
+				],
+				[
+					'id' => 'rbb5',
+					'name' => 'Calendar',
+					'description' => 'Events and availability',
 				],
 			],
 		],
 		'commands' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Commands',
+			'label' => 'Commands (/ menu)',
 			'description' => 'Rows of the / menu: key, name (with the slash), description.',
 			'type' => 'repeater',
 			'titleProperty' => 'name',
 			'fields' => [
-				'key' => [
-					'label' => 'Key',
-					'type' => 'text',
-				],
 				'name' => [
 					'label' => 'Name',
 					'type' => 'text',
@@ -74,6 +99,33 @@ return [
 				'description' => [
 					'label' => 'Description',
 					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'name' => '/summarize',
+					'description' => 'Digest the thread so far',
+				],
+				[
+					'id' => 'rbb1',
+					'name' => '/compare',
+					'description' => 'Two options side by side',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => '/draft',
+					'description' => 'Write a first version',
+				],
+				[
+					'id' => 'rbb3',
+					'name' => '/explain',
+					'description' => 'A plain-language walkthrough',
+				],
+				[
+					'id' => 'rbb4',
+					'name' => '/tasks',
+					'description' => 'Turn this into a to-do list',
 				],
 			],
 		],
@@ -85,10 +137,6 @@ return [
 			'type' => 'repeater',
 			'titleProperty' => 'name',
 			'fields' => [
-				'key' => [
-					'label' => 'Key',
-					'type' => 'text',
-				],
 				'name' => [
 					'label' => 'Name',
 					'type' => 'text',
@@ -98,11 +146,28 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'name' => 'Nova 3',
+					'tag' => 'Flagship',
+				],
+				[
+					'id' => 'rbb1',
+					'name' => 'Nova Mini',
+					'tag' => 'Fast',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => 'Nova 2',
+					'tag' => 'Legacy',
+				],
+			],
 		],
 		'efforts' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Efforts',
+			'label' => 'Effort levels',
 			'description' => 'Steps of the effort slider, low to high. The last step turns the field to the spark colour with drifting sparks. An empty list hides the control.',
 			'type' => 'repeater',
 			'titleProperty' => 'text',
@@ -112,19 +177,41 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'text' => 'Low',
+				],
+				[
+					'id' => 'rbb1',
+					'text' => 'Medium',
+				],
+				[
+					'id' => 'rbb2',
+					'text' => 'High',
+				],
+				[
+					'id' => 'rbb3',
+					'text' => 'Extra',
+				],
+				[
+					'id' => 'rbb4',
+					'text' => 'Max',
+				],
+			],
 		],
 		'defaultEffort' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default effort',
-			'description' => 'The step selected at first. Empty picks the middle.',
+			'label' => 'Effort selected at first',
+			'description' => 'One of the levels. Empty: the middle one.',
 			'type' => 'text',
 		],
 		'defaultModel' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default model',
-			'description' => 'Key of the model selected at first. Empty picks the first.',
+			'label' => 'Model selected at first',
+			'description' => 'Name of a model. Empty: the first one.',
 			'type' => 'text',
 		],
 		'busy' => [
@@ -259,6 +346,150 @@ return [
 			'inline' => true,
 			'default' => 0.96,
 		],
+		'labels__effort' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Effort title',
+			'type' => 'text',
+			'default' => 'Effort',
+			'inline' => true,
+		],
+		'labels__effortHelp' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Effort help',
+			'type' => 'text',
+			'default' => 'Higher effort thinks longer before answering',
+			'inline' => true,
+		],
+		'labels__faster' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Effort low end',
+			'type' => 'text',
+			'default' => 'Faster',
+			'inline' => true,
+		],
+		'labels__smarter' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Effort high end',
+			'type' => 'text',
+			'default' => 'Smarter',
+			'inline' => true,
+		],
+		'labels__noMatches' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'No matches ({query} is replaced)',
+			'type' => 'text',
+			'default' => 'No matches for “{query}”',
+			'inline' => true,
+		],
+		'labels__listening' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Placeholder while listening',
+			'type' => 'text',
+			'default' => 'Listening…',
+			'inline' => true,
+		],
+		'labels__sources' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Sources menu name',
+			'type' => 'text',
+			'default' => 'Sources',
+			'inline' => true,
+		],
+		'labels__commands' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Commands menu name',
+			'type' => 'text',
+			'default' => 'Commands',
+			'inline' => true,
+		],
+		'labels__models' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Models menu name',
+			'type' => 'text',
+			'default' => 'Models',
+			'inline' => true,
+		],
+		'labels__prompt' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Prompt field name',
+			'type' => 'text',
+			'default' => 'Prompt',
+			'inline' => true,
+		],
+		'labels__addSources' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => '+ button name',
+			'type' => 'text',
+			'default' => 'Add files and sources',
+			'inline' => true,
+		],
+		'labels__chooseModel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Model button name',
+			'type' => 'text',
+			'default' => 'Choose model',
+			'inline' => true,
+		],
+		'labels__chooseEffort' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Effort button name',
+			'type' => 'text',
+			'default' => 'Choose effort',
+			'inline' => true,
+		],
+		'labels__dictate' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Dictate button name',
+			'type' => 'text',
+			'default' => 'Dictate',
+			'inline' => true,
+		],
+		'labels__stopDictation' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Stop dictation button name',
+			'type' => 'text',
+			'default' => 'Stop dictation',
+			'inline' => true,
+		],
+		'labels__send' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Send button name',
+			'type' => 'text',
+			'default' => 'Send',
+			'inline' => true,
+		],
+		'labels__stop' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Stop button name',
+			'type' => 'text',
+			'default' => 'Stop',
+			'inline' => true,
+		],
+		'labels__remove' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Remove attachment name',
+			'type' => 'text',
+			'default' => 'Remove',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'placeholder' => [
@@ -267,9 +498,6 @@ return [
 		'sources' => [
 			'kind' => 'items',
 			'fields' => [
-				'key' => [
-					'type' => 'text',
-				],
 				'name' => [
 					'type' => 'text',
 				],
@@ -283,13 +511,44 @@ return [
 					'type' => 'checkbox',
 				],
 			],
+			'autoId' => 'key',
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'name' => 'Photos & files',
+					'description' => 'Upload from this device',
+					'attach' => true,
+				],
+				[
+					'id' => 'rbb1',
+					'name' => 'Web search',
+					'description' => 'Live results',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => 'Sales data',
+					'description' => 'Revenue and churn',
+				],
+				[
+					'id' => 'rbb3',
+					'name' => 'Documents',
+					'description' => 'Specs, notes, briefs',
+				],
+				[
+					'id' => 'rbb4',
+					'name' => 'Mail',
+					'description' => 'Read and draft mail',
+				],
+				[
+					'id' => 'rbb5',
+					'name' => 'Calendar',
+					'description' => 'Events and availability',
+				],
+			],
 		],
 		'commands' => [
 			'kind' => 'items',
 			'fields' => [
-				'key' => [
-					'type' => 'text',
-				],
 				'name' => [
 					'type' => 'text',
 				],
@@ -297,18 +556,61 @@ return [
 					'type' => 'text',
 				],
 			],
+			'autoId' => 'key',
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'name' => '/summarize',
+					'description' => 'Digest the thread so far',
+				],
+				[
+					'id' => 'rbb1',
+					'name' => '/compare',
+					'description' => 'Two options side by side',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => '/draft',
+					'description' => 'Write a first version',
+				],
+				[
+					'id' => 'rbb3',
+					'name' => '/explain',
+					'description' => 'A plain-language walkthrough',
+				],
+				[
+					'id' => 'rbb4',
+					'name' => '/tasks',
+					'description' => 'Turn this into a to-do list',
+				],
+			],
 		],
 		'models' => [
 			'kind' => 'items',
 			'fields' => [
-				'key' => [
-					'type' => 'text',
-				],
 				'name' => [
 					'type' => 'text',
 				],
 				'tag' => [
 					'type' => 'text',
+				],
+			],
+			'autoId' => 'key',
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'name' => 'Nova 3',
+					'tag' => 'Flagship',
+				],
+				[
+					'id' => 'rbb1',
+					'name' => 'Nova Mini',
+					'tag' => 'Fast',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => 'Nova 2',
+					'tag' => 'Legacy',
 				],
 			],
 		],
@@ -359,6 +661,121 @@ return [
 		],
 		'pressScale' => [
 			'kind' => 'number',
+		],
+		'labels' => [
+			'kind' => 'struct',
+			'fields' => [
+				'effort' => 'text',
+				'effortHelp' => 'text',
+				'faster' => 'text',
+				'smarter' => 'text',
+				'noMatches' => 'text',
+				'listening' => 'text',
+				'sources' => 'text',
+				'commands' => 'text',
+				'models' => 'text',
+				'prompt' => 'text',
+				'addSources' => 'text',
+				'chooseModel' => 'text',
+				'chooseEffort' => 'text',
+				'dictate' => 'text',
+				'stopDictation' => 'text',
+				'send' => 'text',
+				'stop' => 'text',
+				'remove' => 'text',
+			],
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'field',
+			'label' => 'Field',
+			'type' => 'surface',
+			'selector' => '.prompt-bar__field',
+		],
+		[
+			'key' => 'input',
+			'label' => 'Input',
+			'type' => 'text',
+			'selector' => '.prompt-bar__input',
+		],
+		[
+			'key' => 'tool',
+			'label' => 'Icon buttons',
+			'type' => 'button',
+			'selector' => '.prompt-bar__tool',
+		],
+		[
+			'key' => 'pick',
+			'label' => 'Model and effort buttons',
+			'type' => 'box',
+			'selector' => '.prompt-bar__pick',
+		],
+		[
+			'key' => 'send',
+			'label' => 'Send button',
+			'type' => 'button',
+			'selector' => '.prompt-bar__send',
+		],
+		[
+			'key' => 'menu',
+			'label' => 'Menu',
+			'type' => 'surface',
+			'selector' => '.prompt-bar__menu',
+		],
+		[
+			'key' => 'row',
+			'label' => 'Menu rows',
+			'type' => 'box',
+			'selector' => '.prompt-bar__row',
+		],
+		[
+			'key' => 'rowName',
+			'label' => 'Menu row names',
+			'type' => 'text',
+			'selector' => '.prompt-bar__row-name',
+		],
+		[
+			'key' => 'rowDescription',
+			'label' => 'Menu row descriptions',
+			'type' => 'text',
+			'selector' => '.prompt-bar__row-desc',
+		],
+		[
+			'key' => 'rowTag',
+			'label' => 'Model tags',
+			'type' => 'text',
+			'selector' => '.prompt-bar__row-tag',
+		],
+		[
+			'key' => 'effortTitle',
+			'label' => 'Effort title',
+			'type' => 'text',
+			'selector' => '.prompt-bar__effort-title, .prompt-bar__effort-level',
+		],
+		[
+			'key' => 'effortEnds',
+			'label' => 'Effort ends',
+			'type' => 'text',
+			'selector' => '.prompt-bar__effort-ends',
+		],
+		[
+			'key' => 'effortTrack',
+			'label' => 'Effort track',
+			'type' => 'surface',
+			'selector' => '.prompt-bar__effort-track',
+		],
+		[
+			'key' => 'effortThumb',
+			'label' => 'Effort thumb',
+			'type' => 'surface',
+			'selector' => '.prompt-bar__effort-thumb',
+		],
+		[
+			'key' => 'chip',
+			'label' => 'Attachment chips',
+			'type' => 'box',
+			'selector' => '.prompt-bar__chip',
 		],
 	],
 ];

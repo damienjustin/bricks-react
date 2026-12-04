@@ -58,18 +58,10 @@ return [
 			'description' => 'Content of the back face.',
 			'type' => 'textarea',
 		],
-		'flipped' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Flipped',
-			'description' => 'Controlled state: true shows the back. Omit it to let the card manage itself.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'defaultFlipped' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default flipped',
+			'label' => 'Show the back at first',
 			'description' => 'Start on the back face.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -286,7 +278,7 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name. The face is carried by aria-pressed.',
 			'type' => 'text',
 			'default' => 'Flip card',
@@ -298,9 +290,6 @@ return [
 		],
 		'back' => [
 			'kind' => 'html',
-		],
-		'flipped' => [
-			'kind' => 'bool',
 		],
 		'defaultFlipped' => [
 			'kind' => 'bool',
@@ -370,6 +359,26 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'front',
+			'label' => 'Front face',
+			'type' => 'surface',
+			'selector' => '.flip-card__face--front',
+		],
+		[
+			'key' => 'back',
+			'label' => 'Back face',
+			'type' => 'surface',
+			'selector' => '.flip-card__face--back',
+		],
+		[
+			'key' => 'shadow',
+			'label' => 'Shadow',
+			'type' => 'surface',
+			'selector' => '.flip-card__shadow',
 		],
 	],
 ];

@@ -31,6 +31,7 @@ return [
 			'label' => 'Done label',
 			'description' => 'Label that blurs in when the hold completes.',
 			'type' => 'text',
+			'default' => 'Deleted',
 		],
 		'icon' => [
 			'tab' => 'content',
@@ -203,6 +204,14 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
+		'hint' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Screen reader hint',
+			'description' => '{seconds} is replaced by the hold time.',
+			'type' => 'textarea',
+			'default' => 'Press and hold for {seconds} seconds to confirm',
+		],
 	],
 	'props' => [
 		'children' => [
@@ -261,6 +270,35 @@ return [
 		],
 		'disabled' => [
 			'kind' => 'bool',
+		],
+		'hint' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.hold-button',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.hold-button__label',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.hold-button__icon',
+		],
+		[
+			'key' => 'fill',
+			'label' => 'Fill',
+			'type' => 'surface',
+			'selector' => '.hold-button__fill',
 		],
 	],
 ];

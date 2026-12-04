@@ -200,12 +200,12 @@
 }
 
 /* Inline font sizes and colours of the parts Bricks styles, moved to variables
-   by the rbb-parts plugin (vite.config.ts). Doubled to beat the component's
+   by the rbb-parts plugin (vite.config.ts). Tripled to beat the component's
    own class rules, as the inline value did; a Bricks setting on the part is
    more specific still and wins. */
-[data-rbb-fs][data-rbb-fs] {
+[data-rbb-fs][data-rbb-fs][data-rbb-fs] {
   font-size: var(--rbb-fs);
 }
-[data-rbb-c][data-rbb-c] {
+[data-rbb-c][data-rbb-c][data-rbb-c] {
   color: var(--rbb-c);
 }

@@ -139,6 +139,22 @@ return [
 			'type' => 'text',
 			'default' => 'Scroll',
 		],
+		'soundOnLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Sound on label',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Turn tick sound on',
+		],
+		'soundOffLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Sound off label',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Turn tick sound off',
+		],
 	],
 	'props' => [
 		'lines' => [
@@ -171,6 +187,12 @@ return [
 		'label' => [
 			'kind' => 'text',
 		],
+		'soundOnLabel' => [
+			'kind' => 'text',
+		],
+		'soundOffLabel' => [
+			'kind' => 'text',
+		],
 	],
 	'palette' => [
 		'background',
@@ -192,6 +214,11 @@ return [
 			'key' => 'soundButton',
 			'label' => 'Sound button',
 			'type' => 'button',
+		],
+		[
+			'key' => 'hintLine',
+			'label' => 'Scroll hint line',
+			'type' => 'surface',
 		],
 	],
 ];

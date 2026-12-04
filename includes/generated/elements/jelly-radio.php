@@ -19,17 +19,17 @@ return [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Items',
+			'label' => 'Options',
 			'description' => 'The chips. A string is both value and label.',
 			'type' => 'repeater',
 			'titleProperty' => 'label',
 			'fields' => [
-				'value' => [
-					'label' => 'Value',
-					'type' => 'text',
-				],
 				'label' => [
 					'label' => 'Label',
+					'type' => 'text',
+				],
+				'value' => [
+					'label' => 'Value (optional, defaults to the label)',
 					'type' => 'text',
 				],
 				'icon' => [
@@ -39,6 +39,28 @@ return [
 				'disabled' => [
 					'label' => 'Disabled',
 					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Off',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Low',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Medium',
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'High',
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Max',
 				],
 			],
 		],
@@ -52,8 +74,8 @@ return [
 		'defaultValue' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default value',
-			'description' => 'Initial value when uncontrolled. Falls back to the first item.',
+			'label' => 'Selected at first',
+			'description' => 'Value (or label) of the option selected at first. Empty: the first one.',
 			'type' => 'text',
 		],
 		'chipColor' => [
@@ -215,7 +237,7 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the group.',
 			'type' => 'text',
 			'default' => 'Options',
@@ -225,10 +247,10 @@ return [
 		'items' => [
 			'kind' => 'items',
 			'fields' => [
-				'value' => [
+				'label' => [
 					'type' => 'text',
 				],
-				'label' => [
+				'value' => [
 					'type' => 'text',
 				],
 				'icon' => [
@@ -236,6 +258,28 @@ return [
 				],
 				'disabled' => [
 					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Off',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Low',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Medium',
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'High',
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Max',
 				],
 			],
 		],
@@ -292,6 +336,26 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'chip',
+			'label' => 'Options',
+			'type' => 'box',
+			'selector' => '.jelly-radio__skin',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Option labels',
+			'type' => 'text',
+			'selector' => '.jelly-radio__label',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Option icons',
+			'type' => 'text',
+			'selector' => '.jelly-radio__icon',
 		],
 	],
 ];

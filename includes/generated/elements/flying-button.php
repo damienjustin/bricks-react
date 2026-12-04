@@ -277,4 +277,24 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.flying-button__face',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.flying-button__label',
+		],
+		[
+			'key' => 'ramp',
+			'label' => 'Ramp',
+			'type' => 'surface',
+			'selector' => '.flying-button__ramp-body',
+		],
+	],
 ];

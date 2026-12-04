@@ -12,13 +12,14 @@ return [
 	'groups' => [
 		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
-			'description' => 'Rows, top to bottom.',
+			'description' => 'A row with a link follows it when chosen.',
 			'type' => 'repeater',
 			'titleProperty' => 'label',
 			'fields' => [
@@ -29,6 +30,14 @@ return [
 				'icon' => [
 					'label' => 'Icon',
 					'type' => 'icon',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -117,6 +126,16 @@ return [
 			'type' => 'text',
 			'default' => 'Insert block',
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'WordPress menu',
+			'description' => 'Its top-level items replace the rows below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -127,6 +146,12 @@ return [
 				],
 				'icon' => [
 					'type' => 'icon',
+				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -187,6 +212,9 @@ return [
 		'label' => [
 			'kind' => 'text',
 		],
+		'menu' => [
+			'kind' => 'menu',
+		],
 	],
 	'palette' => [
 		'background',
@@ -198,6 +226,21 @@ return [
 		[
 			'key' => 'item',
 			'label' => 'Menu item',
+			'type' => 'text',
+		],
+		[
+			'key' => 'trigger',
+			'label' => 'Button icon',
+			'type' => 'text',
+		],
+		[
+			'key' => 'itemIcon',
+			'label' => 'Item icon',
+			'type' => 'text',
+		],
+		[
+			'key' => 'itemLabel',
+			'label' => 'Item label',
 			'type' => 'text',
 		],
 	],

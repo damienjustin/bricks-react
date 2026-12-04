@@ -16,18 +16,10 @@ return [
 		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
-		'liked' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Liked',
-			'description' => 'Controlled state. Changes from outside land without a run.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'defaultLiked' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default liked',
+			'label' => 'Liked at first',
 			'description' => 'Initial state when uncontrolled.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -54,7 +46,7 @@ return [
 		'icon' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Icon',
+			'label' => 'Preset icon',
 			'description' => 'Built-in glyph, or a custom element.',
 			'type' => 'select',
 			'options' => [
@@ -199,16 +191,20 @@ return [
 		'label' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name; the count is appended to it.',
 			'type' => 'text',
 			'default' => 'Like',
 		],
+		'customIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Custom icon',
+			'description' => 'Replaces the preset icon (no draw animation).',
+			'type' => 'icon',
+		],
 	],
 	'props' => [
-		'liked' => [
-			'kind' => 'bool',
-		],
 		'defaultLiked' => [
 			'kind' => 'bool',
 		],
@@ -262,6 +258,29 @@ return [
 		],
 		'label' => [
 			'kind' => 'text',
+		],
+		'customIcon' => [
+			'kind' => 'icon',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'pill',
+			'label' => 'Pill',
+			'type' => 'box',
+			'selector' => '.pulse-heart__pill',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'text',
+			'selector' => '.pulse-heart__heart',
+		],
+		[
+			'key' => 'count',
+			'label' => 'Count',
+			'type' => 'text',
+			'selector' => '.pulse-heart__count',
 		],
 	],
 ];

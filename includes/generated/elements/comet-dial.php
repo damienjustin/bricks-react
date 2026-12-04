@@ -69,15 +69,15 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
 			'label' => 'Unit',
-			'description' => 'Suffix after the figure. Empty hides it.',
+			'description' => 'Shown after the value.',
 			'type' => 'text',
 			'default' => 'percent',
 		],
 		'label' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Label',
-			'description' => 'Accessible name of the slider.',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers.',
 			'type' => 'text',
 			'default' => 'Level',
 		],
@@ -259,6 +259,26 @@ return [
 		],
 		'disabled' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'value',
+			'label' => 'Value',
+			'type' => 'text',
+			'selector' => '.comet-dial__figure',
+		],
+		[
+			'key' => 'unit',
+			'label' => 'Unit',
+			'type' => 'text',
+			'selector' => '.comet-dial__unit',
+		],
+		[
+			'key' => 'readout',
+			'label' => 'Readout',
+			'type' => 'surface',
+			'selector' => '.comet-dial__readout',
 		],
 	],
 ];

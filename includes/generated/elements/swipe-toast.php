@@ -23,12 +23,13 @@ return [
 			'label' => 'Title',
 			'description' => 'The first line.',
 			'type' => 'text',
+			'default' => 'File archived',
 		],
 		'description' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Description',
-			'description' => 'The dimmer second line. Empty hides it.',
+			'description' => 'Dimmer second line, e.g. "Moved to Archive". Empty hides it.',
 			'type' => 'text',
 		],
 		'icon' => [
@@ -42,7 +43,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Action label',
-			'description' => 'The inverted button. Empty hides it.',
+			'description' => 'A button, e.g. "Undo". Empty hides it. Its link is set under Link.',
 			'type' => 'text',
 		],
 		'open' => [
@@ -196,6 +197,13 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'closeLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Close button name',
+			'type' => 'text',
+			'default' => 'Close',
+		],
 	],
 	'props' => [
 		'title' => [
@@ -254,6 +262,53 @@ return [
 		],
 		'dismissible' => [
 			'kind' => 'bool',
+		],
+		'closeLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+			'selector' => '.swipe-toast__card',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'text',
+			'selector' => '.swipe-toast__icon',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '.swipe-toast__title',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Description',
+			'type' => 'text',
+			'selector' => '.swipe-toast__desc',
+		],
+		[
+			'key' => 'action',
+			'label' => 'Action button',
+			'type' => 'box',
+			'selector' => '.swipe-toast__action',
+		],
+		[
+			'key' => 'close',
+			'label' => 'Close button',
+			'type' => 'button',
+			'selector' => '.swipe-toast__close',
+		],
+		[
+			'key' => 'fuse',
+			'label' => 'Fuse',
+			'type' => 'surface',
+			'selector' => '.swipe-toast__fuse',
 		],
 	],
 ];

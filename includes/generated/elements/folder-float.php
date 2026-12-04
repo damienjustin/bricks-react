@@ -21,20 +21,46 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
-			'description' => 'The pills that float out. A string is its own value.',
+			'description' => 'Notes that float out of the folder. With a link, a click opens it.',
 			'type' => 'repeater',
-			'titleProperty' => 'text',
+			'titleProperty' => 'label',
 			'fields' => [
-				'text' => [
-					'label' => 'Text',
+				'label' => [
+					'label' => 'Label',
 					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Try a warmer palette',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Tighten the spacing',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Logo feels small',
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Love the new hero',
 				],
 			],
 		],
 		'label' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Label',
+			'label' => 'Folder label',
 			'description' => 'The line on the flap.',
 			'type' => 'text',
 			'default' => 'Design feedback',
@@ -42,8 +68,8 @@ return [
 		'sublabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Sublabel',
-			'description' => 'The dimmer line under it. Empty counts the notes.',
+			'label' => 'Folder sub-label',
+			'description' => 'Empty: the number of notes ("4 notes").',
 			'type' => 'text',
 		],
 		'trigger' => [
@@ -274,7 +300,37 @@ return [
 	],
 	'props' => [
 		'items' => [
-			'kind' => 'strings',
+			'kind' => 'items',
+			'fields' => [
+				'label' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+					'path' => 'href',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Try a warmer palette',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Tighten the spacing',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Logo feels small',
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Love the new hero',
+				],
+			],
 		],
 		'label' => [
 			'kind' => 'text',
@@ -347,6 +403,44 @@ return [
 		],
 		'bounce' => [
 			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'item',
+			'label' => 'Items',
+			'type' => 'box',
+			'selector' => '.folder-float__item',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Folder label',
+			'type' => 'text',
+			'selector' => '.folder-float__label',
+		],
+		[
+			'key' => 'sublabel',
+			'label' => 'Folder sub-label',
+			'type' => 'text',
+			'selector' => '.folder-float__sub',
+		],
+		[
+			'key' => 'front',
+			'label' => 'Folder front',
+			'type' => 'surface',
+			'selector' => '.folder-float__front',
+		],
+		[
+			'key' => 'back',
+			'label' => 'Folder back',
+			'type' => 'surface',
+			'selector' => '.folder-float__back',
+		],
+		[
+			'key' => 'paper',
+			'label' => 'Paper',
+			'type' => 'surface',
+			'selector' => '.folder-float__paper',
 		],
 	],
 ];

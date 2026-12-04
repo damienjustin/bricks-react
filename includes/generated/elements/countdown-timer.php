@@ -72,6 +72,56 @@ return [
 				'hex' => '#ff3828',
 			],
 		],
+		'separator' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Separator',
+			'description' => 'Between minutes and seconds.',
+			'type' => 'text',
+			'default' => ':',
+		],
+		'playIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Play icon',
+			'type' => 'icon',
+		],
+		'pauseIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Pause icon',
+			'type' => 'icon',
+		],
+		'resetIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Reset icon',
+			'type' => 'icon',
+		],
+		'startLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Play button label',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Start timer',
+		],
+		'pauseLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Pause button label',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Pause timer',
+		],
+		'resetLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Reset button label',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Reset timer',
+		],
 	],
 	'props' => [
 		'duration' => [
@@ -91,6 +141,27 @@ return [
 		],
 		'accentColor' => [
 			'kind' => 'color',
+		],
+		'separator' => [
+			'kind' => 'text',
+		],
+		'playIcon' => [
+			'kind' => 'icon',
+		],
+		'pauseIcon' => [
+			'kind' => 'icon',
+		],
+		'resetIcon' => [
+			'kind' => 'icon',
+		],
+		'startLabel' => [
+			'kind' => 'text',
+		],
+		'pauseLabel' => [
+			'kind' => 'text',
+		],
+		'resetLabel' => [
+			'kind' => 'text',
 		],
 	],
 	'palette' => [
@@ -116,6 +187,16 @@ return [
 			'key' => 'resetButton',
 			'label' => 'Reset button',
 			'type' => 'button',
+		],
+		[
+			'key' => 'separator',
+			'label' => 'Separator',
+			'type' => 'text',
+		],
+		[
+			'key' => 'controls',
+			'label' => 'Controls bar',
+			'type' => 'surface',
 		],
 	],
 ];

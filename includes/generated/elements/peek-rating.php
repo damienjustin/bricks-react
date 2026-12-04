@@ -70,7 +70,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Labels',
-			'description' => 'One label per glyph, shown in the tip while previewing. Without labels the tip shows the number.',
+			'description' => 'One per star, shown in the tip on hover (e.g. Poor, Fair, Good, Great, Superb). Empty: the number.',
 			'type' => 'repeater',
 			'titleProperty' => 'text',
 			'fields' => [
@@ -211,7 +211,7 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the radio group.',
 			'type' => 'text',
 			'default' => 'Rating',
@@ -277,6 +277,20 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'star',
+			'label' => 'Stars',
+			'type' => 'text',
+			'selector' => '.peek-rating__glyph',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Tip',
+			'type' => 'box',
+			'selector' => '.peek-rating__tip',
 		],
 	],
 ];

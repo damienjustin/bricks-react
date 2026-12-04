@@ -19,8 +19,8 @@ return [
 		'children' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Text',
-			'description' => 'What flees. Omit it for the built-in pill, pass any element, or pass a function of { dodges, gave, caught, fleeing }.',
+			'label' => 'Fixed text',
+			'description' => 'The text that dodges. Empty: a pill that says the taunts below, one per dodge (made for dark backgrounds: see Ink color).',
 			'type' => 'textarea',
 			'default' => 'Catch me',
 		],
@@ -28,7 +28,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Taunts',
-			'description' => 'Labels for the built-in pill: the first at rest, then one per dodge, the last once it relents.',
+			'description' => 'Used when Fixed text is empty. The pill says the next one at each dodge; the last one once it gives up or is caught.',
 			'type' => 'repeater',
 			'titleProperty' => 'text',
 			'fields' => [
@@ -63,8 +63,8 @@ return [
 		'notice' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Notice',
-			'description' => 'One line shown under the child on touch devices, where nothing dodges.',
+			'label' => 'Touch notice',
+			'description' => 'Shown under the field on touch screens, where nothing can dodge.',
 			'type' => 'text',
 		],
 		'inkColor' => [
@@ -253,6 +253,26 @@ return [
 		],
 		'disabled' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'pill',
+			'label' => 'Pill',
+			'type' => 'box',
+			'selector' => '.dodge-field__pill',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Taunt',
+			'type' => 'text',
+			'selector' => '.dodge-field__label',
+		],
+		[
+			'key' => 'notice',
+			'label' => 'Touch notice',
+			'type' => 'text',
+			'selector' => '.dodge-field__notice',
 		],
 	],
 ];

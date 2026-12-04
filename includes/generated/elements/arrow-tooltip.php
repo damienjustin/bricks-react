@@ -61,6 +61,29 @@ return [
 			'inline' => true,
 			'default' => 0,
 		],
+		'link' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Trigger link',
+			'description' => 'The trigger text becomes a link.',
+			'type' => 'link',
+		],
+		'newTab' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Open link in new tab',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'arrow' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Arrow',
+			'description' => 'The outlined arrow under the tooltip. It follows the Background and Borders colors: turn it off when you restyle the tooltip.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
 	],
 	'props' => [
 		'text' => [
@@ -78,6 +101,15 @@ return [
 		'delayDuration' => [
 			'kind' => 'number',
 		],
+		'link' => [
+			'kind' => 'link',
+		],
+		'newTab' => [
+			'kind' => 'bool',
+		],
+		'arrow' => [
+			'kind' => 'bool',
+		],
 	],
 	'palette' => [
 		'background',
@@ -90,6 +122,11 @@ return [
 			'key' => 'trigger',
 			'label' => 'Trigger text',
 			'type' => 'text',
+		],
+		[
+			'key' => 'tooltip',
+			'label' => 'Tooltip',
+			'type' => 'box',
 		],
 	],
 ];

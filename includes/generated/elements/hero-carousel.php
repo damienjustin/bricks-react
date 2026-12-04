@@ -19,7 +19,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
-			'description' => 'Slides, in strip order.',
+			'description' => 'The headline of the focused slide links to its Link.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -42,6 +42,14 @@ return [
 				'accent' => [
 					'label' => 'Accent',
 					'type' => 'color',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -148,6 +156,70 @@ Collection 2026',
 			'inline' => true,
 			'default' => 4000,
 		],
+		'showBack' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Back button',
+			'description' => 'Top bar, left of the brand. Without a link it goes back in the browser history.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'backLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Back label',
+			'type' => 'text',
+			'default' => 'Back',
+		],
+		'backLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Back link',
+			'type' => 'link',
+		],
+		'backNewTab' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Back: open in new tab',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'showMenu' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu button',
+			'description' => 'Top bar, right of the brand.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'menuLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu label',
+			'type' => 'text',
+			'default' => 'Menu',
+		],
+		'menuLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Menu link',
+			'type' => 'link',
+		],
+		'menuNewTab' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu: open in new tab',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Featured looks',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -167,6 +239,12 @@ Collection 2026',
 				],
 				'accent' => [
 					'type' => 'color',
+				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -250,6 +328,33 @@ Collection 2026',
 		'autoplayDelay' => [
 			'kind' => 'number',
 		],
+		'showBack' => [
+			'kind' => 'bool',
+		],
+		'backLabel' => [
+			'kind' => 'text',
+		],
+		'backLink' => [
+			'kind' => 'link',
+		],
+		'backNewTab' => [
+			'kind' => 'bool',
+		],
+		'showMenu' => [
+			'kind' => 'bool',
+		],
+		'menuLabel' => [
+			'kind' => 'text',
+		],
+		'menuLink' => [
+			'kind' => 'link',
+		],
+		'menuNewTab' => [
+			'kind' => 'bool',
+		],
+		'label' => [
+			'kind' => 'text',
+		],
 	],
 	'palette' => [],
 	'parts' => [
@@ -282,6 +387,46 @@ Collection 2026',
 			'key' => 'counter',
 			'label' => 'Counter',
 			'type' => 'text',
+		],
+		[
+			'key' => 'backButton',
+			'label' => 'Back button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'menuButton',
+			'label' => 'Menu button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'wash',
+			'label' => 'Shade gradient',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'grain',
+			'label' => 'Grain',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'cardShade',
+			'label' => 'Card shade',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'railTrack',
+			'label' => 'Progress track',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'railIndicator',
+			'label' => 'Progress indicator',
+			'type' => 'surface',
 		],
 	],
 ];

@@ -31,6 +31,10 @@
   {
    "key": "trigger",
    "match": "cursor-default text-lg font-medium"
+  },
+  {
+   "key": "tooltip",
+   "match": "side={side}"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/corridor-carousel.tsx": [
@@ -45,6 +49,18 @@
   {
    "key": "meta",
    "match": "text-muted-foreground shrink-0 tabular-nums"
+  },
+  {
+   "key": "frame",
+   "match": "bg-muted absolute inset-0 m-auto overflow-hidden"
+  },
+  {
+   "key": "image",
+   "match": "size-full object-cover"
+  },
+  {
+   "key": "fog",
+   "match": "background: stage.fog"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/countdown-timer.tsx": [
@@ -63,6 +79,14 @@
   {
    "key": "resetButton",
    "match": "rounded-full bg-black/[0.06] shadow-sm"
+  },
+  {
+   "key": "separator",
+   "match": "className=\"px-[0.04em]\""
+  },
+  {
+   "key": "controls",
+   "match": "flex w-fit items-center gap-2"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/dither-helix-carousel.tsx": [
@@ -99,6 +123,28 @@
   {
    "key": "timer",
    "match": "\"text-2xl font-semibold tabular-nums\""
+  },
+  {
+   "key": "thumb",
+   "match": "absolute top-1/2 left-[5px] h-[18px]"
+  },
+  {
+   "key": "pauseButton",
+   "match": "aria-label={paused ?"
+  },
+  {
+   "key": "cancelButton",
+   "match": "bg-[#5A5A5E]"
+  }
+ ],
+ "src/adapters/crafterui/DynamicIsland.tsx": [
+  {
+   "key": "controls",
+   "match": "flex flex-wrap items-center justify-center gap-7"
+  },
+  {
+   "key": "controlButton",
+   "match": "'cursor-pointer text-sm font-medium transition-colors'"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/glass-lens-carousel.tsx": [
@@ -127,6 +173,18 @@
   {
    "key": "text",
    "match": "font-[Caveat] text-[1.75rem]"
+  },
+  {
+   "key": "highlight",
+   "match": "absolute right-[-0.24em] bottom-[0.12em]"
+  },
+  {
+   "key": "circle",
+   "match": "absolute top-[0.04em] left-[-0.26em]"
+  },
+  {
+   "key": "strike",
+   "match": "absolute bottom-[0.30em] left-0"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/hero-carousel.tsx": [
@@ -153,6 +211,38 @@
   {
    "key": "counter",
    "match": "flex justify-between font-mono tabular-nums"
+  },
+  {
+   "key": "backButton",
+   "match": "onClick={onBack}"
+  },
+  {
+   "key": "menuButton",
+   "match": "onClick={onMenu}"
+  },
+  {
+   "key": "wash",
+   "match": "bg-gradient-to-b from-black/40"
+  },
+  {
+   "key": "grain",
+   "match": "opacity-[0.22] mix-blend-overlay"
+  },
+  {
+   "key": "card",
+   "match": "relative shrink-0 overflow-hidden rounded-none bg-white/5"
+  },
+  {
+   "key": "cardShade",
+   "match": "\"absolute inset-0 bg-black\""
+  },
+  {
+   "key": "railTrack",
+   "match": "relative mt-2 h-px w-full bg-white/25"
+  },
+  {
+   "key": "railIndicator",
+   "match": "absolute inset-y-0 bg-white"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/letter-reveal.tsx": [
@@ -167,12 +257,38 @@
   {
    "key": "soundButton",
    "match": "text-muted-foreground hover:text-foreground hover:bg-foreground/10"
+  },
+  {
+   "key": "hintLine",
+   "match": "bg-foreground/20 mb-3 h-10 w-px"
+  }
+ ],
+ "vendor/crafterui/registry/crafterui/ui/mercury-dial.tsx": [
+  {
+   "key": "trigger",
+   "match": "aria-haspopup=\"menu\""
+  },
+  {
+   "key": "drop",
+   "match": "aria-label={items[i].label}"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/mercury-menu.tsx": [
   {
    "key": "item",
    "match": "text-foreground/85 hover:text-foreground hover:bg-foreground/5 focus-visible:outline-foreground flex w-full"
+  },
+  {
+   "key": "trigger",
+   "match": "aria-haspopup=\"menu\""
+  },
+  {
+   "key": "itemIcon",
+   "match": "className=\"flex shrink-0\""
+  },
+  {
+   "key": "itemLabel",
+   "match": "className=\"truncate\""
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/molten-ring-carousel.tsx": [
@@ -201,6 +317,18 @@
   {
    "key": "meta",
    "match": "shrink-0 text-xs tabular-nums transition-opacity"
+  },
+  {
+   "key": "panel",
+   "match": "border-border relative min-h-[var(--spine)]"
+  },
+  {
+   "key": "art",
+   "match": "bg-muted absolute inset-x-3 top-[var(--spine)]"
+  },
+  {
+   "key": "spineText",
+   "match": "absolute inset-x-4 top-4 flex items-start"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/super-hover-list.tsx": [
@@ -223,6 +351,14 @@
   {
    "key": "meta",
    "match": "text-right tabular-nums opacity-60"
+  },
+  {
+   "key": "row",
+   "match": "col-span-5 grid grid-cols-subgrid"
+  },
+  {
+   "key": "artwork",
+   "match": "sh-art pointer-events-none"
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/theme-toggle.tsx": [
@@ -239,6 +375,18 @@
   {
    "key": "prefix",
    "match": "text-muted-foreground shrink-0 whitespace-nowrap"
+  },
+  {
+   "key": "name",
+   "match": "leading-[1.2] whitespace-nowrap transition-[color,opacity]"
+  },
+  {
+   "key": "fadeTop",
+   "match": "\"pointer-events-none absolute inset-x-0 top-0\""
+  },
+  {
+   "key": "fadeBottom",
+   "match": "\"pointer-events-none absolute inset-x-0 bottom-0\""
   }
  ],
  "vendor/crafterui/registry/crafterui/ui/works-wheel.tsx": [
@@ -257,6 +405,18 @@
   {
    "key": "badge",
    "match": "bg-background/80 text-foreground pointer-events-none absolute right-3 bottom-3"
+  },
+  {
+   "key": "card",
+   "match": "bg-muted shadow-foreground/12 relative block"
+  },
+  {
+   "key": "image",
+   "match": "size-full object-cover"
+  },
+  {
+   "key": "listItem",
+   "match": "focus-visible:outline-foreground cursor-pointer transition-colors"
   }
  ]
 }

@@ -205,7 +205,7 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the slider.',
 			'type' => 'text',
 			'default' => 'Value',
@@ -271,6 +271,26 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bars',
+			'type' => 'surface',
+			'selector' => '.wake-slider__bar',
+		],
+		[
+			'key' => 'value',
+			'label' => 'Value',
+			'type' => 'text',
+			'selector' => '.wake-slider__value',
+		],
+		[
+			'key' => 'handle',
+			'label' => 'Handle',
+			'type' => 'surface',
+			'selector' => '.wake-slider__handle',
 		],
 	],
 ];

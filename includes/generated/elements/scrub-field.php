@@ -28,7 +28,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Suffix',
-			'description' => 'Unit after the number, also read by screen readers.',
+			'description' => 'Unit shown after the value.',
 			'type' => 'text',
 			'default' => 'px',
 		],
@@ -259,6 +259,38 @@ return [
 		],
 		'disabled' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'chip',
+			'label' => 'Field',
+			'type' => 'box',
+			'selector' => '.scrub-field',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.scrub-field__handle',
+		],
+		[
+			'key' => 'input',
+			'label' => 'Value',
+			'type' => 'text',
+			'selector' => '.scrub-field__input',
+		],
+		[
+			'key' => 'suffix',
+			'label' => 'Suffix',
+			'type' => 'text',
+			'selector' => '.scrub-field__suffix',
+		],
+		[
+			'key' => 'fill',
+			'label' => 'Fill',
+			'type' => 'surface',
+			'selector' => '.scrub-field__fill',
 		],
 	],
 ];

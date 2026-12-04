@@ -203,10 +203,24 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the button.',
 			'type' => 'text',
 			'default' => 'Send',
+		],
+		'icon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Shown when the label is empty. Empty: an arrow.',
+			'type' => 'icon',
+		],
+		'hint' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Screen reader hint',
+			'type' => 'textarea',
+			'default' => 'Press Enter to send, or drag away and release.',
 		],
 	],
 	'props' => [
@@ -266,6 +280,32 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'icon' => [
+			'kind' => 'icon',
+		],
+		'hint' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'pad',
+			'label' => 'Button',
+			'type' => 'button',
+			'selector' => '.sling-button__pad',
+		],
+		[
+			'key' => 'face',
+			'label' => 'Face',
+			'type' => 'surface',
+			'selector' => '.sling-button__face',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label or icon',
+			'type' => 'text',
+			'selector' => '.sling-button__icon',
 		],
 	],
 ];

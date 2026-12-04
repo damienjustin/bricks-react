@@ -134,13 +134,45 @@ return [
 			'inline' => true,
 			'default' => 1200,
 		],
-		'retryLabel' => [
+		'labels__queued' => [
 			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Retry label',
-			'description' => 'The pill on an error.',
+			'group' => 'rbbContent',
+			'label' => 'Queued',
 			'type' => 'text',
-			'default' => 'Retry',
+			'default' => 'Queued',
+			'inline' => true,
+		],
+		'labels__generating' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Generating',
+			'type' => 'text',
+			'default' => 'Generating',
+			'inline' => true,
+		],
+		'labels__refining' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Refining',
+			'type' => 'text',
+			'default' => 'Refining',
+			'inline' => true,
+		],
+		'labels__complete' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Complete',
+			'type' => 'text',
+			'default' => 'Ready',
+			'inline' => true,
+		],
+		'labels__error' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Error',
+			'type' => 'text',
+			'default' => 'Failed',
+			'inline' => true,
 		],
 	],
 	'props' => [
@@ -174,8 +206,35 @@ return [
 		'hideAfter' => [
 			'kind' => 'number',
 		],
-		'retryLabel' => [
-			'kind' => 'text',
+		'labels' => [
+			'kind' => 'struct',
+			'fields' => [
+				'queued' => 'text',
+				'generating' => 'text',
+				'refining' => 'text',
+				'complete' => 'text',
+				'error' => 'text',
+			],
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'frame',
+			'label' => 'Frame',
+			'type' => 'surface',
+			'selector' => '.refine-frame',
+		],
+		[
+			'key' => 'chip',
+			'label' => 'Status chip',
+			'type' => 'box',
+			'selector' => '.refine-frame__chip',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Status label',
+			'type' => 'text',
+			'selector' => '.refine-frame__label',
 		],
 	],
 ];

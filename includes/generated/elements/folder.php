@@ -141,14 +141,6 @@ return [
 			'inline' => true,
 			'default' => 'click',
 		],
-		'open' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Open',
-			'description' => 'Controls the folder from outside. Leave it out to let the folder manage itself.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'defaultOpen' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
@@ -307,9 +299,6 @@ return [
 		],
 		'openOn' => [
 			'kind' => 'select',
-		],
-		'open' => [
-			'kind' => 'bool',
 		],
 		'defaultOpen' => [
 			'kind' => 'bool',

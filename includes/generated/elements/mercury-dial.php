@@ -12,13 +12,14 @@ return [
 	'groups' => [
 		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
-			'description' => 'Drops, fanned left to right across the arc.',
+			'description' => 'The label is read by screen readers; a drop with a link follows it when chosen.',
 			'type' => 'repeater',
 			'titleProperty' => 'label',
 			'fields' => [
@@ -29,6 +30,14 @@ return [
 				'icon' => [
 					'label' => 'Icon',
 					'type' => 'icon',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -107,6 +116,16 @@ return [
 			'type' => 'text',
 			'default' => 'Insert',
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'WordPress menu',
+			'description' => 'Its top-level items replace the drops below (each shows the first letter of its label).',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -117,6 +136,12 @@ return [
 				],
 				'icon' => [
 					'type' => 'icon',
+				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -174,11 +199,26 @@ return [
 		'label' => [
 			'kind' => 'text',
 		],
+		'menu' => [
+			'kind' => 'menu',
+		],
 	],
 	'palette' => [
 		'background',
 		'foreground',
 		'muted',
 		'border',
+	],
+	'parts' => [
+		[
+			'key' => 'trigger',
+			'label' => 'Button icon',
+			'type' => 'text',
+		],
+		[
+			'key' => 'drop',
+			'label' => 'Drop icon',
+			'type' => 'text',
+		],
 	],
 ];

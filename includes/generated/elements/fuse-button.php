@@ -205,6 +205,18 @@ return [
 			'inline' => true,
 			'default' => 'button',
 		],
+		'undoIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Undo icon',
+			'type' => 'icon',
+		],
+		'doneIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Done icon',
+			'type' => 'icon',
+		],
 	],
 	'props' => [
 		'label' => [
@@ -260,6 +272,44 @@ return [
 		],
 		'type' => [
 			'kind' => 'select',
+		],
+		'undoIcon' => [
+			'kind' => 'icon',
+		],
+		'doneIcon' => [
+			'kind' => 'icon',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.fuse-button__idle',
+		],
+		[
+			'key' => 'undo',
+			'label' => 'Undo button',
+			'type' => 'box',
+			'selector' => '.fuse-button__undo',
+		],
+		[
+			'key' => 'done',
+			'label' => 'Done state',
+			'type' => 'box',
+			'selector' => '.fuse-button__settled',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.fuse-button__icon',
+		],
+		[
+			'key' => 'fuse',
+			'label' => 'Fuse',
+			'type' => 'surface',
+			'selector' => '.fuse-button__fuse',
 		],
 	],
 ];

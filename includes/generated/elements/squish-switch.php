@@ -17,18 +17,10 @@ return [
 		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
-		'checked' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Checked',
-			'description' => 'Controlled state. Leave it out to let the switch keep its own.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'defaultChecked' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default checked',
+			'label' => 'On at first',
 			'description' => 'Initial state when uncontrolled.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -165,8 +157,8 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
-			'description' => 'Accessible name when there is no label.',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers. Empty: the label.',
 			'type' => 'text',
 		],
 		'id' => [
@@ -178,9 +170,6 @@ return [
 		],
 	],
 	'props' => [
-		'checked' => [
-			'kind' => 'bool',
-		],
 		'defaultChecked' => [
 			'kind' => 'bool',
 		],
@@ -228,6 +217,26 @@ return [
 		],
 		'id' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'track',
+			'label' => 'Track',
+			'type' => 'box',
+			'selector' => '.squish-switch__track',
+		],
+		[
+			'key' => 'thumb',
+			'label' => 'Thumb',
+			'type' => 'surface',
+			'selector' => '.squish-switch__thumb',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.squish-switch__label',
 		],
 	],
 ];

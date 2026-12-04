@@ -19,8 +19,8 @@ return [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Items',
-			'description' => 'Sections: label plus children (value, label, icon), or a leaf with a value. A section with children folds; a leaf selects.',
+			'label' => 'Menu items',
+			'description' => 'Rows not marked as sub-item are sections; sub-items nest under the section above. A section without sub-items is a link itself. Icons show on sub-items.',
 			'type' => 'repeater',
 			'titleProperty' => 'label',
 			'fields' => [
@@ -28,21 +28,79 @@ return [
 					'label' => 'Label',
 					'type' => 'text',
 				],
-				'value' => [
-					'label' => 'Value',
-					'type' => 'text',
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
 				],
-				'children' => [
-					'label' => 'Sub items (one per line: Label | value)',
-					'type' => 'textarea',
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+				'icon' => [
+					'label' => 'Icon',
+					'type' => 'icon',
+				],
+				'sub' => [
+					'label' => 'Sub-item (nested under the section above)',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Getting started',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Installation',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Quick start',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Configuration',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Theming',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb5',
+					'label' => 'Components',
+				],
+				[
+					'id' => 'rbb6',
+					'label' => 'Buttons',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb7',
+					'label' => 'Typography',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb8',
+					'label' => 'Overlays',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb9',
+					'label' => 'Toasts',
+					'sub' => true,
 				],
 			],
 		],
 		'defaultOpen' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default open',
-			'description' => 'The section, or sections, open at first. -1 for none. Accepts a number, true/false or text.',
+			'label' => 'Open sections',
+			'description' => 'Index of the section open at first (0 is the first), or -1 for none. Accepts a number, true/false or text.',
 			'type' => 'text',
 			'inline' => true,
 			'default' => '0',
@@ -50,8 +108,8 @@ return [
 		'defaultActive' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default active',
-			'description' => 'Value selected at first. Empty picks the open section\'s first child.',
+			'label' => 'Active item',
+			'description' => 'Label of the item highlighted at first. Empty: the item linking to the current page, else the first sub-item of the open section.',
 			'type' => 'text',
 		],
 		'color' => [
@@ -177,6 +235,16 @@ return [
 			'inline' => true,
 			'default' => 300,
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'WordPress menu',
+			'description' => 'Replaces the items above: top-level items become sections, their children the sub-items.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -185,12 +253,67 @@ return [
 				'label' => [
 					'type' => 'text',
 				],
-				'value' => [
-					'type' => 'text',
+				'link' => [
+					'type' => 'link',
 				],
-				'children' => [
-					'type' => 'linklist',
-					'as' => 'value',
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+				'icon' => [
+					'type' => 'icon',
+				],
+				'sub' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Getting started',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Installation',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Quick start',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Configuration',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Theming',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb5',
+					'label' => 'Components',
+				],
+				[
+					'id' => 'rbb6',
+					'label' => 'Buttons',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb7',
+					'label' => 'Typography',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb8',
+					'label' => 'Overlays',
+					'sub' => true,
+				],
+				[
+					'id' => 'rbb9',
+					'label' => 'Toasts',
+					'sub' => true,
 				],
 			],
 		],
@@ -235,6 +358,41 @@ return [
 		],
 		'foldDuration' => [
 			'kind' => 'number',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'head',
+			'label' => 'Section',
+			'type' => 'text',
+			'selector' => '.branched-menu__head',
+		],
+		[
+			'key' => 'item',
+			'label' => 'Sub-item',
+			'type' => 'box',
+			'selector' => '.branched-menu__item',
+		],
+		[
+			'key' => 'itemLabel',
+			'label' => 'Sub-item label',
+			'type' => 'text',
+			'selector' => '.branched-menu__label',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Sub-item icon',
+			'type' => 'text',
+			'selector' => '.branched-menu__icon',
+		],
+		[
+			'key' => 'marker',
+			'label' => 'Active marker',
+			'type' => 'surface',
+			'selector' => '.branched-menu__marker',
 		],
 	],
 ];

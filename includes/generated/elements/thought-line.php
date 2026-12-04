@@ -28,7 +28,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Done label',
-			'description' => 'The settled line. Empty gives "Thought for", or "Done thinking" without the timer.',
+			'description' => 'Empty: "Thought for" followed by the time, or "Done thinking" without timer.',
 			'type' => 'text',
 		],
 		'glyph' => [
@@ -260,6 +260,38 @@ return [
 		],
 		'showTimer' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.thought-line__label',
+		],
+		[
+			'key' => 'glyph',
+			'label' => 'Glyph',
+			'type' => 'text',
+			'selector' => '.thought-line__glyph',
+		],
+		[
+			'key' => 'timer',
+			'label' => 'Timer',
+			'type' => 'text',
+			'selector' => '.thought-line__timer',
+		],
+		[
+			'key' => 'step',
+			'label' => 'Steps',
+			'type' => 'text',
+			'selector' => '.thought-line__step-text',
+		],
+		[
+			'key' => 'trace',
+			'label' => 'Steps line',
+			'type' => 'surface',
+			'selector' => '.thought-line__trace',
 		],
 	],
 ];

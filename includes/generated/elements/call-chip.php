@@ -19,7 +19,7 @@ return [
 		'icon' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Icon',
+			'label' => 'Preset icon',
 			'description' => 'The tool glyph. It rolls out when the call resolves.',
 			'type' => 'select',
 			'options' => [
@@ -34,7 +34,7 @@ return [
 		'name' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Name',
+			'label' => 'Tool name',
 			'description' => 'The tool name.',
 			'type' => 'text',
 			'default' => 'bash',
@@ -186,6 +186,13 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'customIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Custom icon',
+			'description' => 'Replaces the preset icon.',
+			'type' => 'icon',
+		],
 	],
 	'props' => [
 		'icon' => [
@@ -235,6 +242,47 @@ return [
 		],
 		'showTimer' => [
 			'kind' => 'bool',
+		],
+		'customIcon' => [
+			'kind' => 'icon',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'chip',
+			'label' => 'Chip',
+			'type' => 'box',
+			'selector' => '.call-chip',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'text',
+			'selector' => '.call-chip__slot',
+		],
+		[
+			'key' => 'name',
+			'label' => 'Tool name',
+			'type' => 'text',
+			'selector' => '.call-chip__name',
+		],
+		[
+			'key' => 'argument',
+			'label' => 'Argument',
+			'type' => 'text',
+			'selector' => '.call-chip__arg',
+		],
+		[
+			'key' => 'timer',
+			'label' => 'Timer',
+			'type' => 'text',
+			'selector' => '.call-chip__timer',
+		],
+		[
+			'key' => 'progress',
+			'label' => 'Progress fill',
+			'type' => 'surface',
+			'selector' => '.call-chip__fill',
 		],
 	],
 ];

@@ -223,7 +223,7 @@ return [
 		'aria-label' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the radio group.',
 			'type' => 'text',
 			'default' => 'Segmented control',
@@ -316,6 +316,26 @@ return [
 		],
 		'aria-label' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'track',
+			'label' => 'Track',
+			'type' => 'surface',
+			'selector' => '.rubber-segment',
+		],
+		[
+			'key' => 'item',
+			'label' => 'Items',
+			'type' => 'text',
+			'selector' => '.rubber-segment__item',
+		],
+		[
+			'key' => 'thumb',
+			'label' => 'Thumb',
+			'type' => 'surface',
+			'selector' => '.rubber-segment__thumb',
 		],
 	],
 ];

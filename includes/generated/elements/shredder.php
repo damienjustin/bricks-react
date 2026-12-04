@@ -322,4 +322,36 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'row',
+			'label' => 'Rows',
+			'type' => 'box',
+			'selector' => '.rbb-shred-row',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.rbb-shred-row strong',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Texts',
+			'type' => 'text',
+			'selector' => '.rbb-shred-row span',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'box',
+			'selector' => '.rbb-shred-row img',
+		],
+		[
+			'key' => 'slit',
+			'label' => 'Slit',
+			'type' => 'surface',
+			'selector' => '.shredder__slit',
+		],
+	],
 ];

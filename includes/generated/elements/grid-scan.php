@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'groups' => [
+		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
 		'rbbAnimation' => 'Animation',
 		'rbbInteraction' => 'Interaction',
@@ -284,6 +285,38 @@ return [
 			'step' => 0.1,
 			'inline' => true,
 		],
+		'statusLabels__loading' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Loading',
+			'type' => 'text',
+			'default' => 'Loading face tracking',
+			'inline' => true,
+		],
+		'statusLabels__searching' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Searching',
+			'type' => 'text',
+			'default' => 'Looking for a face',
+			'inline' => true,
+		],
+		'statusLabels__tracking' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Tracking',
+			'type' => 'text',
+			'default' => 'Tracking',
+			'inline' => true,
+		],
+		'statusLabels__blocked' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Blocked',
+			'type' => 'text',
+			'default' => 'Camera unavailable',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'linesColor' => [
@@ -366,6 +399,23 @@ return [
 		],
 		'dpr' => [
 			'kind' => 'number',
+		],
+		'statusLabels' => [
+			'kind' => 'struct',
+			'fields' => [
+				'loading' => 'text',
+				'searching' => 'text',
+				'tracking' => 'text',
+				'blocked' => 'text',
+			],
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'status',
+			'label' => 'Webcam status',
+			'type' => 'box',
+			'selector' => '.grid-scan-status',
 		],
 	],
 ];

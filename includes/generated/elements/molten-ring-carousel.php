@@ -19,6 +19,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
+			'description' => 'The title of the card in front links to its Link.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -33,6 +34,14 @@ return [
 				'meta' => [
 					'label' => 'Meta',
 					'type' => 'text',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -176,6 +185,22 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'counter' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Position number',
+			'description' => 'The number above the title.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers. Default: the brand, else “Gallery”.',
+			'type' => 'text',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -189,6 +214,12 @@ return [
 				],
 				'meta' => [
 					'type' => 'text',
+				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -286,6 +317,12 @@ return [
 		],
 		'glass' => [
 			'kind' => 'bool',
+		],
+		'counter' => [
+			'kind' => 'bool',
+		],
+		'label' => [
+			'kind' => 'text',
 		],
 	],
 	'palette' => [

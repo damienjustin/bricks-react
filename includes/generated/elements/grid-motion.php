@@ -20,8 +20,8 @@ return [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Items',
-			'description' => 'Tile content. Image URLs and paths render as photos, other strings as text, and JSX as is. Items repeat to fill the wall.',
+			'label' => 'Tiles',
+			'description' => 'Images or words scrolling in rows. Empty: plain tiles.',
 			'type' => 'repeater',
 			'fields' => [
 				'image' => [
@@ -29,7 +29,7 @@ return [
 					'type' => 'image',
 				],
 				'text' => [
-					'label' => '…or text',
+					'label' => '…or text (alt text of the image)',
 					'type' => 'text',
 				],
 			],
@@ -255,6 +255,20 @@ return [
 		],
 		'theme' => [
 			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'tile',
+			'label' => 'Tiles',
+			'type' => 'surface',
+			'selector' => '.grid-motion__tile',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Tile text',
+			'type' => 'text',
+			'selector' => '.grid-motion__text',
 		],
 	],
 ];

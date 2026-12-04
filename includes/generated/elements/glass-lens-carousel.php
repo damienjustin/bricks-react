@@ -19,6 +19,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
+			'description' => 'The title of the centred panel links to its Link.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -33,6 +34,14 @@ return [
 				'caption' => [
 					'label' => 'Caption',
 					'type' => 'text',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -158,6 +167,29 @@ return [
 			'type' => 'text',
 			'default' => 'Close',
 		],
+		'counter' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Counter',
+			'description' => 'Position and total, bottom right.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'counterSeparator' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Counter separator',
+			'description' => 'Default: “/”.',
+			'type' => 'text',
+		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers. Default: the brand, else “Gallery”.',
+			'type' => 'text',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -171,6 +203,12 @@ return [
 				],
 				'caption' => [
 					'type' => 'text',
+				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -251,6 +289,15 @@ return [
 		'closeLabel' => [
 			'kind' => 'text',
 		],
+		'counter' => [
+			'kind' => 'bool',
+		],
+		'counterSeparator' => [
+			'kind' => 'text',
+		],
+		'label' => [
+			'kind' => 'text',
+		],
 	],
 	'palette' => [
 		'background',
@@ -284,6 +331,12 @@ return [
 			'key' => 'closeButton',
 			'label' => 'Close button',
 			'type' => 'button',
+		],
+		[
+			'key' => 'counterTotal',
+			'label' => 'Counter total',
+			'type' => 'text',
+			'selector' => '[data-rbb-part=counter] > span',
 		],
 	],
 ];

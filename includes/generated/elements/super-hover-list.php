@@ -13,13 +13,14 @@ return [
 		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
 		'rbbAnimation' => 'Animation',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
-			'description' => 'Rows to render in the index.',
+			'description' => 'A row with a link is a link.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -38,6 +39,14 @@ return [
 				'image' => [
 					'label' => 'Image',
 					'type' => 'image',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -135,6 +144,34 @@ return [
 			'inline' => true,
 			'default' => 112,
 		],
+		'numbers' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Row numbers',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'numberDigits' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Number digits',
+			'description' => 'Zero-padded: 3 gives 001.',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 1,
+			'max' => 6,
+			'inline' => true,
+			'default' => 3,
+		],
+		'emptyMeta' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Empty meta',
+			'description' => 'Shown in rows without meta.',
+			'type' => 'text',
+			'default' => '—',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -151,6 +188,12 @@ return [
 				],
 				'image' => [
 					'type' => 'image',
+				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -218,6 +261,15 @@ return [
 		'artworkSize' => [
 			'kind' => 'number',
 		],
+		'numbers' => [
+			'kind' => 'bool',
+		],
+		'numberDigits' => [
+			'kind' => 'number',
+		],
+		'emptyMeta' => [
+			'kind' => 'text',
+		],
 	],
 	'palette' => [
 		'background',
@@ -248,6 +300,16 @@ return [
 			'key' => 'meta',
 			'label' => 'Meta',
 			'type' => 'text',
+		],
+		[
+			'key' => 'row',
+			'label' => 'Row',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'artwork',
+			'label' => 'Artwork',
+			'type' => 'surface',
 		],
 	],
 ];

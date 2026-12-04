@@ -22,19 +22,12 @@ return [
 			'label' => 'Label',
 			'description' => 'The words beside the box; the strike-through is exactly their width.',
 			'type' => 'text',
-		],
-		'checked' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Checked',
-			'description' => 'Controlled state. A change from outside animates on the spring.',
-			'type' => 'checkbox',
-			'inline' => true,
+			'default' => 'Ship the build',
 		],
 		'defaultChecked' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default checked',
+			'label' => 'Checked at first',
 			'description' => 'Initial state when uncontrolled.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -158,17 +151,14 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
-			'description' => 'Accessible name when the label is not text.',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers. Empty: the label.',
 			'type' => 'text',
 		],
 	],
 	'props' => [
 		'label' => [
 			'kind' => 'text',
-		],
-		'checked' => [
-			'kind' => 'bool',
 		],
 		'defaultChecked' => [
 			'kind' => 'bool',
@@ -208,6 +198,32 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'box',
+			'label' => 'Box',
+			'type' => 'button',
+			'selector' => '.spring-check__box',
+		],
+		[
+			'key' => 'tick',
+			'label' => 'Tick',
+			'type' => 'text',
+			'selector' => '.spring-check__tick',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.spring-check__label',
+		],
+		[
+			'key' => 'strike',
+			'label' => 'Strike line',
+			'type' => 'surface',
+			'selector' => '.spring-check__rule',
 		],
 	],
 ];

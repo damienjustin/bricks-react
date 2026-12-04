@@ -112,6 +112,27 @@ return [
 				],
 			],
 		],
+		'walls' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Walls',
+			'description' => 'Which planes of the corridor carry pictures.',
+			'type' => 'select',
+			'options' => [
+				'left' => 'Left',
+				'right' => 'Right',
+				'ceiling' => 'Ceiling',
+				'floor' => 'Floor',
+			],
+			'inline' => false,
+			'multiple' => true,
+			'default' => [
+				'left',
+				'right',
+				'ceiling',
+				'floor',
+			],
+		],
 		'flow' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
@@ -203,6 +224,13 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers. Default: “Picture corridor”.',
+			'type' => 'text',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -293,6 +321,10 @@ return [
 				],
 			],
 		],
+		'walls' => [
+			'kind' => 'select',
+			'multiple' => true,
+		],
 		'flow' => [
 			'kind' => 'select',
 		],
@@ -320,6 +352,9 @@ return [
 		'labels' => [
 			'kind' => 'bool',
 		],
+		'label' => [
+			'kind' => 'text',
+		],
 	],
 	'palette' => [
 		'background',
@@ -342,6 +377,21 @@ return [
 			'key' => 'meta',
 			'label' => 'Meta',
 			'type' => 'text',
+		],
+		[
+			'key' => 'frame',
+			'label' => 'Frame',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Image',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'fog',
+			'label' => 'Depth fog',
+			'type' => 'surface',
 		],
 	],
 ];

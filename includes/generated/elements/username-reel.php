@@ -166,5 +166,20 @@ return [
 			'label' => 'Prefix',
 			'type' => 'text',
 		],
+		[
+			'key' => 'name',
+			'label' => 'Names',
+			'type' => 'text',
+		],
+		[
+			'key' => 'fadeTop',
+			'label' => 'Top fade',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'fadeBottom',
+			'label' => 'Bottom fade',
+			'type' => 'surface',
+		],
 	],
 ];

@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'groups' => [
+		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
 		'rbbAnimation' => 'Animation',
 		'rbbInteraction' => 'Interaction',
@@ -227,10 +228,25 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name. The state is carried by aria-pressed.',
 			'type' => 'text',
 			'default' => 'Dictate',
+		],
+		'icon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Replaces the microphone.',
+			'type' => 'icon',
+		],
+		'cancelLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Cancel hint',
+			'description' => 'Shown while recording, when sliding cancels.',
+			'type' => 'text',
+			'default' => 'Cancel',
 		],
 	],
 	'props' => [
@@ -296,6 +312,38 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'icon' => [
+			'kind' => 'icon',
+		],
+		'cancelLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'pill',
+			'label' => 'Pill',
+			'type' => 'surface',
+			'selector' => '.voice-pill__capsule',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'text',
+			'selector' => '.voice-pill__mic',
+		],
+		[
+			'key' => 'time',
+			'label' => 'Time',
+			'type' => 'text',
+			'selector' => '.voice-pill__time',
+		],
+		[
+			'key' => 'cancel',
+			'label' => 'Cancel hint',
+			'type' => 'text',
+			'selector' => '.voice-pill__cancel',
 		],
 	],
 ];

@@ -22,6 +22,7 @@ return [
 			'label' => 'Label',
 			'description' => 'The instruction centred in the pill; the capsule wipes it as you drag.',
 			'type' => 'text',
+			'default' => 'Slide to pay',
 		],
 		'doneLabel' => [
 			'tab' => 'content',
@@ -29,6 +30,7 @@ return [
 			'label' => 'Done label',
 			'description' => 'The words beside the check once confirmed.',
 			'type' => 'text',
+			'default' => 'Paid',
 		],
 		'errorLabel' => [
 			'tab' => 'content',
@@ -36,6 +38,7 @@ return [
 			'label' => 'Error label',
 			'description' => 'Replaces the instruction, in the danger colour, after a rejected promise.',
 			'type' => 'text',
+			'default' => 'Payment failed',
 		],
 		'trackColor' => [
 			'tab' => 'content',
@@ -166,6 +169,14 @@ return [
 			'description' => 'Replaces the arrow in the handle.',
 			'type' => 'icon',
 		],
+		'pendingLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Pending announcement',
+			'description' => 'Read by screen readers while the confirmation runs.',
+			'type' => 'text',
+			'default' => 'Working',
+		],
 	],
 	'props' => [
 		'label' => [
@@ -215,6 +226,41 @@ return [
 		],
 		'icon' => [
 			'kind' => 'icon',
+		],
+		'pendingLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'track',
+			'label' => 'Track',
+			'type' => 'surface',
+			'selector' => '.slide-commit__track',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.slide-commit__text',
+		],
+		[
+			'key' => 'handle',
+			'label' => 'Handle',
+			'type' => 'box',
+			'selector' => '.slide-commit__capsule',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Handle icon',
+			'type' => 'text',
+			'selector' => '.slide-commit__arrow',
+		],
+		[
+			'key' => 'done',
+			'label' => 'Done label',
+			'type' => 'text',
+			'selector' => '.slide-commit__done',
 		],
 	],
 ];

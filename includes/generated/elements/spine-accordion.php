@@ -18,7 +18,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Items',
-			'description' => 'Pieces, in shelf order.',
+			'description' => 'A click on an open panel follows its Link.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -33,6 +33,14 @@ return [
 				'meta' => [
 					'label' => 'Meta',
 					'type' => 'text',
+				],
+				'href' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
 				],
 			],
 			'default' => [
@@ -151,6 +159,12 @@ return [
 				'meta' => [
 					'type' => 'text',
 				],
+				'href' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
 			],
 			'demo' => [
 				[
@@ -259,6 +273,21 @@ return [
 		[
 			'key' => 'meta',
 			'label' => 'Meta',
+			'type' => 'text',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Panel',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'art',
+			'label' => 'Picture frame',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'spineText',
+			'label' => 'Spine text',
 			'type' => 'text',
 		],
 	],

@@ -28,16 +28,16 @@ return [
 		'content' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Content',
+			'label' => 'Tooltip text',
 			'description' => 'The label. Keep it to a few words.',
-			'type' => 'text',
+			'type' => 'textarea',
 			'default' => 'Tooltip content',
 		],
 		'shortcut' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Shortcut',
-			'description' => 'Optional keyboard shortcut, drawn as a keycap beside the label.',
+			'label' => 'Keyboard shortcut',
+			'description' => 'Shown as a key after the text, e.g. ⌘K.',
 			'type' => 'text',
 		],
 		'side' => [
@@ -199,7 +199,7 @@ return [
 	],
 	'props' => [
 		'content' => [
-			'kind' => 'text',
+			'kind' => 'textarea',
 		],
 		'shortcut' => [
 			'kind' => 'text',
@@ -248,6 +248,26 @@ return [
 		],
 		'disabled' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'tooltip',
+			'label' => 'Tooltip',
+			'type' => 'surface',
+			'selector' => '.warm-tooltip__box',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.warm-tooltip__text',
+		],
+		[
+			'key' => 'shortcut',
+			'label' => 'Shortcut',
+			'type' => 'box',
+			'selector' => '.warm-tooltip__kbd',
 		],
 	],
 ];

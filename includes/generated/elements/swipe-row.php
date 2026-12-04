@@ -28,7 +28,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Actions',
-			'description' => 'The drawer, outermost first. Each has id, label, an optional icon, an optional color for secondary actions, dismiss to fold the row when pressed, and onSelect. The first is the full-swipe action and always folds the row.',
+			'description' => 'Revealed by swiping. The first one is the full-swipe action.',
 			'type' => 'repeater',
 			'titleProperty' => 'label',
 			'fields' => [
@@ -51,6 +51,13 @@ return [
 				'dismiss' => [
 					'label' => 'Dismiss row',
 					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'actionId' => 'delete',
+					'label' => 'Delete',
 				],
 			],
 		],
@@ -198,14 +205,6 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
-		'open' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Open',
-			'description' => 'Controlled open state. Outside changes settle the row.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'closeOnAction' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
@@ -227,7 +226,7 @@ return [
 		'label' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the row.',
 			'type' => 'text',
 			'default' => 'List item',
@@ -255,6 +254,13 @@ return [
 				],
 				'dismiss' => [
 					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'actionId' => 'delete',
+					'label' => 'Delete',
 				],
 			],
 		],
@@ -300,9 +306,6 @@ return [
 		'disabled' => [
 			'kind' => 'bool',
 		],
-		'open' => [
-			'kind' => 'bool',
-		],
 		'closeOnAction' => [
 			'kind' => 'bool',
 		],
@@ -311,6 +314,32 @@ return [
 		],
 		'label' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'row',
+			'label' => 'Row',
+			'type' => 'surface',
+			'selector' => '.swipe-row__surface',
+		],
+		[
+			'key' => 'action',
+			'label' => 'Actions',
+			'type' => 'box',
+			'selector' => '.swipe-row__action',
+		],
+		[
+			'key' => 'actionLabel',
+			'label' => 'Action labels',
+			'type' => 'text',
+			'selector' => '.swipe-row__glyph',
+		],
+		[
+			'key' => 'actionIcon',
+			'label' => 'Action icons',
+			'type' => 'text',
+			'selector' => '.swipe-row__icon',
 		],
 	],
 ];

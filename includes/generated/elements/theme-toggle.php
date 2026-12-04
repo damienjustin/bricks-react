@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'groups' => [
+		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
 		'rbbAnimation' => 'Animation',
 		'rbbSettings' => 'Settings',
@@ -80,6 +81,28 @@ return [
 			'description' => 'For the GIF variant. Leave empty to use a circle.',
 			'type' => 'text',
 		],
+		'children' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Replaces the contrast glyph.',
+			'type' => 'icon',
+		],
+		'darkIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon in dark theme',
+			'description' => 'Shown instead while the dark theme is on.',
+			'type' => 'icon',
+		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Accessible name',
+			'description' => 'Read by screen readers.',
+			'type' => 'text',
+			'default' => 'Toggle theme',
+		],
 	],
 	'props' => [
 		'variant' => [
@@ -98,6 +121,15 @@ return [
 			'kind' => 'text',
 		],
 		'gifUrl' => [
+			'kind' => 'text',
+		],
+		'children' => [
+			'kind' => 'icon',
+		],
+		'darkIcon' => [
+			'kind' => 'icon',
+		],
+		'label' => [
 			'kind' => 'text',
 		],
 	],

@@ -90,14 +90,6 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
-		'flipped' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Flipped',
-			'description' => 'Controls which side shows. Leave it unset to let clicks flip the card.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'containerWidth' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
@@ -316,9 +308,6 @@ return [
 			'kind' => 'html',
 		],
 		'flipOnClick' => [
-			'kind' => 'bool',
-		],
-		'flipped' => [
 			'kind' => 'bool',
 		],
 		'containerWidth' => [

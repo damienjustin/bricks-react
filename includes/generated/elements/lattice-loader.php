@@ -19,7 +19,7 @@ return [
 		'label' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Label',
+			'label' => 'Working label',
 			'description' => 'The verb while working.',
 			'type' => 'text',
 			'default' => 'Thinking',
@@ -28,7 +28,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Done label',
-			'description' => 'The verb after status turns to done; the frozen time follows it.',
+			'description' => 'Followed by the time when the timer shows.',
 			'type' => 'text',
 			'default' => 'Done in',
 		],
@@ -36,7 +36,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Error label',
-			'description' => 'The verb after status turns to error.',
+			'description' => 'Followed by the time when the timer shows.',
 			'type' => 'text',
 			'default' => 'Failed after',
 		],
@@ -277,6 +277,26 @@ return [
 		],
 		'elapsed' => [
 			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'cells',
+			'label' => 'Cells',
+			'type' => 'surface',
+			'selector' => '.lattice-loader__cell',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.lattice-loader__label',
+		],
+		[
+			'key' => 'timer',
+			'label' => 'Timer',
+			'type' => 'text',
+			'selector' => '.lattice-loader__timer',
 		],
 	],
 ];

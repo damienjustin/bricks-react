@@ -27,7 +27,7 @@ return [
 		'alt' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Alt',
+			'label' => 'Alt text',
 			'description' => 'Image description used by the fallback and the accessible hold control.',
 			'type' => 'text',
 			'default' => 'Crumplable image',

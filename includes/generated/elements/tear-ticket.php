@@ -77,18 +77,10 @@ return [
 			'inline' => true,
 			'default' => 'horizontal',
 		],
-		'torn' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Torn',
-			'description' => 'Controlled state. Set it back to false to restore the stub.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'defaultTorn' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default torn',
+			'label' => 'Torn at first',
 			'description' => 'Start already used.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -338,10 +330,18 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the stub. Enter or Space tears it.',
 			'type' => 'text',
 			'default' => 'Tear off the stub',
+		],
+		'usedLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Torn announcement',
+			'description' => 'Read by screen readers once the stub is torn off.',
+			'type' => 'text',
+			'default' => 'Used',
 		],
 	],
 	'props' => [
@@ -365,9 +365,6 @@ return [
 		],
 		'orientation' => [
 			'kind' => 'select',
-		],
-		'torn' => [
-			'kind' => 'bool',
 		],
 		'defaultTorn' => [
 			'kind' => 'bool',
@@ -449,6 +446,41 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'usedLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'ticket',
+			'label' => 'Ticket',
+			'type' => 'surface',
+			'selector' => '.tear-ticket__paper:not(.tear-ticket__paper--stub)',
+		],
+		[
+			'key' => 'content',
+			'label' => 'Ticket content',
+			'type' => 'text',
+			'selector' => '.tear-ticket__content',
+		],
+		[
+			'key' => 'stubPaper',
+			'label' => 'Stub',
+			'type' => 'surface',
+			'selector' => '.tear-ticket__paper--stub',
+		],
+		[
+			'key' => 'stub',
+			'label' => 'Stub content',
+			'type' => 'text',
+			'selector' => '.tear-ticket__stub',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Image',
+			'type' => 'surface',
+			'selector' => '.tear-ticket__image',
 		],
 	],
 ];

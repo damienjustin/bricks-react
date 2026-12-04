@@ -32,6 +32,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'newTab' => [
+					'label' => 'Open link in new tab',
+					'type' => 'checkbox',
+				],
 			],
 			'default' => [
 				[
@@ -129,6 +133,9 @@ return [
 				],
 				'href' => [
 					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -231,6 +238,21 @@ return [
 			'key' => 'badge',
 			'label' => 'Link badge',
 			'type' => 'surface',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Image',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'listItem',
+			'label' => 'List item',
+			'type' => 'text',
 		],
 	],
 ];

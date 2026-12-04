@@ -158,14 +158,14 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
 			'label' => 'Unit',
-			'description' => 'Readout suffix.',
+			'description' => 'Shown after the value.',
 			'type' => 'text',
 			'default' => '%',
 		],
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the meter or slider.',
 			'type' => 'text',
 			'default' => 'Level',
@@ -219,6 +219,32 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'glass',
+			'label' => 'Glass',
+			'type' => 'surface',
+			'selector' => '.slosh-gauge',
+		],
+		[
+			'key' => 'liquid',
+			'label' => 'Liquid',
+			'type' => 'surface',
+			'selector' => '.slosh-gauge__liquid',
+		],
+		[
+			'key' => 'value',
+			'label' => 'Value',
+			'type' => 'text',
+			'selector' => '.slosh-gauge__value',
+		],
+		[
+			'key' => 'ticks',
+			'label' => 'Ticks',
+			'type' => 'text',
+			'selector' => '.slosh-gauge__ticks',
 		],
 	],
 ];

@@ -19,7 +19,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Text',
-			'description' => 'The answer. Understands ==mark==, ((circle)) and ~~strike~~.',
+			'description' => 'Marks: ==highlighted==, ((circled)), ~~struck through~~.',
 			'type' => 'textarea',
 			'default' => 'Thanks for reaching out. I read every message myself and will get back to you soon.',
 		],
@@ -60,6 +60,21 @@ return [
 		[
 			'key' => 'text',
 			'label' => 'Text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Highlighter',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'circle',
+			'label' => 'Circle mark',
+			'type' => 'text',
+		],
+		[
+			'key' => 'strike',
+			'label' => 'Strike mark',
 			'type' => 'text',
 		],
 	],

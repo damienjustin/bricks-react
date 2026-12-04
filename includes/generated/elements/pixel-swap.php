@@ -196,14 +196,6 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
-		'active' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Active',
-			'description' => 'Controls which content shows. Pair it with onActiveChange.',
-			'type' => 'checkbox',
-			'inline' => true,
-		],
 		'aspectRatio' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
@@ -257,9 +249,6 @@ return [
 			'kind' => 'bool',
 		],
 		'initialActive' => [
-			'kind' => 'bool',
-		],
-		'active' => [
 			'kind' => 'bool',
 		],
 		'aspectRatio' => [

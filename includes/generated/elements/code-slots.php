@@ -215,10 +215,26 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the input.',
 			'type' => 'text',
 			'default' => 'One-time code',
+		],
+		'successLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Success announcement',
+			'description' => 'Read by screen readers once the code is accepted.',
+			'type' => 'text',
+			'default' => 'Code accepted',
+		],
+		'progressLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Progress announcement',
+			'description' => 'Read by screen readers while typing. {count} and {length} are replaced.',
+			'type' => 'text',
+			'default' => '{count} of {length} digits entered',
 		],
 	],
 	'props' => [
@@ -284,6 +300,44 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'successLabel' => [
+			'kind' => 'text',
+		],
+		'progressLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'slot',
+			'label' => 'Slots',
+			'type' => 'box',
+			'selector' => '.code-slots__slot',
+		],
+		[
+			'key' => 'digit',
+			'label' => 'Digits',
+			'type' => 'text',
+			'selector' => '.code-slots__digit',
+		],
+		[
+			'key' => 'fill',
+			'label' => 'Filled slot',
+			'type' => 'surface',
+			'selector' => '.code-slots__fill',
+		],
+		[
+			'key' => 'caret',
+			'label' => 'Caret',
+			'type' => 'surface',
+			'selector' => '.code-slots__caret-line',
+		],
+		[
+			'key' => 'check',
+			'label' => 'Success check',
+			'type' => 'text',
+			'selector' => '.code-slots__check',
 		],
 	],
 ];

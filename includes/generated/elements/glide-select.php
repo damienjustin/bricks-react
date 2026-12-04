@@ -24,17 +24,31 @@ return [
 			'type' => 'repeater',
 			'titleProperty' => 'label',
 			'fields' => [
-				'value' => [
-					'label' => 'Value',
-					'type' => 'text',
-				],
 				'label' => [
 					'label' => 'Label',
+					'type' => 'text',
+				],
+				'value' => [
+					'label' => 'Value (optional, defaults to the label)',
 					'type' => 'text',
 				],
 				'tag' => [
 					'label' => 'Tag',
 					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'One',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Two',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Three',
 				],
 			],
 		],
@@ -48,8 +62,8 @@ return [
 		'defaultValue' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Default value',
-			'description' => 'Initial value when uncontrolled.',
+			'label' => 'Selected at first',
+			'description' => 'Value (or label) of the option selected at first. Empty: the placeholder.',
 			'type' => 'text',
 		],
 		'placeholder' => [
@@ -213,7 +227,7 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Accessible name',
 			'description' => 'Accessible name of the chip and list.',
 			'type' => 'text',
 			'default' => 'Select',
@@ -223,14 +237,28 @@ return [
 		'options' => [
 			'kind' => 'items',
 			'fields' => [
-				'value' => [
+				'label' => [
 					'type' => 'text',
 				],
-				'label' => [
+				'value' => [
 					'type' => 'text',
 				],
 				'tag' => [
 					'type' => 'text',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'One',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Two',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Three',
 				],
 			],
 		],
@@ -287,6 +315,56 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'trigger',
+			'label' => 'Trigger',
+			'type' => 'box',
+			'selector' => '.glide-select__trigger',
+		],
+		[
+			'key' => 'value',
+			'label' => 'Selected label',
+			'type' => 'text',
+			'selector' => '.glide-select__label',
+		],
+		[
+			'key' => 'chevron',
+			'label' => 'Chevron',
+			'type' => 'text',
+			'selector' => '.glide-select__chevron',
+		],
+		[
+			'key' => 'menu',
+			'label' => 'Menu',
+			'type' => 'surface',
+			'selector' => '.glide-select__menu',
+		],
+		[
+			'key' => 'option',
+			'label' => 'Options',
+			'type' => 'box',
+			'selector' => '.glide-select__option',
+		],
+		[
+			'key' => 'tag',
+			'label' => 'Tags',
+			'type' => 'box',
+			'selector' => '.glide-select__tag',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Highlight',
+			'type' => 'surface',
+			'selector' => '.glide-select__pill',
+		],
+		[
+			'key' => 'check',
+			'label' => 'Check',
+			'type' => 'text',
+			'selector' => '.glide-select__check',
 		],
 	],
 ];

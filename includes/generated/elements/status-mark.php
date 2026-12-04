@@ -46,7 +46,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Label',
-			'description' => 'Text beside the glyph. It dims and gets struck.',
+			'description' => 'Text next to the mark, struck through once done. Empty: the mark alone.',
 			'type' => 'text',
 		],
 		'color' => [
@@ -181,6 +181,46 @@ return [
 			'inline' => true,
 			'default' => 60,
 		],
+		'statusLabels__pending' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Pending',
+			'type' => 'text',
+			'default' => 'Pending',
+			'inline' => true,
+		],
+		'statusLabels__running' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Running',
+			'type' => 'text',
+			'default' => 'In progress',
+			'inline' => true,
+		],
+		'statusLabels__done' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Done',
+			'type' => 'text',
+			'default' => 'Completed',
+			'inline' => true,
+		],
+		'statusLabels__failed' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Failed',
+			'type' => 'text',
+			'default' => 'Failed',
+			'inline' => true,
+		],
+		'statusLabels__cancelled' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Cancelled',
+			'type' => 'text',
+			'default' => 'Cancelled',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'status' => [
@@ -230,6 +270,36 @@ return [
 		],
 		'strikeDelay' => [
 			'kind' => 'number',
+		],
+		'statusLabels' => [
+			'kind' => 'struct',
+			'fields' => [
+				'pending' => 'text',
+				'running' => 'text',
+				'done' => 'text',
+				'failed' => 'text',
+				'cancelled' => 'text',
+			],
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'mark',
+			'label' => 'Mark',
+			'type' => 'button',
+			'selector' => '.status-mark__glyph',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.status-mark__label',
+		],
+		[
+			'key' => 'strike',
+			'label' => 'Strike line',
+			'type' => 'surface',
+			'selector' => '.status-mark__strike',
 		],
 	],
 ];
