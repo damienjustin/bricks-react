@@ -60,6 +60,10 @@ export interface CardNavProps {
   linkComponent?: ElementType;
   onLinkClick?: (link: CardNavLink, item: CardNavItem, event: ReactMouseEvent<HTMLElement>) => void;
   ariaLabel?: string;
+  // Bricks: texts of the menu button, and a WordPress menu replacing `items`.
+  openLabel?: string;
+  closeLabel?: string;
+  menu?: { label: string; link?: string; children?: { label: string; link?: string }[] }[];
   className?: string;
   style?: CSSProperties;
 }
@@ -215,9 +219,14 @@ const CardNav = ({
   linkComponent: LinkComponentProp = 'a',
   onLinkClick,
   ariaLabel = 'Main',
+  openLabel = 'Menu',
+  closeLabel = 'Close',
+  menu,
   className = '',
   style
 }: CardNavProps) => {
+  // Bricks: a WordPress menu gives one card per top-level item, its sub-items as links.
+  if (menu?.length) items = menu.map(m => ({ label: m.label, links: (m.children?.length ? m.children : [m]).map(c => ({ label: c.label, href: c.link })) }));
   const LinkComponent = LinkComponentProp as unknown as React.FC<Record<string, unknown>>;
   const contentId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
@@ -504,7 +513,7 @@ const CardNav = ({
             data-icon-only={menuLabel ? undefined : ''}
             aria-expanded={open}
             aria-controls={contentId}
-            aria-label={menuLabel ? undefined : open ? 'Close menu' : 'Open menu'}
+            aria-label={menuLabel ? undefined : open ? closeLabel : openLabel}
             onClick={() => setOpen(!open)}
           >
             <span className={BURGER} aria-hidden="true">
@@ -514,10 +523,10 @@ const CardNav = ({
             {menuLabel && (
               <span className={MENU_LABEL}>
                 <span className={WORD_OPEN} aria-hidden={open}>
-                  Menu
+                  {openLabel}
                 </span>
                 <span className={WORD_CLOSE} aria-hidden={!open}>
-                  Close
+                  {closeLabel}
                 </span>
               </span>
             )}

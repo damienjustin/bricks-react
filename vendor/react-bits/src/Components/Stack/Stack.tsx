@@ -51,6 +51,7 @@ export interface StackProps {
   autoplayDelay?: number;
   pauseOnHover?: boolean;
   onChange?: (index: number) => void;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
   style?: CSSProperties;
 }
@@ -202,6 +203,7 @@ export default function Stack({
   autoplayDelay = 3000,
   pauseOnHover = false,
   onChange,
+  ariaLabel = 'Card stack',
   className = '',
   style
 }: StackProps) {
@@ -625,7 +627,7 @@ export default function Stack({
       style={style}
       tabIndex={0}
       role="group"
-      aria-label="Card stack"
+      aria-label={ariaLabel}
       onKeyDown={onKeyDown}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

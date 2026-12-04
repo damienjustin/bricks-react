@@ -32,6 +32,11 @@ export interface MorphSliderProps {
   showCaptions?: boolean;
   showControls?: boolean;
   showIndicators?: boolean;
+  // Bricks: editable aria labels.
+  ariaLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  slideLabel?: string;
   className?: string;
   [key: string]: unknown;
 }
@@ -567,6 +572,10 @@ export default function MorphSlider({
   showCaptions = true,
   showControls = true,
   showIndicators = true,
+  ariaLabel = 'Image morph slider',
+  prevLabel = 'Previous slide',
+  nextLabel = 'Next slide',
+  slideLabel = 'Go to slide',
   className = '',
   ...props
 }: MorphSliderProps) {
@@ -698,7 +707,7 @@ export default function MorphSlider({
         className="morph-slider-stage"
         role="group"
         aria-roledescription="carousel"
-        aria-label="Image morph slider"
+        aria-label={ariaLabel}
         tabIndex={0}
         onKeyDown={onKeyDown}
       />
@@ -721,7 +730,7 @@ export default function MorphSlider({
 
       {showControls && (
         <div className="morph-slider-controls">
-          <button type="button" className="morph-slider-btn" aria-label="Previous slide" onClick={handlePrev}>
+          <button type="button" className="morph-slider-btn" aria-label={prevLabel} onClick={handlePrev}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path
                 d="M15 5l-7 7 7 7"
@@ -733,7 +742,7 @@ export default function MorphSlider({
               />
             </svg>
           </button>
-          <button type="button" className="morph-slider-btn" aria-label="Next slide" onClick={handleNext}>
+          <button type="button" className="morph-slider-btn" aria-label={nextLabel} onClick={handleNext}>
             <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
               <path
                 d="M9 5l7 7-7 7"
@@ -756,7 +765,7 @@ export default function MorphSlider({
               type="button"
               role="tab"
               aria-selected={i === index}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={`${slideLabel} ${i + 1}`}
               className={`morph-slider-dot ${i === index ? 'is-active' : ''}`}
               onClick={() => {
                 const engine = engineRef.current;

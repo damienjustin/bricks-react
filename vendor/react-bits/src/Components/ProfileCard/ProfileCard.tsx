@@ -1,6 +1,6 @@
 'use client';
 
-import { memo, useEffect, useRef, type CSSProperties } from 'react';
+import { memo, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { Mail01Icon } from '@hugeicons/core-free-icons';
 
@@ -18,6 +18,9 @@ interface ProfileCardProps {
   status?: string;
   statusColor?: string;
   contactText?: string;
+  // Bricks: icon of the contact button (replaces the envelope) and the handle prefix.
+  contactIcon?: ReactNode;
+  handlePrefix?: string;
   showUserInfo?: boolean;
   onContactClick?: () => void;
   theme?: Palette;
@@ -114,6 +117,8 @@ const ProfileCard = ({
   status = 'Online',
   statusColor = '#22c55e',
   contactText = 'Contact',
+  contactIcon,
+  handlePrefix = '@',
   showUserInfo = true,
   onContactClick,
   theme = 'dark',
@@ -382,7 +387,7 @@ const ProfileCard = ({
               </span>
             )}
             <div className="profile-card__meta">
-              {handle && <span className="profile-card__handle">@{handle}</span>}
+              {handle && <span className="profile-card__handle">{handlePrefix}{handle}</span>}
               {status && <span className="profile-card__status">{status}</span>}
             </div>
             {contactText && (
@@ -392,7 +397,7 @@ const ProfileCard = ({
                 onClick={onContactClick}
                 aria-label={name ? `${contactText} ${name}` : contactText}
               >
-                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
+                {contactIcon ?? <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />}
                 {contactText}
               </button>
             )}

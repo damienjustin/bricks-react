@@ -358,3 +358,35 @@
     filter: invert(100%);
   }
 }
+
+/* Bricks: optional call-to-action button and logo link. */
+.sm-logo-link {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sm-cta {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  background: var(--sm-accent, #5227ff);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.sm-cta:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.sm-cta:focus-visible {
+  outline: 2px solid var(--sm-accent, #5227ff);
+  outline-offset: 3px;
+}

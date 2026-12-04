@@ -14,6 +14,9 @@ export interface ReflectiveCardProps {
   statusColor?: string;
   idLabel?: string;
   idValue?: string;
+  // Bricks: icons of the badge and of the corner tile (replace the defaults).
+  badgeIcon?: ReactNode;
+  tileIcon?: ReactNode;
   children?: ReactNode;
   theme?: 'dark' | 'light';
   videoSrc?: string;
@@ -667,6 +670,8 @@ const ReflectiveCard = ({
   statusColor = '#22c55e',
   idLabel = 'ID number',
   idValue = '8901 2345 6789',
+  badgeIcon,
+  tileIcon,
   children,
   theme = 'dark',
   videoSrc,
@@ -1123,7 +1128,7 @@ const ReflectiveCard = ({
                 <div className="reflective-card__header">
                   {badge && (
                     <span className="reflective-card__badge">
-                      <HugeiconsIcon icon={CheckmarkBadge01Icon} size={16} strokeWidth={1.8} />
+                      {badgeIcon ?? <HugeiconsIcon icon={CheckmarkBadge01Icon} size={16} strokeWidth={1.8} />}
                       {badge}
                     </span>
                   )}
@@ -1146,7 +1151,7 @@ const ReflectiveCard = ({
                     {idValue && <span className="reflective-card__value">{idValue}</span>}
                   </div>
                   <span className="reflective-card__tile">
-                    <HugeiconsIcon icon={FingerPrintIcon} size={22} strokeWidth={1.6} />
+                    {tileIcon ?? <HugeiconsIcon icon={FingerPrintIcon} size={22} strokeWidth={1.6} />}
                   </span>
                 </div>
               )}

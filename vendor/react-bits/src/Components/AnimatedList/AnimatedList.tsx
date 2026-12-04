@@ -21,7 +21,17 @@ import './AnimatedList.css';
 
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
+// Bricks: an entry may open a link when chosen (click or Enter).
+const follow = (item: unknown) => {
+  const link = item && typeof item === 'object' ? (item as AnimatedListEntry).link : undefined;
+  if (!link) return;
+  if ((item as AnimatedListEntry).newTab) window.open(link, '_blank', 'noopener');
+  else window.location.assign(link);
+};
+
 export interface AnimatedListEntry {
+  link?: string; // Bricks
+  newTab?: boolean; // Bricks
   id?: string | number;
   icon?: ReactNode;
   image?: string;
@@ -429,6 +439,7 @@ const AnimatedList = ({
       else if ((event.key === 'Enter' || (focused && event.key === ' ')) && index >= 0 && index < count) {
         event.preventDefault();
         s.onItemSelect?.(s.items[index], index);
+        follow(s.items[index]); // Bricks
         return;
       }
       if (next === null) return;
@@ -517,6 +528,7 @@ const AnimatedList = ({
   const choose = (item: AnimatedListItem, index: number) => {
     setSelected(index);
     onItemSelect?.(item, index);
+    follow(item); // Bricks
   };
 
   return (

@@ -42,6 +42,7 @@ interface GooeyNavProps {
   gooeyness?: number;
   wobble?: number;
   hoverEffect?: boolean;
+  menu?: { label: string; link?: string }[]; // Bricks: a WordPress menu replacing `items`.
   className?: string;
   style?: CSSProperties;
 }
@@ -316,9 +317,12 @@ const GooeyNav = ({
   gooeyness = 0.5,
   wobble = 0.5,
   hoverEffect = true,
+  menu,
   className = '',
   style
 }: GooeyNavProps) => {
+  // Bricks: a WordPress menu replaces the items.
+  if (menu?.length) items = menu.map(m => ({ label: m.label, href: m.link }));
   const [innerIndex, setInnerIndex] = useState(initialActiveIndex);
   const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
   const stageRef = useRef<HTMLDivElement>(null);

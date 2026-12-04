@@ -9,6 +9,7 @@ export interface CircularCarouselItem {
   alt?: string;
   title?: string;
   subtitle?: string;
+  link?: string; // Bricks: opened when the centred card is clicked.
 }
 
 export type CircularCarouselPreset = 'cylinder' | 'orbit' | 'wheel' | 'panorama';
@@ -43,6 +44,7 @@ export interface CircularCarouselProps {
   captions?: boolean;
   onChange?: (index: number) => void;
   onItemClick?: (item: CircularCarouselItem, index: number) => void;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
   style?: React.CSSProperties;
 }
@@ -344,6 +346,7 @@ const CircularCarousel = ({
   captions = false,
   onChange,
   onItemClick,
+  ariaLabel = 'Image carousel',
   className = '',
   style
 }: CircularCarouselProps) => {
@@ -961,8 +964,10 @@ const CircularCarousel = ({
     const card = (event.target as HTMLElement).closest?.('[data-cc-index]');
     if (!card) return;
     const index = Number(card.getAttribute('data-cc-index'));
+    const link = index === activeRef.current ? list[index]?.link : undefined; // Bricks
     if (focusOnClick) focusIndex(index);
     onItemClick?.(list[index], index);
+    if (link) window.location.assign(link); // Bricks
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -972,7 +977,11 @@ const CircularCarousel = ({
     else if (event.key === backward) stepBy(-1);
     else if (event.key === 'Home') focusIndex(0);
     else if (event.key === 'End') focusIndex(count - 1);
-    else if (event.key === 'Enter' || event.key === ' ') onItemClick?.(list[activeRef.current], activeRef.current);
+    else if (event.key === 'Enter' || event.key === ' ') {
+      onItemClick?.(list[activeRef.current], activeRef.current);
+      const link = list[activeRef.current]?.link; // Bricks
+      if (link) window.location.assign(link);
+    }
     else return;
     event.preventDefault();
   };
@@ -1052,7 +1061,7 @@ const CircularCarousel = ({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Image carousel"
+      aria-label={ariaLabel}
       tabIndex={0}
       data-axis={axis}
       data-shape={shape}

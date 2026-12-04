@@ -54,6 +54,11 @@ export interface CarouselProps {
   initialIndex?: number;
   theme?: 'dark' | 'light';
   onChange?: (index: number) => void;
+  // Bricks: editable aria labels.
+  ariaLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  slideLabel?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -293,6 +298,10 @@ export default function Carousel({
   initialIndex = 0,
   theme = 'dark',
   onChange,
+  ariaLabel = 'Carousel',
+  prevLabel = 'Previous slide',
+  nextLabel = 'Next slide',
+  slideLabel = 'Go to slide',
   className = '',
   style
 }: CarouselProps) {
@@ -727,7 +736,7 @@ export default function Carousel({
         <button
           type="button"
           className="carousel-arrow"
-          aria-label="Previous slide"
+          aria-label={prevLabel}
           disabled={atStart}
           onClick={() => engineRef.current?.step(-1)}
         >
@@ -742,7 +751,7 @@ export default function Carousel({
               key={index}
               type="button"
               className={`carousel-dot${index === active ? ' is-active' : ''}`}
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={`${slideLabel} ${index + 1}`}
               aria-current={index === active ? 'true' : undefined}
               onClick={() => engineRef.current?.goTo(index)}
             >
@@ -759,7 +768,7 @@ export default function Carousel({
               key={index}
               type="button"
               className="carousel-bar"
-              aria-label={`Go to slide ${index + 1}`}
+              aria-label={`${slideLabel} ${index + 1}`}
               aria-current={index === active ? 'true' : undefined}
               onClick={() => engineRef.current?.goTo(index)}
             >
@@ -793,7 +802,7 @@ export default function Carousel({
         <button
           type="button"
           className="carousel-arrow"
-          aria-label="Next slide"
+          aria-label={nextLabel}
           disabled={atEnd}
           onClick={() => engineRef.current?.step(1)}
         >
@@ -820,7 +829,7 @@ export default function Carousel({
       }
       role="region"
       aria-roledescription="carousel"
-      aria-label="Carousel"
+      aria-label={ariaLabel}
       tabIndex={0}
     >
       <div ref={stageRef} className="carousel-stage">

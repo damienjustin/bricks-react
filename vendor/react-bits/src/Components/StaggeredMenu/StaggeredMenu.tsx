@@ -8,6 +8,7 @@ export interface StaggeredMenuItem {
   label: string;
   ariaLabel: string;
   link: string;
+  newTab?: boolean; // Bricks: opens the link in a new tab.
 }
 
 export interface StaggeredMenuSocialItem {
@@ -32,6 +33,19 @@ export interface StaggeredMenuProps {
   onMenuOpen?: () => void;
   onMenuClose?: () => void;
   isFixed?: boolean;
+  // Bricks: texts, logo link, call-to-action and a WordPress menu replacing `items`.
+  openLabel?: string;
+  closeLabel?: string;
+  openAriaLabel?: string;
+  closeAriaLabel?: string;
+  socialsTitle?: string;
+  emptyLabel?: string;
+  logoAlt?: string;
+  logoLink?: string;
+  ctaLabel?: string;
+  ctaLink?: string;
+  ctaNewTab?: boolean;
+  menu?: { label: string; link?: string; newTab?: boolean }[];
 }
 
 export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
@@ -50,8 +64,22 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   isFixed = false,
   closeOnClickAway = true,
   onMenuOpen,
-  onMenuClose
+  onMenuClose,
+  openLabel = 'Menu',
+  closeLabel = 'Close',
+  openAriaLabel = 'Open menu',
+  closeAriaLabel = 'Close menu',
+  socialsTitle = 'Socials',
+  emptyLabel = 'No items',
+  logoAlt = 'Logo',
+  logoLink,
+  ctaLabel,
+  ctaLink,
+  ctaNewTab = false,
+  menu
 }: StaggeredMenuProps) => {
+  // Bricks: a WordPress menu replaces the items.
+  if (menu?.length) items = menu.map(m => ({ label: m.label, ariaLabel: m.label, link: m.link || '#', newTab: m.newTab }));
   const [open, setOpen] = useState(false);
   const openRef = useRef(false);
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -62,7 +90,7 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
   const iconRef = useRef<HTMLSpanElement | null>(null);
   const textInnerRef = useRef<HTMLSpanElement | null>(null);
   const textWrapRef = useRef<HTMLSpanElement | null>(null);
-  const [textLines, setTextLines] = useState<string[]>(['Menu', 'Close']);
+  const [textLines, setTextLines] = useState<string[]>([openLabel, closeLabel]); // Bricks: editable texts.
 
   const openTlRef = useRef<gsap.core.Timeline | null>(null);
   const closeTweenRef = useRef<gsap.core.Tween | null>(null);
@@ -315,13 +343,13 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
     if (!inner) return;
     textCycleAnimRef.current?.kill();
 
-    const currentLabel = opening ? 'Menu' : 'Close';
-    const targetLabel = opening ? 'Close' : 'Menu';
+    const currentLabel = opening ? openLabel : closeLabel; // Bricks: editable texts.
+    const targetLabel = opening ? closeLabel : openLabel;
     const cycles = 3;
     const seq: string[] = [currentLabel];
     let last = currentLabel;
     for (let i = 0; i < cycles; i++) {
-      last = last === 'Menu' ? 'Close' : 'Menu';
+      last = last === openLabel ? closeLabel : openLabel;
       seq.push(last);
     }
     if (last !== targetLabel) seq.push(targetLabel);
@@ -336,7 +364,14 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
       duration: 0.5 + lineCount * 0.07,
       ease: 'power4.out'
     });
-  }, []);
+  }, [openLabel, closeLabel]);
+
+  // Bricks: show edited texts at once while the menu is closed.
+  React.useEffect(() => {
+    if (openRef.current) return;
+    setTextLines([openLabel, closeLabel]);
+    if (textInnerRef.current) gsap.set(textInnerRef.current, { yPercent: 0 });
+  }, [openLabel, closeLabel]);
 
   const toggleMenu = useCallback(() => {
     const target = !openRef.current;
@@ -405,20 +440,32 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
         })()}
       </div>
       <header className="staggered-menu-header" aria-label="Main navigation header">
-        <div className="sm-logo" aria-label="Logo">
-          <img
-            src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
-            alt="Logo"
-            className="sm-logo-img"
-            draggable={false}
-            width={110}
-            height={24}
-          />
+        <div className="sm-logo" aria-label={logoAlt}>
+          {/* Bricks: optional logo link, editable alt text. */}
+          {(() => {
+            const img = (
+              <img
+                src={logoUrl || '/src/assets/logos/reactbits-gh-white.svg'}
+                alt={logoAlt}
+                className="sm-logo-img"
+                draggable={false}
+                width={110}
+                height={24}
+              />
+            );
+            return logoLink ? (
+              <a href={logoLink} className="sm-logo-link">
+                {img}
+              </a>
+            ) : (
+              img
+            );
+          })()}
         </div>
         <button
           ref={toggleBtnRef}
           className="sm-toggle"
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? closeAriaLabel : openAriaLabel}
           aria-expanded={open}
           aria-controls="staggered-menu-panel"
           onClick={toggleMenu}
@@ -446,7 +493,13 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             {items && items.length ? (
               items.map((it, idx) => (
                 <li className="sm-panel-itemWrap" key={it.label + idx}>
-                  <a className="sm-panel-item" href={it.link} aria-label={it.ariaLabel} data-index={idx + 1}>
+                  <a
+                    className="sm-panel-item"
+                    href={it.link}
+                    aria-label={it.ariaLabel}
+                    data-index={idx + 1}
+                    {...(it.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
                     <span className="sm-panel-itemLabel">{it.label}</span>
                   </a>
                 </li>
@@ -454,14 +507,24 @@ export const StaggeredMenu: React.FC<StaggeredMenuProps> = ({
             ) : (
               <li className="sm-panel-itemWrap" aria-hidden="true">
                 <span className="sm-panel-item">
-                  <span className="sm-panel-itemLabel">No items</span>
+                  <span className="sm-panel-itemLabel">{emptyLabel}</span>
                 </span>
               </li>
             )}
           </ul>
+          {/* Bricks: optional call-to-action button under the items. */}
+          {ctaLabel && (
+            <a
+              className="sm-cta"
+              href={ctaLink || '#'}
+              {...(ctaNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              {ctaLabel}
+            </a>
+          )}
           {displaySocials && socialItems && socialItems.length > 0 && (
-            <div className="sm-socials" aria-label="Social links">
-              <h3 className="sm-socials-title">Socials</h3>
+            <div className="sm-socials" aria-label={socialsTitle}>
+              <h3 className="sm-socials-title">{socialsTitle}</h3>
               <ul className="sm-socials-list" role="list">
                 {socialItems.map((s, i) => (
                   <li key={s.label + i} className="sm-socials-item">
