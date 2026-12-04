@@ -72,7 +72,7 @@ npm run release -- patch
 
 Les sites voient la nouvelle version dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits) et, avec **Installer automatiquement** (activé par défaut), l'installent tout seuls.
 
-Les push qui ne touchent que la documentation (`*.md`) ou les tests ne publient rien.
+Les push qui ne touchent que la documentation (`*.md`), les tests ou le workflow ne publient rien.
 
 ## Développement
 

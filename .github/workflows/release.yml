@@ -4,7 +4,7 @@
 # otherwise the latest release + 1 patch. The published version is then
 # committed back to main, so the repository always carries it. Every site running the plugin then gets the update
 # (installed automatically when "Install automatically" is on).
-# Pushes that only touch docs or tests do not publish anything.
+# Pushes that only touch docs, tests or this workflow do not publish anything.
 #
 # Private repository: sites read releases with a read-only token that this
 # workflow builds into the zip from the RBB_UPDATE_TOKEN secret (fine-grained
@@ -19,6 +19,7 @@ on:
       - '**.md'
       - 'tests/**'
       - '.gitattributes'
+      - '.github/**'
   workflow_dispatch:
 
 permissions:
@@ -32,7 +33,7 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Bundle update token
         id: token
@@ -68,7 +69,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.token.outputs.ok == 'true'
         with:
           node-version: 22
