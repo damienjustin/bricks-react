@@ -523,7 +523,7 @@ final class Props {
 	}
 
 	/** Renders Bricks dynamic data tags ({post_title}, {acf_…}) in a string. */
-	private static function dynamic( $value, $element = null, $context = 'text' ) {
+	public static function dynamic( $value, $element = null, $context = 'text' ) {
 		if ( ! is_string( $value ) || false === strpos( $value, '{' ) ) {
 			return $value;
 		}

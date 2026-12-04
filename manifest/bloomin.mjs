@@ -37,6 +37,7 @@ function navProps({ fields = {}, panel = true, bar = true, cta = true, narrow = 
   if (bar) {
     out.push(
       prop('logo', C, { kind: 'image', label: 'Logo' }, 'Replaces the logo text when set.'),
+      prop('logoHeight', C, num(28, 12, 300, 1, 'Logo height (px)'), 'Image height. The width follows. Style: Logo image sets it per breakpoint.'),
       prop('logoText', C, { kind: 'text', default: 'Studio', label: 'Logo text' }),
       prop('logoLink', C, { kind: 'link', label: 'Logo link' }, 'Empty: the home page.')
     );
@@ -55,7 +56,6 @@ function navProps({ fields = {}, panel = true, bar = true, cta = true, narrow = 
     out.push(
       prop('height', A, num(72, 40, 200, 1, 'Height (px)')),
       prop('fontSize', A, num(15, 10, 40, 1, 'Text size (px)')),
-      prop('logoHeight', A, num(28, 12, 160, 1, 'Logo height (px)')),
       prop('maxWidth', A, num(1280, 0, 3000, 1, 'Content max width (px)'), '0: full width.'),
       prop('paddingX', A, num(24, 0, 200, 1, 'Side padding (px)')),
       prop('position', I, { kind: 'select', default: position, options: ['fixed', 'overlay', 'static'], labels: { fixed: 'Fixed, keeps its space', overlay: 'Fixed, over the page', static: 'In the page flow' }, label: 'Position' }, 'Over the page: the bar floats over the first section (hero). In the builder it always stays in the page flow.'),
@@ -167,6 +167,7 @@ export const components = [
     library: 'bloomin',
     props: [
       prop('logo', C, { kind: 'image', label: 'Logo' }, 'Replaces the logo text when set.'),
+      prop('logoHeight', C, num(28, 12, 300, 1, 'Logo height (px)'), 'Image height. The width follows. Style: Logo image sets it per breakpoint.'),
       prop('logoText', C, { kind: 'text', default: 'Studio', label: 'Logo text' }),
       prop('logoLink', C, { kind: 'link', label: 'Logo link' }, 'Empty: the home page.'),
       prop('menu', C, { kind: 'menu', label: 'WordPress menu' }, 'Its top-level items replace the links below.'),
@@ -202,7 +203,6 @@ export const components = [
       prop('fontSize', A, num(15, 10, 40, 1, 'Links size (px)')),
       prop('panelFontSize', A, num(56, 20, 160, 1, 'Mobile links size (px)'), 'Largest size; it shrinks on narrow screens.'),
       prop('ctaRadius', A, num(999, 0, 999, 1, 'Button radius (px)')),
-      prop('logoHeight', A, num(28, 12, 160, 1, 'Logo height (px)')),
       prop('maxWidth', A, num(1280, 0, 3000, 1, 'Content max width (px)'), '0: full width.'),
       prop('paddingX', A, num(24, 0, 200, 1, 'Side padding (px)')),
       prop('position', I, { kind: 'select', default: 'fixed', options: ['fixed', 'static'], labels: { fixed: 'Fixed to the top', static: 'In the page flow' }, label: 'Position' }, 'Fixed keeps its space in the page. In the builder, the bar always stays in the page flow.'),

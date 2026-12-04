@@ -347,131 +347,243 @@ msgstr ""
 msgid "Size"
 msgstr ""
 
-#: includes/class-element.php:106
+#: includes/class-element.php:107
+msgid "Heading"
+msgstr ""
+
+#: includes/class-element.php:112
 msgid "Loading & behaviour"
 msgstr ""
 
-#: includes/class-element.php:140
+#: includes/class-element.php:146
 msgid "Background"
 msgstr ""
 
-#: includes/class-element.php:140
+#: includes/class-element.php:146
 msgid "Painted over the Background set in the Style tab."
 msgstr ""
 
-#: includes/class-element.php:142
+#: includes/class-element.php:148
 msgid "Secondary text"
 msgstr ""
 
-#: includes/class-element.php:143
+#: includes/class-element.php:149
 msgid "Surfaces"
 msgstr ""
 
-#: includes/class-element.php:143
+#: includes/class-element.php:149
 msgid "Behind images while they load, and secondary surfaces."
 msgstr ""
 
-#: includes/class-element.php:144
+#: includes/class-element.php:150
 msgid "Borders"
 msgstr ""
 
-#: includes/class-element.php:145
+#: includes/class-element.php:151
 msgid "Accent"
 msgstr ""
 
-#: includes/class-element.php:146
+#: includes/class-element.php:152
 msgid "Text on accent"
 msgstr ""
 
-#: includes/class-element.php:179
+#: includes/class-element.php:200
 msgid "Typography"
 msgstr ""
 
-#: includes/class-element.php:190
+#: includes/class-element.php:201
+msgid "Text color on hover"
+msgstr ""
+
+#: includes/class-element.php:204
 msgid "Background color"
 msgstr ""
 
-#: includes/class-element.php:197
+#: includes/class-element.php:205
+msgid "Gradient"
+msgstr ""
+
+#: includes/class-element.php:207
+msgid "Background color on hover"
+msgstr ""
+
+#: includes/class-element.php:209
 msgid "Border"
 msgstr ""
 
-#: includes/class-element.php:212
-msgid "Width and height of round buttons. Text buttons keep their own width: use Padding."
+#: includes/class-element.php:210
+msgid "Box shadow"
 msgstr ""
 
-#: includes/class-element.php:218
+#: includes/class-element.php:211
 msgid "Padding"
 msgstr ""
 
-#: includes/class-element.php:233
-msgid "HTML tag"
+#: includes/class-element.php:222
+msgid "Width and height of round buttons. Text buttons keep their own width: use Padding."
 msgstr ""
 
-#: includes/class-element.php:248
-msgid "Wrapper tag, for SEO and document outline."
+#: includes/class-element.php:229
+msgid "Width"
 msgstr ""
 
-#: includes/class-element.php:264
-msgid "Link"
-msgstr ""
-
-#: includes/class-element.php:266
-msgid "Opened when the visitor completes the interaction."
-msgstr ""
-
-#: includes/class-element.php:271
-msgid "Link delay (ms)"
-msgstr ""
-
-#: includes/class-element.php:275
-msgid "Lets the animation finish before navigating."
-msgstr ""
-
-#: includes/class-element.php:283
-msgid "Color scheme"
-msgstr ""
-
-#: includes/class-element.php:291
-msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it."
-msgstr ""
-
-#: includes/class-element.php:301
+#: includes/class-element.php:237
 msgid "Height"
 msgstr ""
 
-#: includes/class-element.php:306
-msgid "This effect was designed to fill the screen. Any CSS height replaces the screen height: 600px, 80vh, auto…"
+#: includes/class-element.php:247
+msgid "Text centering"
 msgstr ""
 
-#: includes/class-element.php:319
-msgid "Applies to all the text of the component, over its own styles."
+#: includes/class-element.php:254
+msgid "On the capitals"
 msgstr ""
 
-#: includes/class-element.php:326
-msgid "Load"
+#: includes/class-element.php:255
+msgid "Font default"
 msgstr ""
 
-#: includes/class-element.php:330
-msgid "When near the viewport"
+#: includes/class-element.php:258
+msgid "For fonts that sit too low or too high: the text box is trimmed to the capitals, so they sit in the middle. Adjust Padding to restore the height."
 msgstr ""
 
-#: includes/class-element.php:331
-msgid "Immediately"
+#: includes/class-element.php:262
+msgid "Margin"
+msgstr ""
+
+#: includes/class-element.php:263
+msgid "Opacity"
+msgstr ""
+
+#: includes/class-element.php:264
+msgid "Transform"
+msgstr ""
+
+#: includes/class-element.php:296
+msgid "HTML tag"
+msgstr ""
+
+#: includes/class-element.php:311
+msgid "Wrapper tag, for SEO and document outline."
+msgstr ""
+
+#: includes/class-element.php:327
+msgid "Link"
+msgstr ""
+
+#: includes/class-element.php:329
+msgid "Opened when the visitor completes the interaction."
 msgstr ""
 
 #: includes/class-element.php:334
-msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
+msgid "Link delay (ms)"
 msgstr ""
 
-#: includes/class-element.php:339
-msgid "Keep animated for reduced motion"
+#: includes/class-element.php:338
+msgid "Lets the animation finish before navigating."
 msgstr ""
 
-#: includes/class-element.php:341
-msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
+#: includes/class-element.php:346
+msgid "Color scheme"
+msgstr ""
+
+#: includes/class-element.php:354
+msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it."
+msgstr ""
+
+#: includes/class-element.php:369
+msgid "This effect was designed to fill the screen. Any CSS height replaces the screen height: 600px, 80vh, auto…"
+msgstr ""
+
+#: includes/class-element.php:382
+msgid "Applies to all the text of the component, over its own styles."
+msgstr ""
+
+#: includes/class-element.php:393
+msgid "Load"
 msgstr ""
 
 #: includes/class-element.php:397
+msgid "When near the viewport"
+msgstr ""
+
+#: includes/class-element.php:398
+msgid "Immediately"
+msgstr ""
+
+#: includes/class-element.php:401
+msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
+msgstr ""
+
+#: includes/class-element.php:406
+msgid "Keep animated for reduced motion"
+msgstr ""
+
+#: includes/class-element.php:408
+msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
+msgstr ""
+
+#: includes/class-element.php:428
+msgid "Empty: no heading."
+msgstr ""
+
+#: includes/class-element.php:447
+msgid "Text under the heading"
+msgstr ""
+
+#: includes/class-element.php:449
+msgid "Optional. Line breaks are kept."
+msgstr ""
+
+#: includes/class-element.php:452
+msgid "Position"
+msgstr ""
+
+#: includes/class-element.php:455
+msgid "Over the element, top"
+msgstr ""
+
+#: includes/class-element.php:456
+msgid "Over the element, middle"
+msgstr ""
+
+#: includes/class-element.php:457
+msgid "Over the element, bottom"
+msgstr ""
+
+#: includes/class-element.php:458
+msgid "Above the element"
+msgstr ""
+
+#: includes/class-element.php:459
+msgid "Below the element"
+msgstr ""
+
+#: includes/class-element.php:462
+msgid "Over the element, the heading lets clicks and drags through to the component."
+msgstr ""
+
+#: includes/class-element.php:465
+msgid "Alignment"
+msgstr ""
+
+#: includes/class-element.php:472
+msgid "Heading typography"
+msgstr ""
+
+#: includes/class-element.php:477
+msgid "Text typography"
+msgstr ""
+
+#: includes/class-element.php:482
+msgid "Max width"
+msgstr ""
+
+#: includes/class-element.php:490
+msgid "Space between heading and text"
+msgstr ""
+
+#: includes/class-element.php:565
 msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
 msgstr ""
 

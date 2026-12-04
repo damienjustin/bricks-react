@@ -205,3 +205,18 @@
 :where(.dn-panel-cta) {
   align-self: flex-start;
 }
+
+/* Text centred on its capitals, whatever the font's metrics: the line is
+   trimmed to cap height and baseline, then padded back to its height. */
+@supports (text-box: trim-both cap alphabetic) {
+  /* A flex row centres the link box itself, not its baseline. */
+  :where(.dn-list) > li {
+    display: flex;
+    align-items: center;
+  }
+
+  :where(.dn-label) {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(.3em + (1lh - 1cap) / 2);
+  }
+}

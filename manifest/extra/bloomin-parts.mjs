@@ -7,6 +7,7 @@ const p = (key, label, selector, type = 'text') => ({ key, label, selector, type
 /* Shared by the menus (src/bloomin/nav/shared.tsx). */
 const bar = p('bar', 'Bar', '.bm-bar', 'surface');
 const logo = p('logo', 'Logo', '.bm-logo', 'box');
+const logoImage = p('logoImage', 'Logo image', '.bm-logo img', 'box');
 const cta = p('cta', 'Button', '.bm-cta', 'box');
 const burger = p('burger', 'Menu button', '.bm-burger', 'box');
 
@@ -15,6 +16,7 @@ export default {
     parts: [
       p('bar', 'Bar', '.bn-bar', 'surface'),
       p('logo', 'Logo', '.bn-logo', 'box'),
+      p('logoImage', 'Logo image', '.bn-logo img', 'box'),
       p('links', 'Links', '.bn-links a', 'box'),
       p('cta', 'Button', '.bn-cta', 'box'),
       p('toggle', 'Menu button', '.bn-toggle', 'box'),
@@ -23,25 +25,25 @@ export default {
     ]
   },
   PillNavbar: {
-    parts: [bar, logo, p('pill', 'Link pill', '.pn-pill', 'surface'), p('links', 'Links', '.pn-pill a', 'box'), p('highlight', 'Hover highlight', '.pn-hl', 'surface'), cta, burger, p('panel', 'Mobile menu', '.pn-card', 'surface'), p('panelLinks', 'Mobile menu links', '.pn-card li a', 'box')]
+    parts: [bar, logo, logoImage, p('pill', 'Link pill', '.pn-pill', 'surface'), p('links', 'Links', '.pn-pill a', 'box'), p('highlight', 'Hover highlight', '.pn-hl', 'surface'), cta, burger, p('panel', 'Mobile menu', '.pn-card', 'surface'), p('panelLinks', 'Mobile menu links', '.pn-card li a', 'box')]
   },
   SplitNav: {
-    parts: [bar, logo, p('links', 'Links', '.sn-side a', 'box'), cta, burger, p('panel', 'Mobile menu', '.sn-panel', 'surface'), p('panelLinks', 'Mobile menu links', '.sn-panel li a', 'box')]
+    parts: [bar, logo, logoImage, p('links', 'Links', '.sn-side a', 'box'), cta, burger, p('panel', 'Mobile menu', '.sn-panel', 'surface'), p('panelLinks', 'Mobile menu links', '.sn-panel li a', 'box')]
   },
   DropdownNav: {
-    parts: [bar, logo, p('links', 'Links', '.dn-list > li > a, .dn-list > li > button', 'box'), p('dropdown', 'Dropdown card', '.dn-drop', 'surface'), p('dropdownLinks', 'Dropdown links', '.dn-drop a', 'box'), cta, burger, p('panel', 'Mobile menu', '.dn-panel', 'surface'), p('panelRows', 'Mobile menu links', '.dn-row', 'box')]
+    parts: [bar, logo, logoImage, p('links', 'Links', '.dn-list > li > a, .dn-list > li > button', 'box'), p('dropdown', 'Dropdown card', '.dn-drop', 'surface'), p('dropdownLinks', 'Dropdown links', '.dn-drop a', 'box'), cta, burger, p('panel', 'Mobile menu', '.dn-panel', 'surface'), p('panelRows', 'Mobile menu links', '.dn-row', 'box')]
   },
   DrawerMenu: {
-    parts: [bar, logo, burger, p('panel', 'Drawer', '.dm-panel', 'surface'), p('head', 'Drawer header', '.dm-head', 'surface'), p('close', 'Close button', '.dm-close', 'button'), p('links', 'Links', '.dm-nav a', 'box'), p('foot', 'Drawer footer', '.dm-foot', 'box'), p('cta', 'Button', '.dm-cta, .dm-bar-cta', 'box'), p('scrim', 'Overlay', '.bm-scrim', 'surface')]
+    parts: [bar, logo, logoImage, burger, p('panel', 'Drawer', '.dm-panel', 'surface'), p('head', 'Drawer header', '.dm-head', 'surface'), p('close', 'Close button', '.dm-close', 'button'), p('links', 'Links', '.dm-nav a', 'box'), p('foot', 'Drawer footer', '.dm-foot', 'box'), p('cta', 'Button', '.dm-cta, .dm-bar-cta', 'box'), p('scrim', 'Overlay', '.bm-scrim', 'surface')]
   },
   CircleMenu: {
-    parts: [bar, logo, p('button', 'Round button', '.cm-button', 'button'), p('panel', 'Circle', '.cm-panel', 'surface'), p('links', 'Links', '.cm-panel li a', 'box'), p('foot', 'Footer', '.cm-foot', 'box'), cta]
+    parts: [bar, logo, logoImage, p('button', 'Round button', '.cm-button', 'button'), p('panel', 'Circle', '.cm-panel', 'surface'), p('links', 'Links', '.cm-panel li a', 'box'), p('foot', 'Footer', '.cm-foot', 'box'), cta]
   },
   CurtainMenu: {
-    parts: [bar, logo, burger, p('layers', 'Curtains', '.ct-layer', 'surface'), p('panel', 'Menu panel', '.ct-panel', 'surface'), p('links', 'Links', '.ct-panel li a', 'box'), p('foot', 'Footer', '.ct-foot', 'box'), cta]
+    parts: [bar, logo, logoImage, burger, p('layers', 'Curtains', '.ct-layer', 'surface'), p('panel', 'Menu panel', '.ct-panel', 'surface'), p('links', 'Links', '.ct-panel li a', 'box'), p('foot', 'Footer', '.ct-foot', 'box'), cta]
   },
   ImageMenu: {
-    parts: [bar, logo, burger, p('panel', 'Menu panel', '.im-panel', 'surface'), p('links', 'Links', '.im-links a', 'box'), p('media', 'Image frame', '.im-media', 'surface'), p('foot', 'Footer', '.im-foot', 'box'), cta]
+    parts: [bar, logo, logoImage, burger, p('panel', 'Menu panel', '.im-panel', 'surface'), p('links', 'Links', '.im-links a', 'box'), p('media', 'Image frame', '.im-media', 'surface'), p('foot', 'Footer', '.im-foot', 'box'), cta]
   },
   TabBarNav: {
     parts: [p('bar', 'Bar', '.tbn-bar', 'surface'), p('tabs', 'Tabs', '.tbn-bar a', 'box'), p('icon', 'Icons', '.tbn-icon', 'box'), p('label', 'Labels', '.tbn-label')]

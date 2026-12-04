@@ -80,7 +80,7 @@ export default function StickyAddToCart(p: Props) {
         </div>
         <button type="button" className="w-btn sat-btn" onClick={act} disabled={busy || !product.inStock} data-rbb-part="button">
           {busy ? <Spinner /> : <Icon name="bag" />}
-          {product.inStock ? (ready ? t('add', p.label) : t('options', p.optionsLabel)) : t('outOfStock')}
+          <span className="w-cap">{product.inStock ? (ready ? t('add', p.label) : t('options', p.optionsLabel)) : t('outOfStock')}</span>
         </button>
       </div>
     </div>

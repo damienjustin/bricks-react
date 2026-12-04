@@ -141,7 +141,7 @@ export default function SideCart(p: Props) {
             <Icon name="bag" className="w-icon sc-empty-icon" />
             <p>{t('cartEmpty', p.emptyText)}</p>
             <a className="w-btn" href={url(p.continueLink) || c?.shop || '#'} data-rbb-part="button" onClick={() => setOpen(false)}>
-              {t('continue', p.continueLabel)}
+              <span className="w-cap">{t('continue', p.continueLabel)}</span>
             </a>
           </div>
         ) : (
@@ -197,7 +197,7 @@ export default function SideCart(p: Props) {
                   >
                     <input type="text" value={code} onChange={e => setCode(e.target.value)} placeholder={t('couponPlace')} aria-label={t('couponPlace')} autoFocus />
                     <button type="submit" className="w-btn w-btn--ghost" disabled={busy === 'coupon'}>
-                      {busy === 'coupon' ? <Spinner /> : t('apply')}
+                      {busy === 'coupon' ? <Spinner /> : <span className="w-cap">{t('apply')}</span>}
                     </button>
                   </form>
                 ) : (
@@ -220,7 +220,7 @@ export default function SideCart(p: Props) {
             </div>
             {(p.note ?? true) && <p className="sc-note">{t('shippingNote', p.noteText)}</p>}
             <a className="w-btn w-btn--block" href={c?.checkout || '#'} data-rbb-part="button">
-              {t('checkout', p.checkoutLabel)}
+              <span className="w-cap">{t('checkout', p.checkoutLabel)}</span>
               <Icon name="arrow" />
             </a>
             {(p.showViewCart ?? true) && (

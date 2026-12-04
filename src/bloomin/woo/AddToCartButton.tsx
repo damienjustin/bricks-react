@@ -34,7 +34,7 @@ export default function AddToCartButton(p: Props) {
     return (
       <span className="w atc" style={style} data-full={p.fullWidth || undefined}>
         <a className="w-btn" href={product.link} data-rbb-part="button">
-          {product.inStock ? t('options', p.optionsLabel) : t('outOfStock')}
+          <span className="w-cap">{product.inStock ? t('options', p.optionsLabel) : t('outOfStock')}</span>
         </a>
       </span>
     );
@@ -61,14 +61,14 @@ export default function AddToCartButton(p: Props) {
       <button type="button" className="w-btn atc-btn" data-state={state} onClick={add} aria-live="polite" data-rbb-part="button">
         <span className="atc-face atc-idle">
           {(p.icon ?? true) && <Icon name="bag" />}
-          {t('add', p.label)}
+          <span className="w-cap">{t('add', p.label)}</span>
         </span>
         <span className="atc-face atc-busy" aria-hidden={state !== 'busy'}>
           <Spinner />
         </span>
         <span className="atc-face atc-done" aria-hidden={state !== 'done'}>
           <Icon name="check" />
-          {t('added', p.addedLabel)}
+          <span className="w-cap">{t('added', p.addedLabel)}</span>
         </span>
       </button>
       {error && (

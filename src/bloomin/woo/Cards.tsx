@@ -65,11 +65,11 @@ export function ProductCard({ product, onRemove, removeLabel, addLabel, showButt
             }}
           >
             {busy ? <Spinner /> : <Icon name={done ? 'check' : 'bag'} />}
-            {done ? t('added') : t('add', addLabel)}
+            <span className="w-cap">{done ? t('added') : t('add', addLabel)}</span>
           </button>
         ) : (
           <a className="w-btn w-btn--ghost" href={product.link} data-rbb-part="button">
-            {product.inStock ? t('options') : t('outOfStock')}
+            <span className="w-cap">{product.inStock ? t('options') : t('outOfStock')}</span>
           </a>
         ))}
     </article>

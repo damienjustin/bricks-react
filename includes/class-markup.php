@@ -158,11 +158,59 @@ final class Markup {
 			$html .= '<div class="rbb-server">' . Woo::render( $slug, $props, $settings ) . '</div><div class="rbb-mount"></div>';
 			return $html . '</' . $tag . '>';
 		}
+		list( $heading, $heading_at ) = self::heading( $rbb, $settings, $element );
+		if ( 'below' !== $heading_at ) {
+			$html .= $heading;
+		}
 		$html .= '<' . $mount_tag . ' class="' . esc_attr( self::mount_classes( $rbb, $settings ) ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
 		if ( null !== $children ) {
 			$html .= '<div class="' . ( 'background' === $layout ? 'rbb-content' : 'rbb-children' ) . '">' . $children . '</div>';
 		}
+		if ( 'below' === $heading_at ) {
+			$html .= $heading;
+		}
 		return $html . '</' . $tag . '>';
+	}
+
+	/** Layouts that can get a heading from the element's Heading settings. */
+	const HEADING_LAYOUTS = [ 'block', 'fill', 'background' ];
+
+	public static function has_heading( array $rbb ) {
+		return empty( $rbb['server'] ) && in_array( self::layout( $rbb ), self::HEADING_LAYOUTS, true );
+	}
+
+	/**
+	 * Heading and text set in the element's Heading group, over the component
+	 * or above or below it. Returns [ html, placement ].
+	 */
+	private static function heading( array $rbb, array $settings, $element ) {
+		$title = isset( $settings['rbbHeading'] ) ? trim( (string) $settings['rbbHeading'] ) : '';
+		$text  = isset( $settings['rbbHeadingText'] ) ? trim( (string) $settings['rbbHeadingText'] ) : '';
+		if ( ( '' === $title && '' === $text ) || ! self::has_heading( $rbb ) ) {
+			return [ '', '' ];
+		}
+		$at = isset( $settings['rbbHeadingPosition'] ) && preg_match( '/^(over-top|over-center|over-bottom|above|below)$/', $settings['rbbHeadingPosition'] ) ? $settings['rbbHeadingPosition'] : 'over-top';
+		if ( 'block' !== self::layout( $rbb ) && in_array( $at, [ 'above', 'below' ], true ) ) {
+			// The canvas of fill and background layouts covers the whole element.
+			$at = 'above' === $at ? 'over-top' : 'over-bottom';
+		}
+		$tag    = isset( $settings['rbbHeadingTag'] ) && preg_match( '/^(h[1-6]|p|div)$/', $settings['rbbHeadingTag'] ) ? $settings['rbbHeadingTag'] : 'h2';
+		$inline = [
+			'a'      => [ 'href' => true, 'target' => true, 'rel' => true ],
+			'br'     => [],
+			'em'     => [],
+			'strong' => [],
+			'span'   => [ 'class' => true ],
+			'mark'   => [],
+		];
+		$html = '<div class="rbb-heading" data-at="' . esc_attr( $at ) . '">';
+		if ( '' !== $title ) {
+			$html .= '<' . $tag . ' class="rbb-heading-title">' . wp_kses( Props::dynamic( $title, $element ), $inline ) . '</' . $tag . '>';
+		}
+		if ( '' !== $text ) {
+			$html .= '<p class="rbb-heading-text">' . nl2br( wp_kses( Props::dynamic( $text, $element ), $inline ) ) . '</p>';
+		}
+		return [ $html . '</div>', $at ];
 	}
 
 	/**

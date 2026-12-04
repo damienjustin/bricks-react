@@ -87,10 +87,12 @@
   white-space: nowrap;
 }
 
-:where(.bn-logo) img {
+/* Specific enough to beat theme resets such as img { height: auto }. */
+.bn .bn-logo img {
   display: block;
   height: var(--bn-logo-h);
   width: auto;
+  max-width: none;
 }
 
 :where(.bn-links) {
@@ -413,6 +415,26 @@
   opacity: 1;
   visibility: visible;
   transition: opacity .5s var(--bn-ease), visibility 0s;
+}
+
+/* Text centred on its capitals, whatever the font's metrics: the line is
+   trimmed to cap height and baseline, then padded back to its height. */
+@supports (text-box: trim-both cap alphabetic) {
+  /* A flex row centres the link box itself, not its baseline. */
+  :where(.bn-links) li {
+    display: flex;
+  }
+
+  :where(.bn-roll, .bn-toggle-text) > span,
+  :where(.bn-logo) > span {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(0px + (1lh - 1cap) / 2);
+  }
+
+  :where(.bn-links) a {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(.3em + (1lh - 1cap) / 2);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

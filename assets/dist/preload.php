@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 'runtime' => 'runtime.js',
-'core' => ['chunks/core-BklRgR3H.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
+'core' => ['chunks/core-CVmhvIHO.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
 'elements' => [
 	'ascii-text' => [
 	'js' => ['chunks/ASCIIText-sriPMvw0.js'],
@@ -355,7 +355,7 @@ return [
 	'css' => ['chunks/DepthCarousel-BR_AV3PG.css']
 ],
 	'dock' => [
-	'js' => ['chunks/Dock-BMTqQuba.js'],
+	'js' => ['chunks/Dock-CfbPxJfT.js'],
 	'css' => ['chunks/Dock-B1iIgtxZ.css']
 ],
 	'dome-gallery' => [
@@ -927,7 +927,7 @@ return [
 	'css' => ['chunks/crafterui-CSAb1TEJ.css']
 ],
 	'hero-carousel' => [
-	'js' => ['chunks/hero-carousel-CUEieJbC.js', 'chunks/crafterui-RNcvrfYw.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/hero-carousel-CgEWkX7k.js', 'chunks/crafterui-RNcvrfYw.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => ['chunks/crafterui-CSAb1TEJ.css']
 ],
 	'letter-reveal' => [
@@ -935,11 +935,11 @@ return [
 	'css' => ['chunks/crafterui-CSAb1TEJ.css']
 ],
 	'mercury-dial' => [
-	'js' => ['chunks/mercury-dial-81iPQpsy.js', 'chunks/crafterui-RNcvrfYw.js', 'chunks/mercury-links-BRQ_ddk8.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/mercury-dial-Cws1ioMj.js', 'chunks/crafterui-RNcvrfYw.js', 'chunks/mercury-links-BOPenewS.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => ['chunks/crafterui-CSAb1TEJ.css']
 ],
 	'mercury-menu' => [
-	'js' => ['chunks/mercury-menu-CVk6sCyy.js', 'chunks/crafterui-RNcvrfYw.js', 'chunks/mercury-links-BRQ_ddk8.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/mercury-menu-uVT5eHyy.js', 'chunks/crafterui-RNcvrfYw.js', 'chunks/mercury-links-BOPenewS.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => ['chunks/crafterui-CSAb1TEJ.css']
 ],
 	'molten-ring-carousel' => [
@@ -1271,16 +1271,16 @@ return [
 	'css' => ['chunks/StickerClick-DFjlFkzs.css']
 ],
 	'navigation-bar' => [
-	'js' => ['chunks/NavigationBar-ZYwWQ8ls.js'],
-	'css' => ['chunks/NavigationBar-C1U1Uuz6.css']
+	'js' => ['chunks/NavigationBar-D-anhOLg.js'],
+	'css' => ['chunks/NavigationBar-gf_lRqM9.css']
 ],
 	'faq-accordion' => [
-	'js' => ['chunks/FaqAccordion-C14bwmej.js'],
-	'css' => ['chunks/FaqAccordion-DsMLqrxS.css']
+	'js' => ['chunks/FaqAccordion-ZcUR2tFD.js'],
+	'css' => ['chunks/FaqAccordion-C1ak3Wi-.css']
 ],
 	'before-after' => [
-	'js' => ['chunks/BeforeAfter-owxiCQDP.js', 'chunks/demo-CnhPSpA9.js'],
-	'css' => ['chunks/BeforeAfter-hkfdx3Th.css']
+	'js' => ['chunks/BeforeAfter-DkgkIAM4.js', 'chunks/demo-CnhPSpA9.js'],
+	'css' => ['chunks/BeforeAfter-CGIn4e87.css']
 ],
 	'testimonials' => [
 	'js' => ['chunks/Testimonials-BifuFfeY.js'],
@@ -1307,120 +1307,120 @@ return [
 	'css' => ['chunks/HighlightText-Bilphc5S.css']
 ],
 	'tabs' => [
-	'js' => ['chunks/Tabs-B75SjOED.js'],
-	'css' => ['chunks/Tabs-B-9YE2X6.css']
+	'js' => ['chunks/Tabs-DPlROpy7.js'],
+	'css' => ['chunks/Tabs-D7acyerZ.css']
 ],
 	'pill-navbar' => [
-	'js' => ['chunks/PillNav-DaNAtmnx.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/PillNav-LHQUWZRv.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/PillNav-DlwLkGz5.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/PillNav-BTpv9irP.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'split-nav' => [
-	'js' => ['chunks/SplitNav-P0h3SBkR.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/SplitNav-CZBVv5Cx.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/SplitNav-DGnNwyuk.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/SplitNav-Drev0fsT.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'dropdown-nav' => [
-	'js' => ['chunks/DropdownNav-BiWyRKzd.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/DropdownNav-8NB4aUVD.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/DropdownNav-4kjXLTiz.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/DropdownNav-Cr6kazMV.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'drawer-menu' => [
-	'js' => ['chunks/DrawerMenu-CNFAs51G.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/DrawerMenu-CflM9ki9.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/DrawerMenu-DFj0NY3x.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/DrawerMenu-CflM9ki9.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'circle-menu' => [
-	'js' => ['chunks/CircleMenu-D6DONzGg.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/CircleMenu-Czw6cxBj.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/CircleMenu-y_LzJJwl.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/CircleMenu-Czw6cxBj.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'curtain-menu' => [
-	'js' => ['chunks/CurtainMenu-DWfAkiwh.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/CurtainMenu-2c7BcV3K.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/CurtainMenu-CDsDkbip.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/CurtainMenu-2c7BcV3K.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'image-menu' => [
-	'js' => ['chunks/ImageMenu-CrTnbExp.js', 'chunks/demo-CnhPSpA9.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/ImageMenu-CoR0Z92G.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/ImageMenu-CITMrokJ.js', 'chunks/demo-CnhPSpA9.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/ImageMenu-CoR0Z92G.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'tab-bar-nav' => [
-	'js' => ['chunks/TabBarNav-7OGSTckk.js', 'chunks/shared-BxVP_lIs.js'],
-	'css' => ['chunks/TabBarNav-BfSR9BBL.css', 'chunks/shared-DaG0Z-xt.css']
+	'js' => ['chunks/TabBarNav-DWTOm_DN.js', 'chunks/shared-Cw3Brbk7.js'],
+	'css' => ['chunks/TabBarNav-BfSR9BBL.css', 'chunks/shared-BFWqg2Vv.css']
 ],
 	'side-cart' => [
-	'js' => ['chunks/SideCart-Cr_RJE6Y.js', 'chunks/FreeShippingBar-CBfwighw.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/SideCart-DGYE02RY.css', 'chunks/FreeShippingBar-CIKyPe3z.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/SideCart-CJl1dTa6.js', 'chunks/FreeShippingBar-Cz49Xobh.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/SideCart-DGYE02RY.css', 'chunks/FreeShippingBar-CIKyPe3z.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'cart-button' => [
-	'js' => ['chunks/CartButton-CBsckx9_.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/CartButton-BjZXN68l.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/CartButton-tPTmocKl.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/CartButton-BjZXN68l.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'add-to-cart-button' => [
-	'js' => ['chunks/AddToCartButton-BDT3mwf-.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/AddToCartButton-dLQFx1zU.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/AddToCartButton-BNcay5pT.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/AddToCartButton-dLQFx1zU.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'free-shipping-bar' => [
-	'js' => ['chunks/FreeShippingBar-CBfwighw.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/FreeShippingBar-CIKyPe3z.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/FreeShippingBar-Cz49Xobh.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/FreeShippingBar-CIKyPe3z.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'quantity-stepper' => [
-	'js' => ['chunks/QuantityStepper-CpODFN0s.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/QuantityStepper-BGBP_ZHf.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/QuantityStepper-BrRFqsA_.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/QuantityStepper-BGBP_ZHf.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'variation-swatches' => [
-	'js' => ['chunks/VariationSwatches-DGWQce-L.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/VariationSwatches-DbxMtLDC.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/VariationSwatches-SJfya5j9.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/VariationSwatches-DbxMtLDC.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'sticky-add-to-cart' => [
-	'js' => ['chunks/StickyAddToCart-DdI3s6RE.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/StickyAddToCart-B8s9m0b4.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/StickyAddToCart-Byfrnsdj.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/StickyAddToCart-B8s9m0b4.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'quick-view' => [
-	'js' => ['chunks/QuickView-DNgkZpys.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/QuickView-CLYqNAvZ.css', 'chunks/VariationSwatches-DbxMtLDC.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/QuickView-uhSP9IgR.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/QuickView-CLYqNAvZ.css', 'chunks/VariationSwatches-DbxMtLDC.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'wishlist-button' => [
-	'js' => ['chunks/WishlistButton-ZICAV7za.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/WishlistButton-nvEUGvcQ.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/WishlistButton-oS9UseP_.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/WishlistButton-nvEUGvcQ.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'wishlist' => [
-	'js' => ['chunks/Wishlist-qWQf9eyM.js', 'chunks/Cards-9Lie8QtN.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/Wishlist-Cj93kXIr.js', 'chunks/Cards-DbZIWQZr.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/shared-rLyMzm6N.css']
 ],
 	'recently-viewed' => [
-	'js' => ['chunks/RecentlyViewed-rPq1ykIE.js', 'chunks/Cards-9Lie8QtN.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/RecentlyViewed-RR4-ACPb.js', 'chunks/Cards-DbZIWQZr.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/shared-rLyMzm6N.css']
 ],
 	'sale-countdown' => [
-	'js' => ['chunks/SaleCountdown-CL2IZMB6.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/SaleCountdown-B1Jn80UZ.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/SaleCountdown-C9ddn7UC.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/SaleCountdown-B1Jn80UZ.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'rating-summary' => [
-	'js' => ['chunks/RatingSummary-COOjs4vp.js', 'chunks/shared-C8qLY-k9.js', 'chunks/inview-B5GMlGgM.js'],
-	'css' => ['chunks/RatingSummary-BpjdtYMp.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/RatingSummary-C6wbU8GM.js', 'chunks/shared-CFyPc-yj.js', 'chunks/inview-B5GMlGgM.js'],
+	'css' => ['chunks/RatingSummary-BpjdtYMp.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'stock-bar' => [
-	'js' => ['chunks/StockBar-_6V1jr14.js', 'chunks/shared-C8qLY-k9.js', 'chunks/inview-B5GMlGgM.js'],
-	'css' => ['chunks/StockBar-DWkix_B3.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/StockBar-Cd3iXJ8v.js', 'chunks/shared-CFyPc-yj.js', 'chunks/inview-B5GMlGgM.js'],
+	'css' => ['chunks/StockBar-DWkix_B3.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'woo-toasts' => [
-	'js' => ['chunks/WooToasts-CjiLnKel.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/WooToasts-wujpUaOj.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/WooToasts-7ktth41i.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/WooToasts-wujpUaOj.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'checkout' => [
-	'js' => ['chunks/Checkout-E5cz1KoB.js', 'chunks/server-GAwNbzt7.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/Checkout-qLLT3VnQ.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/Checkout-D-lsb9ah.js', 'chunks/server-GAwNbzt7.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/Checkout-qLLT3VnQ.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'login-register' => [
-	'js' => ['chunks/LoginRegister-DTyd3jUX.js', 'chunks/server-GAwNbzt7.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/LoginRegister-D2mN7CHO.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/LoginRegister-Dq65wx3o.js', 'chunks/server-GAwNbzt7.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/LoginRegister-D2mN7CHO.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'account-dashboard' => [
-	'js' => ['chunks/AccountDashboard-Dee7RRP7.js', 'chunks/LoginRegister-DTyd3jUX.js', 'chunks/server-GAwNbzt7.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/AccountDashboard-vY9ekuME.css', 'chunks/LoginRegister-D2mN7CHO.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/AccountDashboard-BlwJcOrc.js', 'chunks/LoginRegister-Dq65wx3o.js', 'chunks/server-GAwNbzt7.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/AccountDashboard-vY9ekuME.css', 'chunks/LoginRegister-D2mN7CHO.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'account-menu' => [
-	'js' => ['chunks/AccountMenu-DSVs78Nv.js', 'chunks/shared-C8qLY-k9.js'],
-	'css' => ['chunks/AccountMenu-DMVk14bd.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/AccountMenu-Cjjs0DjC.js', 'chunks/shared-CFyPc-yj.js'],
+	'css' => ['chunks/AccountMenu-DMVk14bd.css', 'chunks/shared-rLyMzm6N.css']
 ],
 	'order-timeline' => [
-	'js' => ['chunks/OrderTimeline-BRcyAMiM.js', 'chunks/shared-C8qLY-k9.js', 'chunks/inview-B5GMlGgM.js'],
-	'css' => ['chunks/OrderTimeline-Dl-JiCAt.css', 'chunks/shared-vc_i8e7q.css']
+	'js' => ['chunks/OrderTimeline-CvZ9fHrF.js', 'chunks/shared-CFyPc-yj.js', 'chunks/inview-B5GMlGgM.js'],
+	'css' => ['chunks/OrderTimeline-Dl-JiCAt.css', 'chunks/shared-rLyMzm6N.css']
 ]
 ]
 ];

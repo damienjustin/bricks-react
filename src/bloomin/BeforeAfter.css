@@ -135,3 +135,12 @@
 :where(.ba[data-vertical]) :where(.ba-knob) svg {
   transform: rotate(90deg);
 }
+
+/* Text centred on its capitals, whatever the font's metrics: the line is
+   trimmed to cap height and baseline, then padded back to its height. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(.ba-label) {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(.35em + (1lh - 1cap) / 2);
+  }
+}

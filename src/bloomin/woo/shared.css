@@ -28,6 +28,15 @@
   stroke-linejoin: round;
 }
 
+/* Button label centred on its capitals, whatever the font's metrics: the
+   line is trimmed to cap height and baseline, then padded back to its height. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(.w-cap) {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc((1lh - 1cap) / 2);
+  }
+}
+
 /* Button */
 :where(.w-btn) {
   display: inline-flex;

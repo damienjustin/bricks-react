@@ -209,3 +209,59 @@
 [data-rbb-c][data-rbb-c][data-rbb-c] {
   color: var(--rbb-c);
 }
+
+/* Heading set in the element's Heading group (Markup::heading). */
+:where(.rbb-heading) {
+	display: grid;
+	justify-items: center;
+	row-gap: .5em;
+	box-sizing: border-box;
+	width: 100%;
+	padding: 24px;
+	text-align: center;
+}
+
+:where(.rbb-heading) > :where(.rbb-heading-title, .rbb-heading-text) {
+	max-width: 100%;
+	margin: 0;
+}
+
+:where(.rbb:has(> .rbb-heading[data-at^="over"])) {
+	position: relative;
+}
+
+:where(.rbb-heading[data-at^="over"]) {
+	position: absolute;
+	left: 0;
+	right: 0;
+	z-index: 5;
+	pointer-events: none;
+}
+
+:where(.rbb-heading[data-at="over-top"]) {
+	top: 0;
+}
+
+:where(.rbb-heading[data-at="over-bottom"]) {
+	bottom: 0;
+}
+
+:where(.rbb-heading[data-at="over-center"]) {
+	top: 50%;
+	transform: translateY(-50%);
+}
+
+:where(.rbb-heading[data-at^="over"]) :where(a) {
+	pointer-events: auto;
+}
+
+/* Above or below: the component shares the element's height with the heading. */
+:where(.rbb--block:has(> .rbb-heading[data-at="above"], > .rbb-heading[data-at="below"])) {
+	display: flex;
+	flex-direction: column;
+}
+
+:where(.rbb--block:has(> .rbb-heading[data-at="above"], > .rbb-heading[data-at="below"])) > .rbb-mount > * {
+	flex: 1 1 auto;
+	min-height: 0;
+}

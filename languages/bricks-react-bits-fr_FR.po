@@ -689,3 +689,87 @@ msgstr "Commandes récentes"
 
 msgid "See all"
 msgstr "Tout voir"
+
+msgid "Heading"
+msgstr "Titre"
+
+msgid "Text color on hover"
+msgstr "Couleur du texte au survol"
+
+msgid "Gradient"
+msgstr "Dégradé"
+
+msgid "Background color on hover"
+msgstr "Couleur de fond au survol"
+
+msgid "Box shadow"
+msgstr "Ombre"
+
+msgid "Width"
+msgstr "Largeur"
+
+msgid "Text centering"
+msgstr "Centrage du texte"
+
+msgid "On the capitals"
+msgstr "Sur les majuscules"
+
+msgid "Font default"
+msgstr "Celui de la police"
+
+msgid "For fonts that sit too low or too high: the text box is trimmed to the capitals, so they sit in the middle. Adjust Padding to restore the height."
+msgstr "Pour les polices qui tombent trop bas ou trop haut : la boîte du texte est rognée aux majuscules, qui se placent alors au milieu. Ajuste la marge intérieure pour retrouver la hauteur."
+
+msgid "Margin"
+msgstr "Marge extérieure"
+
+msgid "Opacity"
+msgstr "Opacité"
+
+msgid "Transform"
+msgstr "Transformation"
+
+msgid "Empty: no heading."
+msgstr "Vide : pas de titre."
+
+msgid "Text under the heading"
+msgstr "Texte sous le titre"
+
+msgid "Optional. Line breaks are kept."
+msgstr "Facultatif. Les retours à la ligne sont gardés."
+
+msgid "Position"
+msgstr "Position"
+
+msgid "Over the element, top"
+msgstr "Sur l’élément, en haut"
+
+msgid "Over the element, middle"
+msgstr "Sur l’élément, au milieu"
+
+msgid "Over the element, bottom"
+msgstr "Sur l’élément, en bas"
+
+msgid "Above the element"
+msgstr "Au-dessus de l’élément"
+
+msgid "Below the element"
+msgstr "Sous l’élément"
+
+msgid "Over the element, the heading lets clicks and drags through to the component."
+msgstr "Sur l’élément, le titre laisse passer les clics et les glissements vers le composant."
+
+msgid "Alignment"
+msgstr "Alignement"
+
+msgid "Heading typography"
+msgstr "Typographie du titre"
+
+msgid "Text typography"
+msgstr "Typographie du texte"
+
+msgid "Max width"
+msgstr "Largeur maximale"
+
+msgid "Space between heading and text"
+msgstr "Espace entre le titre et le texte"

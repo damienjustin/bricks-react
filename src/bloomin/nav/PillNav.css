@@ -107,3 +107,12 @@
 :where(.pn-card-cta) {
   align-self: flex-start;
 }
+
+/* Text centred on its capitals, whatever the font's metrics: the line is
+   trimmed to cap height and baseline, then padded back to its height. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(.pn-pill) a {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(.65em + (1lh - 1cap) / 2);
+  }
+}

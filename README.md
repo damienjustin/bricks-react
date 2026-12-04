@@ -83,6 +83,9 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - *Style par partie.* Onglet Contenu, groupes « Style : … » (barre, liens, lien actif, sous-menu, bouton, carte, titre, légende, flèches, points…) : typographie, couleur au survol, fond et fond au survol, dégradé, bordure, ombre, marges, opacité, transformation, largeur et hauteur. Un réglage vide ne touche à rien ; rempli, il passe devant le style du composant.
   - *Masquer.* Les effets Hyperiux ont un réglage *Masquer* pour retirer les morceaux de démo (titre de page, note, astuce…), puisqu'un texte vidé reprend sa valeur par défaut.
   - Les fenêtres et menus déroulants Hyperiux s'ouvrent désormais dans l'élément, pour que leurs parties se stylent aussi.
+  - *Titre.* Les composants, effets plein cadre et fonds ont un groupe *Titre* : un titre (h1 à h6) et un texte, posés sur l'élément (en haut, au milieu, en bas) ou au-dessus et en dessous, avec alignement, typographie, largeur, espacement et fond. Posé sur l'élément, il laisse passer les clics vers le composant.
+  - *Centrage du texte.* Les éléments Bloomin centrent leurs libellés sur la hauteur des majuscules, même avec une police qui tombe trop bas ou trop haut (navigateurs qui gèrent `text-box`). Ailleurs, chaque groupe « Style : … » propose *Centrage du texte : sur les majuscules*.
+  - *Logo.* Les barres de navigation Bloomin ont *Logo height* juste sous le logo, et un groupe *Style : Logo image* pour régler sa taille par point de rupture.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation

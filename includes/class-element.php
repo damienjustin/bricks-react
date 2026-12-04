@@ -102,6 +102,12 @@ abstract class Element extends \Bricks\Element {
 				'tab'   => 'content',
 			];
 		}
+		if ( Markup::has_heading( $rbb ) ) {
+			$this->control_groups['rbbHeading'] = [
+				'title' => esc_html__( 'Heading', 'bricks-react-bits' ),
+				'tab'   => 'content',
+			];
+		}
 		$this->control_groups['rbbLoading'] = [
 			'title' => esc_html__( 'Loading & behaviour', 'bricks-react-bits' ),
 			'tab'   => 'content',
@@ -235,6 +241,24 @@ abstract class Element extends \Bricks\Element {
 					[ 'units' => true ]
 				);
 			}
+			if ( 'surface' !== $type ) {
+				$add(
+					'textBox',
+					esc_html__( 'Text centering', 'bricks-react-bits' ),
+					'select',
+					'text-box',
+					$sel . ', ' . self::part_selector( $rbb, $part, ' > *' ),
+					[
+						'inline'      => true,
+						'options'     => [
+							'trim-both cap alphabetic' => esc_html__( 'On the capitals', 'bricks-react-bits' ),
+							'normal'                   => esc_html__( 'Font default', 'bricks-react-bits' ),
+						],
+						'placeholder' => esc_html__( 'Font default', 'bricks-react-bits' ),
+						'description' => esc_html__( 'For fonts that sit too low or too high: the text box is trimmed to the capitals, so they sit in the middle. Adjust Padding to restore the height.', 'bricks-react-bits' ),
+					]
+				);
+			}
 			$add( 'margin', esc_html__( 'Margin', 'bricks-react-bits' ), 'dimensions', 'margin', $sel );
 			$add( 'opacity', esc_html__( 'Opacity', 'bricks-react-bits' ), 'number', 'opacity', $sel, [ 'min' => 0, 'max' => 1, 'step' => 0.05 ] );
 			$add( 'transform', esc_html__( 'Transform', 'bricks-react-bits' ), 'transform', 'transform', $sel );
@@ -359,6 +383,10 @@ abstract class Element extends \Bricks\Element {
 			];
 		}
 
+		if ( Markup::has_heading( $rbb ) ) {
+			$this->heading_controls();
+		}
+
 		$this->controls['rbbLoad'] = [
 			'tab'         => 'content',
 			'group'       => 'rbbLoading',
@@ -379,6 +407,107 @@ abstract class Element extends \Bricks\Element {
 			'type'        => 'checkbox',
 			'description' => esc_html__( 'Only used when “Respect reduced motion” is enabled in Settings › React Bits.', 'bricks-react-bits' ),
 		];
+	}
+
+	/** Heading and text added over, above or below the component (Markup::heading). */
+	private function heading_controls() {
+		$box   = '.rbb-heading';
+		$title = '.rbb-heading > .rbb-heading-title';
+		$text  = '.rbb-heading > .rbb-heading-text';
+		$base  = [
+			'tab'   => 'content',
+			'group' => 'rbbHeading',
+		];
+		$css   = function ( $property, $selector ) {
+			return [ [ 'property' => $property, 'selector' => $selector ] ];
+		};
+		$list  = [
+			'rbbHeading'             => [
+				'label'       => esc_html__( 'Heading', 'bricks-react-bits' ),
+				'type'        => 'text',
+				'description' => esc_html__( 'Empty: no heading.', 'bricks-react-bits' ),
+			],
+			'rbbHeadingTag'          => [
+				'label'       => esc_html__( 'HTML tag', 'bricks-react-bits' ),
+				'type'        => 'select',
+				'inline'      => true,
+				'options'     => [
+					'h1'  => 'h1',
+					'h2'  => 'h2',
+					'h3'  => 'h3',
+					'h4'  => 'h4',
+					'h5'  => 'h5',
+					'h6'  => 'h6',
+					'p'   => 'p',
+					'div' => 'div',
+				],
+				'placeholder' => 'h2',
+			],
+			'rbbHeadingText'         => [
+				'label'       => esc_html__( 'Text under the heading', 'bricks-react-bits' ),
+				'type'        => 'textarea',
+				'description' => esc_html__( 'Optional. Line breaks are kept.', 'bricks-react-bits' ),
+			],
+			'rbbHeadingPosition'     => [
+				'label'       => esc_html__( 'Position', 'bricks-react-bits' ),
+				'type'        => 'select',
+				'options'     => [
+					'over-top'    => esc_html__( 'Over the element, top', 'bricks-react-bits' ),
+					'over-center' => esc_html__( 'Over the element, middle', 'bricks-react-bits' ),
+					'over-bottom' => esc_html__( 'Over the element, bottom', 'bricks-react-bits' ),
+					'above'       => esc_html__( 'Above the element', 'bricks-react-bits' ),
+					'below'       => esc_html__( 'Below the element', 'bricks-react-bits' ),
+				],
+				'placeholder' => esc_html__( 'Over the element, top', 'bricks-react-bits' ),
+				'description' => esc_html__( 'Over the element, the heading lets clicks and drags through to the component.', 'bricks-react-bits' ),
+			],
+			'rbbHeadingAlign'        => [
+				'label'       => esc_html__( 'Alignment', 'bricks-react-bits' ),
+				'type'        => 'text-align',
+				'inline'      => true,
+				'css'         => array_merge( $css( 'text-align', $box ), $css( 'justify-items', $box ) ),
+				'placeholder' => 'center',
+			],
+			'rbbHeadingTypography'   => [
+				'label' => esc_html__( 'Heading typography', 'bricks-react-bits' ),
+				'type'  => 'typography',
+				'css'   => $css( 'font', $title ),
+			],
+			'rbbHeadingTextTypography' => [
+				'label' => esc_html__( 'Text typography', 'bricks-react-bits' ),
+				'type'  => 'typography',
+				'css'   => $css( 'font', $text ),
+			],
+			'rbbHeadingMaxWidth'     => [
+				'label'       => esc_html__( 'Max width', 'bricks-react-bits' ),
+				'type'        => 'number',
+				'units'       => true,
+				'inline'      => true,
+				'css'         => $css( 'max-width', $title . ', ' . $text ),
+				'placeholder' => 'none',
+			],
+			'rbbHeadingGap'          => [
+				'label'       => esc_html__( 'Space between heading and text', 'bricks-react-bits' ),
+				'type'        => 'number',
+				'units'       => true,
+				'inline'      => true,
+				'css'         => $css( 'row-gap', $box ),
+				'placeholder' => '0.5em',
+			],
+			'rbbHeadingPadding'      => [
+				'label' => esc_html__( 'Padding', 'bricks-react-bits' ),
+				'type'  => 'dimensions',
+				'css'   => $css( 'padding', $box ),
+			],
+			'rbbHeadingBackground'   => [
+				'label' => esc_html__( 'Background', 'bricks-react-bits' ),
+				'type'  => 'color',
+				'css'   => $css( 'background-color', $box ),
+			],
+		];
+		foreach ( $list as $key => $control ) {
+			$this->controls[ $key ] = array_merge( $base, $control );
+		}
 	}
 
 	/** The site's navigation menus, for the "WordPress menu" controls. */

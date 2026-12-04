@@ -102,3 +102,16 @@
   background: var(--bm-panel-fg);
   color: var(--bm-panel-bg);
 }
+
+/* Text centred on its capitals, whatever the font's metrics: the line is
+   trimmed to cap height and baseline, then padded back to its height. */
+@supports (text-box: trim-both cap alphabetic) {
+  :where(.sn-side) a {
+    display: inline-flex;
+  }
+
+  :where(.sn-letters) > span {
+    text-box: trim-both cap alphabetic;
+    padding-block: calc(0px + (1lh - 1cap) / 2);
+  }
+}

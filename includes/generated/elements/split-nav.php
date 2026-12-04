@@ -23,6 +23,18 @@ return [
 			'description' => 'Replaces the logo text when set.',
 			'type' => 'image',
 		],
+		'logoHeight' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo height (px)',
+			'description' => 'Image height. The width follows. Style: Logo image sets it per breakpoint.',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 12,
+			'max' => 300,
+			'inline' => true,
+			'default' => 28,
+		],
 		'logoText' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
@@ -212,17 +224,6 @@ return [
 			'inline' => true,
 			'default' => 15,
 		],
-		'logoHeight' => [
-			'tab' => 'content',
-			'group' => 'rbbAppearance',
-			'label' => 'Logo height (px)',
-			'type' => 'number',
-			'step' => 1,
-			'min' => 12,
-			'max' => 160,
-			'inline' => true,
-			'default' => 28,
-		],
 		'maxWidth' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
@@ -294,6 +295,9 @@ return [
 	'props' => [
 		'logo' => [
 			'kind' => 'image',
+		],
+		'logoHeight' => [
+			'kind' => 'number',
 		],
 		'logoText' => [
 			'kind' => 'text',
@@ -388,9 +392,6 @@ return [
 		'fontSize' => [
 			'kind' => 'number',
 		],
-		'logoHeight' => [
-			'kind' => 'number',
-		],
 		'maxWidth' => [
 			'kind' => 'number',
 		],
@@ -422,6 +423,12 @@ return [
 			'label' => 'Logo',
 			'type' => 'box',
 			'selector' => '.bm-logo',
+		],
+		[
+			'key' => 'logoImage',
+			'label' => 'Logo image',
+			'type' => 'box',
+			'selector' => '.bm-logo img',
 		],
 		[
 			'key' => 'links',

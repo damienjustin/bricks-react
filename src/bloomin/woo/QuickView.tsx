@@ -132,7 +132,7 @@ function Dialog({ id, p, onClose }: { id: number; p: Props; onClose: () => void 
                 <Qty value={qty} min={product.min} max={product.max} onChange={setQty} />
                 <button type="button" className="w-btn" disabled={!canAdd || state === 'busy'} onClick={add} data-rbb-part="button">
                   {state === 'busy' ? <Spinner /> : <Icon name={state === 'done' ? 'check' : 'bag'} />}
-                  {!product.inStock ? t('outOfStock') : state === 'done' ? t('added') : t('add', p.addLabel)}
+                  <span className="w-cap">{!product.inStock ? t('outOfStock') : state === 'done' ? t('added') : t('add', p.addLabel)}</span>
                 </button>
               </div>
               {error && (
@@ -171,7 +171,7 @@ export default function QuickView(p: Props) {
         data-rbb-part="button"
       >
         <Icon name="eye" />
-        {!icon && label}
+        {!icon && <span className="w-cap">{label}</span>}
       </button>
       {open && (
         <Dialog
