@@ -452,3 +452,9 @@ msgstr "pas encore de release avec un numéro de version et le zip du plugin"
 #. translators: %s: part of the component (Title, Caption…)
 msgid "Style: %s"
 msgstr "Style : %s"
+
+msgid "Height"
+msgstr "Hauteur"
+
+msgid "This effect was designed to fill the screen. Any CSS height replaces the screen height: 600px, 80vh, auto…"
+msgstr "Cet effet a été pensé pour remplir l’écran. Toute hauteur CSS remplace celle de l’écran : 600px, 80vh, auto…"

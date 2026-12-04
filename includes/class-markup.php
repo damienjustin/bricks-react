@@ -26,11 +26,15 @@ final class Markup {
 	}
 
 	/**
-	 * Classes of the mount: CrafterUI elements get the scope of their
-	 * stylesheet (.rbb-cui) and, with a dark Color scheme, .dark.
+	 * Classes of the mount: CrafterUI and Hyperiux elements get the scope of
+	 * their stylesheet (.rbb-cui, .rbb-hx); CrafterUI ones with a dark Color
+	 * scheme get .dark.
 	 */
 	public static function mount_classes( array $rbb, array $settings ) {
 		$classes = 'rbb-mount';
+		if ( self::is_hyperiux( $rbb ) ) {
+			$classes .= ' rbb-hx';
+		}
 		if ( self::is_crafterui( $rbb ) ) {
 			$classes .= ' rbb-cui';
 			if ( isset( $settings['rbbScheme'] ) && 'dark' === $settings['rbbScheme'] ) {
@@ -52,6 +56,10 @@ final class Markup {
 	 * (`--background: …`), ahead of the light and dark palettes.
 	 */
 	public static function mount_style( array $rbb, array $settings ) {
+		if ( self::is_hyperiux( $rbb ) ) {
+			$height = self::height( $rbb, $settings );
+			return '' !== $height && '100vh' !== $height ? '--rbb-vh:' . $height . ';' : '';
+		}
 		if ( ! self::is_crafterui( $rbb ) ) {
 			return '';
 		}
@@ -67,6 +75,29 @@ final class Markup {
 			}
 		}
 		return $style;
+	}
+
+	/**
+	 * Height that replaces the screen height a Hyperiux effect was designed
+	 * for (its h-screen, min-h-dvh… read --rbb-vh): the Height setting, else
+	 * the element's default. A bare number is in pixels.
+	 */
+	public static function height( array $rbb, array $settings ) {
+		if ( empty( $rbb['height'] ) ) {
+			return '';
+		}
+		$value = isset( $settings['rbbHeight'] ) && is_scalar( $settings['rbbHeight'] ) ? trim( (string) $settings['rbbHeight'] ) : '';
+		if ( '' === $value ) {
+			return (string) $rbb['height'];
+		}
+		if ( is_numeric( $value ) ) {
+			return $value . 'px';
+		}
+		return preg_match( '/^[a-z0-9.%()+\-*\/ ,]+$/i', $value ) ? $value : (string) $rbb['height'];
+	}
+
+	public static function is_hyperiux( array $rbb ) {
+		return isset( $rbb['library'] ) && 'hyperiux' === $rbb['library'];
 	}
 
 	public static function is_crafterui( array $rbb ) {

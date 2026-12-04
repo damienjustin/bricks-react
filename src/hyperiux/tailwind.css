@@ -1,0 +1,40 @@
+/*
+ * Shared base of the Hyperiux effects: Tailwind's preflight, scoped to
+ * .rbb-hx by tools/tailwind-css.mjs. Each effect gets its own stylesheet with
+ * the utilities it uses (src/hyperiux/effect.css), so a page only downloads
+ * the CSS of the effects it shows.
+ */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/preflight" layer(base);
+
+@import "./theme.css";
+
+:root {
+  /* Laid out for left-aligned text, whatever the page around sets. */
+  text-align: start;
+}
+
+@layer base {
+  button {
+    cursor: pointer;
+  }
+}
+
+/* Variable Text Proximity: Roboto Flex, shipped with the plugin (src/hyperiux/next-font.ts). */
+.rbb-font-roboto-flex {
+  font-family: "Roboto Flex", sans-serif;
+}
+
+/* Wrapper class some effects get as className (manifest/hyperiux-overrides.mjs `fixed`): fills the element. */
+.rbb-hx-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* The playground tips of the Hyperiux demos ("Tip: hover in from…") are for the
+   vault.hyperiux.com page, not for a visitor of the site. */
+p.text-center.text-sm[class^="text-center text-sm text-(--hx-muted-foreground)"] {
+  display: none;
+}

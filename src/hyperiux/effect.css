@@ -1,0 +1,11 @@
+/*
+ * Template of the stylesheet of one Hyperiux effect (tools/tailwind-css.mjs
+ * fills in @source with the effect's files): the utilities it uses, scoped to
+ * .rbb-hx.
+ */
+@import "tailwindcss/theme" layer(theme);
+@import "tailwindcss/utilities" layer(utilities) source(none);
+
+@import "./theme.css";
+
+/* @source */

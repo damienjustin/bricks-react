@@ -969,3 +969,303 @@ final class Username_Reel extends \BricksReactBits\Element {
 final class Works_Wheel extends \BricksReactBits\Element {
 	public $name = 'rbb-works-wheel';
 }
+
+final class Hx_Arc_Light extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-arc-light';
+}
+
+final class Hx_Ascii_Band extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-ascii-band';
+}
+
+final class Hx_Aurora_Ribbon extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-aurora-ribbon';
+}
+
+final class Hx_Dot_Transition extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-dot-transition';
+}
+
+final class Hx_Dotted_Grid extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-dotted-grid';
+}
+
+final class Hx_Moss_Grid extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-moss-grid';
+}
+
+final class Hx_Opal_Flow extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-opal-flow';
+}
+
+final class Hx_Spider_Particles extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-spider-particles';
+}
+
+final class Hx_Arrow_Fill_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-arrow-fill-button';
+}
+
+final class Hx_Link_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-link-button';
+}
+
+final class Hx_Metallic_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-metallic-button';
+}
+
+final class Hx_Scramble_Link_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-scramble-link-button';
+}
+
+final class Hx_Shiny_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-shiny-button';
+}
+
+final class Hx_Arc_Flow_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-arc-flow-carousel';
+}
+
+final class Hx_Dimensional_Switch_Slider extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-dimensional-switch-slider';
+}
+
+final class Hx_Ellipse_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-ellipse-carousel';
+}
+
+final class Hx_Orbit_Flip_Slider extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-orbit-flip-slider';
+}
+
+final class Hx_Parallax_Strip_Slider extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-parallax-strip-slider';
+}
+
+final class Hx_Portal_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-portal-carousel';
+}
+
+final class Hx_Zoom_Slider extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-zoom-slider';
+}
+
+final class Hx_Animated_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-button';
+}
+
+final class Hx_Animated_Checkbox_Group extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-checkbox-group';
+}
+
+final class Hx_Animated_Date_Picker extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-date-picker';
+}
+
+final class Hx_Animated_Dialog extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-dialog';
+}
+
+final class Hx_Animated_Drawer extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-drawer';
+}
+
+final class Hx_Animated_Dropdown_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-dropdown-menu';
+}
+
+final class Hx_Animated_Faq extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-faq';
+}
+
+final class Hx_Animated_Input_Otp extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-input-otp';
+}
+
+final class Hx_Animated_Menubar extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-menubar';
+}
+
+final class Hx_Animated_Radio_Group extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-radio-group';
+}
+
+final class Hx_Animated_Sidebar extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-sidebar';
+}
+
+final class Hx_Animated_Skeleton extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-skeleton';
+}
+
+final class Hx_Animated_Switch extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-animated-switch';
+}
+
+final class Hx_Border_Beam extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-border-beam';
+}
+
+final class Hx_Gooey_Counter extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-gooey-counter';
+}
+
+final class Hx_Gsap_Flip_Card extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-gsap-flip-card';
+}
+
+final class Hx_Hover_Stack extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-hover-stack';
+}
+
+final class Hx_Information_Drawer extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-information-drawer';
+}
+
+final class Hx_Interactive_List_Preview extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-interactive-list-preview';
+}
+
+final class Hx_Timeline extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-timeline';
+}
+
+final class Hx_Dotted_Trail extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-dotted-trail';
+}
+
+final class Hx_Liquid_Glass_Cursor extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-liquid-glass-cursor';
+}
+
+final class Hx_Phantom_Image_Trail extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-phantom-image-trail';
+}
+
+final class Hx_Pixelated_Image_Effect extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-pixelated-image-effect';
+}
+
+final class Hx_Numeric_Tunnel extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-numeric-tunnel';
+}
+
+final class Hx_Stack_Loader extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-stack-loader';
+}
+
+final class Hx_Directional_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-directional-menu';
+}
+
+final class Hx_Elevate_Navbar extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-elevate-navbar';
+}
+
+final class Hx_Immersive_Full_Screen_Nav extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-immersive-full-screen-nav';
+}
+
+final class Hx_Circular_Split_Roll extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-circular-split-roll';
+}
+
+final class Hx_Horizontal_Feature_Reveal extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-horizontal-feature-reveal';
+}
+
+final class Hx_Image_Pixel_Reveal extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-image-pixel-reveal';
+}
+
+final class Hx_Infinite_Perspective_Slider extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-infinite-perspective-slider';
+}
+
+final class Hx_Rotation_Slider extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-rotation-slider';
+}
+
+final class Hx_Split_Canvas extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-split-canvas';
+}
+
+final class Hx_Stack_Spread extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-stack-spread';
+}
+
+final class Hx_Sticky_Content_Wrapper extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-sticky-content-wrapper';
+}
+
+final class Hx_Text_Convergence extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-text-convergence';
+}
+
+final class Hx_Chromatic_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-chromatic-text';
+}
+
+final class Hx_Depth_Flip_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-depth-flip-text';
+}
+
+final class Hx_Drop_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-drop-text';
+}
+
+final class Hx_Flickering_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-flickering-text';
+}
+
+final class Hx_Focus_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-focus-text';
+}
+
+final class Hx_Glowing_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-glowing-text';
+}
+
+final class Hx_Number_Counter extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-number-counter';
+}
+
+final class Hx_Pixel_Text_Fill extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-pixel-text-fill';
+}
+
+final class Hx_Rectangular_Text_Reveal extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-rectangular-text-reveal';
+}
+
+final class Hx_Rolling_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-rolling-text';
+}
+
+final class Hx_Typing_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-typing-text';
+}
+
+final class Hx_Variable_Text_Proximity extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-variable-text-proximity';
+}
+
+final class Hx_Block_Transition extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-block-transition';
+}
+
+final class Hx_Chess_Grid_Transition extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-chess-grid-transition';
+}
+
+final class Hx_Fractal_Glass extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-fractal-glass';
+}
+
+final class Hx_Interactive_Blur_Reveal extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-interactive-blur-reveal';
+}
+
+final class Hx_Milky_Way extends \BricksReactBits\Element {
+	public $name = 'rbb-hx-milky-way';
+}

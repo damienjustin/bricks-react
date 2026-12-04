@@ -94,6 +94,12 @@ abstract class Element extends \Bricks\Element {
 				];
 			}
 		}
+		if ( ! empty( $rbb['height'] ) ) {
+			$this->control_groups['rbbSize'] = [
+				'title' => esc_html__( 'Size', 'bricks-react-bits' ),
+				'tab'   => 'content',
+			];
+		}
 		$this->control_groups['rbbLoading'] = [
 			'title' => esc_html__( 'Loading & behaviour', 'bricks-react-bits' ),
 			'tab'   => 'content',
@@ -267,6 +273,19 @@ abstract class Element extends \Bricks\Element {
 				'description' => esc_html__( 'Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it.', 'bricks-react-bits' ),
 			];
 			$this->crafterui_controls( $rbb );
+		}
+
+		if ( ! empty( $rbb['height'] ) ) {
+			$this->controls['rbbHeight'] = [
+				'tab'            => 'content',
+				'group'          => 'rbbSize',
+				'label'          => esc_html__( 'Height', 'bricks-react-bits' ),
+				'type'           => 'text',
+				'inline'         => true,
+				'hasDynamicData' => false,
+				'placeholder'    => (string) $rbb['height'],
+				'description'    => esc_html__( 'This effect was designed to fill the screen. Any CSS height replaces the screen height: 600px, 80vh, auto…', 'bricks-react-bits' ),
+			];
 		}
 
 		if ( self::has_text( $rbb ) ) {

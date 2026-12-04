@@ -56,6 +56,8 @@ const F = {
   select: (label, options) => ({ type: 'select', label, options })
 };
 
+import hyperiux from './hyperiux-overrides.mjs';
+
 export default {
   /* ───────────────────────── Text animations ───────────────────────── */
   DecryptedText: { props: { text: { kind: 'text', default: 'Hover me to decrypt!' } } },
@@ -761,5 +763,6 @@ export default {
       part('list', 'Title list', 'text-muted-foreground absolute top-[7.5%] right-[2.5%]'),
       part('badge', 'Link badge', 'bg-background/80 text-foreground pointer-events-none absolute right-3 bottom-3', 'surface')
     ]
-  }
+  },
+  ...hyperiux
 };

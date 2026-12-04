@@ -21,7 +21,9 @@ const TEXTLESS = new Set(fs.existsSync(TEXTLESS_FILE) ? JSON.parse(fs.readFileSy
 const components = [
   ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/components.json'), 'utf8')),
   // CrafterUI (vendor/crafterui), extracted by tools/extract-crafterui.mjs.
-  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/crafterui.json'), 'utf8'))
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/crafterui.json'), 'utf8')),
+  // Hyperiux Vault free effects (vendor/hyperiux), extracted by tools/extract-hyperiux.mjs.
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/hyperiux.json'), 'utf8'))
 ];
 
 const CATEGORY = {
@@ -30,8 +32,20 @@ const CATEGORY = {
   Components: { key: 'rbb-components', label: 'React Bits · Components', icon: 'ti-layout-grid2', layout: 'block' },
   Backgrounds: { key: 'rbb-backgrounds', label: 'React Bits · Backgrounds', icon: 'ti-paint-roller', layout: 'background' },
   Micro: { key: 'rbb-micro', label: 'React Bits · Micro', icon: 'ti-hand-point-up', layout: 'inline' },
-  CrafterUI: { key: 'rbb-crafterui', label: 'CrafterUI', icon: 'ti-star', layout: 'block' }
+  CrafterUI: { key: 'rbb-crafterui', label: 'CrafterUI', icon: 'ti-star', layout: 'block' },
+  Hyperiux: { key: 'rbb-hyperiux', label: 'Hyperiux', icon: 'ti-shine', layout: 'block' }
 };
+
+/* Hyperiux sorts its effects in categories of its own: how each one sits in a Bricks page. */
+const HX_LAYOUT = {
+  backgrounds: 'background',
+  buttons: 'inline',
+  text: 'text',
+  transitions: 'cursor'
+};
+/** Height that replaces the screen height an effect was designed for (see --rbb-vh in tools/tailwind-css.mjs). */
+const HX_HEIGHT = { background: '100%', text: '60vh' };
+const SCREEN_HEIGHT = /\b(?:min-|max-)?h-(?:screen|dvh|svh|lvh)\b|\[[^\]\s]*\b100[dsl]?vh\b/;
 
 const GROUPS = {
   rbbContent: 'Content',
@@ -215,6 +229,43 @@ function guess(p) {
   return null;
 }
 
+/**
+ * Control of a Hyperiux prop, from its "remixer" control (the playground of
+ * vault.hyperiux.com): range bounds, select options. Props it has no control
+ * for are guessed like the React Bits ones.
+ */
+function hxSpec(p) {
+  const h = p.hx || {};
+  const def = p.default;
+  switch (h.control) {
+    case 'range': {
+      const n = typeof def === 'number' ? def : typeof def === 'string' && /^-?\d*\.?\d+$/.test(def) ? Number(def) : undefined;
+      return { kind: 'number', min: h.min, max: h.max, step: h.step, default: n };
+    }
+    case 'checkbox':
+      return { kind: 'bool', default: def === true };
+    case 'color':
+      return { kind: 'color', default: typeof def === 'string' ? def : undefined };
+    case 'select': {
+      const options = h.options.map(o => o.value);
+      return {
+        kind: 'select',
+        options,
+        labels: Object.fromEntries(h.options.map(o => [String(o.value), String(o.label)])),
+        default: options.includes(def) ? def : undefined
+      };
+    }
+    case 'text':
+      if (/number/.test(p.type)) return { kind: 'smart', default: def };
+      return { kind: typeof def === 'string' && def.length > 60 ? 'textarea' : 'text', default: typeof def === 'string' ? def : undefined };
+    case 'json/list':
+      return { kind: 'strings', default: Array.isArray(def) ? def : undefined };
+  }
+  if (p.type === 'color') return { kind: 'color', default: typeof def === 'string' ? def : undefined };
+  if (p.type === 'string[]') return { kind: 'strings', default: Array.isArray(def) ? def : undefined };
+  return guess({ ...p, srcType: p.type });
+}
+
 /* ───────────── controls ───────────── */
 
 function fieldControl(key, f) {
@@ -261,13 +312,21 @@ function buildControl(name, spec, p, group) {
       out[name] = { ...base, type: 'textarea', ...(def ? { default: String(def) } : {}) };
       break;
     case 'number':
-      out[name] = { ...base, type: 'number', step: numberStep(name, def), inline: true, ...(typeof def === 'number' ? { default: def } : {}) };
+      out[name] = {
+        ...base,
+        type: 'number',
+        step: spec.step ?? numberStep(name, def),
+        ...(spec.min !== undefined ? { min: spec.min } : {}),
+        ...(spec.max !== undefined ? { max: spec.max } : {}),
+        inline: true,
+        ...(typeof def === 'number' ? { default: def } : {})
+      };
       break;
     case 'bool':
       out[name] = { ...base, type: 'checkbox', inline: true, ...(def === true ? { default: true } : {}) };
       break;
     case 'select': {
-      const opts = Object.fromEntries(spec.options.map(o => [String(o), typeof o === 'number' ? String(o) : title(String(o))]));
+      const opts = Object.fromEntries(spec.options.map(o => [String(o), spec.labels?.[String(o)] ?? (typeof o === 'number' ? String(o) : title(String(o)))]));
       out[name] = {
         ...base,
         type: 'select',
@@ -356,6 +415,7 @@ const registry = [];
 const skipped = [];
 const adaptersDir = path.join(ROOT, 'src/adapters');
 const crafterui = [];
+const hyperiux = [];
 const crafteruiParts = {};
 
 /* CrafterUI palette tokens a component paints with, in the order of the controls. */
@@ -389,7 +449,9 @@ for (const c of components) {
   const o = overrides[c.name] || {};
   const cat = CATEGORY[c.category];
   const slug = kebab(c.name);
-  const layout = o.layout || cat.layout;
+  const hx = c.library === 'hyperiux';
+  const layout = o.layout || (hx && HX_LAYOUT[c.group]) || cat.layout;
+  const hxGroups = {};
   const controls = {};
   const props = {};
   const colorPaths = [];
@@ -403,14 +465,18 @@ for (const c of components) {
     const p = documented.get(name);
     const ov = o.props?.[name];
     if (ov === false) continue;
-    let spec = guess(p || { name, type: '' });
+    let spec = hx && p ? hxSpec(p) : guess(p || { name, type: '' });
+    if (spec && hx && p?.label && !spec.label) spec.label = p.label;
     if (ov) spec = { ...(spec || {}), ...ov, default: ov.default !== undefined ? ov.default : ov.kind && spec?.kind !== ov.kind ? undefined : spec?.default };
     if (!spec || !spec.kind) {
       if (p) skipped.push(`${c.name}.${name}: ${p.srcType || p.type}`);
       continue;
     }
     if (name === 'children' && o.slots) continue;
-    const group = groupOf(name, spec.kind);
+    // Hyperiux props keep the groups of their playground (Colour, Cursor…).
+    const hxGroup = hx && p?.hx?.group;
+    const group = hxGroup ? `hx_${hxGroup.replace(/\W+/g, '_')}` : groupOf(name, spec.kind);
+    if (hxGroup) hxGroups[group] = p.hx.groupTitle;
     used.add(group);
     Object.assign(controls, buildControl(name, spec, p, group));
 
@@ -446,11 +512,18 @@ for (const c of components) {
   if (o.adapter && !adapter) throw new Error(`Missing adapter src/adapters/${adapterFile}.tsx`);
   if (c.library === 'crafterui') crafterui.push({ c, adapter: adapter ? adapterFile : null });
 
-  const groups = Object.fromEntries(Object.entries(GROUPS).filter(([k]) => used.has(k)));
+  const groups = { ...hxGroups, ...Object.fromEntries(Object.entries(GROUPS).filter(([k]) => used.has(k))) };
+  let height;
+  if (hx) {
+    hyperiux.push(c);
+    const dir = path.join(ROOT, 'vendor/hyperiux/effects', c.module);
+    const src = fs.readdirSync(dir).filter(f => f.endsWith('.tsx')).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
+    if (SCREEN_HEIGHT.test(src)) height = o.height || HX_HEIGHT[layout] || '100vh';
+  }
   const style = c.library === 'crafterui' ? crafteruiStyle(c, o, adapter ? adapterFile : null) : {};
   php[slug] = {
     component: c.name,
-    label: labelOf(c.name),
+    label: c.label || labelOf(c.name),
     category: cat.key,
     icon: cat.icon,
     layout,
@@ -468,8 +541,11 @@ for (const c of components) {
         ? 'dark'
         : 'light'),
     ...(c.library ? { library: c.library } : {}),
+    ...(height ? { height } : {}),
     ...(o.textStyle === false || (TEXTLESS.has(slug) && o.textStyle !== true) ? { text: false } : {}),
-    keywords: c.library
+    keywords: hx
+      ? ['hyperiux', 'react', ...c.label.toLowerCase().split(' '), c.group]
+      : c.library
       ? [c.library, 'react', ...labelOf(c.name).toLowerCase().split(' ')]
       : ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
     groups,
@@ -481,13 +557,14 @@ for (const c of components) {
   registry.push({
     slug,
     name: c.name,
-    importPath: c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
+    importPath: hx ? `./hyperiux/${c.module.split('/')[1]}` : c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
     meta: {
       layout,
       ...(colorPaths.length ? { colors: colorPaths } : {}),
       ...(nodePaths.length ? { nodes: nodePaths } : {}),
       ...(o.slots ? { slots: o.slots } : {}),
       ...(o.action ? { action: o.action } : {}),
+      ...(o.fixed ? { fixed: o.fixed } : {}),
       ...(['cursor', 'overlay'].includes(layout) ? { eager: true } : {})
     }
   });
@@ -575,6 +652,24 @@ for (const { c, adapter } of crafterui) {
     `/* GENERATED FILE — do not edit by hand (run \`npm run generate\`). */
 import '../crafterui.css';
 ${adapter ? `export { default } from '../../adapters/${adapter}';` : `export { ${c.export} as default } from '@cui/ui/${c.module}';`}
+`
+  );
+}
+
+// Hyperiux: one entry module per effect, with the shared scoped preflight and
+// the effect's own utilities (src/generated/hyperiux-css, tools/tailwind-css.mjs).
+const hxDir = path.join(ROOT, 'src/generated/hyperiux');
+fs.rmSync(hxDir, { recursive: true, force: true });
+fs.mkdirSync(hxDir, { recursive: true });
+for (const c of hyperiux) {
+  const name = c.module.split('/')[1];
+  const setup = (overrides[c.name]?.setup || []).map(m => `import '../../hyperiux/${m}';\n`).join('');
+  fs.writeFileSync(
+    path.join(hxDir, `${name}.ts`),
+    `/* GENERATED FILE — do not edit by hand (run \`npm run generate\`). */
+import '../hyperiux-css/base.css';
+import '../hyperiux-css/${name}.css';
+${setup}export { default } from '@hx/${c.module}/index';
 `
   );
 }

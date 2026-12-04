@@ -31,7 +31,9 @@ const FILES = [
   'assets/previews',
   'languages',
   ['vendor/react-bits/LICENSE.md', 'licenses/react-bits-LICENSE.md'],
-  ['vendor/crafterui/LICENSE', 'licenses/crafterui-LICENSE.md']
+  ['vendor/crafterui/LICENSE', 'licenses/crafterui-LICENSE.md'],
+  ['vendor/hyperiux/LICENSE_EFFECTS', 'licenses/hyperiux-LICENSE_EFFECTS.txt'],
+  ['vendor/hyperiux/NOTICE.txt', 'licenses/hyperiux-NOTICE.txt']
 ];
 
 fs.rmSync(BUILD, { recursive: true, force: true });
@@ -44,6 +46,9 @@ for (const entry of FILES) {
   fs.mkdirSync(path.dirname(dest), { recursive: true });
   fs.cpSync(src, dest, { recursive: true });
 }
+
+// Hyperiux effects are MPL 2.0: their Source Code Form travels with the plugin.
+execFileSync('zip', ['-r', '-q', '-X', path.join(STAGE, 'licenses/hyperiux-source.zip'), 'effects', 'LICENSE_EFFECTS', 'NOTICE.txt', 'REVISION', 'SOURCE'], { cwd: path.join(ROOT, 'vendor/hyperiux'), stdio: 'inherit' });
 
 execFileSync('zip', ['-r', '-q', '-X', `${SLUG}.zip`, SLUG], { cwd: BUILD, stdio: 'inherit' });
 const size = fs.statSync(path.join(BUILD, `${SLUG}.zip`)).size;

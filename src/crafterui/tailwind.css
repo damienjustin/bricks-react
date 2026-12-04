@@ -1,5 +1,5 @@
 /*
- * Source of src/generated/crafterui.css (built by tools/crafterui-css.mjs).
+ * Source of src/generated/crafterui.css (built by tools/tailwind-css.mjs).
  * Tailwind compiles the utilities the CrafterUI components use; the build then
  * scopes every rule under .rbb-cui so nothing reaches the rest of the site.
  */

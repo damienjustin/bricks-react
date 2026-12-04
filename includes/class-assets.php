@@ -28,6 +28,31 @@ final class Assets {
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'register' ], 5 );
 		add_action( 'wp_enqueue_scripts', [ __CLASS__, 'enqueue_in_builder' ], 20 );
 		add_filter( 'script_loader_tag', [ __CLASS__, 'module_tag' ], 10, 2 );
+		add_action( 'wp_head', [ __CLASS__, 'transition_head' ], 1 );
+	}
+
+	/** Page transition elements (Hyperiux): they cover the page as it is left, then reveal the next one. */
+	const TRANSITIONS = [ 'hx-block-transition', 'hx-chess-grid-transition' ];
+
+	/**
+	 * When the site uses a page transition, keeps the page hidden until the
+	 * transition reveals it, when the visitor arrives through one (flag set by
+	 * src/hyperiux/next-transition-router.ts as the previous page is left).
+	 * Never longer than 3 s, whatever happens to the scripts.
+	 */
+	public static function transition_head() {
+		if ( self::in_builder() || is_admin() ) {
+			return;
+		}
+		$used = array_intersect( self::TRANSITIONS, array_keys( Usage::map() ) );
+		if ( ! $used ) {
+			return;
+		}
+		if ( ! array_diff( $used, Settings::disabled() ) ) {
+			return;
+		}
+		echo '<style id="rbb-transition">.rbb-transitioning body{visibility:hidden}.rbb-transitioning [data-rbb^="hx-"][data-rbb$="-transition"]{visibility:visible}</style>' . "\n";
+		echo "<script id=\"rbb-transition-js\">try{if(sessionStorage.getItem('rbbTransition')==='1'){var d=document.documentElement;d.classList.add('rbb-transitioning');setTimeout(function(){d.classList.remove('rbb-transitioning')},3000)}}catch(e){}</script>\n";
 	}
 
 	public static function register() {

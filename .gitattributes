@@ -8,6 +8,7 @@
 /vendor/react-bits/src export-ignore
 /vendor/crafterui/registry export-ignore
 /vendor/crafterui/lib export-ignore
+/vendor/hyperiux/effects export-ignore
 /package.json       export-ignore
 /package-lock.json  export-ignore
 /tsconfig.json      export-ignore

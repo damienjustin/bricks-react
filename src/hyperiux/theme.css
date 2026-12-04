@@ -1,0 +1,8 @@
+@theme {
+  /* The site's own font: the effects were designed with the font of their page. */
+  --default-font-family: inherit;
+  --font-sans: inherit;
+  --font-display: inherit;
+  --font-heading: inherit;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}

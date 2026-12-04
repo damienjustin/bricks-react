@@ -19,6 +19,8 @@ export interface Meta {
   /** Prop paths holding HTML strings that become React nodes (icons, rich text). */
   nodes?: string[];
   slots?: SlotSpec;
+  /** Props always passed (see `fixed` in manifest/hyperiux-overrides.mjs). */
+  fixed?: Record<string, unknown>;
   /** Callback prop that triggers the element's link. */
   action?: string;
   eager?: boolean;

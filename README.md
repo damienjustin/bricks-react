@@ -2,7 +2,7 @@
 
 Un plugin [Bloomin](https://bloomin.agency).
 
-Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** et **les 17 composants [CrafterUI](https://www.crafterui.com/components)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
+Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** **les 17 composants [CrafterUI](https://www.crafterui.com/components)** et **les 75 effets gratuits du [Hyperiux Vault](https://vault.hyperiux.com/effects?tier=free)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
 
 | Catégorie Bricks | Éléments | Exemples |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 | React Bits · Backgrounds | 68 | Aurora, Silk, Galaxy, Hyperspeed, Particles, Liquid Ether, Beams… |
 | React Bits · Micro | 35 | Hold Button, Squish Switch, Jelly Radio, Peek Rating, Swipe Toast… |
 | CrafterUI | 17 | Corridor Carousel, Hero Carousel, Works Wheel, Mercury Menu, Dynamic Island, Theme Toggle… |
+| Hyperiux | 75 | Arc Light, Opal Flow, Shiny Button, Ellipse Carousel, Flickering Text, Block Transition, Fractal Glass… |
 
 ## Ce que fait le plugin
 
@@ -21,10 +22,11 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - le CSS (2 Ko) est intégré à la page avec le premier élément : aucune requête bloquante, aucun décalage de mise en page ;
   - le chargeur et React sont préchargés en parallèle (`modulepreload`), ainsi que le code des éléments qui démarrent tout de suite (curseurs, calques) ;
   - **hors de l'écran, les animations WebGL arrêtent de dessiner** : le GPU et la batterie se reposent, l'animation reprend en revenant ;
-  - les polices de React Bits et CrafterUI (Roboto Flex, Figtree, Caveat) sont livrées avec le plugin : aucune requête vers Google Fonts (RGPD, bloqueurs de pub) ;
+  - les polices de React Bits, CrafterUI et Hyperiux (Roboto Flex, Figtree, Caveat, Instrument Serif) sont livrées avec le plugin : aucune requête vers Google Fonts (RGPD, bloqueurs de pub) ;
   - CrafterUI est écrit en Tailwind : ses classes sont compilées une fois dans une feuille partagée (9 Ko gzip), entièrement préfixée par `.rbb-cui`, chargée seulement avec un élément CrafterUI. Elle ne touche ni au thème, ni à Bricks, ni au reste de la page ;
+  - Hyperiux aussi est en Tailwind, préfixé par `.rbb-hx` : une petite base partagée, puis une feuille par effet, chargée seulement avec cet effet ;
   - côté PHP, seul un index léger (64 Ko) est lu à chaque requête ; les réglages d'un élément ne sont chargés que s'il est utilisé ; les éléments désactivés ne sont pas enregistrés du tout.
-- **Tableau de bord** (menu *React Bits*). Les 240 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
+- **Tableau de bord** (menu *React Bits*). Les 315 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
 - **Le texte des composants se règle dans l'onglet Contenu.** La *Typographie* native de Bricks s'applique à la boîte de l'élément, que les styles internes du composant recouvrent. Chaque élément qui affiche du texte HTML a donc, dans l'onglet Contenu comme les éléments natifs de Bricks, un groupe *Style du texte* (police, taille, graisse, couleur, interlignage…) qui atteint tout son texte, par-dessus ses propres styles. Les textes dessinés dans un canvas ou en WebGL se règlent avec les réglages du composant (*Font family*, *Font size*, *Color*…), dans l'onglet Contenu.
@@ -35,6 +37,8 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 - **Accessibilité.** Une option respecte « réduire les animations » (contenu statique pour ces visiteurs).
 - **CrafterUI, réglable pièce par pièce.** Dans l'onglet Contenu, *Couleurs du composant* règle sa palette (clair ou sombre, puis arrière-plan, texte, texte secondaire, surfaces, bordures : seulement celles que le composant utilise). Chaque partie visible a ensuite son propre groupe *Style : …* (titre, légende, compteur, bouton de fermeture…) avec typographie et, pour les boutons et surfaces, couleur d'arrière-plan, bordure, marge intérieure et taille.
 - **CrafterUI, clair ou sombre.** L'élément Theme Toggle bascule toute la page : il pose la classe `dark` sur `<html>`, que les éléments CrafterUI suivent, garde le choix du visiteur et le rétablit avant l'affichage.
+- **Hyperiux, taille réglable.** Les effets Hyperiux sont dessinés pour remplir l'écran. Ceux qui en dépendent ont un réglage *Hauteur* (onglet Contenu, groupe *Taille*) : n'importe quelle hauteur CSS (`600px`, `80vh`, `auto`…) remplace la hauteur de l'écran, et la largeur suit celle de l'élément. Les effets qui se dessinent par-dessus toute la fenêtre restent dans leur élément. Les réglages reprennent les groupes du « remixer » de Hyperiux (couleurs, mouvement, bordure…), avec leurs bornes et leurs options.
+- **Transitions de page Hyperiux.** Block Transition et Chess Grid Transition se placent une fois, dans le template d'en-tête ou de pied de page : elles couvrent la page au clic sur un lien interne, puis révèlent la suivante. Un lien avec `data-no-transition` ou la classe `rbb-no-transition` y échappe.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation
@@ -121,13 +125,17 @@ src/
   core.tsx                    Monte React, slots Bricks, couleurs, liens
   adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper, Arrow Tooltip…)
   crafterui/                  Tailwind de CrafterUI (thème, variantes) et remplacement de next-themes
+  hyperiux/                   Tailwind de Hyperiux et remplacements de next/font, next-transition-router, lenis/react
 manifest/
   components.json             Props extraits de React Bits (nom, type, défaut, description)
   crafterui.json              Props extraits de CrafterUI (JSDoc des interfaces)
+  hyperiux.json               Props extraits de Hyperiux (registry.json de chaque effet, types TypeScript)
+  hyperiux-overrides.mjs      Ajustements des effets Hyperiux (hauteur, listes d'images, props masqués)
   textless.json               Éléments sans texte HTML (mesuré par tests/check-styles.mjs --save)
   overrides.mjs               Ajustements manuels (répéteurs, imbrication, mise en page)
 vendor/react-bits/            Sources TypeScript de React Bits
 vendor/crafterui/             Sources de CrafterUI (registry/crafterui, lib/utils)
+vendor/hyperiux/              Sources des effets gratuits de Hyperiux (non modifiées), licence MPL 2.0, NOTICE
 tools/                        Extraction, génération, packaging, version
 ```
 
@@ -163,8 +171,32 @@ git -C /tmp/crafterui rev-parse HEAD > vendor/crafterui/REVISION && npm run extr
 
 Les listes d'images et de titres des carrousels, et les parties réglables (`parts`), se règlent dans `manifest/overrides.mjs`. Une partie est repérée par un morceau unique de ses classes dans la source : si une mise à jour de CrafterUI le change, le build s'arrête et indique la partie à corriger. Un nouveau composant qui charge une police Google doit l'avoir dans `src/lib/fonts.ts`, sinon le build s'arrête.
 
+### Mettre à jour Hyperiux
+
+```bash
+git clone --depth 1 https://github.com/Hyperiux-Immersion-Labs/hyperiux-components.git /tmp/hyperiux
+```
+
+```bash
+rm -rf vendor/hyperiux/effects && cp -r /tmp/hyperiux/registry/effects vendor/hyperiux/effects && find vendor/hyperiux/effects -name package.json -delete
+```
+
+```bash
+git -C /tmp/hyperiux rev-parse HEAD > vendor/hyperiux/REVISION && npm run extract:hyperiux && npm run build
+```
+
+Seuls les effets `"tier": "free"` sont extraits. Mettez aussi à jour la révision dans `vendor/hyperiux/NOTICE.txt`. Les props sans réglage utile (classes Tailwind, callbacks), les listes d'images et la hauteur par défaut se règlent dans `manifest/hyperiux-overrides.mjs`.
+
+### Limites des effets Hyperiux
+
+Plusieurs effets des catégories Components et Navigation sont des démos dont le contenu est écrit en dur (Dialog, Drawer, Menubar, Sidebar, FAQ, Border Beam, Elevate Navbar…) : leurs couleurs et leur animation se règlent, pas leurs textes, tant que Hyperiux ne les expose pas en props. Le défilement doux Lenis de certaines démos est désactivé (il prendrait le contrôle de toute la page). Les images de démo par défaut viennent de picsum.photos et du CDN de Hyperiux : remplacez-les par les vôtres dans les réglages.
+
 ## Licence
 
 Les composants appartiennent à React Bits (David Haz), sous licence **MIT + Commons Clause** (`vendor/react-bits/LICENSE.md`) : vous pouvez les utiliser dans des sites et produits, y compris commerciaux, mais **pas vendre ni redistribuer les composants eux-mêmes**, même regroupés ou portés sous une autre forme. Gardez donc ce dépôt et le zip privés, réservés à vos propres sites et à ceux de vos clients, sans vendre le plugin.
 
-Les composants CrafterUI sont sous licence **MIT** (`vendor/crafterui/LICENSE`, copiée dans le zip). Les polices Roboto Flex, Figtree et Caveat sont sous licence SIL Open Font License (`assets/licenses`).
+Les composants CrafterUI sont sous licence **MIT** (`vendor/crafterui/LICENSE`, copiée dans le zip).
+
+Les effets Hyperiux sont sous licence **Mozilla Public License 2.0** (`vendor/hyperiux/LICENSE_EFFECTS`). Leurs fichiers ne sont pas modifiés ; le zip contient la licence, un NOTICE et leurs sources exactes (`licenses/hyperiux-source.zip`), comme la MPL le demande pour une distribution compilée. Les liens Google Fonts sont remplacés au build par les polices livrées, ce que le NOTICE décrit.
+
+Les polices Roboto Flex, Figtree, Caveat et Instrument Serif sont sous licence SIL Open Font License (`assets/licenses`).

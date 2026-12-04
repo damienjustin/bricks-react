@@ -15,4 +15,5 @@ return [
 	'rbb-backgrounds' => 'React Bits · Backgrounds',
 	'rbb-micro' => 'React Bits · Micro',
 	'rbb-crafterui' => 'CrafterUI',
+	'rbb-hyperiux' => 'Hyperiux',
 ];

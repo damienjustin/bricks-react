@@ -50,7 +50,7 @@ function readProps(el: HTMLElement): Record<string, unknown> {
 }
 
 function prepare(el: HTMLElement, state: Mounted, meta: Meta, input: Record<string, unknown>) {
-  const props = { ...input };
+  const props = { ...meta.fixed, ...input };
   const action = props.$action as ActionLink | undefined;
   delete props.$action;
 

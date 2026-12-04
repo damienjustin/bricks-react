@@ -1,0 +1,19 @@
+Hyperiux Vault free effects
+===========================
+
+The elements of the "Hyperiux" category are built from the free effects of
+the Hyperiux Vault (https://vault.hyperiux.com), by Hyperiux Immersion Labs,
+released under the Mozilla Public License 2.0 (see hyperiux-LICENSE_EFFECTS.txt).
+
+Source Code Form
+----------------
+The exact source of these effects, as compiled into assets/dist, is shipped
+with this plugin in licenses/hyperiux-source.zip. It is also available from:
+
+  https://github.com/Hyperiux-Immersion-Labs/hyperiux-components
+  revision 4201931b5a573e08ca122a463f05ee560b717ea3 (folder registry/effects)
+
+The files are unmodified. At build time only, links to fonts.googleapis.com
+are replaced by the same fonts served from the plugin (Roboto Flex,
+Instrument Serif), so that pages do not contact Google; the 3D text of
+Numeric Tunnel uses a local Roboto Flex file instead of a CDN font.

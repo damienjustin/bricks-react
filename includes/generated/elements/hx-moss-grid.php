@@ -1,0 +1,267 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'hx_look' => 'Look',
+		'hx_motion' => 'Motion',
+		'hx_cursor' => 'Cursor',
+	],
+	'controls' => [
+		'mossColor' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Moss',
+			'description' => 'Moss in the hollows and at the base of the strands.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#22331a',
+			],
+		],
+		'mossHighlight' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Moss tips',
+			'description' => 'Moss at the tips of the strands and on the crests.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#628c58',
+			],
+		],
+		'dotColor' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Lights',
+			'description' => 'Colour of the lights.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#c3e4e0',
+			],
+		],
+		'dotSize' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Light size',
+			'description' => 'Size of each light, in px at the focus distance.',
+			'type' => 'number',
+			'step' => 0.1,
+			'min' => 1,
+			'max' => 6,
+			'inline' => true,
+			'default' => 1.5,
+		],
+		'dotGlow' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Light glow',
+			'description' => 'Brightness of the lights.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0,
+			'max' => 2.5,
+			'inline' => true,
+			'default' => 1,
+		],
+		'depthOfField' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Depth of field',
+			'description' => 'How blurred the far hills are. 0 keeps everything sharp.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0,
+			'max' => 2.5,
+			'inline' => true,
+			'default' => 1,
+		],
+		'grain' => [
+			'tab' => 'content',
+			'group' => 'hx_look',
+			'label' => 'Grain',
+			'description' => 'Film grain strength. 0 turns it off.',
+			'type' => 'number',
+			'step' => 0.01,
+			'min' => 0,
+			'max' => 0.3,
+			'inline' => true,
+			'default' => 0.09,
+		],
+		'speed' => [
+			'tab' => 'content',
+			'group' => 'hx_motion',
+			'label' => 'Speed',
+			'description' => 'How fast everything moves. 0 holds it still.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0,
+			'max' => 3,
+			'inline' => true,
+			'default' => 1,
+		],
+		'undulate' => [
+			'tab' => 'content',
+			'group' => 'hx_motion',
+			'label' => 'Roll',
+			'description' => 'How much the hills drift. 0 keeps the ground fixed.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0,
+			'max' => 3,
+			'inline' => true,
+			'default' => 1,
+		],
+		'interactive' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Cursor',
+			'description' => 'Light up the grid where the pointer moves, swell the ground under it and ripple the lights.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'autoplay' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Autoplay',
+			'description' => 'Wander a light across the moss on its own when the pointer is away or still.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'idleDelay' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Idle delay',
+			'description' => 'Seconds the pointer can rest before the light wanders off on its own.',
+			'type' => 'number',
+			'step' => 0.1,
+			'min' => 0.2,
+			'max' => 6,
+			'inline' => true,
+			'default' => 1.5,
+		],
+		'revealRadius' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Reveal size',
+			'description' => 'Size of the pool of light around the pointer, in world units.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0.2,
+			'max' => 2,
+			'inline' => true,
+			'default' => 0.6,
+		],
+		'trail' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Trail',
+			'description' => 'How long the trail of light behind the pointer lingers, in seconds.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0.1,
+			'max' => 4,
+			'inline' => true,
+			'default' => 1.2,
+		],
+		'ambient' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Ambient',
+			'description' => 'How visible the grid is away from the pointer. 0 hides it, so it shows only where the pointer is.',
+			'type' => 'number',
+			'step' => 0.01,
+			'min' => 0,
+			'max' => 1,
+			'inline' => true,
+			'default' => 0,
+		],
+		'cursorStrength' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Swell',
+			'description' => 'How strongly the pointer swells the ground.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0,
+			'max' => 3,
+			'inline' => true,
+			'default' => 1,
+		],
+		'cursorRadius' => [
+			'tab' => 'content',
+			'group' => 'hx_cursor',
+			'label' => 'Swell reach',
+			'description' => 'How far the swell under the pointer reaches, in world units.',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0.3,
+			'max' => 3,
+			'inline' => true,
+			'default' => 1.2,
+		],
+	],
+	'props' => [
+		'mossColor' => [
+			'kind' => 'color',
+		],
+		'mossHighlight' => [
+			'kind' => 'color',
+		],
+		'dotColor' => [
+			'kind' => 'color',
+		],
+		'dotSize' => [
+			'kind' => 'number',
+		],
+		'dotGlow' => [
+			'kind' => 'number',
+		],
+		'depthOfField' => [
+			'kind' => 'number',
+		],
+		'grain' => [
+			'kind' => 'number',
+		],
+		'speed' => [
+			'kind' => 'number',
+		],
+		'undulate' => [
+			'kind' => 'number',
+		],
+		'interactive' => [
+			'kind' => 'bool',
+		],
+		'autoplay' => [
+			'kind' => 'bool',
+		],
+		'idleDelay' => [
+			'kind' => 'number',
+		],
+		'revealRadius' => [
+			'kind' => 'number',
+		],
+		'trail' => [
+			'kind' => 'number',
+		],
+		'ambient' => [
+			'kind' => 'number',
+		],
+		'cursorStrength' => [
+			'kind' => 'number',
+		],
+		'cursorRadius' => [
+			'kind' => 'number',
+		],
+	],
+];

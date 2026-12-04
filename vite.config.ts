@@ -25,7 +25,7 @@ function localFonts(): Plugin {
     name: 'local-fonts',
     enforce: 'pre',
     transform(code, id) {
-      if (!/\/vendor\/(react-bits|crafterui)\//.test(id) || !code.includes('fonts.googleapis.com')) return null;
+      if (!/\/vendor\/(react-bits|crafterui|hyperiux)\//.test(id) || !code.includes('fonts.googleapis.com')) return null;
       const file = id.split('?')[0];
       if (file.endsWith('.css')) {
         // @import url('https://fonts.googleapis.com/...') becomes local @font-face rules.
@@ -143,7 +143,15 @@ export default defineConfig(({ mode }) => ({
       // CrafterUI: its own imports (`@/lib/utils`, `@/registry/crafterui/ui/…`) and ours (`@cui/ui/…`).
       { find: '@cui', replacement: fileURLToPath(new URL('./vendor/crafterui/registry/crafterui', import.meta.url)) },
       { find: /^@\//, replacement: fileURLToPath(new URL('./vendor/crafterui/', import.meta.url)) },
-      { find: /^next-themes$/, replacement: fileURLToPath(new URL('./src/crafterui/next-themes.ts', import.meta.url)) }
+      { find: /^next-themes$/, replacement: fileURLToPath(new URL('./src/crafterui/next-themes.ts', import.meta.url)) },
+      // Hyperiux effects (`@hx/<category>/<name>`) and stand-ins for the Next.js pieces they import.
+      // Some import GSAP's UMD builds (gsap/dist/…): the ES modules instead, one copy of GSAP.
+      { find: /^gsap\/dist\/gsap(\.js)?$/, replacement: 'gsap' },
+      { find: /^gsap\/dist\/(\w+)(\.js)?$/, replacement: 'gsap/$1' },
+      { find: '@hx', replacement: fileURLToPath(new URL('./vendor/hyperiux/effects', import.meta.url)) },
+      { find: /^next\/font\/google$/, replacement: fileURLToPath(new URL('./src/hyperiux/next-font.ts', import.meta.url)) },
+      { find: /^next-transition-router$/, replacement: fileURLToPath(new URL('./src/hyperiux/next-transition-router.ts', import.meta.url)) },
+      { find: /^lenis\/react$/, replacement: fileURLToPath(new URL('./src/hyperiux/lenis-react.ts', import.meta.url)) }
     ]
   },
   define: {
@@ -169,15 +177,22 @@ export default defineConfig(({ mode }) => ({
           if (id.includes('preload-helper') || id.includes('commonjsHelpers')) return 'helpers';
           // CrafterUI's shared pieces: cn() and the scoped Tailwind stylesheet.
           if (id.includes('/vendor/crafterui/lib/') || id.includes('/src/generated/crafterui.css')) return 'crafterui';
+          // Hyperiux: the scoped preflight every effect shares (each has its own utilities).
+          if (id.includes('/src/generated/hyperiux-css/base.css')) return 'hyperiux';
           if (!id.includes('node_modules')) return undefined;
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
           if (/node_modules\/three\//.test(id)) return 'three';
           if (/node_modules\/(@react-three|three-stdlib|troika|camera-controls|maath|meshline)/.test(id)) return 'r3f';
+          // GSAP plugins in chunks of their own: a page only downloads those its elements use.
+          const plugin = id.match(/node_modules\/gsap\/(ScrollTrigger|SplitText|Flip|CustomEase|Draggable|InertiaPlugin|Observer|ScrollToPlugin|MotionPathPlugin)\.js/);
+          if (plugin) return `gsap-${plugin[1].toLowerCase()}`;
           if (/node_modules\/gsap\//.test(id)) return 'gsap';
           if (/node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//.test(id)) return 'motion';
           if (/node_modules\/ogl\//.test(id)) return 'ogl';
           if (/node_modules\/@hugeicons\//.test(id)) return 'icons';
           if (/node_modules\/(@radix-ui|@floating-ui)\//.test(id)) return 'radix';
+          if (/node_modules\/@base-ui\//.test(id)) return 'base-ui';
+          if (/node_modules\/(postprocessing|@react-three\/postprocessing|n8ao)\//.test(id)) return 'postprocessing';
           return undefined;
         }
       },
