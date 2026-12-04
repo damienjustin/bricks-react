@@ -173,11 +173,11 @@ const M = {
 
   TechText: {
     props: {
-      labelBaseline: { kind: 'text', label: 'Baseline label', default: 'baseline', description: 'Labels of the metric lines, shown with Labels on.' },
-      labelXHeight: { kind: 'text', label: 'x-height label', default: 'x-height' },
-      labelCapHeight: { kind: 'text', label: 'Cap height label', default: 'cap height' },
-      labelAscender: { kind: 'text', label: 'Ascender label', default: 'ascender' },
-      labelDescender: { kind: 'text', label: 'Descender label', default: 'descender' }
+      labelBaseline: { kind: 'text', label: 'Baseline label', group: 'content', default: 'baseline', description: 'Labels of the metric lines, shown with Labels on.' },
+      labelXHeight: { kind: 'text', label: 'x-height label', group: 'content', default: 'x-height' },
+      labelCapHeight: { kind: 'text', label: 'Cap height label', group: 'content', default: 'cap height' },
+      labelAscender: { kind: 'text', label: 'Ascender label', group: 'content', default: 'ascender' },
+      labelDescender: { kind: 'text', label: 'Descender label', group: 'content', default: 'descender' }
     }
   },
 

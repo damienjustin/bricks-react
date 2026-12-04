@@ -537,8 +537,11 @@ for (const c of components) {
     if (name === 'children' && o.slots) continue;
     // Hyperiux props keep the groups of their playground (Colour, Cursor…).
     const hxGroup = hx && p?.hx?.group;
-    const group = hxGroup ? `hx_${hxGroup.replace(/\W+/g, '_')}` : p?.group || groupOf(name, spec.kind);
-    if (hxGroup) hxGroups[group] = p.hx.groupTitle;
+    // A manifest spec may choose its group: content, appearance, animation, interaction or settings.
+    const chosen = spec.group && (GROUPS[spec.group] ? spec.group : `rbb${spec.group[0].toUpperCase()}${spec.group.slice(1)}`);
+    if (chosen && !GROUPS[chosen]) throw new Error(`${c.name}.${name}: unknown group "${spec.group}"`);
+    const group = chosen || (hxGroup ? `hx_${hxGroup.replace(/\W+/g, '_')}` : p?.group || groupOf(name, spec.kind));
+    if (hxGroup && !chosen) hxGroups[group] = p.hx.groupTitle;
     used.add(group);
     Object.assign(controls, buildControl(name, spec, p, group));
 
