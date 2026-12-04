@@ -324,134 +324,138 @@ msgid "%s pages"
 msgstr ""
 
 #: includes/class-element.php:78
-msgid "Component text"
+msgid "Text style"
 msgstr ""
 
-#: includes/class-element.php:85
+#: includes/class-element.php:86
 msgid "Component colors"
 msgstr ""
 
-#: includes/class-element.php:96
+#: includes/class-element.php:92
+msgid "Style: %s"
+msgstr ""
+
+#: includes/class-element.php:98
 msgid "Loading & behaviour"
 msgstr ""
 
-#: includes/class-element.php:125
+#: includes/class-element.php:127
 msgid "Background"
 msgstr ""
 
-#: includes/class-element.php:125
-msgid "Painted over the Background settings of this tab."
-msgstr ""
-
 #: includes/class-element.php:127
-msgid "Secondary text"
-msgstr ""
-
-#: includes/class-element.php:128
-msgid "Surfaces"
-msgstr ""
-
-#: includes/class-element.php:128
-msgid "Behind images while they load, and secondary surfaces."
+msgid "Painted over the Background set in the Style tab."
 msgstr ""
 
 #: includes/class-element.php:129
-msgid "Borders"
+msgid "Secondary text"
 msgstr ""
 
 #: includes/class-element.php:130
-msgid "Accent"
+msgid "Surfaces"
+msgstr ""
+
+#: includes/class-element.php:130
+msgid "Behind images while they load, and secondary surfaces."
 msgstr ""
 
 #: includes/class-element.php:131
+msgid "Borders"
+msgstr ""
+
+#: includes/class-element.php:132
+msgid "Accent"
+msgstr ""
+
+#: includes/class-element.php:133
 msgid "Text on accent"
 msgstr ""
 
-#: includes/class-element.php:157
+#: includes/class-element.php:159
 msgid "Typography"
 msgstr ""
 
-#: includes/class-element.php:168
+#: includes/class-element.php:170
 msgid "Background color"
 msgstr ""
 
-#: includes/class-element.php:175
+#: includes/class-element.php:177
 msgid "Border"
 msgstr ""
 
-#: includes/class-element.php:183
+#: includes/class-element.php:185
 msgid "Size"
 msgstr ""
 
-#: includes/class-element.php:190
+#: includes/class-element.php:192
 msgid "Width and height of round buttons. Text buttons keep their own width: use Padding."
 msgstr ""
 
-#: includes/class-element.php:196
+#: includes/class-element.php:198
 msgid "Padding"
 msgstr ""
 
-#: includes/class-element.php:211
+#: includes/class-element.php:213
 msgid "HTML tag"
 msgstr ""
 
-#: includes/class-element.php:226
+#: includes/class-element.php:228
 msgid "Wrapper tag, for SEO and document outline."
 msgstr ""
 
-#: includes/class-element.php:238
+#: includes/class-element.php:240
 msgid "Link"
 msgstr ""
 
-#: includes/class-element.php:240
+#: includes/class-element.php:242
 msgid "Opened when the visitor completes the interaction."
 msgstr ""
 
-#: includes/class-element.php:245
+#: includes/class-element.php:247
 msgid "Link delay (ms)"
 msgstr ""
 
-#: includes/class-element.php:249
+#: includes/class-element.php:251
 msgid "Lets the animation finish before navigating."
 msgstr ""
 
-#: includes/class-element.php:257
+#: includes/class-element.php:259
 msgid "Color scheme"
 msgstr ""
 
-#: includes/class-element.php:265
+#: includes/class-element.php:267
 msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it."
 msgstr ""
 
-#: includes/class-element.php:279
+#: includes/class-element.php:281
 msgid "Applies to all the text of the component, over its own styles."
 msgstr ""
 
-#: includes/class-element.php:286
+#: includes/class-element.php:288
 msgid "Load"
 msgstr ""
 
-#: includes/class-element.php:290
+#: includes/class-element.php:292
 msgid "When near the viewport"
 msgstr ""
 
-#: includes/class-element.php:291
+#: includes/class-element.php:293
 msgid "Immediately"
 msgstr ""
 
-#: includes/class-element.php:294
+#: includes/class-element.php:296
 msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
 msgstr ""
 
-#: includes/class-element.php:299
+#: includes/class-element.php:301
 msgid "Keep animated for reduced motion"
 msgstr ""
 
-#: includes/class-element.php:301
+#: includes/class-element.php:303
 msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
 msgstr ""
 
-#: includes/class-element.php:348
+#: includes/class-element.php:350
 msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
 msgstr ""
 

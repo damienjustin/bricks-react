@@ -1,6 +1,6 @@
 /**
  * Checks that the Style tab reaches the text of every element: injects the
- * CSS Bricks writes for "Component text" and for CrafterUI parts (with a class
+ * CSS Bricks writes for "Text style" and for CrafterUI parts (with a class
  * root selector, the weakest Bricks can write), then compares the computed
  * style of every visible text node.
  *
@@ -115,7 +115,7 @@ server.close();
 
 results.sort((a, b) => a.slug.localeCompare(b.slug));
 const noText = results.filter(r => !r.texts && !r.error).map(r => r.slug);
-// Elements left out of the check: no Component text group (textStyle: false or measured textless).
+// Elements left out of the check: no Text style group (textStyle: false or measured textless).
 const skipped = all.filter(p => p.text === false && !TEXTLESS.includes(p.slug)).map(p => p.slug);
 const bad = results.filter(r => r.error || r.wrong || (r.parts && r.parts.length));
 const absent = results.filter(r => r.absent).map(r => `${r.slug} (${r.absent.join(', ')})`);

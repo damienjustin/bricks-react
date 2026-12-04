@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES_FILE = path.join(ROOT, 'manifest/themes.json');
 const MEASURED_THEMES = fs.existsSync(THEMES_FILE) ? JSON.parse(fs.readFileSync(THEMES_FILE, 'utf8')) : {};
 // Elements that render no HTML text (canvas, WebGL, images), measured by
-// tests/check-styles.mjs --save: no "Component text" style group for them.
+// tests/check-styles.mjs --save: no "Text style" group for them.
 const TEXTLESS_FILE = path.join(ROOT, 'manifest/textless.json');
 const TEXTLESS = new Set(fs.existsSync(TEXTLESS_FILE) ? JSON.parse(fs.readFileSync(TEXTLESS_FILE, 'utf8')) : []);
 const components = [

@@ -75,20 +75,22 @@ abstract class Element extends \Bricks\Element {
 		}
 		if ( self::has_text( $rbb ) ) {
 			$this->control_groups['rbbText'] = [
-				'title' => esc_html__( 'Component text', 'bricks-react-bits' ),
-				'tab'   => 'style',
+				'title' => esc_html__( 'Text style', 'bricks-react-bits' ),
+				'tab'   => 'content',
 			];
 		}
 		if ( Markup::is_crafterui( $rbb ) ) {
-			// Style tab: the component's palette, then one group per part.
+			// Like Bricks' own elements (Accordion, Tabs…), styling of the inner
+			// pieces sits in the Content tab: the palette, then one group per part.
 			$this->control_groups['rbbColors'] = [
 				'title' => esc_html__( 'Component colors', 'bricks-react-bits' ),
-				'tab'   => 'style',
+				'tab'   => 'content',
 			];
 			foreach ( self::parts( $rbb ) as $part ) {
 				$this->control_groups[ 'rbbPart_' . $part['key'] ] = [
-					'title' => esc_html( $part['label'] ),
-					'tab'   => 'style',
+					/* translators: %s: part of the component (Title, Caption…) */
+					'title' => esc_html( sprintf( __( 'Style: %s', 'bricks-react-bits' ), $part['label'] ) ),
+					'tab'   => 'content',
 				];
 			}
 		}
@@ -122,7 +124,7 @@ abstract class Element extends \Bricks\Element {
 	 */
 	private function crafterui_controls( array $rbb ) {
 		$labels = [
-			'background'         => [ esc_html__( 'Background', 'bricks-react-bits' ), esc_html__( 'Painted over the Background settings of this tab.', 'bricks-react-bits' ) ],
+			'background'         => [ esc_html__( 'Background', 'bricks-react-bits' ), esc_html__( 'Painted over the Background set in the Style tab.', 'bricks-react-bits' ) ],
 			'foreground'         => [ esc_html__( 'Text', 'bricks-react-bits' ), '' ],
 			'muted-foreground'   => [ esc_html__( 'Secondary text', 'bricks-react-bits' ), '' ],
 			'muted'              => [ esc_html__( 'Surfaces', 'bricks-react-bits' ), esc_html__( 'Behind images while they load, and secondary surfaces.', 'bricks-react-bits' ) ],
@@ -136,7 +138,7 @@ abstract class Element extends \Bricks\Element {
 				continue;
 			}
 			$this->controls[ Markup::palette_key( $token ) ] = [
-				'tab'         => 'style',
+				'tab'         => 'content',
 				'group'       => 'rbbColors',
 				'label'       => $labels[ $token ][0],
 				'type'        => 'color',
@@ -152,7 +154,7 @@ abstract class Element extends \Bricks\Element {
 
 			if ( 'surface' !== $type ) {
 				$this->controls[ $key . 'font' ] = [
-					'tab'   => 'style',
+					'tab'   => 'content',
 					'group' => $group,
 					'label' => esc_html__( 'Typography', 'bricks-react-bits' ),
 					'type'  => 'typography',
@@ -163,14 +165,14 @@ abstract class Element extends \Bricks\Element {
 				continue;
 			}
 			$this->controls[ $key . 'bg' ] = [
-				'tab'   => 'style',
+				'tab'   => 'content',
 				'group' => $group,
 				'label' => esc_html__( 'Background color', 'bricks-react-bits' ),
 				'type'  => 'color',
 				'css'   => [ [ 'property' => 'background-color', 'selector' => $sel ] ],
 			];
 			$this->controls[ $key . 'border' ] = [
-				'tab'   => 'style',
+				'tab'   => 'content',
 				'group' => $group,
 				'label' => esc_html__( 'Border', 'bricks-react-bits' ),
 				'type'  => 'border',
@@ -178,7 +180,7 @@ abstract class Element extends \Bricks\Element {
 			];
 			if ( 'button' === $type ) {
 				$this->controls[ $key . 'size' ] = [
-					'tab'   => 'style',
+					'tab'   => 'content',
 					'group' => $group,
 					'label' => esc_html__( 'Size', 'bricks-react-bits' ),
 					'type'  => 'number',
@@ -191,7 +193,7 @@ abstract class Element extends \Bricks\Element {
 				];
 			}
 			$this->controls[ $key . 'padding' ] = [
-				'tab'   => 'style',
+				'tab'   => 'content',
 				'group' => $group,
 				'label' => esc_html__( 'Padding', 'bricks-react-bits' ),
 				'type'  => 'dimensions',
@@ -252,7 +254,7 @@ abstract class Element extends \Bricks\Element {
 
 		if ( Markup::is_crafterui( $rbb ) ) {
 			$this->controls['rbbScheme'] = [
-				'tab'         => 'style',
+				'tab'         => 'content',
 				'group'       => 'rbbColors',
 				'label'       => esc_html__( 'Color scheme', 'bricks-react-bits' ),
 				'type'        => 'select',
@@ -271,7 +273,7 @@ abstract class Element extends \Bricks\Element {
 			// Bricks' own Typography styles the element box, which the
 			// component's stylesheet overrides; this one reaches its text.
 			$this->controls['rbbTextFont'] = [
-				'tab'         => 'style',
+				'tab'         => 'content',
 				'group'       => 'rbbText',
 				'label'       => esc_html__( 'Typography', 'bricks-react-bits' ),
 				'type'        => 'typography',

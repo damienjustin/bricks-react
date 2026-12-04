@@ -124,7 +124,7 @@ export default {
   ParticleText: { layout: 'fill' },
   MetallicPaint: { layout: 'fill' },
   CurvedLoop: { layout: 'block' },
-  // Measures its text with its own Font size: the Style tab's Component text would break the loop.
+  // Measures its text with its own Font size: Text style would break the loop.
   TextLoop: { layout: 'block', textStyle: false },
   WarpText: { layout: 'block' },
 
@@ -186,7 +186,7 @@ export default {
   },
   BorderGlow: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Border Glow') },
   BounceCards: { props: { images: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5].map(n => IMG(n + 30)) }, transformStyles: { kind: 'strings', label: 'Card transforms' } } },
-  // Text shown only once opened or hovered: keep Component text although the check sees none.
+  // Text shown only once opened or hovered: keep Text style although the check sees none.
   BubbleMenu: {
     textStyle: true,
     layout: 'fill',

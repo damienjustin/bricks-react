@@ -392,8 +392,8 @@ msgstr "Apparence"
 msgid "Color scheme"
 msgstr "Palette"
 
-msgid "Component text"
-msgstr "Texte du composant"
+msgid "Text style"
+msgstr "Style du texte"
 
 msgid "Applies to all the text of the component, over its own styles."
 msgstr "S’applique à tout le texte du composant, par-dessus ses propres styles."
@@ -407,8 +407,8 @@ msgstr "Palette du composant. Une classe dark sur la page (élément Theme Toggl
 msgid "Background"
 msgstr "Arrière-plan"
 
-msgid "Painted over the Background settings of this tab."
-msgstr "Peint par-dessus les réglages Arrière-plan de cet onglet."
+msgid "Painted over the Background set in the Style tab."
+msgstr "Peint par-dessus l’arrière-plan réglé dans l’onglet Style."
 
 msgid "Secondary text"
 msgstr "Texte secondaire"
@@ -448,3 +448,7 @@ msgstr "Marge intérieure"
 
 msgid "no release with a version number and the plugin zip yet"
 msgstr "pas encore de release avec un numéro de version et le zip du plugin"
+
+#. translators: %s: part of the component (Title, Caption…)
+msgid "Style: %s"
+msgstr "Style : %s"
