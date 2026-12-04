@@ -172,6 +172,27 @@
     transition-property: none;
   }
 }
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_\:is\(p\,ul\,ol\)\+\*\]\:mt-3 :is(p, ul, ol) + * {
+  margin-top: calc(var(--spacing) * 3);
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_a\]\:underline a {
+  text-decoration-line: underline;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_li\+li\]\:mt-1 li + li {
+  margin-top: var(--spacing);
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_ol\]\:list-decimal ol {
+  list-style-type: decimal;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_ol\]\:pl-5 ol {
+  padding-left: calc(var(--spacing) * 5);
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_ul\]\:list-disc ul {
+  list-style-type: disc;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_ul\]\:pl-5 ul {
+  padding-left: calc(var(--spacing) * 5);
+}
 @property --tw-space-y-reverse {
   syntax: "*";
   inherits: false;

@@ -13,7 +13,12 @@ with this plugin in licenses/hyperiux-source.zip. It is also available from:
   https://github.com/Hyperiux-Immersion-Labs/hyperiux-components
   revision 4201931b5a573e08ca122a463f05ee560b717ea3 (folder registry/effects)
 
-The files are unmodified. At build time only, links to fonts.googleapis.com
+Bloomin modified some of these files so that their content (texts, menu
+items, links, images, buttons…) and the style of their parts can be set from
+Bricks; the original values stay as defaults. Each modified file says so on
+its second line ("Modified by Bloomin: …") and remains under the Mozilla
+Public License 2.0. licenses/hyperiux-source.zip holds the modified files,
+exactly as compiled. At build time only, links to fonts.googleapis.com
 are replaced by the same fonts served from the plugin (Roboto Flex,
 Instrument Serif), so that pages do not contact Google; the 3D text of
 Numeric Tunnel uses a local Roboto Flex file instead of a CDN font.

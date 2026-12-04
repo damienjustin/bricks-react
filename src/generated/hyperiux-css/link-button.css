@@ -34,6 +34,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .inline-block {
   display: inline-block;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .inline-flex {
+  display: inline-flex;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .size-\[1em\] {
   width: 1em;
   height: 1em;
@@ -58,6 +61,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .items-center {
   align-items: center;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .justify-center {
+  justify-content: center;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .justify-start {
   justify-content: flex-start;
@@ -201,6 +207,10 @@
   :is(.rbb-hx, [data-base-ui-portal]) .max-md\:text-\[6\.5vw\] {
     font-size: 6.5vw;
   }
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:size-full svg {
+  width: 100%;
+  height: 100%;
 }
 @property --tw-scale-x {
   syntax: "*";

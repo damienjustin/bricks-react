@@ -27,6 +27,10 @@
 :is(.rbb-hx, [data-base-ui-portal]) .inline-flex {
   display: inline-flex;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .size-\[1em\] {
+  width: 1em;
+  height: 1em;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .w-fit {
   width: fit-content;
 }
@@ -204,6 +208,10 @@
   :is(.rbb-hx, [data-base-ui-portal]) .max-md\:text-\[4\.2vw\] {
     font-size: 4.2vw;
   }
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:size-full svg {
+  width: 100%;
+  height: 100%;
 }
 @property --tw-duration {
   syntax: "*";

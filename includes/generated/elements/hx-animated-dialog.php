@@ -15,6 +15,7 @@ return [
 		'hx_opening' => 'Opening',
 		'hx_closing' => 'Closing',
 		'hx_style' => 'Style',
+		'rbbContent' => 'Content',
 	],
 	'controls' => [
 		'theme' => [
@@ -198,6 +199,102 @@ return [
 			'inline' => true,
 			'default' => 'md',
 		],
+		'labelTrigger' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Button text',
+			'type' => 'text',
+			'default' => 'Pause subscription',
+		],
+		'title' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Dialog title',
+			'type' => 'text',
+			'default' => 'Pause your subscription?',
+		],
+		'description' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Dialog text',
+			'type' => 'textarea',
+			'default' => 'We\'ll skip your next two boxes. You can resume any time before Thursday noon and your next delivery goes out as usual.',
+		],
+		'image' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Dialog image',
+			'description' => 'Shown above the title.',
+			'type' => 'image',
+		],
+		'imageAlt' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Image alt text',
+			'type' => 'text',
+		],
+		'buttons' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Dialog buttons',
+			'description' => 'Each button closes the dialog, then opens its link if it has one.',
+			'type' => 'repeater',
+			'titleProperty' => 'label',
+			'fields' => [
+				'label' => [
+					'label' => 'Label',
+					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Keep it',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Pause',
+				],
+			],
+		],
+		'labelClose' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Close button label (screen readers)',
+			'type' => 'text',
+			'default' => 'Close',
+		],
+		'textTip' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Note under the button',
+			'description' => 'Hidden on small screens.',
+			'type' => 'textarea',
+			'default' => 'Tip: turn off "Click outside closes", then click the backdrop.',
+		],
+		'contentHidden' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Hide',
+			'description' => 'Pieces left out of the design.',
+			'type' => 'select',
+			'options' => [
+				'title' => 'Dialog title',
+				'text' => 'Dialog text',
+				'close' => 'Close button (cross)',
+				'tip' => 'Note under the button',
+			],
+			'inline' => false,
+			'multiple' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -247,6 +344,107 @@ return [
 		],
 		'rounded' => [
 			'kind' => 'select',
+		],
+		'labelTrigger' => [
+			'kind' => 'text',
+		],
+		'title' => [
+			'kind' => 'text',
+		],
+		'description' => [
+			'kind' => 'textarea',
+		],
+		'image' => [
+			'kind' => 'image',
+		],
+		'imageAlt' => [
+			'kind' => 'text',
+		],
+		'buttons' => [
+			'kind' => 'items',
+			'fields' => [
+				'label' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Keep it',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Pause',
+				],
+			],
+		],
+		'labelClose' => [
+			'kind' => 'text',
+		],
+		'textTip' => [
+			'kind' => 'text',
+		],
+		'contentHidden' => [
+			'kind' => 'select',
+			'multiple' => true,
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'trigger',
+			'label' => 'Button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Backdrop',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'dialog',
+			'label' => 'Dialog',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Dialog image',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Dialog title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Dialog text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'footer',
+			'label' => 'Dialog footer',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'buttons',
+			'label' => 'Dialog buttons',
+			'type' => 'box',
+		],
+		[
+			'key' => 'close',
+			'label' => 'Close button',
+			'type' => 'button',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Note',
+			'type' => 'text',
 		],
 	],
 ];

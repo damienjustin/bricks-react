@@ -4,9 +4,12 @@
   --color-black: #000;
   --color-white: #fff;
   --spacing: 0.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: calc(1.5 / 1);
   --font-weight-normal: 400;
   --font-weight-bold: 700;
   --leading-tight: 1.25;
+  --leading-normal: 1.5;
   --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
 }
 :is(.rbb-hx, [data-base-ui-portal]) .pointer-events-none {
@@ -81,6 +84,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .w-full {
   width: 100%;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .max-w-\[50\%\] {
+  max-width: 50%;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .max-w-\[60\%\] {
   max-width: 60%;
 }
@@ -145,6 +151,10 @@
 :is(.rbb-hx, [data-base-ui-portal]) .text-left {
   text-align: left;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .text-base {
+  font-size: var(--text-base);
+  line-height: var(--tw-leading, var(--text-base--line-height));
+}
 :is(.rbb-hx, [data-base-ui-portal]) .text-\[0\.9vw\] {
   font-size: 0.9vw;
 }
@@ -160,6 +170,10 @@
 :is(.rbb-hx, [data-base-ui-portal]) .leading-\[1\.14\] {
   --tw-leading: 1.14;
   line-height: 1.14;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .leading-normal {
+  --tw-leading: var(--leading-normal);
+  line-height: var(--leading-normal);
 }
 :is(.rbb-hx, [data-base-ui-portal]) .leading-tight {
   --tw-leading: var(--leading-tight);
@@ -196,6 +210,12 @@
 :is(.rbb-hx, [data-base-ui-portal]) .text-white {
   color: var(--color-white);
 }
+:is(.rbb-hx, [data-base-ui-portal]) .text-white\/70 {
+  color: color-mix(in srgb, #fff 70%, transparent);
+  @supports (color: color-mix(in lab, red, red)) {
+    color: color-mix(in oklab, var(--color-white) 70%, transparent);
+  }
+}
 :is(.rbb-hx, [data-base-ui-portal]) .uppercase {
   text-transform: uppercase;
 }
@@ -227,6 +247,9 @@
   }
   :is(.rbb-hx, [data-base-ui-portal]) .max-lg\:w-\[60vw\] {
     width: 60vw;
+  }
+  :is(.rbb-hx, [data-base-ui-portal]) .max-lg\:max-w-\[80\%\] {
+    max-width: 80%;
   }
   :is(.rbb-hx, [data-base-ui-portal]) .max-lg\:text-\[1\.5vw\] {
     font-size: 1.5vw;

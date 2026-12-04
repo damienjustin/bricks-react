@@ -75,6 +75,10 @@
   width: calc(var(--spacing) * 10);
   height: calc(var(--spacing) * 10);
 }
+:is(.rbb-hx, [data-base-ui-portal]) .size-full {
+  width: 100%;
+  height: 100%;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .h-3 {
   height: calc(var(--spacing) * 3);
 }
@@ -231,6 +235,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .bg-clip-padding {
   background-clip: padding-box;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .object-cover {
+  object-fit: cover;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .px-2 {
   padding-inline: calc(var(--spacing) * 2);

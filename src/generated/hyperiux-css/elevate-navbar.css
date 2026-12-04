@@ -89,6 +89,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .hidden {
   display: none;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .inline {
+  display: inline;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .size-\[6\.5vw\] {
   width: 6.5vw;
   height: 6.5vw;
@@ -101,6 +104,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .h-\[3\.5vw\] {
   height: 3.5vw;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .h-\[5vw\] {
+  height: 5vw;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .h-\[8vw\] {
   height: 8vw;
@@ -131,6 +137,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .w-\[92vw\] {
   width: 92vw;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .w-auto {
+  width: auto;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .w-full {
   width: 100%;

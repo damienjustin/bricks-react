@@ -47,6 +47,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .inline-block {
   display: inline-block;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .inline-flex {
+  display: inline-flex;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .size-4 {
   width: calc(var(--spacing) * 4);
   height: calc(var(--spacing) * 4);
@@ -231,6 +234,10 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .transform-3d {
   transform-style: preserve-3d;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:size-full svg {
+  width: 100%;
+  height: 100%;
 }
 @property --tw-translate-x {
   syntax: "*";

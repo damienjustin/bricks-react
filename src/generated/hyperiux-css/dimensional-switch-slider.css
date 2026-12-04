@@ -128,8 +128,8 @@
     border-color: color-mix(in oklab, var(--color-white) 40%, transparent);
   }
 }
-:is(.rbb-hx, [data-base-ui-portal]) .bg-\[\#ff5f00\] {
-  background-color: #ff5f00;
+:is(.rbb-hx, [data-base-ui-portal]) .bg-\(--dss-accent\) {
+  background-color: var(--dss-accent);
 }
 :is(.rbb-hx, [data-base-ui-portal]) .bg-black\/40 {
   background-color: color-mix(in srgb, #000 40%, transparent);
@@ -199,8 +199,8 @@
   transform-style: preserve-3d;
 }
 @media (hover: hover) {
-  :is(.rbb-hx, [data-base-ui-portal]) .hover\:bg-\[\#ff5f00\]:hover {
-    background-color: #ff5f00;
+  :is(.rbb-hx, [data-base-ui-portal]) .hover\:bg-\(--dss-accent\):hover {
+    background-color: var(--dss-accent);
   }
   :is(.rbb-hx, [data-base-ui-portal]) .hover\:bg-black\/60:hover {
     background-color: color-mix(in srgb, #000 60%, transparent);

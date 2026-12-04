@@ -78,6 +78,11 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
     - *Free Shipping Bar*, *Sale Countdown*, *Stock Bar*, *Rating Summary* : seuil de livraison offerte (lu dans les zones de livraison), fin de la promotion, stock restant, note moyenne et répartition des avis ;
     - *Wishlist Button*, *Wishlist*, *Recently Viewed* : liste d'envies et produits vus, gardés dans le navigateur du visiteur, sans compte ;
     - *Woo Toasts* : les messages de WooCommerce (ajouté au panier, erreurs) en notifications qui s'effacent seules.
+- **Tout se personnalise.** Chaque élément expose son contenu dans Bricks : textes, libellés, liens, boutons, éléments de menu et sous-menus, onglets, cartes, diapositives, images, icônes et nombre d'éléments (répéteurs). Les valeurs de démo restent les valeurs par défaut : un élément déjà placé ne change pas.
+  - *Menus.* Les menus React Bits, CrafterUI et Hyperiux (Card Nav, Staggered Menu, Pill Nav, Bubble Menu, Gooey Nav, Flowing Menu, Line Sidebar, Mercury Menu, Elevate Navbar, Animated Menubar, Animated Sidebar, Directional Menu, Immersive Nav…) acceptent un menu WordPress, ou leurs propres éléments avec sous-menus (lignes « Libellé | URL »), bouton d'action, logo, liens sociaux, ouverture dans un nouvel onglet.
+  - *Style par partie.* Onglet Contenu, groupes « Style : … » (barre, liens, lien actif, sous-menu, bouton, carte, titre, légende, flèches, points…) : typographie, couleur au survol, fond et fond au survol, dégradé, bordure, ombre, marges, opacité, transformation, largeur et hauteur. Un réglage vide ne touche à rien ; rempli, il passe devant le style du composant.
+  - *Masquer.* Les effets Hyperiux ont un réglage *Masquer* pour retirer les morceaux de démo (titre de page, note, astuce…), puisqu'un texte vidé reprend sa valeur par défaut.
+  - Les fenêtres et menus déroulants Hyperiux s'ouvrent désormais dans l'élément, pour que leurs parties se stylent aussi.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation
@@ -176,9 +181,10 @@ manifest/
   hyperiux-overrides.mjs      Ajustements des effets Hyperiux (hauteur, listes d'images, props masqués)
   textless.json               Éléments sans texte HTML (mesuré par tests/check-styles.mjs --save)
   overrides.mjs               Ajustements manuels (répéteurs, imbrication, mise en page)
+  extra/                      Contenu éditable et parties stylables, par bibliothèque (fusionnés par-dessus)
 vendor/react-bits/            Sources TypeScript de React Bits
 vendor/crafterui/             Sources de CrafterUI (registry/crafterui, lib/utils)
-vendor/hyperiux/              Sources des effets gratuits de Hyperiux (non modifiées), licence MPL 2.0, NOTICE
+vendor/hyperiux/              Sources des effets gratuits de Hyperiux (modifiées par Bloomin pour exposer leur contenu, voir NOTICE), licence MPL 2.0
 tools/                        Extraction, génération, packaging, version
 ```
 

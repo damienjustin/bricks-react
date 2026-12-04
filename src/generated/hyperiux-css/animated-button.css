@@ -74,6 +74,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .block {
   display: block;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .contents {
+  display: contents;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .flex {
   display: flex;
 }

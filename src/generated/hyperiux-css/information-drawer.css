@@ -100,6 +100,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .mb-\[5\%\] {
   margin-bottom: 5%;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .block {
+  display: block;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .flex {
   display: flex;
 }
@@ -697,6 +700,15 @@
   :is(.rbb-hx, [data-base-ui-portal]) .max-md\:opacity-100 {
     opacity: 100%;
   }
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:h-auto svg {
+  height: auto;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:w-full svg {
+  width: 100%;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:fill-current svg {
+  fill: currentcolor;
 }
 @property --tw-translate-x {
   syntax: "*";

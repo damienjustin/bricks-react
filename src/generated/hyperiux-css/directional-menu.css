@@ -74,6 +74,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .z-50 {
   z-index: 50;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .z-\[51\] {
+  z-index: 51;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .container {
   width: 100%;
   @media (width >= 40rem) {
@@ -107,6 +110,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .hidden {
   display: none;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .inline-flex {
+  display: inline-flex;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .h-4 {
   height: calc(var(--spacing) * 4);
 }
@@ -121,6 +127,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .h-54 {
   height: calc(var(--spacing) * 54);
+}
+:is(.rbb-hx, [data-base-ui-portal]) .h-\[30px\] {
+  height: 30px;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .h-full {
   height: 100%;
@@ -151,6 +160,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .w-\[65\%\] {
   width: 65%;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .w-auto {
+  width: auto;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .w-full {
   width: 100%;
@@ -281,14 +293,23 @@
 :is(.rbb-hx, [data-base-ui-portal]) .px-4 {
   padding-inline: calc(var(--spacing) * 4);
 }
+:is(.rbb-hx, [data-base-ui-portal]) .px-5 {
+  padding-inline: calc(var(--spacing) * 5);
+}
 :is(.rbb-hx, [data-base-ui-portal]) .px-6 {
   padding-inline: calc(var(--spacing) * 6);
 }
 :is(.rbb-hx, [data-base-ui-portal]) .py-0 {
   padding-block: 0px;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .py-2\.5 {
+  padding-block: calc(var(--spacing) * 2.5);
+}
 :is(.rbb-hx, [data-base-ui-portal]) .py-4 {
   padding-block: calc(var(--spacing) * 4);
+}
+:is(.rbb-hx, [data-base-ui-portal]) .text-center {
+  text-align: center;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .text-left {
   text-align: left;
@@ -304,6 +325,10 @@
 :is(.rbb-hx, [data-base-ui-portal]) .text-sm {
   font-size: var(--text-sm);
   line-height: var(--tw-leading, var(--text-sm--line-height));
+}
+:is(.rbb-hx, [data-base-ui-portal]) .text-xl {
+  font-size: var(--text-xl);
+  line-height: var(--tw-leading, var(--text-xl--line-height));
 }
 :is(.rbb-hx, [data-base-ui-portal]) .text-xs {
   font-size: var(--text-xs);
@@ -417,6 +442,9 @@
   }
   :is(.rbb-hx, [data-base-ui-portal]) .hover\:text-white:hover {
     color: var(--color-white);
+  }
+  :is(.rbb-hx, [data-base-ui-portal]) .hover\:opacity-85:hover {
+    opacity: 85%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -16,6 +16,7 @@ return [
 		'hx_options' => 'Options',
 		'hx_trigger' => 'Trigger',
 		'hx_behaviour' => 'Behaviour',
+		'rbbContent' => 'Content',
 	],
 	'controls' => [
 		'theme' => [
@@ -218,6 +219,99 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
+		'labelTrigger' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Label above the value',
+			'type' => 'text',
+			'default' => 'Your coffee arrives',
+		],
+		'options' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Options',
+			'description' => 'Choosing an option with a link opens it (language or page switcher).',
+			'type' => 'repeater',
+			'titleProperty' => 'label',
+			'fields' => [
+				'label' => [
+					'label' => 'Label',
+					'type' => 'text',
+				],
+				'description' => [
+					'label' => 'Description',
+					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Every week',
+					'description' => 'For daily brewers who get through a bag fast.',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Every two weeks',
+					'description' => 'Our most popular pace, and the default.',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Every month',
+					'description' => 'A fresh bag now and then, no rush.',
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Paused',
+					'description' => 'Take a break for up to three months.',
+				],
+			],
+		],
+		'valueSelected' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Option selected at start',
+			'description' => 'Its position in the list (1 = first).',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 1,
+			'max' => 50,
+			'inline' => true,
+			'default' => 2,
+		],
+		'titleMenu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Menu heading',
+			'description' => 'Small heading above the options. Empty: none.',
+			'type' => 'text',
+		],
+		'labelGroup' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Menu label (screen readers)',
+			'type' => 'text',
+			'default' => 'Delivery frequency',
+		],
+		'contentHidden' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Hide',
+			'description' => 'Pieces left out of the design.',
+			'type' => 'select',
+			'options' => [
+				'label' => 'Label above the value',
+			],
+			'inline' => false,
+			'multiple' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -273,6 +367,130 @@ return [
 		],
 		'typeahead' => [
 			'kind' => 'bool',
+		],
+		'labelTrigger' => [
+			'kind' => 'text',
+		],
+		'options' => [
+			'kind' => 'items',
+			'fields' => [
+				'label' => [
+					'type' => 'text',
+				],
+				'description' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
+			'autoId' => 'value',
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Every week',
+					'description' => 'For daily brewers who get through a bag fast.',
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Every two weeks',
+					'description' => 'Our most popular pace, and the default.',
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Every month',
+					'description' => 'A fresh bag now and then, no rush.',
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Paused',
+					'description' => 'Take a break for up to three months.',
+				],
+			],
+		],
+		'valueSelected' => [
+			'kind' => 'number',
+		],
+		'titleMenu' => [
+			'kind' => 'text',
+		],
+		'labelGroup' => [
+			'kind' => 'text',
+		],
+		'contentHidden' => [
+			'kind' => 'select',
+			'multiple' => true,
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'trigger',
+			'label' => 'Button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label above the value',
+			'type' => 'text',
+		],
+		[
+			'key' => 'value',
+			'label' => 'Selected value',
+			'type' => 'text',
+			'selector' => '.dd-value',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Button icon',
+			'type' => 'text',
+			'selector' => '[data-slot="dropdown-menu-trigger-icon"]',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Menu panel',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'heading',
+			'label' => 'Menu heading',
+			'type' => 'text',
+			'selector' => '[data-slot="dropdown-menu-label"]',
+		],
+		[
+			'key' => 'option',
+			'label' => 'Options',
+			'type' => 'box',
+		],
+		[
+			'key' => 'optionTitle',
+			'label' => 'Option labels',
+			'type' => 'text',
+			'selector' => '.dd-option-title',
+		],
+		[
+			'key' => 'optionText',
+			'label' => 'Option descriptions',
+			'type' => 'text',
+			'selector' => '[data-slot="dropdown-menu-item-description"]',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Highlight (slide)',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'highlightFill',
+			'label' => 'Highlight (fill from top)',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'indicator',
+			'label' => 'Selection indicator',
+			'type' => 'text',
+			'selector' => '[data-slot="dropdown-menu-radio-item-indicator"]',
 		],
 	],
 ];

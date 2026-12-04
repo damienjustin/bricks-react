@@ -38,6 +38,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .flex {
   display: flex;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .grid {
+  display: grid;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .h-\[75\%\]\! {
   height: 75% !important;
 }

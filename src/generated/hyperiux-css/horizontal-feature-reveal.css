@@ -37,8 +37,8 @@
 :is(.rbb-hx, [data-base-ui-portal]) .flex {
   display: flex;
 }
-:is(.rbb-hx, [data-base-ui-portal]) .h-\[600vh\] {
-  height: 600vh;
+:is(.rbb-hx, [data-base-ui-portal]) .h-\[calc\(var\(--hfr-cards\,4\)\*150vh\)\] {
+  height: calc(var(--hfr-cards,4) * 150vh);
 }
 :is(.rbb-hx, [data-base-ui-portal]) .h-fit {
   height: fit-content;

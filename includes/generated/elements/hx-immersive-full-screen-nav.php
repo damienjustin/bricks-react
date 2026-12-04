@@ -202,6 +202,196 @@ return [
 			'step' => 0.1,
 			'inline' => true,
 		],
+		'logo' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo',
+			'description' => 'Replaces the Hyperiux logo.',
+			'type' => 'image',
+		],
+		'logoText' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo text',
+			'description' => 'Shown instead of the Hyperiux logo when no logo image is set. Also the alt text of the logo image.',
+			'type' => 'text',
+		],
+		'logoLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo link',
+			'description' => 'Empty: the home page.',
+			'type' => 'link',
+		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'WordPress menu',
+			'description' => 'Its top-level items replace the links below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
+		'links' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Links',
+			'type' => 'repeater',
+			'titleProperty' => 'label',
+			'fields' => [
+				'label' => [
+					'label' => 'Label',
+					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Home',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Work',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'About',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Contact',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
+		],
+		'images' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Images',
+			'description' => 'Up to four, next to the links. Leave empty to show the demo images.',
+			'type' => 'image-gallery',
+		],
+		'socials' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Social links',
+			'type' => 'repeater',
+			'titleProperty' => 'type',
+			'fields' => [
+				'type' => [
+					'label' => 'Network',
+					'type' => 'select',
+					'options' => [
+						'instagram' => 'Instagram',
+						'facebook' => 'Facebook',
+						'twitter' => 'Twitter',
+						'linkedin' => 'Linkedin',
+					],
+				],
+				'icon' => [
+					'label' => 'Custom icon (replaces the network icon)',
+					'type' => 'icon',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'label' => [
+					'label' => 'Label (screen readers)',
+					'type' => 'text',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'type' => 'instagram',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'type' => 'facebook',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'type' => 'twitter',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'type' => 'linkedin',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
+		],
+		'agencyName' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Agency name',
+			'description' => 'Bottom left of the open menu. Empty: none.',
+			'type' => 'text',
+		],
+		'tagline' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Tagline',
+			'description' => 'Under the agency name. Empty: none.',
+			'type' => 'text',
+		],
+		'location' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Location',
+			'description' => 'Under the tagline. Empty: none.',
+			'type' => 'text',
+		],
+		'labelToggle' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Menu button label (screen readers)',
+			'type' => 'text',
+			'default' => 'Toggle menu',
+		],
 	],
 	'props' => [
 		'overlayBg' => [
@@ -254,6 +444,225 @@ return [
 		],
 		'socialOffsetY' => [
 			'kind' => 'number',
+		],
+		'logo' => [
+			'kind' => 'image',
+		],
+		'logoText' => [
+			'kind' => 'text',
+		],
+		'logoLink' => [
+			'kind' => 'link',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+		'links' => [
+			'kind' => 'items',
+			'fields' => [
+				'label' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Home',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Work',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'About',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Contact',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
+		],
+		'images' => [
+			'kind' => 'images',
+			'demo' => [
+				'images' => [
+					[
+						'url' => 'https://picsum.photos/seed/h05/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/h07/1600/1200',
+					],
+				],
+			],
+		],
+		'socials' => [
+			'kind' => 'items',
+			'fields' => [
+				'type' => [
+					'type' => 'select',
+				],
+				'icon' => [
+					'type' => 'icon',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+				'label' => [
+					'type' => 'text',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'type' => 'instagram',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'type' => 'facebook',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'type' => 'twitter',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'type' => 'linkedin',
+					'link' => [
+						'type' => 'external',
+						'url' => '#',
+					],
+				],
+			],
+		],
+		'agencyName' => [
+			'kind' => 'text',
+		],
+		'tagline' => [
+			'kind' => 'text',
+		],
+		'location' => [
+			'kind' => 'text',
+		],
+		'labelToggle' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'header',
+			'label' => 'Header',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+		],
+		[
+			'key' => 'logoImage',
+			'label' => 'Logo image',
+			'type' => 'box',
+			'selector' => '[data-logo-image]',
+		],
+		[
+			'key' => 'logoText',
+			'label' => 'Logo text',
+			'type' => 'text',
+			'selector' => '[data-logo-text]',
+		],
+		[
+			'key' => 'toggle',
+			'label' => 'Menu button',
+			'type' => 'button',
+		],
+		[
+			'key' => 'toggleLines',
+			'label' => 'Menu button lines',
+			'type' => 'surface',
+			'selector' => '[data-rbb-part=toggle] > span',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Menu background',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'link',
+			'label' => 'Links',
+			'type' => 'box',
+		],
+		[
+			'key' => 'underline',
+			'label' => 'Link underline',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'box',
+		],
+		[
+			'key' => 'social',
+			'label' => 'Social links',
+			'type' => 'box',
+		],
+		[
+			'key' => 'info',
+			'label' => 'Agency block',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'agency',
+			'label' => 'Agency name',
+			'type' => 'text',
+		],
+		[
+			'key' => 'tagline',
+			'label' => 'Tagline',
+			'type' => 'text',
+		],
+		[
+			'key' => 'location',
+			'label' => 'Location',
+			'type' => 'text',
 		],
 	],
 ];

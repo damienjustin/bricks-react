@@ -14,6 +14,7 @@ return [
 		'hx_button' => 'Button',
 		'hx_drawer' => 'Drawer',
 		'hx_motion' => 'Motion',
+		'rbbContent' => 'Content',
 	],
 	'controls' => [
 		'theme' => [
@@ -163,6 +164,104 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'labelTrigger' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Button text',
+			'type' => 'text',
+			'default' => 'Choose a roast',
+		],
+		'title' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Drawer title',
+			'type' => 'text',
+			'default' => 'Next box',
+		],
+		'description' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Drawer text',
+			'type' => 'text',
+			'default' => 'Pick the roast for Friday\'s delivery.',
+		],
+		'roasts' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Drawer options',
+			'description' => 'Each option closes the drawer, then opens its link if it has one.',
+			'type' => 'repeater',
+			'titleProperty' => 'name',
+			'fields' => [
+				'name' => [
+					'label' => 'Title',
+					'type' => 'text',
+				],
+				'notes' => [
+					'label' => 'Details',
+					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'name' => 'Ethiopia Guji',
+					'notes' => 'Jasmine, peach, black tea',
+				],
+				[
+					'id' => 'rbb1',
+					'name' => 'Colombia Huila',
+					'notes' => 'Red apple, caramel, cocoa',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => 'Kenya Nyeri',
+					'notes' => 'Blackcurrant, grapefruit',
+				],
+				[
+					'id' => 'rbb3',
+					'name' => 'House blend',
+					'notes' => 'Chocolate, hazelnut',
+				],
+			],
+		],
+		'labelClose' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Close link text',
+			'type' => 'text',
+			'default' => 'Close',
+		],
+		'textTip' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Note under the button',
+			'type' => 'textarea',
+			'default' => 'Tip: drag the drawer back towards its edge to close it.',
+		],
+		'contentHidden' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Hide',
+			'description' => 'Pieces left out of the design.',
+			'type' => 'select',
+			'options' => [
+				'title' => 'Drawer title',
+				'text' => 'Drawer text',
+				'close' => 'Close link (visitors swipe or click outside)',
+				'tip' => 'Note under the button',
+			],
+			'inline' => false,
+			'multiple' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -203,6 +302,133 @@ return [
 		],
 		'scaleBackground' => [
 			'kind' => 'bool',
+		],
+		'labelTrigger' => [
+			'kind' => 'text',
+		],
+		'title' => [
+			'kind' => 'text',
+		],
+		'description' => [
+			'kind' => 'text',
+		],
+		'roasts' => [
+			'kind' => 'items',
+			'fields' => [
+				'name' => [
+					'type' => 'text',
+				],
+				'notes' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'name' => 'Ethiopia Guji',
+					'notes' => 'Jasmine, peach, black tea',
+				],
+				[
+					'id' => 'rbb1',
+					'name' => 'Colombia Huila',
+					'notes' => 'Red apple, caramel, cocoa',
+				],
+				[
+					'id' => 'rbb2',
+					'name' => 'Kenya Nyeri',
+					'notes' => 'Blackcurrant, grapefruit',
+				],
+				[
+					'id' => 'rbb3',
+					'name' => 'House blend',
+					'notes' => 'Chocolate, hazelnut',
+				],
+			],
+		],
+		'labelClose' => [
+			'kind' => 'text',
+		],
+		'textTip' => [
+			'kind' => 'text',
+		],
+		'contentHidden' => [
+			'kind' => 'select',
+			'multiple' => true,
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'trigger',
+			'label' => 'Button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Backdrop',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'drawer',
+			'label' => 'Drawer',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'handle',
+			'label' => 'Swipe handle',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'header',
+			'label' => 'Drawer header',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Drawer title',
+			'type' => 'text',
+			'selector' => '[data-slot="drawer-title"]',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Drawer text',
+			'type' => 'text',
+			'selector' => '[data-slot="drawer-description"]',
+		],
+		[
+			'key' => 'option',
+			'label' => 'Options',
+			'type' => 'box',
+		],
+		[
+			'key' => 'optionTitle',
+			'label' => 'Option titles',
+			'type' => 'text',
+		],
+		[
+			'key' => 'optionDetails',
+			'label' => 'Option details',
+			'type' => 'text',
+		],
+		[
+			'key' => 'footer',
+			'label' => 'Drawer footer',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'close',
+			'label' => 'Close link',
+			'type' => 'box',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Note',
+			'type' => 'text',
 		],
 	],
 ];

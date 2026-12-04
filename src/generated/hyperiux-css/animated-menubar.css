@@ -82,6 +82,24 @@
 :is(.rbb-hx, [data-base-ui-portal]) .z-50 {
   z-index: 50;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .container {
+  width: 100%;
+  @media (width >= 40rem) {
+    max-width: 40rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 48rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 64rem;
+  }
+  @media (width >= 80rem) {
+    max-width: 80rem;
+  }
+  @media (width >= 96rem) {
+    max-width: 96rem;
+  }
+}
 :is(.rbb-hx, [data-base-ui-portal]) .-mx-1 {
   margin-inline: calc(var(--spacing) * -1);
 }
@@ -114,6 +132,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .inline-flex {
   display: inline-flex;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .table {
+  display: table;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .size-1\.5 {
   width: calc(var(--spacing) * 1.5);

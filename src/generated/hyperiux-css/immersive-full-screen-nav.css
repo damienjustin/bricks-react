@@ -4,9 +4,16 @@
   --color-black: #000;
   --color-white: #fff;
   --spacing: 0.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+  --text-lg: 1.125rem;
+  --text-lg--line-height: calc(1.75 / 1.125);
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: calc(2 / 1.5);
   --text-5xl: 3rem;
   --text-5xl--line-height: 1;
   --font-weight-normal: 400;
+  --font-weight-semibold: 600;
   --tracking-tight: -0.025em;
   --radius-md: 0.375rem;
   --radius-xl: 0.75rem;
@@ -71,6 +78,9 @@
     max-width: 96rem;
   }
 }
+:is(.rbb-hx, [data-base-ui-portal]) .mr-auto {
+  margin-right: auto;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .block {
   display: block;
 }
@@ -105,6 +115,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .h-\[18vw\] {
   height: 18vw;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .h-\[30px\] {
+  height: 30px;
+}
 :is(.rbb-hx, [data-base-ui-portal]) .h-full {
   height: 100%;
 }
@@ -116,6 +129,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .w-\[25vw\] {
   width: 25vw;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .w-auto {
+  width: auto;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .w-fit {
   width: fit-content;
@@ -182,6 +198,9 @@
 :is(.rbb-hx, [data-base-ui-portal]) .gap-0 {
   gap: 0px;
 }
+:is(.rbb-hx, [data-base-ui-portal]) .gap-1 {
+  gap: var(--spacing);
+}
 :is(.rbb-hx, [data-base-ui-portal]) .gap-1\.5 {
   gap: calc(var(--spacing) * 1.5);
 }
@@ -230,9 +249,21 @@
 :is(.rbb-hx, [data-base-ui-portal]) .pt-28 {
   padding-top: calc(var(--spacing) * 28);
 }
+:is(.rbb-hx, [data-base-ui-portal]) .text-2xl {
+  font-size: var(--text-2xl);
+  line-height: var(--tw-leading, var(--text-2xl--line-height));
+}
 :is(.rbb-hx, [data-base-ui-portal]) .text-5xl {
   font-size: var(--text-5xl);
   line-height: var(--tw-leading, var(--text-5xl--line-height));
+}
+:is(.rbb-hx, [data-base-ui-portal]) .text-lg {
+  font-size: var(--text-lg);
+  line-height: var(--tw-leading, var(--text-lg--line-height));
+}
+:is(.rbb-hx, [data-base-ui-portal]) .text-sm {
+  font-size: var(--text-sm);
+  line-height: var(--tw-leading, var(--text-sm--line-height));
 }
 :is(.rbb-hx, [data-base-ui-portal]) .text-\[6vw\] {
   font-size: 6vw;
@@ -244,6 +275,10 @@
 :is(.rbb-hx, [data-base-ui-portal]) .font-normal {
   --tw-font-weight: var(--font-weight-normal);
   font-weight: var(--font-weight-normal);
+}
+:is(.rbb-hx, [data-base-ui-portal]) .font-semibold {
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
 }
 :is(.rbb-hx, [data-base-ui-portal]) .tracking-tight {
   --tw-tracking: var(--tracking-tight);
@@ -260,6 +295,9 @@
 }
 :is(.rbb-hx, [data-base-ui-portal]) .opacity-0 {
   opacity: 0%;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .opacity-70 {
+  opacity: 70%;
 }
 :is(.rbb-hx, [data-base-ui-portal]) .opacity-100 {
   opacity: 100%;
@@ -346,6 +384,9 @@
   }
 }
 @media (width < 64rem) {
+  :is(.rbb-hx, [data-base-ui-portal]) .max-lg\:mr-0 {
+    margin-right: 0px;
+  }
   :is(.rbb-hx, [data-base-ui-portal]) .max-lg\:size-14 {
     width: calc(var(--spacing) * 14);
     height: calc(var(--spacing) * 14);
@@ -454,6 +495,15 @@
   :is(.rbb-hx, [data-base-ui-portal]) .max-sm\:text-\[11vw\] {
     font-size: 11vw;
   }
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:h-full svg {
+  height: 100%;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:w-full svg {
+  width: 100%;
+}
+:is(.rbb-hx, [data-base-ui-portal]) .\[\&_svg\]\:fill-current svg {
+  fill: currentcolor;
 }
 @property --tw-translate-x {
   syntax: "*";
