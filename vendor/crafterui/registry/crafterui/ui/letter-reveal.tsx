@@ -94,6 +94,11 @@ export interface LetterRevealProps {
   className?: string
   /** Extra classes on the headline. @default undefined */
   textClassName?: string
+  // Bricks: editable screen-reader labels of the sound toggle.
+  /** @default "Turn tick sound on" */
+  soundOnLabel?: string
+  /** @default "Turn tick sound off" */
+  soundOffLabel?: string
 }
 
 // Deterministic stand-in for Math.random: the same value on the server and the
@@ -194,6 +199,9 @@ export function LetterReveal({
   label = "Scroll",
   className,
   textClassName,
+  // Bricks: see LetterRevealProps.
+  soundOnLabel = "Turn tick sound on",
+  soundOffLabel = "Turn tick sound off",
 }: LetterRevealProps) {
   const scrollRef = React.useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ container: scrollRef })
@@ -408,7 +416,7 @@ export function LetterReveal({
           type="button"
           onClick={toggleSound}
           aria-pressed={!muted}
-          aria-label={muted ? "Turn tick sound on" : "Turn tick sound off"}
+          aria-label={muted ? soundOnLabel : soundOffLabel /* Bricks: were literals */}
           className={cn(
             "text-muted-foreground hover:text-foreground hover:bg-foreground/10",
             "absolute top-[4cqh] right-[4cqw] z-10 grid size-8 place-items-center rounded-full",

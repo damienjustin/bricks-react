@@ -26,6 +26,21 @@ export interface CountdownTimerProps {
   className?: string
   /** Classes applied to the numerals — set the display font here. @default undefined */
   digitClassName?: string
+  // Bricks: editable separator, control labels and icons.
+  /** Between minutes and seconds. @default ":" */
+  separator?: string
+  /** Screen-reader label of the play control. @default "Start timer" */
+  startLabel?: string
+  /** Screen-reader label of the pause control. @default "Pause timer" */
+  pauseLabel?: string
+  /** Screen-reader label of the reset control. @default "Reset timer" */
+  resetLabel?: string
+  /** Replaces the play glyph. @default undefined */
+  playIcon?: React.ReactNode
+  /** Replaces the pause glyph. @default undefined */
+  pauseIcon?: React.ReactNode
+  /** Replaces the reset glyph. @default undefined */
+  resetIcon?: React.ReactNode
 }
 
 export function CountdownTimer({
@@ -38,6 +53,14 @@ export function CountdownTimer({
   onComplete,
   className,
   digitClassName,
+  // Bricks: see the props above.
+  separator = ":",
+  startLabel = "Start timer",
+  pauseLabel = "Pause timer",
+  resetLabel = "Reset timer",
+  playIcon,
+  pauseIcon,
+  resetIcon,
 }: CountdownTimerProps) {
   const [timeLeft, setTimeLeft] = React.useState(duration)
   const [running, setRunning] = React.useState(autoStart)
@@ -109,7 +132,7 @@ export function CountdownTimer({
           )}
         >
           <NumberFlow value={minutes} trend={-1} />
-          <span className="px-[0.04em]">:</span>
+          <span className="px-[0.04em]">{separator /* Bricks: was ":" */}</span>
           <NumberFlow
             value={seconds}
             trend={-1}
@@ -123,7 +146,7 @@ export function CountdownTimer({
           <button
             type="button"
             onClick={toggle}
-            aria-label={running ? "Pause timer" : "Start timer"}
+            aria-label={running ? pauseLabel : startLabel /* Bricks: were literals */}
             className="focus-visible:outline-foreground flex h-10 w-10 items-center justify-center rounded-full text-white transition-transform outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-90"
             style={{ backgroundColor: accentColor }}
           >
@@ -135,10 +158,11 @@ export function CountdownTimer({
                 exit={{ opacity: 0, scale: 0.5 }}
                 transition={{ duration: 0.15 }}
               >
+                {/* Bricks: custom icons when set. */}
                 {running ? (
-                  <Pause className="h-4 w-4 fill-current" />
+                  pauseIcon ?? <Pause className="h-4 w-4 fill-current" />
                 ) : (
-                  <Play className="h-4 w-4 fill-current" />
+                  playIcon ?? <Play className="h-4 w-4 fill-current" />
                 )}
               </motion.span>
             </AnimatePresence>
@@ -147,11 +171,11 @@ export function CountdownTimer({
           <button
             type="button"
             onClick={reset}
-            aria-label="Reset timer"
+            aria-label={resetLabel /* Bricks: was "Reset timer" */}
             className="focus-visible:outline-foreground flex h-10 w-10 items-center justify-center rounded-full bg-black/[0.06] shadow-sm transition-transform outline-none focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-90 dark:bg-white/10"
             style={{ color: accentColor }}
           >
-            <RotateCcw className="h-4 w-4" />
+            {resetIcon ?? <RotateCcw className="h-4 w-4" /> /* Bricks: custom icon */}
           </button>
         </div>
       ) : null}

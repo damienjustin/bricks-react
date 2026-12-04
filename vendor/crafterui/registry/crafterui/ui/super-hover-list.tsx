@@ -17,6 +17,11 @@ export interface SuperHoverListItem {
   meta?: string
   /** Image revealed while the row is active (any URL). @default undefined */
   image?: string
+  // Bricks: rows can be links.
+  /** Where the row links to. @default undefined */
+  href?: string
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface SuperHoverListProps {
@@ -39,6 +44,13 @@ export interface SuperHoverListProps {
   artworkSize?: number
   /** Extra classes for the outer container. @default undefined */
   className?: string
+  // Bricks: editable texts.
+  /** Shown in the trailing cell of rows without meta. @default "—" */
+  emptyMeta?: string
+  /** Show the row numbers. @default true */
+  numbers?: boolean
+  /** Digits of the row numbers, zero-padded. @default 3 */
+  numberDigits?: number
 }
 
 /** Fraction down the viewport the autoplay "playhead" sits at. */
@@ -51,6 +63,10 @@ export function SuperHoverList({
   speed = 0.35,
   artworkSize = 112,
   className,
+  // Bricks: see SuperHoverListProps.
+  emptyMeta = "—",
+  numbers = true,
+  numberDigits = 3,
 }: SuperHoverListProps) {
   const rootRef = React.useRef<HTMLDivElement>(null)
   const rowRefs = React.useRef<(HTMLDivElement | null)[]>([])
@@ -192,8 +208,15 @@ export function SuperHoverList({
         className="h-full cursor-pointer [scrollbar-width:none] overflow-x-hidden overflow-y-auto overscroll-contain [mask-image:linear-gradient(to_bottom,transparent,#000_12%,#000_88%,transparent)] px-4 py-6 sm:px-8 [&::-webkit-scrollbar]:hidden"
       >
         <div className="mx-auto grid w-full max-w-5xl grid-cols-[3rem_minmax(0,42%)_minmax(0,1fr)_minmax(3.5rem,16%)_3.5rem] text-xs sm:text-sm">
-          {rows.map((item, i) => (
-            <div
+          {rows.map((item, i) => {
+            // Bricks: a row with a link is an <a>.
+            const Row = (item.href ? "a" : "div") as "div"
+            const link = item.href
+              ? { href: item.href, target: item.newTab ? "_blank" : undefined, rel: item.newTab ? "noopener" : undefined }
+              : {}
+            return (
+            <Row
+              {...link}
               key={item.id != null ? `${item.id}-${i}` : i}
               data-super-hover
               ref={(el) => {
@@ -206,7 +229,7 @@ export function SuperHoverList({
               )}
             >
               <div className="tabular-nums opacity-60">
-                {String((i % items.length) + 1).padStart(3, "0")}
+                {numbers ? String((i % items.length) + 1).padStart(numberDigits, "0") : null /* Bricks: was padStart(3) */}
               </div>
               <div className="min-w-0 truncate">{item.title}</div>
               <div className="min-w-0 truncate opacity-70">{item.subtitle}</div>
@@ -224,10 +247,11 @@ export function SuperHoverList({
                 ) : null}
               </div>
               <div className="text-right tabular-nums opacity-60">
-                {item.meta ?? "—"}
+                {item.meta ?? emptyMeta /* Bricks: was "—" */}
               </div>
-            </div>
-          ))}
+            </Row>
+            )
+          })}
         </div>
       </div>
     </div>

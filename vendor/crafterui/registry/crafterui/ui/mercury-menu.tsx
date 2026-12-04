@@ -546,6 +546,16 @@ export function MercuryMenu({
           onPointerMove={(event) => stretch.pointerMove(event)}
           onPointerUp={() => stretch.release()}
           onPointerCancel={() => stretch.release()}
+          onClick={(event) => {
+            // Bricks: the panel captures the pointer for its stretch, so a mouse
+            // click on a row lands on the panel, not the row: hand it on.
+            if (event.target !== event.currentTarget) return
+            const row = rowRefs.current.find((el) => {
+              const box = el?.getBoundingClientRect()
+              return box && event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom
+            })
+            row?.click()
+          }}
         >
           {items.map((item, i) => (
             <button

@@ -38,6 +38,11 @@ export interface HeroCarouselItem {
    * @default "#8a8a8a"
    */
   accent?: string
+  // Bricks: the headline links here when set.
+  /** Link of the headline. @default undefined */
+  href?: string
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface HeroCarouselProps {
@@ -61,6 +66,13 @@ export interface HeroCarouselProps {
   autoplayDelay?: number
   /** Extra classes for the stage. @default undefined */
   className?: string
+  // Bricks: editable texts of the stage and its top-bar controls.
+  /** Names the carousel for a screen reader. @default "Featured looks" */
+  label?: string
+  /** Text of the "Back" control. @default "Back" */
+  backLabel?: string
+  /** Text of the "Menu" control. @default "Menu" */
+  menuLabel?: string
 }
 
 /* Ratios lifted from the reference layout, all relative to the stage box. */
@@ -95,6 +107,10 @@ export function HeroCarousel({
   autoplay = false,
   autoplayDelay = 4000,
   className,
+  // Bricks: see HeroCarouselProps.
+  label: ariaLabel = "Featured looks",
+  backLabel = "Back",
+  menuLabel = "Menu",
 }: HeroCarouselProps) {
   const stageRef = React.useRef<HTMLDivElement>(null)
   const [box, setBox] = React.useState({ w: 0, h: 0 })
@@ -213,7 +229,7 @@ export function HeroCarousel({
       tabIndex={0}
       role="group"
       aria-roledescription="carousel"
-      aria-label="Featured looks"
+      aria-label={ariaLabel /* Bricks: was "Featured looks" */}
       onKeyDown={(e) => {
         const keys: Record<string, number> = {
           ArrowLeft: index - 1,
@@ -287,7 +303,7 @@ export function HeroCarousel({
             className="opacity-90 transition-opacity hover:opacity-100"
             style={{ fontSize: label * 1.15 }}
           >
-            <span aria-hidden>↖</span> Back
+            <span aria-hidden>↖</span> {backLabel /* Bricks: was "Back" */}
           </button>
         ) : null}
         {brand ? (
@@ -305,7 +321,7 @@ export function HeroCarousel({
             className="opacity-90 transition-opacity hover:opacity-100"
             style={{ fontSize: label * 1.15 }}
           >
-            Menu <span aria-hidden>☰</span>
+            {menuLabel /* Bricks: was "Menu" */} <span aria-hidden>☰</span>
           </button>
         ) : null}
       </div>
@@ -330,6 +346,8 @@ export function HeroCarousel({
               animate={{ opacity: 1 }}
               exit={{ opacity: 0, transition: { duration: 0.18 } }}
             >
+              {/* Bricks: the headline links to the slide's href when set. */}
+              <HeadlineLink href={active.href} newTab={active.newTab}>
               {lines.map((line, i) => (
                 // Each line wipes up from behind its own edge.
                 <span key={i} className="block overflow-hidden">
@@ -347,6 +365,7 @@ export function HeroCarousel({
                   </motion.span>
                 </span>
               ))}
+              </HeadlineLink>
             </motion.h2>
           </AnimatePresence>
 
@@ -465,5 +484,28 @@ export function HeroCarousel({
         </div>
       </div>
     </div>
+  )
+}
+
+// Bricks: wraps the headline in a link when the slide has one.
+function HeadlineLink({
+  href,
+  newTab,
+  children,
+}: {
+  href?: string
+  newTab?: boolean
+  children: React.ReactNode
+}) {
+  if (!href) return <>{children}</>
+  return (
+    <a
+      href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener" : undefined}
+      className="block"
+    >
+      {children}
+    </a>
   )
 }

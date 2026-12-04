@@ -23,6 +23,11 @@ export interface GlassLensItem {
   title: string
   /** The line under the title. */
   caption?: string
+  // Bricks: the centred panel's title links here when set.
+  /** Link of the title. @default undefined */
+  href?: string
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface GlassLensCarouselProps
@@ -44,6 +49,13 @@ export interface GlassLensCarouselProps
   closeLabel?: string
   /** Extra classes on the root surface. @default undefined */
   className?: string
+  // Bricks: editable texts.
+  /** Names the carousel for a screen reader. @default the brand, else "Gallery" */
+  label?: string
+  /** Show the position counter. @default true */
+  counter?: boolean
+  /** Between the position and the total. @default "/" */
+  counterSeparator?: string
 }
 
 /* Motion characteristics. The strip is deliberately weighty; a low convergence
@@ -311,8 +323,13 @@ export function GlassLensCarousel({
   focusable = true,
   closeLabel = "Close",
   className,
+  // Bricks: see GlassLensCarouselProps.
+  label,
+  counter = true,
+  counterSeparator = "/",
   ...props
 }: GlassLensCarouselProps) {
+  const ariaLabel = label || brand || "Gallery" // Bricks
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const [active, setActive] = React.useState(0)
   const [focused, setFocused] = React.useState<number | null>(null)
@@ -733,7 +750,7 @@ export function GlassLensCarousel({
     return (
       <section
         aria-roledescription="carousel"
-        aria-label={brand ?? "Gallery"}
+        aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
         className={cn("bg-background text-foreground relative h-full min-h-[24rem] w-full", className)}
         {...props}
       >
@@ -755,7 +772,7 @@ export function GlassLensCarousel({
   return (
     <section
       aria-roledescription="carousel"
-      aria-label={brand ?? "Gallery"}
+      aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
       className={cn(
         "bg-background text-foreground relative h-full min-h-[24rem] w-full overflow-hidden select-none",
         className
@@ -766,7 +783,7 @@ export function GlassLensCarousel({
         ref={canvasRef}
         tabIndex={0}
         role="listbox"
-        aria-label={brand ?? "Gallery"}
+        aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
         aria-activedescendant={`glass-lens-${active}`}
         className={cn(
           "bg-background focus-visible:outline-foreground absolute inset-0 h-full w-full touch-pan-y outline-none focus-visible:outline-2 focus-visible:-outline-offset-4",
@@ -807,16 +824,24 @@ export function GlassLensCarousel({
           open ? "opacity-0" : "opacity-100"
         )}
       >
-        <div className="text-2xl leading-none font-medium tracking-tight">{item?.title}</div>
+        <div className="text-2xl leading-none font-medium tracking-tight">
+          {/* Bricks: a link when the panel has one. */}
+          <TitleLink href={item?.href} newTab={item?.newTab}>
+            {item?.title}
+          </TitleLink>
+        </div>
         {item?.caption ? (
           <div className="text-muted-foreground mt-1.5 text-sm">{item.caption}</div>
         ) : null}
       </div>
 
+      {/* Bricks: optional, separator from props (was "/"). */}
+      {counter ? (
       <div className="text-muted-foreground pointer-events-none absolute right-[5%] bottom-[7%] text-sm tabular-nums">
         {String(active + 1).padStart(2, "0")}
-        <span className="opacity-50"> / {String(count).padStart(2, "0")}</span>
+        <span className="opacity-50"> {counterSeparator} {String(count).padStart(2, "0")}</span>
       </div>
+      ) : null}
 
       {focusable ? (
         <button
@@ -831,5 +856,29 @@ export function GlassLensCarousel({
         </button>
       ) : null}
     </section>
+  )
+}
+
+// Bricks: wraps a title in a link when its item has one (the caption layers
+// ignore the pointer, so the link turns it back on).
+function TitleLink({
+  href,
+  newTab,
+  children,
+}: {
+  href?: string
+  newTab?: boolean
+  children: React.ReactNode
+}) {
+  if (!href) return <>{children}</>
+  return (
+    <a
+      href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener" : undefined}
+      style={{ pointerEvents: "auto" }}
+    >
+      {children}
+    </a>
   )
 }

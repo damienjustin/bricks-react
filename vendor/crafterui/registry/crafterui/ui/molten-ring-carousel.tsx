@@ -28,6 +28,11 @@ export interface MoltenRingItem {
   title: string
   /** The line to the right of the ring - discipline, year, whatever. */
   meta?: string
+  // Bricks: the front card's title links here when set.
+  /** Link of the title. @default undefined */
+  href?: string
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface MoltenRingCarouselProps
@@ -49,6 +54,11 @@ export interface MoltenRingCarouselProps
   glass?: boolean
   /** Extra classes on the root surface. @default undefined */
   className?: string
+  // Bricks: editable texts.
+  /** Names the carousel for a screen reader. @default the brand, else "Gallery" */
+  label?: string
+  /** Show the position number above the title. @default true */
+  counter?: boolean
 }
 
 /** Each uniform-array element occupies a vec4 register; WebGL2 guarantees only
@@ -488,8 +498,12 @@ export function MoltenRingCarousel({
   threads = true,
   glass = true,
   className,
+  // Bricks: see MoltenRingCarouselProps.
+  label,
+  counter = true,
   ...props
 }: MoltenRingCarouselProps) {
+  const ariaLabel = label || brand || "Gallery" // Bricks
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const [active, setActive] = React.useState(0)
   const [reduced, setReduced] = React.useState(false)
@@ -917,7 +931,7 @@ export function MoltenRingCarousel({
     return (
       <section
         aria-roledescription="carousel"
-        aria-label={brand ?? "Gallery"}
+        aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
         className={cn("bg-background text-foreground relative h-full min-h-[24rem] w-full", className)}
         {...props}
       >
@@ -940,7 +954,7 @@ export function MoltenRingCarousel({
   return (
     <section
       aria-roledescription="carousel"
-      aria-label={brand ?? "Gallery"}
+      aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
       className={cn(
         "bg-background text-foreground relative h-full min-h-[24rem] w-full overflow-hidden select-none",
         className
@@ -951,7 +965,7 @@ export function MoltenRingCarousel({
         ref={canvasRef}
         tabIndex={0}
         role="listbox"
-        aria-label={brand ?? "Gallery"}
+        aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
         aria-activedescendant={`molten-ring-${active}`}
         className="text-foreground focus-visible:outline-foreground absolute inset-0 h-full w-full cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
         onKeyDown={(event) => {
@@ -983,10 +997,17 @@ export function MoltenRingCarousel({
       {/* Labels flank the arc the way a plate caption does - index and title to
           the left, classification to the right. */}
       <div className="pointer-events-none absolute top-1/2 left-[5%] -translate-y-1/2">
+        {/* Bricks: optional number, title linked when the card has a link. */}
+        {counter ? (
         <div className="text-muted-foreground text-xs tabular-nums">
           {String(active + 1).padStart(2, "0")}
         </div>
-        <div className="mt-1 text-xl leading-none font-medium tracking-tight">{item?.title}</div>
+        ) : null}
+        <div className="mt-1 text-xl leading-none font-medium tracking-tight">
+          <TitleLink href={item?.href} newTab={item?.newTab}>
+            {item?.title}
+          </TitleLink>
+        </div>
       </div>
 
       {item?.meta ? (
@@ -995,5 +1016,29 @@ export function MoltenRingCarousel({
         </div>
       ) : null}
     </section>
+  )
+}
+
+// Bricks: wraps a title in a link when its item has one (the caption layers
+// ignore the pointer, so the link turns it back on).
+function TitleLink({
+  href,
+  newTab,
+  children,
+}: {
+  href?: string
+  newTab?: boolean
+  children: React.ReactNode
+}) {
+  if (!href) return <>{children}</>
+  return (
+    <a
+      href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener" : undefined}
+      style={{ pointerEvents: "auto" }}
+    >
+      {children}
+    </a>
   )
 }

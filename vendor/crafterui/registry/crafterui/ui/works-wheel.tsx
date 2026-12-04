@@ -22,6 +22,9 @@ export interface WorksWheelItem {
   image: string
   /** Where the card links to. Omit for a wheel that only browses. */
   href?: string
+  // Bricks: new-tab links.
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface WorksWheelProps extends Omit<
@@ -311,6 +314,9 @@ export function WorksWheel({
                   role="option"
                   aria-selected={i === active}
                   href={item.href}
+                  // Bricks: new-tab links.
+                  target={item.href && item.newTab ? "_blank" : undefined}
+                  rel={item.href && item.newTab ? "noopener" : undefined}
                   ref={(node: HTMLElement | null) => {
                     cardRefs.current[i] = node
                   }}

@@ -27,6 +27,11 @@ export interface SpineAccordionItem {
   image: string
   /** Sits at the far end of the spine, e.g. a year range. @default undefined */
   meta?: string
+  // Bricks: an open panel follows this link when clicked.
+  /** Link of the panel, followed by a click on it once open. @default undefined */
+  href?: string
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface SpineAccordionProps
@@ -61,6 +66,9 @@ export function SpineAccordion({
 }: SpineAccordionProps) {
   const [internal, setInternal] = React.useState(defaultIndex)
   const open = index ?? internal
+  // Bricks: the panel that was already open when the press started (a tap on
+  // a closed panel opens it; only the next one follows its link).
+  const pressedOpen = React.useRef(-1)
 
   const select = React.useCallback(
     (next: number) => {
@@ -90,7 +98,17 @@ export function SpineAccordion({
               key={item.title}
               type="button"
               aria-expanded={isOpen}
-              onClick={() => select(i)}
+              onPointerDown={() => {
+                pressedOpen.current = isOpen ? i : -1 // Bricks
+              }}
+              onClick={(event) => {
+                // Bricks: an open panel follows its link (keyboard: Enter on it).
+                const wasOpen = event.detail === 0 ? isOpen : pressedOpen.current === i
+                select(i)
+                if (!wasOpen || !item.href) return
+                if (item.newTab) window.open(item.href, "_blank", "noopener")
+                else window.location.assign(item.href)
+              }}
               onFocus={() => select(i)}
               onPointerEnter={(event) => {
                 // Hover opens - but only under a mouse. On touch the enter
