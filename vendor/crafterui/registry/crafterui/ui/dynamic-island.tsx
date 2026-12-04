@@ -38,7 +38,40 @@ export interface DynamicIslandProps {
    * @default 30
    */
   timerSeconds?: number
+  // Bricks: editable labels and accent colours (defaults: the ones below).
+  /** Label of the ring state. @default "Ring" */
+  ringLabel?: string
+  /** Label of the silent state. @default "Silent" */
+  silentLabel?: string
+  /** Label beside the countdown. @default "Timer" */
+  timerLabel?: string
+  /** Accent of the ring state. @default "#30D158" */
+  ringColor?: string
+  /** Accent of the silent state. @default "#FD4F30" */
+  silentColor?: string
+  /** Accent of the timer state. @default "#E9A23C" */
+  timerColor?: string
+  /** Screen-reader labels of the timer controls. */
+  pauseLabel?: string
+  resumeLabel?: string
+  cancelLabel?: string
 }
+
+// Bricks: labels and colours handed down to the state contents.
+type IslandText = Required<
+  Pick<
+    DynamicIslandProps,
+    | "ringLabel"
+    | "silentLabel"
+    | "timerLabel"
+    | "ringColor"
+    | "silentColor"
+    | "timerColor"
+    | "pauseLabel"
+    | "resumeLabel"
+    | "cancelLabel"
+  >
+>
 
 /** Spring used for the island morph (size + radius) and the toggle thumb slide. */
 const ISLAND_SPRING: Transition = {
@@ -105,7 +138,7 @@ function BellIcon() {
 }
 
 /** The diagonal slash that "draws" across the bell to mean silent. */
-function BellSlash({ visible }: { visible: boolean }) {
+function BellSlash({ visible, color }: { visible: boolean; color: string /* Bricks */ }) {
   return (
     <div className="absolute inset-0">
       <div className="h-5 translate-x-[5.25px] -translate-y-[5px] rotate-[-40deg]">
@@ -115,7 +148,7 @@ function BellSlash({ visible }: { visible: boolean }) {
           animate={{ height: visible ? 16 : 0 }}
           transition={{ type: "spring", stiffness: 420, damping: 32 }}
         >
-          <div className="flex h-4 w-[3px] items-center justify-center rounded-full bg-[#FD4F30]">
+          <div className="flex h-4 w-[3px] items-center justify-center rounded-full" style={{ backgroundColor: color /* Bricks: was bg-[#FD4F30] */ }}>
             <div className="h-full w-[0.75px] rounded-full bg-white" />
           </div>
         </motion.div>
@@ -129,8 +162,9 @@ function BellSlash({ visible }: { visible: boolean }) {
  * bell (left) and the label (right), recoloring red<->green, while the bell
  * gains/loses its slash and the label swaps Silent<->Ring.
  */
-function CompactContent({ state }: { state: "ring" | "silent" }) {
+function CompactContent({ state, text }: { state: "ring" | "silent"; text: IslandText /* Bricks */ }) {
   const silent = state === "silent"
+  const silentStyle = { color: text.silentColor } // Bricks
   return (
     <div className="relative h-[28px]" style={{ width: 148 }}>
       {/* Sliding thumb: left+red+narrow for Silent, right+green+wide for Ring. */}
@@ -140,7 +174,7 @@ function CompactContent({ state }: { state: "ring" | "silent" }) {
         animate={{
           width: silent ? 40 : 52,
           x: silent ? 0 : 82,
-          backgroundColor: silent ? SILENT_RED : RING_GREEN,
+          backgroundColor: silent ? text.silentColor : text.ringColor, // Bricks: were SILENT_RED / RING_GREEN
         }}
         transition={ISLAND_SPRING}
       />
@@ -151,7 +185,7 @@ function CompactContent({ state }: { state: "ring" | "silent" }) {
         aria-hidden
       >
         <BellIcon />
-        <BellSlash visible={silent} />
+        <BellSlash visible={silent} color={text.silentColor} />
       </span>
 
       {/* Label, fixed on the right. Sits on the green thumb when ringing. */}
@@ -161,13 +195,16 @@ function CompactContent({ state }: { state: "ring" | "silent" }) {
             <motion.span
               key="silent"
               className="block text-xs font-semibold whitespace-nowrap text-[#FD4F30]"
+              // Bricks: a style object, not an inline literal, so the build keeps it
+              // inline and it beats the text-[#FD4F30] class.
+              style={silentStyle}
               variants={fade}
               initial="initial"
               animate="animate"
               exit="exit"
               transition={CONTENT_TWEEN}
             >
-              Silent
+              {text.silentLabel /* Bricks: was "Silent" */}
             </motion.span>
           ) : (
             <motion.span
@@ -179,7 +216,7 @@ function CompactContent({ state }: { state: "ring" | "silent" }) {
               exit="exit"
               transition={CONTENT_TWEEN}
             >
-              Ring
+              {text.ringLabel /* Bricks: was "Ring" */}
             </motion.span>
           )}
         </AnimatePresence>
@@ -225,9 +262,11 @@ function CloseGlyph() {
 function TimerContent({
   seconds,
   onCancel,
+  text,
 }: {
   seconds: number
   onCancel: () => void
+  text: IslandText // Bricks
 }) {
   const [remaining, setRemaining] = React.useState(seconds)
   const [paused, setPaused] = React.useState(false)
@@ -256,29 +295,30 @@ function TimerContent({
       <button
         type="button"
         onClick={() => setPaused((p) => !p)}
-        aria-label={paused ? "Resume timer" : "Pause timer"}
+        aria-label={paused ? text.resumeLabel : text.pauseLabel /* Bricks: were literals */}
         // White ring, not the theme's: these sit on the pill's fixed black, where
         // outline-foreground would be near-black on black under the light theme.
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-transform outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95"
-        style={{ backgroundColor: TIMER_AMBER }}
+        style={{ backgroundColor: text.timerColor /* Bricks: was TIMER_AMBER */ }}
       >
         {paused ? <PlayGlyph /> : <PauseGlyph />}
       </button>
       <button
         type="button"
         onClick={onCancel}
-        aria-label="Cancel timer"
+        aria-label={text.cancelLabel /* Bricks: was "Cancel timer" */}
         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#5A5A5E] transition-transform outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95"
       >
         <CloseGlyph />
       </button>
       <div className="ml-auto flex items-baseline gap-1.5">
-        <span className="text-sm font-semibold" style={{ color: TIMER_AMBER }}>
-          Timer
+        {/* Bricks: label and colour from props (were "Timer" and TIMER_AMBER). */}
+        <span className="text-sm font-semibold" style={{ color: text.timerColor }}>
+          {text.timerLabel}
         </span>
         <span
           className="text-2xl font-semibold tabular-nums"
-          style={{ color: TIMER_AMBER }}
+          style={{ color: text.timerColor }}
         >
           {mm}:{ss.toString().padStart(2, "0")}
         </span>
@@ -302,7 +342,28 @@ export function DynamicIsland({
   className,
   onStateChange,
   timerSeconds = 30,
+  // Bricks: see DynamicIslandProps.
+  ringLabel = "Ring",
+  silentLabel = "Silent",
+  timerLabel = "Timer",
+  ringColor = RING_GREEN,
+  silentColor = SILENT_RED,
+  timerColor = TIMER_AMBER,
+  pauseLabel = "Pause timer",
+  resumeLabel = "Resume timer",
+  cancelLabel = "Cancel timer",
 }: DynamicIslandProps) {
+  const text: IslandText = {
+    ringLabel,
+    silentLabel,
+    timerLabel,
+    ringColor,
+    silentColor,
+    timerColor,
+    pauseLabel,
+    resumeLabel,
+    cancelLabel,
+  }
   const [uncontrolled, setUncontrolled] =
     React.useState<IslandState>(defaultState)
   const state = controlledState ?? uncontrolled
@@ -357,6 +418,7 @@ export function DynamicIsland({
               <TimerContent
                 seconds={timerSeconds}
                 onCancel={() => setState("idle")}
+                text={text}
               />
             </motion.div>
           )}
@@ -369,7 +431,7 @@ export function DynamicIsland({
               exit="exit"
               transition={CONTENT_TWEEN}
             >
-              <CompactContent state={state} />
+              <CompactContent state={state} text={text} />
             </motion.div>
           )}
         </AnimatePresence>

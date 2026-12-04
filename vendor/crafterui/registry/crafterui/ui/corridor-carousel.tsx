@@ -71,6 +71,9 @@ export interface CorridorCarouselProps
   labels?: boolean
   /** Extra classes on the corridor surface. @default undefined */
   className?: string
+  // Bricks: editable text.
+  /** Names the corridor for a screen reader. @default "Picture corridor" */
+  label?: string
 }
 
 /* Panels per wall. The corridor has to carry one whole cycle of pictures MORE
@@ -104,6 +107,7 @@ export function CorridorCarousel({
   labels = true,
   className,
   style,
+  label = "Picture corridor", // Bricks
   ...props
 }: CorridorCarouselProps) {
   const rootRef = React.useRef<HTMLElement | null>(null)
@@ -342,7 +346,7 @@ export function CorridorCarousel({
   return (
     <section
       ref={rootRef}
-      aria-label="Picture corridor"
+      aria-label={label /* Bricks: was "Picture corridor" */}
       tabIndex={scrub ? 0 : undefined}
       className={cn(
         "bg-background text-foreground relative h-full min-h-[24rem] w-full touch-pan-y overflow-hidden outline-none select-none",

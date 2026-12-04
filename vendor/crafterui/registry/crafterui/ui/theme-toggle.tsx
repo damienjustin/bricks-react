@@ -39,6 +39,11 @@ interface AnimatedThemeTogglerProps extends Omit<
   gifUrl?: string
   /** Custom icon. Defaults to a contrast glyph that flips with the theme. */
   children?: React.ReactNode
+  // Bricks: editable screen-reader label.
+  /** Names the button for a screen reader. @default "Toggle theme" */
+  label?: string
+  /** Icon shown instead of `children` while the dark theme is on. @default undefined */
+  darkIcon?: React.ReactNode
 }
 
 type ViewTransition = { ready: Promise<void>; finished: Promise<void> }
@@ -225,6 +230,8 @@ export function AnimatedThemeToggler({
   children,
   className,
   onClick,
+  label = "Toggle theme", // Bricks
+  darkIcon, // Bricks
   ...props
 }: AnimatedThemeTogglerProps) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -328,7 +335,7 @@ export function AnimatedThemeToggler({
     <button
       ref={buttonRef}
       type="button"
-      aria-label="Toggle theme"
+      aria-label={label /* Bricks: was "Toggle theme" */}
       onClick={toggle}
       className={cn(
         "border-border bg-foreground text-background focus-visible:ring-ring inline-flex size-10 items-center justify-center rounded-full border transition outline-none focus-visible:ring-2 focus-visible:ring-offset-2 active:scale-95",
@@ -336,7 +343,8 @@ export function AnimatedThemeToggler({
       )}
       {...props}
     >
-      {children ?? (
+      {/* Bricks: a second icon for the dark theme. */}
+      {(isDark && darkIcon) || children || (
         <svg
           viewBox="0 0 24 24"
           aria-hidden="true"
@@ -356,7 +364,7 @@ export function AnimatedThemeToggler({
           <path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor" />
         </svg>
       )}
-      <span className="sr-only">Toggle theme</span>
+      <span className="sr-only">{label /* Bricks: was "Toggle theme" */}</span>
     </button>
   )
 }

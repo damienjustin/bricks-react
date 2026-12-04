@@ -33,6 +33,11 @@ export interface DitherHelixItem {
   image: string
   /** Shown while this card is at the front. */
   title: string
+  // Bricks: the front card's title links here when set.
+  /** Link of the title. @default undefined */
+  href?: string
+  /** Open the link in a new tab. @default false */
+  newTab?: boolean
 }
 
 export interface DitherHelixCarouselProps
@@ -56,6 +61,13 @@ export interface DitherHelixCarouselProps
   entry?: boolean
   /** Extra classes on the root surface. @default undefined */
   className?: string
+  // Bricks: editable texts.
+  /** Names the carousel for a screen reader. @default the brand, else "Gallery" */
+  label?: string
+  /** Show the position counter. @default true */
+  counter?: boolean
+  /** Between the position and the total. @default "/" */
+  counterSeparator?: string
 }
 
 /* Spiral geometry, in world units. Vertical spacing is set below the card
@@ -532,8 +544,13 @@ export function DitherHelixCarousel({
   cardRatio = 2,
   entry: playEntry = true,
   className,
+  // Bricks: see DitherHelixCarouselProps.
+  label,
+  counter = true,
+  counterSeparator = "/",
   ...props
 }: DitherHelixCarouselProps) {
+  const ariaLabel = label || brand || "Gallery" // Bricks
   const canvasRef = React.useRef<HTMLCanvasElement>(null)
   const [active, setActive] = React.useState(0)
   const [reduced, setReduced] = React.useState(false)
@@ -1011,7 +1028,7 @@ export function DitherHelixCarousel({
     return (
       <section
         aria-roledescription="carousel"
-        aria-label={brand ?? "Gallery"}
+        aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
         className={cn("bg-background text-foreground relative h-full min-h-[24rem] w-full", className)}
         {...props}
       >
@@ -1034,7 +1051,7 @@ export function DitherHelixCarousel({
   return (
     <section
       aria-roledescription="carousel"
-      aria-label={brand ?? "Gallery"}
+      aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
       className={cn(
         "bg-background text-foreground relative h-full min-h-[24rem] w-full overflow-hidden select-none",
         className
@@ -1045,7 +1062,7 @@ export function DitherHelixCarousel({
         ref={canvasRef}
         tabIndex={0}
         role="listbox"
-        aria-label={brand ?? "Gallery"}
+        aria-label={ariaLabel /* Bricks: was brand ?? "Gallery" */}
         aria-activedescendant={`dither-helix-${active}`}
         className="bg-background text-foreground focus-visible:outline-foreground absolute inset-0 h-full w-full cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
         onKeyDown={(event) => {
@@ -1074,13 +1091,43 @@ export function DitherHelixCarousel({
       ) : null}
 
       <div className="pointer-events-none absolute bottom-[7%] left-[5%] text-2xl leading-none font-medium tracking-tight">
-        {items[active]?.title}
+        {/* Bricks: a link when the card has one. */}
+        <TitleLink href={items[active]?.href} newTab={items[active]?.newTab}>
+          {items[active]?.title}
+        </TitleLink>
       </div>
 
+      {/* Bricks: optional, separator from props (was "/"). */}
+      {counter ? (
       <div className="text-muted-foreground pointer-events-none absolute right-[5%] bottom-[7%] text-sm tabular-nums">
         {String(active + 1).padStart(2, "0")}
-        <span className="opacity-50"> / {String(count).padStart(2, "0")}</span>
+        <span className="opacity-50"> {counterSeparator} {String(count).padStart(2, "0")}</span>
       </div>
+      ) : null}
     </section>
+  )
+}
+
+// Bricks: wraps a title in a link when its item has one (the caption layers
+// ignore the pointer, so the link turns it back on).
+function TitleLink({
+  href,
+  newTab,
+  children,
+}: {
+  href?: string
+  newTab?: boolean
+  children: React.ReactNode
+}) {
+  if (!href) return <>{children}</>
+  return (
+    <a
+      href={href}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener" : undefined}
+      style={{ pointerEvents: "auto" }}
+    >
+      {children}
+    </a>
   )
 }

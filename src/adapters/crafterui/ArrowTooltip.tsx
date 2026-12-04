@@ -1,12 +1,14 @@
 /**
- * CrafterUI Arrow Tooltip as one element: a trigger text and its tooltip.
+ * CrafterUI Arrow Tooltip as one element: a trigger text (a link when given
+ * one) and its tooltip.
  *
- * The panel is portalled to <body>; it goes into a `.rbb-cui` container there
- * so the scoped CrafterUI styles (and the element's colour scheme and
- * palette colours) apply.
+ * The panel is portalled into a `.rbb-cui` container inside the element, so
+ * the scoped CrafterUI styles, the element's colour scheme and palette
+ * colours, and the Style settings of its parts all apply. It is positioned
+ * `fixed` by Radix, so the element's own box does not clip it.
  * Panel markup and classes from vendor/crafterui/.../arrow-tooltip.tsx.
  */
-import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
 import { Tooltip, TooltipTrigger } from '@cui/ui/arrow-tooltip';
 import { cn } from '@/lib/utils';
@@ -17,6 +19,11 @@ interface Props {
   side?: 'top' | 'right' | 'bottom' | 'left';
   sideOffset?: number;
   delayDuration?: number;
+  /** The trigger links here when set. */
+  link?: string;
+  newTab?: boolean;
+  /** Draw the outlined arrow under the panel. */
+  arrow?: boolean;
 }
 
 const ArrowSvg = (props: ComponentProps<'svg'>) => (
@@ -44,29 +51,24 @@ const ArrowSvg = (props: ComponentProps<'svg'>) => (
   </svg>
 )
 
-export default function ArrowTooltip({ text = 'Hover me', content = 'Tooltip', side = 'top', sideOffset = 6, delayDuration = 0 }: Props) {
-  const ref = useRef<HTMLButtonElement>(null);
+export default function ArrowTooltip({ text = 'Hover me', content = 'Tooltip', side = 'top', sideOffset = 6, delayDuration = 0, link, newTab, arrow = true }: Props) {
   const [container, setContainer] = useState<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const el = document.createElement('div');
-    el.className = 'rbb-cui rbb-cui-portal' + (ref.current?.closest('.dark') ? ' dark' : '');
-    // Palette colours set on the element (CSS variables on its mount).
-    const style = ref.current?.closest('.rbb-mount')?.getAttribute('style');
-    if (style) el.setAttribute('style', style);
-    document.body.appendChild(el);
-    setContainer(el);
-    return () => el.remove();
-  }, []);
-
   return (
     <Tooltip delayDuration={delayDuration}>
       <TooltipTrigger
-        ref={ref}
+        asChild={Boolean(link)}
         className="text-muted-foreground hover:text-foreground cursor-default text-lg font-medium transition-colors"
       >
-        {text}
+        {link ? (
+          <a href={link} target={newTab ? '_blank' : undefined} rel={newTab ? 'noopener' : undefined} style={{ cursor: 'pointer' }}>
+            {text}
+          </a>
+        ) : (
+          text
+        )}
       </TooltipTrigger>
+      {/* Portal target: inside the element, so its part styles reach the panel. */}
+      <span ref={setContainer} className="contents" />
       {container && (
         <TooltipPrimitive.Portal container={container}>
           <TooltipPrimitive.Content
@@ -77,11 +79,13 @@ export default function ArrowTooltip({ text = 'Hover me', content = 'Tooltip', s
             )}
           >
             {content}
-            <TooltipPrimitive.Arrow asChild>
-              <span>
-                <ArrowSvg />
-              </span>
-            </TooltipPrimitive.Arrow>
+            {arrow ? (
+              <TooltipPrimitive.Arrow asChild>
+                <span data-tooltip-arrow="">
+                  <ArrowSvg />
+                </span>
+              </TooltipPrimitive.Arrow>
+            ) : null}
           </TooltipPrimitive.Content>
         </TooltipPrimitive.Portal>
       )}
