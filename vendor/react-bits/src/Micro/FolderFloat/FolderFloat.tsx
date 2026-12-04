@@ -14,7 +14,8 @@ import './FolderFloat.css';
 
 const { Bodies, Body, Composite, Engine } = Matter;
 
-export type FolderFloatItem = string | { label: string; value: string };
+// Bricks: an item can link somewhere (href, newTab).
+export type FolderFloatItem = string | { label: string; value?: string; href?: string; newTab?: boolean };
 export type FolderFloatTrigger = 'hover' | 'click';
 
 export interface FolderFloatProps {
@@ -48,7 +49,7 @@ export interface FolderFloatProps {
   className?: string;
 }
 
-type Entry = { label: string; value: string };
+type Entry = { label: string; value: string; href?: string; newTab?: boolean }; // Bricks: href, newTab
 type Size = { w: number; h: number };
 type Zone = { left: number; right: number; top: number; bottom: number };
 type Drag = { i: number; id: number; dx: number; dy: number; sx: number; sy: number; moved: boolean };
@@ -167,7 +168,7 @@ const FolderFloat: React.FC<FolderFloatProps> = ({
   latest.current = { onSelect, onOpenChange, drift, reduce: false };
   const popTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const liveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const list: Entry[] = items.map(item => (typeof item === 'string' ? { label: item, value: item } : item));
+  const list: Entry[] = items.map(item => (typeof item === 'string' ? { label: item, value: item } : { ...item, value: item.value ?? item.label })); // Bricks: value optional
   const n = list.length;
   const sub = sublabel || `${n} ${n === 1 ? 'note' : 'notes'}`;
   const pos = layout(list, spread, lift, tilt, sizes);
@@ -333,6 +334,11 @@ const FolderFloat: React.FC<FolderFloatProps> = ({
     setPopped(i);
     popTimer.current = setTimeout(() => setPopped(-1), 320);
     if (closeOnSelect) set(false);
+    // Bricks: follow the item's link.
+    if (item.href) {
+      if (item.newTab) window.open(item.href, '_blank', 'noopener');
+      else window.location.assign(item.href);
+    }
   };
 
   const pointerAt = (e: PointerEvent<HTMLButtonElement>) => {

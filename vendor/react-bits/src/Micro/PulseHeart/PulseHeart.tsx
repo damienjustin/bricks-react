@@ -14,6 +14,8 @@ export interface PulseHeartProps {
   onChange?: (liked: boolean, count: number) => void;
   showCount?: boolean;
   icon?: PulseHeartIcon | ReactNode;
+  // Bricks: an icon shown instead of the preset glyph.
+  customIcon?: ReactNode;
   idleOutline?: boolean;
   size?: number;
   corner?: number;
@@ -55,6 +57,7 @@ const PulseHeart: React.FC<PulseHeartProps> = ({
   onChange,
   showCount = true,
   icon = 'heart',
+  customIcon, // Bricks
   idleOutline = true,
   size = 40,
   corner = 32,
@@ -211,7 +214,8 @@ const PulseHeart: React.FC<PulseHeartProps> = ({
     else if (rootRef.current) rootRef.current.dataset.instant = '';
   };
 
-  const paths = typeof icon === 'string' ? ICONS[icon as PulseHeartIcon] || ICONS.heart : null;
+  // Bricks: a chosen icon replaces the preset glyph.
+  const paths = customIcon ? null : typeof icon === 'string' ? ICONS[icon as PulseHeartIcon] || ICONS.heart : null;
   const text = format(shown.count);
   const cells: Cell[] = roll
     ? roll.at === -1
@@ -261,7 +265,7 @@ const PulseHeart: React.FC<PulseHeartProps> = ({
               </g>
             </svg>
           ) : (
-            icon
+            (customIcon ?? icon)
           )}
         </span>
         {showCount ? (

@@ -85,6 +85,8 @@ export interface PromptBarProps {
   tilt?: number;
   pressScale?: number;
   className?: string;
+  // Bricks: interface texts (see DEFAULT_LABELS).
+  labels?: Partial<PromptBarLabels>;
 }
 
 type Row = {
@@ -148,6 +150,28 @@ const DEFAULT_MODELS: PromptBarModel[] = [
   { key: 'nova-2', name: 'Nova 2', tag: 'Legacy' }
 ];
 const DEFAULT_EFFORTS = ['Low', 'Medium', 'High', 'Extra', 'Max'];
+// Bricks: interface texts, editable through `labels`.
+const DEFAULT_LABELS = {
+  effort: 'Effort',
+  effortHelp: 'Higher effort thinks longer before answering',
+  faster: 'Faster',
+  smarter: 'Smarter',
+  noMatches: 'No matches for “{query}”',
+  listening: 'Listening…',
+  sources: 'Sources',
+  commands: 'Commands',
+  models: 'Models',
+  prompt: 'Prompt',
+  addSources: 'Add files and sources',
+  chooseModel: 'Choose model',
+  chooseEffort: 'Choose effort',
+  dictate: 'Dictate',
+  stopDictation: 'Stop dictation',
+  send: 'Send',
+  stop: 'Stop',
+  remove: 'Remove'
+};
+export type PromptBarLabels = typeof DEFAULT_LABELS;
 
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 const pathAt = (a: number[], b: number[], t: number) => {
@@ -237,9 +261,11 @@ const PromptBar: React.FC<PromptBarProps> = ({
   squash = 0.12,
   tilt = 8,
   pressScale = 0.96,
-  className = ''
+  className = '',
+  labels // Bricks
 }) => {
   const reduce = useReducedMotion();
+  const text = { ...DEFAULT_LABELS, ...labels }; // Bricks
   const rootRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const glowRef = useRef<HTMLSpanElement>(null);
@@ -268,7 +294,8 @@ const PromptBar: React.FC<PromptBarProps> = ({
   const [listening, setListening] = useState(false);
   const [pressed, setPressed] = useState(false);
 
-  const model = models.find(m => m.key === modelKey) ?? models[0];
+  // Bricks: a model can also be chosen by its name.
+  const model = models.find(m => m.key === modelKey || m.name === modelKey) ?? models[0];
   const token = dismissed ? null : parseToken(draft);
   const open = plusOpen ? 'at' : (token?.kind ?? (modelOpen ? 'model' : effortOpen ? 'effort' : null));
   const query = plusOpen ? '' : (token?.query ?? '');
@@ -585,28 +612,28 @@ const PromptBar: React.FC<PromptBarProps> = ({
           className="prompt-bar__menu"
           role={open === 'effort' ? 'dialog' : 'listbox'}
           aria-label={
-            open === 'at' ? 'Sources' : open === 'slash' ? 'Commands' : open === 'model' ? 'Models' : 'Effort'
+            open === 'at' ? text.sources : open === 'slash' ? text.commands : open === 'model' ? text.models : text.effort
           }
           data-kind={open}
         >
           {open === 'effort' ? (
             <>
               <div className="prompt-bar__effort-head">
-                <span className="prompt-bar__effort-title">Effort</span>
+                <span className="prompt-bar__effort-title">{text.effort}</span>
                 <span className="prompt-bar__effort-level">{level}</span>
-                <span className="prompt-bar__effort-help" title="Higher effort thinks longer before answering">
+                <span className="prompt-bar__effort-help" title={text.effortHelp}>
                   <HugeiconsIcon icon={HelpCircleIcon} size={14} strokeWidth={1.8} />
                 </span>
               </div>
               <div className="prompt-bar__effort-ends">
-                <span>Faster</span>
-                <span>Smarter</span>
+                <span>{text.faster}</span>
+                <span>{text.smarter}</span>
               </div>
               <div
                 className="prompt-bar__effort-track"
                 role="slider"
                 tabIndex={0}
-                aria-label="Effort"
+                aria-label={text.effort}
                 aria-valuemin={0}
                 aria-valuemax={efforts.length - 1}
                 aria-valuenow={effortIndex}
@@ -651,7 +678,8 @@ const PromptBar: React.FC<PromptBarProps> = ({
                   onPointerEnter={() => setActive(i)}
                   onClick={() => pick(row)}
                 >
-                  {open === 'at' ? <span className="prompt-bar__row-icon">{renderIcon(row.icon, 15)}</span> : null}
+                  {/* Bricks: rows without an icon keep the demo icon of the same name */}
+                  {open === 'at' ? <span className="prompt-bar__row-icon">{renderIcon(row.icon ?? DEFAULT_SOURCES.find(d => d.name === row.name)?.icon ?? Attachment01Icon, 15)}</span> : null}
                   <span className="prompt-bar__row-name">{row.name}</span>
                   {row.description ? <span className="prompt-bar__row-desc">{row.description}</span> : null}
                   {open === 'model' ? (
@@ -664,7 +692,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
                   ) : null}
                 </button>
               ))}
-              {list.length === 0 ? <div className="prompt-bar__empty">No matches for “{query}”</div> : null}
+              {list.length === 0 ? <div className="prompt-bar__empty">{text.noMatches.replace('{query}', query)}</div> : null}
             </>
           )}
         </div>
@@ -689,7 +717,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
                 <button
                   type="button"
                   className="prompt-bar__chip-x"
-                  aria-label={`Remove ${file}`}
+                  aria-label={`${text.remove} ${file}`}
                   onClick={() => setAttachments(a => a.filter((_, j) => j !== i))}
                 >
                   <HugeiconsIcon icon={Cancel01Icon} size={10} strokeWidth={2.5} />
@@ -704,8 +732,8 @@ const PromptBar: React.FC<PromptBarProps> = ({
           className="prompt-bar__input"
           rows={1}
           value={draft}
-          placeholder={listening ? 'Listening…' : placeholder}
-          aria-label="Prompt"
+          placeholder={listening ? text.listening : placeholder}
+          aria-label={text.prompt}
           onChange={e => {
             setDraft(e.target.value);
             typing.current.energy = Math.min(1.6, typing.current.energy + 0.22);
@@ -722,7 +750,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
           <button
             type="button"
             className="prompt-bar__tool"
-            aria-label="Add files and sources"
+            aria-label={text.addSources}
             aria-expanded={plusOpen}
             data-on={plusOpen ? '' : undefined}
             onMouseDown={e => e.preventDefault()}
@@ -740,7 +768,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
             <button
               type="button"
               className="prompt-bar__pick"
-              aria-label="Choose model"
+              aria-label={text.chooseModel}
               aria-expanded={modelOpen}
               data-on={modelOpen ? '' : undefined}
               onMouseDown={e => e.preventDefault()}
@@ -760,7 +788,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
             <button
               type="button"
               className="prompt-bar__pick"
-              aria-label="Choose effort"
+              aria-label={text.chooseEffort}
               aria-expanded={effortOpen}
               data-on={effortOpen ? '' : undefined}
               data-max={maxed ? '' : undefined}
@@ -781,7 +809,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
             <button
               type="button"
               className="prompt-bar__tool"
-              aria-label={listening ? 'Stop dictation' : 'Dictate'}
+              aria-label={listening ? text.stopDictation : text.dictate}
               aria-pressed={listening}
               data-on={listening ? '' : undefined}
               onMouseDown={e => e.preventDefault()}
@@ -802,7 +830,7 @@ const PromptBar: React.FC<PromptBarProps> = ({
             type="button"
             className="prompt-bar__send"
             disabled={!armed}
-            aria-label={busy ? 'Stop' : 'Send'}
+            aria-label={busy ? text.stop : text.send}
             data-armed={armed ? '' : undefined}
             data-pressed={pressed ? '' : undefined}
             onMouseDown={e => e.preventDefault()}

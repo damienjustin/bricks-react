@@ -50,6 +50,9 @@ export interface CodeSlotsProps {
   rise?: number;
   cascade?: number;
   ariaLabel?: string;
+  // Bricks: screen reader announcements; {count} and {length} are replaced.
+  successLabel?: string;
+  progressLabel?: string;
   className?: string;
 }
 
@@ -105,6 +108,8 @@ const CodeSlots: React.FC<CodeSlotsProps> = ({
   rise = 8,
   cascade = 20,
   ariaLabel = 'One-time code',
+  successLabel = 'Code accepted', // Bricks
+  progressLabel = '{count} of {length} digits entered', // Bricks
   className = ''
 }) => {
   const uid = useId();
@@ -484,7 +489,8 @@ const CodeSlots: React.FC<CodeSlotsProps> = ({
         </motion.span>
       </div>
       <span id={`${uid}-count`} className="code-slots__sr" aria-live="polite">
-        {status === 'success' ? 'Code accepted' : `${view.filter(Boolean).length} of ${length} digits entered`}
+        {/* Bricks: editable announcements */}
+        {status === 'success' ? successLabel : progressLabel.replace('{count}', String(view.filter(Boolean).length)).replace('{length}', String(length))}
       </span>
     </div>
   );

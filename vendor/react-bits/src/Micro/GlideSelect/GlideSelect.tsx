@@ -48,7 +48,7 @@ const GAP = 1;
 const MENU_GAP = 6;
 const DEFAULT_OPTIONS: (string | GlideSelectOption)[] = ['One', 'Two', 'Three'];
 
-const norm = (o: string | GlideSelectOption): GlideSelectOption => (typeof o === 'string' ? { value: o, label: o } : o);
+const norm = (o: string | GlideSelectOption): GlideSelectOption => (typeof o === 'string' ? { value: o, label: o } : { ...o, value: o.value ?? String(o.label) }); // Bricks: value defaults to the label
 const textOf = (it: GlideSelectOption) => (typeof it.label === 'string' ? it.label : it.value);
 const typeaheadIndex = (items: GlideSelectOption[], from: number, ch: string) => {
   const c = ch.toLowerCase();

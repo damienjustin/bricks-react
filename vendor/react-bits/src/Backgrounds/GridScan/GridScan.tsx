@@ -32,6 +32,8 @@ export interface GridScanProps extends Omit<HTMLAttributes<HTMLDivElement>, 'sty
   clickEffect?: GridScanClickEffect;
   enableWebcam?: boolean;
   showPreview?: boolean;
+  // Bricks: words of the webcam preview (loading, searching, tracking, blocked).
+  statusLabels?: Partial<Record<'loading' | 'searching' | 'tracking' | 'blocked', string>>;
   modelsPath?: string;
   enableGyro?: boolean;
   intro?: boolean;
@@ -532,6 +534,7 @@ export const GridScan = ({
   clickEffect = 'ping',
   enableWebcam = false,
   showPreview = false,
+  statusLabels, // Bricks
   modelsPath = MODELS_URL,
   enableGyro = false,
   intro = true,
@@ -1112,7 +1115,7 @@ export const GridScan = ({
       {enableWebcam && (
         <div className={showPreview ? 'grid-scan-preview' : 'grid-scan-hidden'}>
           <video ref={videoRef} className="grid-scan-video" muted playsInline />
-          {showPreview && <span className="grid-scan-status">{STATUS_LABELS[status]}</span>}
+          {showPreview && <span className="grid-scan-status">{statusLabels?.[status] || STATUS_LABELS[status] /* Bricks */}</span>}
         </div>
       )}
     </div>
