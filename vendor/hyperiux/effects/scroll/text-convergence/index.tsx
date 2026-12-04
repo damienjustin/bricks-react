@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: text color and the intro texts as props.
 'use client';
 
 import { useEffect, useMemo, useRef, useSyncExternalStore } from "react";
@@ -48,11 +49,26 @@ interface TextConvergenceProps {
   text?: string;
   bgColor?: string;
   textColor?: string;
+  hideIntro?: boolean;
+  eyebrow?: string;
+  heading?: string;
+  headingAccent?: string;
+  description?: string;
+  scrollLabel?: string;
+  tag?: string;
 }
 
 export default function TextConvergence({
   text = TEXT,
   bgColor = "#111111",
+  textColor,
+  hideIntro = false,
+  eyebrow = "- kinetic typography -",
+  heading = "Words",
+  headingAccent = "in motion.",
+  description = "Each character assembles as you scroll. Drag the page downward to begin.",
+  scrollLabel = "scroll",
+  tag = "gsap · splittext",
 }: TextConvergenceProps) {
   // State and refs
   const sectionRef = useRef<HTMLDivElement | null>(null);
@@ -177,6 +193,7 @@ export default function TextConvergence({
         <h1
           ref={textRef}
           className="flex w-max whitespace-nowrap gap-[4vw] pl-[100vw] ! text-4xl font-bold leading-[1.1] tracking-tighter text-white sm:text-6xl lg:text-8xl xl:text-9xl"
+          style={textColor ? { color: textColor } : undefined}
         >
           {text}
         </h1>
@@ -184,6 +201,7 @@ export default function TextConvergence({
         <div
           ref={introRef}
           className="pointer-events-none absolute inset-0 z-20"
+          style={hideIntro ? { display: "none" } : undefined}
         >
           <div
             className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_52%,rgba(255,255,255,0.06)_0%,transparent_70%)]"
@@ -213,32 +231,30 @@ export default function TextConvergence({
             <p
               className="m-0 font-mono text-xs uppercase tracking-[0.3vw] text-gray-400"
             >
-              - kinetic typography -
+              {eyebrow}
             </p>
 
             <h2
               className="m-0 max-w-[14ch] text-center font-serif text-5xl font-normal leading-none tracking-[-0.03vw] text-white/92 sm:text-6xl lg:text-8xl xl:text-9xl"
             >
-              Words
+              {heading}
               <br />
               <em className="text-white/45 italic">
-                in motion.
+                {headingAccent}
               </em>
             </h2>
 
             <p
               className="m-0 max-w-100 text-center font-mono text-sm leading-[1.7] tracking-[0.08vw] text-white/80"
             >
-              Each character assembles as you scroll.
-            
-              Drag the page downward to begin.
+              {description}
             </p>
 
             <div className="flex flex-col items-center gap-[2vw]">
   <span>
   <p className="font-mono text-xs uppercase tracking-[0.25vw] text-white/80">
 
-                scroll
+                {scrollLabel}
   </p>
               </span>
 
@@ -293,7 +309,7 @@ export default function TextConvergence({
           <span
             className="absolute bottom-[2.2rem] left-[2.4rem] font-mono text-xs uppercase tracking-[0.18vw] text-gray-400"
           >
-            gsap · splittext
+            {tag}
           </span>
 
           <div

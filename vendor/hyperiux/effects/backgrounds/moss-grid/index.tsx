@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: background color as a prop.
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -299,7 +300,7 @@ function hexToSrgb(hex: string, out: THREE.Vector3) {
   return out.set(srgb.r, srgb.g, srgb.b);
 }
 
-function Ground({ settings, mossColor, mossLight, dotColor }: { settings: Settings; mossColor: string; mossLight: string; dotColor: string }) {
+function Ground({ settings, mossColor, mossLight, dotColor, bgColor = BACKGROUND }: { settings: Settings; mossColor: string; mossLight: string; dotColor: string; bgColor?: string }) {
   const { camera, gl, invalidate } = useThree();
   const settingsRef = useRef(settings);
   useEffect(() => {
@@ -495,7 +496,7 @@ function Ground({ settings, mossColor, mossLight, dotColor }: { settings: Settin
     u.uUndulate.value = cfg.undulate;
     u.uPointer.value.set(sim.at.x, sim.at.y, sim.pull);
     u.uPointerRadius.value = cfg.cursorRadius;
-    hexToSrgb(BACKGROUND, u.uBg.value);
+    hexToSrgb(bgColor, u.uBg.value);
     hexToSrgb(mossColor, u.uMossDark.value);
     hexToSrgb(mossLight, u.uMossLight.value);
     hexToSrgb(dotColor, u.uDotColor.value);
@@ -581,6 +582,7 @@ export interface MossGridProps {
   /** Content laid over the background. */
   children?: ReactNode;
   className?: string;
+  backgroundColor?: string;
 }
 
 export default function MossGrid({
@@ -603,6 +605,7 @@ export default function MossGrid({
   grain = 0.09,
   children,
   className = "",
+  backgroundColor = BACKGROUND,
 }: MossGridProps) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
@@ -646,7 +649,7 @@ export default function MossGrid({
   };
 
   return (
-    <div ref={rootRef} className={`relative h-full w-full overflow-hidden ${className}`.trim()} style={{ backgroundColor: BACKGROUND }}>
+    <div ref={rootRef} className={`relative h-full w-full overflow-hidden ${className}`.trim()} style={{ backgroundColor }}>
       <Canvas
         aria-hidden="true"
         style={{ position: "absolute", inset: 0 }}
@@ -655,9 +658,9 @@ export default function MossGrid({
         gl={{ antialias: false, powerPreference: "high-performance" }}
         camera={{ fov: 38, near: 0.1, far: 40, position: CAMERA_POSITION.toArray() }}
       >
-        <color attach="background" args={[BACKGROUND]} />
+        <color attach="background" args={[backgroundColor]} />
         <CameraRig />
-        <Ground settings={settings} mossColor={mossColor} mossLight={mossHighlight} dotColor={dotColor} />
+        <Ground settings={settings} mossColor={mossColor} mossLight={mossHighlight} dotColor={dotColor} bgColor={backgroundColor} />
         <EffectComposer multisampling={0}>
           <DepthOfField worldFocusDistance={6} worldFocusRange={5} bokehScale={2.2 * depthOfField} />
           <Bloom intensity={0.6} luminanceThreshold={0.7} luminanceSmoothing={0.25} mipmapBlur radius={0.5} />

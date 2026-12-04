@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: lines of text as a prop.
 "use client";
 
 import { useRef } from "react";
@@ -57,6 +58,7 @@ interface FlickeringTextProps {
   glowIntensity?: number;
   /** Multiplier on the bloom radii. */
   glowRadius?: number;
+  lines?: string[];
 }
 
 /** Deterministic value in [-1, 1] for a lane at a discrete wiggle step. */
@@ -105,12 +107,13 @@ const FlickeringText = ({
   glowColor,
   glowIntensity = 1,
   glowRadius = 1,
+  lines: lineList = DEFAULT_LINES,
 }: FlickeringTextProps) => {
   const bloomColor = glowColor ?? textColor;
   const containerRef = useRef<HTMLDivElement>(null);
   const charRefs = useRef<HTMLSpanElement[]>([]);
   const lineRefs = useRef<(HTMLParagraphElement | null)[]>([]);
-  const lines = DEFAULT_LINES;
+  const lines = lineList.length ? lineList : DEFAULT_LINES;
 
   useGSAP(
     () => {
@@ -203,6 +206,7 @@ const FlickeringText = ({
         bloomColor,
         glowIntensity,
         glowRadius,
+        lines.join("\n"),
       ],
     },
   );
@@ -215,7 +219,7 @@ const FlickeringText = ({
       <div
         ref={containerRef}
         className="relative w-full -translate-y-32 max-w-[1400px]"
-        aria-label={DEFAULT_LINES.join(" ")}
+        aria-label={lines.join(" ")}
       >
         {lines.map((line, lineIndex) => (
           <p

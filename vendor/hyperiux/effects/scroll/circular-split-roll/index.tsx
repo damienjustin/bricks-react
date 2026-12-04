@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: items, colors, title size and scroll length as props of the default export.
 "use client";
 
 import gsap from "gsap";
@@ -94,6 +95,8 @@ interface CircularSplitRollCompProps {
   gridImageClassName?: string;
   gridCardClassName?: string;
   gridTitleClassName?: string;
+  backgroundColor?: string;
+  textColor?: string;
 }
 
 export function CircularSplitRollComp({
@@ -130,6 +133,8 @@ export function CircularSplitRollComp({
   gridImageClassName = "",
   gridCardClassName = "",
   gridTitleClassName = "",
+  backgroundColor,
+  textColor,
 }: CircularSplitRollCompProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const progressRef = useRef(0);
@@ -342,6 +347,8 @@ export function CircularSplitRollComp({
         "--css-scroll-distance": `${sectionHeight * safeItems.length}vh`,
         "--css-card-width": `${imageCardWidth}px`,
         "--css-card-height": `${imageCardHeight}px`,
+        ...(backgroundColor ? { backgroundColor } : {}),
+        ...(textColor ? { color: textColor } : {}),
       } as React.CSSProperties & Record<string, string | number>}
     >
       <div
@@ -519,6 +526,11 @@ function useIsDesktop() {
 }
 
 interface CircularSplitRollProps {
+  items?: CircularSplitRollItem[];
+  backgroundColor?: string;
+  textColor?: string;
+  titleSize?: string;
+  sectionHeight?: number;
   radius?: number;
   cardSize?: number;
   textSideScale?: number;
@@ -530,6 +542,11 @@ export default function CircularSplitRoll({
   cardSize = 205,
   textSideScale = 0.68,
   textSideOpacity = 0.18,
+  items = showcaseItems,
+  backgroundColor,
+  textColor,
+  titleSize,
+  sectionHeight = ROLL_CONFIG.sectionHeight,
 }: CircularSplitRollProps) {
   const isDesktop = useIsDesktop();
 
@@ -542,8 +559,11 @@ export default function CircularSplitRoll({
     >
       <main>
         <CircularSplitRollComp
-          items={showcaseItems}
-          sectionHeight={ROLL_CONFIG.sectionHeight}
+          items={items.length ? items : showcaseItems}
+          sectionHeight={sectionHeight}
+          backgroundColor={backgroundColor}
+          textColor={textColor}
+          {...(titleSize ? { titleSize } : {})}
           leftRadiusX={radius}
           leftRadiusY={radius}
           rightRadiusX={radius}

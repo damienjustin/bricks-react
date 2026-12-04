@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: label color and icon (React node) as props.
 "use client";
 
 import { Sparkles } from "lucide-react";
@@ -635,6 +636,8 @@ interface MetallicButtonProps {
   label?: string;
   onClick?: () => void;
   viewMode?: "text" | "icon";
+  labelColor?: string;
+  icon?: React.ReactNode;
   className?: string;
   baseColor?: string;
   sheenColor?: string;
@@ -654,6 +657,8 @@ export function MetallicButton({
   label = "Get Started",
   onClick,
   viewMode = "text",
+  labelColor = "#666666",
+  icon,
   className = "",
   baseColor = "#000000",
   sheenColor = "#ffffff",
@@ -851,12 +856,23 @@ export function MetallicButton({
             className={`pointer-events-none absolute top-0 left-0 z-30 flex translate-z-5 items-center justify-center gap-1.5 transform-3d ${shellSize}`}
           >
             {isIcon ? (
-              <Sparkles
-                className={`size-4 text-[#666666] drop-shadow-[0px_1px_2px_rgba(0,0,0,0.5)] ${SETTLE}`}
-              />
+              icon ? (
+                <span
+                  className={`inline-flex size-4 items-center justify-center drop-shadow-[0px_1px_2px_rgba(0,0,0,0.5)] [&_svg]:size-full ${SETTLE}`}
+                  style={{ color: labelColor }}
+                >
+                  {icon}
+                </span>
+              ) : (
+                <Sparkles
+                  className={`size-4 text-[#666666] drop-shadow-[0px_1px_2px_rgba(0,0,0,0.5)] ${SETTLE}`}
+                  style={{ color: labelColor }}
+                />
+              )
             ) : (
               <span
                 className={`text-sm font-normal whitespace-nowrap text-[#666666] [text-shadow:0px_1px_2px_rgba(0,0,0,0.5)] ${SETTLE}`}
+                style={{ color: labelColor }}
               >
                 {label}
               </span>

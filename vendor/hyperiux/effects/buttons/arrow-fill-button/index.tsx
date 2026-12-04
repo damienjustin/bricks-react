@@ -1,7 +1,8 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: optional custom icon (React node) in place of the arrow.
 "use client";
 
-import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type ComponentPropsWithoutRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 
 const DEFAULT_HREF = "#";
@@ -22,9 +23,18 @@ export interface ArrowFillButtonOwnProps {
   hoverArrowColor?: string;
   animationDuration?: number;
   fillOnHover?: boolean;
+  icon?: ReactNode;
 }
 
 export type ArrowFillButtonProps = ArrowFillButtonOwnProps & Omit<ComponentPropsWithoutRef<"a">, keyof ArrowFillButtonOwnProps>;
+
+function Arrow({ icon, className, strokeWidth }: { icon?: ReactNode; className: string; strokeWidth: number }) {
+  return icon ? (
+    <span className={`${className} inline-flex items-center justify-center leading-none [&_svg]:size-full`}>{icon}</span>
+  ) : (
+    <ArrowRight className={className} strokeWidth={strokeWidth} />
+  );
+}
 
 function ArrowFillButton({
   btnText = "Hover Me",
@@ -40,6 +50,7 @@ function ArrowFillButton({
   hoverArrowColor,
   animationDuration = ANIMATION_DURATION_MS / 1000,
   fillOnHover = true,
+  icon,
   ...props
 }: ArrowFillButtonProps) {
   const [isReady, setIsReady] = useState(false);
@@ -195,7 +206,8 @@ function ArrowFillButton({
         }}
         aria-hidden="true"
       >
-          <ArrowRight
+          <Arrow
+            icon={icon}
             className={`absolute left-1/2 top-1/2 size-[1.5vw] max-lg:size-[4vw] max-md:size-[5vw] translate-x-[-170%] -translate-y-1/2 origin-center scale-0 text-current ${
               isReady
                 ? "transition-transform duration-450 ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:-translate-x-1/2 group-hover:-translate-y-1/2 group-hover:scale-100 group-data-[pressed=true]:-translate-x-1/2 group-data-[pressed=true]:-translate-y-1/2 group-data-[pressed=true]:scale-100"
@@ -204,7 +216,8 @@ function ArrowFillButton({
             strokeWidth={1.8}
           />
 
-          <ArrowRight
+          <Arrow
+            icon={icon}
             className={`absolute left-1/2 top-1/2 size-[1.5vw] max-lg:size-[4vw] max-md:size-[5vw] -translate-x-1/2 -translate-y-1/2 origin-center text-current ${
               isReady
                 ? "transition-transform duration-[450ms] ease-[cubic-bezier(0.785,0.135,0.15,0.86)] motion-reduce:transition-none group-hover:translate-x-[70%] group-hover:-translate-y-1/2 group-hover:scale-0 group-data-[pressed=true]:translate-x-[70%] group-data-[pressed=true]:-translate-y-1/2 group-data-[pressed=true]:scale-0"

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: headings and alt text as props.
 
 "use client";
 
@@ -134,6 +135,9 @@ interface PixelatedImageEffectProps {
   imageClassName?: string;
   pixelSize?: number;
   duration?: number;
+  heading?: string;
+  mobileHeading?: string;
+  hideHeading?: boolean;
 }
 
 export default function PixelatedImageEffect({
@@ -141,6 +145,10 @@ export default function PixelatedImageEffect({
   pixelSize = 16,
   duration = 0.25,
   imageClassName = "",
+  alt = "pixelates-image",
+  heading = "Move cursor left in the image block for a clear image, right for more pixelation.",
+  mobileHeading = "Click left in image block for clear image, right for more pixelated",
+  hideHeading = false,
 }: PixelatedImageEffectProps) {
   const imageRef = useRef<HTMLDivElement | null>(null);
   const isTouching = useRef(false);
@@ -249,14 +257,17 @@ export default function PixelatedImageEffect({
   return (
     <div className="relative flex h-dvh w-dvw pt-6 flex-col gap-15 items-center justify-center">
 
+      {!hideHeading && heading ? (
       <h1 className="text-5xl text-center max-lg:hidden w-[45%] mt-10">
-        Move cursor left in the image block for a clear image, right for more pixelation.
+        {heading}
       </h1>
+      ) : null}
 
+      {!hideHeading && mobileHeading ? (
       <h2 className="hidden max-lg:block  w-[60%] text-center mx-auto text-2xl">
-        Click left in image block for clear image, right for more pixelated
-
+        {mobileHeading}
       </h2>
+      ) : null}
 
       <PixelateSvgFilter
         id={pixelateFilterId}
@@ -276,7 +287,7 @@ export default function PixelatedImageEffect({
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={resolvedSrc}
-          alt="pixelates-image"
+          alt={alt}
           className={`object-cover absolute inset-0 ${imageClassName}`.trim()}
         />
       </div>

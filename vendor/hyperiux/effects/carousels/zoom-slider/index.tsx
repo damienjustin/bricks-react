@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: slides, heading, subheading and background color as props of the default export.
 "use client";
 
 import gsap from "gsap";
@@ -41,6 +42,7 @@ interface ZoomSliderCompProps {
   textOnHover?: boolean;
   size?: number;
   easeScrollPercentage?: number;
+  backgroundColor?: string;
 }
 
 export function ZoomSliderComp({
@@ -51,6 +53,7 @@ export function ZoomSliderComp({
   textOnHover = true,
   size = 1,
   easeScrollPercentage = 100,
+  backgroundColor,
 }: ZoomSliderCompProps) {
   const images = sliderData;
 
@@ -415,7 +418,7 @@ export function ZoomSliderComp({
   return (
     <div
       className="relative w-screen overflow-hidden bg-black"
-      style={{ height: '100svh', touchAction: 'none' }}
+      style={{ height: '100svh', touchAction: 'none', ...(backgroundColor ? { backgroundColor } : {}) }}
     >
       <div className="sr-only" aria-live="polite" aria-atomic="true">
         {slideAnnouncement}
@@ -513,12 +516,26 @@ const ZoomSlider = ({
   textOnHover = true,
   size = 1,
   easeScrollPercentage = 100,
+  items = DEFAULT_SLIDER_DATA,
+  title = "Zoom Slider",
+  subheading = "Scroll to explore ",
+  backgroundColor,
+}: {
+  scaleOnHover?: boolean;
+  textOnHover?: boolean;
+  size?: number;
+  easeScrollPercentage?: number;
+  items?: ZoomSliderItem[];
+  title?: string;
+  subheading?: string;
+  backgroundColor?: string;
 }) => {
   return (
     <ZoomSliderComp
-      title="Zoom Slider"
-      subheading="Scroll to explore "
-      sliderData={DEFAULT_SLIDER_DATA}
+      title={title}
+      subheading={subheading}
+      sliderData={items}
+      backgroundColor={backgroundColor}
       scaleOnHover={scaleOnHover}
       textOnHover={textOnHover}
       size={size}

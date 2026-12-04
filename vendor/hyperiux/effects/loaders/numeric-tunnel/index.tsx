@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: revealed heading, replay button and page color as props.
 "use client";
 
 import { Text, useFBO } from "@react-three/drei";
@@ -495,6 +496,11 @@ interface NumericTunnelProps {
  depth?: number
  textColor?: string
  backgroundColor?: string
+ heading?: string
+ replayLabel?: string
+ hideReplay?: boolean
+ pageColor?: string
+ headingColor?: string
 }
 
 export default function NumericTunnel({
@@ -503,6 +509,11 @@ export default function NumericTunnel({
  depth = 900,
  textColor = '#ffffff',
  backgroundColor = '#000000',
+ heading = 'HYPERIUX VAULT',
+ replayLabel = '↻ Replay',
+ hideReplay = false,
+ pageColor,
+ headingColor,
 }: NumericTunnelProps) {
  const [isComplete, setIsComplete] = useState(false)
  const [tunnelInstance, setTunnelInstance] = useState(0)
@@ -537,9 +548,9 @@ export default function NumericTunnel({
  onComplete={handleComplete}
  config={tunnelConfig}
  >
- <div className="h-screen w-full bg-white">
- <h2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-black text-[4vw] font-bold">HYPERIUX VAULT</h2>
-<button
+ <div className="h-screen w-full bg-white" style={pageColor ? { backgroundColor: pageColor } : undefined}>
+ <h2 className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-black text-[4vw] font-bold" style={headingColor ? { color: headingColor } : undefined}>{heading}</h2>
+{!hideReplay && <button
   type="button"
   onClick={handleReplay}
   className={`absolute top-[calc(50%+5.5rem)] left-1/2 -translate-x-1/2 -translate-y-1/2
@@ -555,8 +566,8 @@ export default function NumericTunnel({
         : "pointer-events-none opacity-0"
     }`}
 >
-  ↻ Replay
-</button>
+  {replayLabel}
+</button>}
  </div>
  </NumericTunnelLoader>
  )

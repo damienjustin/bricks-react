@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: mode button labels, first mode and the mode buttons toggle as props.
 "use client";
 
 import { gsap } from "gsap";
@@ -66,6 +67,12 @@ interface OrbitFlipSliderCompProps {
   galleryRadiusX?: number;
   galleryRadiusY?: number;
   galleryScale?: number;
+  initialMode?: OrbitFlipSliderMode;
+  hideModes?: boolean;
+  flatLabel?: string;
+  tiltLabel?: string;
+  ringLabel?: string;
+  galleryLabel?: string;
 }
 
 interface CardBox {
@@ -315,15 +322,23 @@ const OrbitFlipSliderComp = ({
   galleryRadiusX = 1,
   galleryRadiusY = 1,
   galleryScale = 1,
+  initialMode = "flat",
+  hideModes = false,
+  flatLabel,
+  tiltLabel,
+  ringLabel,
+  galleryLabel,
 }: OrbitFlipSliderCompProps) => {
+  const startMode: OrbitFlipSliderMode = MODES.some((m) => m.key === initialMode) ? initialMode : "flat";
+  const modeLabels: Partial<Record<OrbitFlipSliderMode, string | undefined>> = { flat: flatLabel, tilt: tiltLabel, ring: ringLabel, gallery: galleryLabel };
   const FLIP_DURATION_SECONDS = 0.9;
   const trackRef = useRef<HTMLDivElement | null>(null);
-  const modeRef = useRef<OrbitFlipSliderMode>("flat");
+  const modeRef = useRef<OrbitFlipSliderMode>(startMode);
   const isFlipAnimatingRef = useRef(false);
   const flipResumeTimeoutRef = useRef<number | null>(null);
   const rotationOffsetRef = useRef(0);
   const hoveredCardCountRef = useRef(0);
-  const [activeMode, setActiveMode] = useState<OrbitFlipSliderMode>("flat");
+  const [activeMode, setActiveMode] = useState<OrbitFlipSliderMode>(startMode);
   const reducedMotion = usePrefersReducedMotion();
 
   const sizes = items.map(() => ({ w: imageWidth, h: imageHeight }));
@@ -608,9 +623,9 @@ const OrbitFlipSliderComp = ({
           </div>
         ))}
       </div>
-        <div className="absolute top-20 left-6">
+        {!hideModes && (<div className="absolute top-20 left-6">
         <div className="flex flex-wrap items-center gap-2">
-          {MODES.map((m) => (
+          {MODES.map((m) => ({ ...m, label: modeLabels[m.key] || m.label })).map((m) => (
             <button
               key={m.key}
               type="button"
@@ -625,7 +640,7 @@ const OrbitFlipSliderComp = ({
             </button>
           ))}
         </div>
-      </div>
+      </div>)}
     </div>
   );
 };
@@ -673,6 +688,12 @@ interface OrbitFlipSliderProps {
   galleryRadiusX?: number;
   galleryRadiusY?: number;
   galleryScale?: number;
+  initialMode?: OrbitFlipSliderMode;
+  hideModes?: boolean;
+  flatLabel?: string;
+  tiltLabel?: string;
+  ringLabel?: string;
+  galleryLabel?: string;
 }
 
 const defaultItems: OrbitFlipSliderItem[] = Array.from({ length: 16 }, (_, i) => ({
@@ -718,6 +739,7 @@ const OrbitFlipSlider = ({
   galleryRadiusX = 1,
   galleryRadiusY = 1,
   galleryScale = 1,
+  ...modeProps
 }: OrbitFlipSliderProps) => {
   return (
     <OrbitFlipSliderComp
@@ -757,6 +779,7 @@ const OrbitFlipSlider = ({
       galleryRadiusX={galleryRadiusX}
       galleryRadiusY={galleryRadiusY}
       galleryScale={galleryScale}
+      {...modeProps}
     />
   );
 };

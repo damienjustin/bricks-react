@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: slides and background color as props of the default export.
 "use client";
 
 import gsap from "gsap";
@@ -47,6 +48,7 @@ gsap.registerPlugin(ScrollTrigger);
 interface RotationSliderImage {
     src?: string;
     text?: string;
+    alt?: string;
 }
 
 interface RotationSliderCompProps {
@@ -57,6 +59,7 @@ interface RotationSliderCompProps {
     perspective?: number;
     showCaptions?: boolean;
     textColor?: string;
+    backgroundColor?: string;
 }
 
 export function RotationSliderComp({
@@ -67,6 +70,7 @@ export function RotationSliderComp({
     perspective = 1200,
     showCaptions = true,
     textColor = "#ffffff",
+    backgroundColor,
 }: RotationSliderCompProps) {
     const outerRef = useRef<HTMLDivElement | null>(null);
     const trackRef = useRef<HTMLDivElement | null>(null);
@@ -207,7 +211,7 @@ export function RotationSliderComp({
     }, [images, rotationAmount, verticalDrift, scrollSmoothing]);
 
     return (
-        <div ref={outerRef} className="relative bg-white">
+        <div ref={outerRef} className="relative bg-white" style={backgroundColor ? { backgroundColor } : undefined}>
             <div
                 className="sticky top-0 flex h-screen items-center overflow-hidden"
                 style={{ perspective: reducedMotion ? REDUCED_PERSPECTIVE : `${perspective}px` }}
@@ -244,6 +248,7 @@ export function RotationSliderComp({
                                 }}
                                 src={img.src}
                                 text={img.text}
+                                alt={img.alt}
                                 index={index}
                                 total={images.length}
                                 showCaptions={showCaptions}
@@ -263,11 +268,12 @@ interface RotationCardProps {
     index: number;
     total: number;
     text?: string;
+    alt?: string;
     showCaptions: boolean;
     textColor: string;
 }
 
-const RotationCard = forwardRef<HTMLDivElement, RotationCardProps>(({ src, index, total, text, showCaptions, textColor }, ref) => {
+const RotationCard = forwardRef<HTMLDivElement, RotationCardProps>(({ src, index, total, text, alt, showCaptions, textColor }, ref) => {
     return (
         <div
             ref={ref}
@@ -285,7 +291,7 @@ const RotationCard = forwardRef<HTMLDivElement, RotationCardProps>(({ src, index
             >
                 <img
                     src={src}
-                    alt="slider"
+                    alt={alt || "slider"}
                     className="absolute inset-0 h-full w-full object-cover"
                 />
             </div>
@@ -315,8 +321,19 @@ export default function RotationSlider({
  perspective = 1200,
  showCaptions = true,
  textColor = "#ffffff",
+ items,
+ backgroundColor,
+}: {
+ rotationAmount?: number;
+ verticalDrift?: number;
+ scrollSmoothing?: number;
+ perspective?: number;
+ showCaptions?: boolean;
+ textColor?: string;
+ items?: RotationSliderImage[];
+ backgroundColor?: string;
 }) {
-   const images = [
+   const demoImages = [
  { src:"https://picsum.photos/seed/v01/1600/1200", text:"Initialize Motion Layer" },
  { src:"https://picsum.photos/seed/v02/1600/1200", text:"Inject Depth Matrix" },
  { src:"https://picsum.photos/seed/v03/1600/1200", text:"Sync Scroll Engine" },
@@ -334,7 +351,8 @@ export default function RotationSlider({
  return (
  <>
  <RotationSliderComp
- images={images}
+ images={items && items.length ? items : demoImages}
+ backgroundColor={backgroundColor}
  rotationAmount={rotationAmount}
  verticalDrift={verticalDrift}
  scrollSmoothing={scrollSmoothing}

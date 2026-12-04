@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: background color and font family as props; replays when the text changes.
 "use client";
 
 import { useRef } from "react";
@@ -26,6 +27,8 @@ interface RollingTextProps {
   duration?: number;
   /** Extra random duration added per character, in seconds. */
   durationVariance?: number;
+  backgroundColor?: string;
+  fontFamily?: string;
 }
 
 /** Deterministic PRNG so the server and client build identical reels. */
@@ -63,6 +66,8 @@ const RollingText = ({
   cycleVariance = 3,
   duration = 2.4,
   durationVariance = 1.2,
+  backgroundColor,
+  fontFamily = FONT_FAMILY,
 }: RollingTextProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -101,7 +106,7 @@ const RollingText = ({
     },
     {
       scope: containerRef,
-      dependencies: [minCycles, cycleVariance, duration, durationVariance],
+      dependencies: [text, minCycles, cycleVariance, duration, durationVariance],
     },
   );
 
@@ -109,6 +114,7 @@ const RollingText = ({
     <div
       ref={containerRef}
       className="relative grid place-items-center min-h-dvh bg-[#0a0a0a]"
+      style={backgroundColor ? { backgroundColor } : undefined}
     >
       {/*
         globals.css has an UNLAYERED `h1,h2,h3,h4 { font-weight: 400;
@@ -119,7 +125,7 @@ const RollingText = ({
       */}
       <h3
         aria-label={text}
-        style={{ color: textColor, fontFamily: FONT_FAMILY }}
+        style={{ color: textColor, fontFamily: fontFamily || FONT_FAMILY }}
         className="relative z-10 m-0 text-9xl max-lg:text-6xl max-md:text-5xl font-light! leading-[0.8]! tracking-[0.02em] whitespace-nowrap select-none"
       >
         {text.split("").map((char, charIndex) => {

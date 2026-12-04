@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: text as a prop.
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
@@ -15,6 +16,7 @@ type ChromaticTextProps = {
   fontWeight?: CSSProperties["fontWeight"];
   backgroundColor?: string;
   className?: string;
+  text?: string;
 };
 
 const DEFAULT_TEXT = "Scroll to See Chromatic Effect";
@@ -27,6 +29,7 @@ const ChromaticText = ({
   fontWeight = 500,
   backgroundColor = "#111111",
   className = "",
+  text = DEFAULT_TEXT,
 }: ChromaticTextProps) => {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const textOneRef = useRef<HTMLHeadingElement | null>(null);
@@ -144,7 +147,7 @@ const ChromaticText = ({
           className={`${layerClassName} z-20`}
           style={{ ...textStyle, color: baseTextColor }}
         >
-          {DEFAULT_TEXT}
+          {text}
         </p>
 
         {!prefersReducedMotion && (
@@ -155,7 +158,7 @@ const ChromaticText = ({
               className={`pointer-events-none ${layerClassName} z-10 motion-reduce:hidden`}
               style={{ ...textStyle, color: firstTextColor }}
             >
-              {DEFAULT_TEXT}
+              {text}
             </p>
 
             <p
@@ -164,7 +167,7 @@ const ChromaticText = ({
               className={`pointer-events-none ${layerClassName} z-0 motion-reduce:hidden`}
               style={{ ...textStyle, color: secondTextColor }}
             >
-              {DEFAULT_TEXT}
+              {text}
             </p>
           </>
         )}
