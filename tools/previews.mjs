@@ -47,6 +47,17 @@ const base = `http://127.0.0.1:${server.address().port}`;
 
 // Layouts whose backdrop is a choice (backgrounds and fills paint their own).
 const FLIPPABLE = ['block', 'inline', 'text', 'overlay'];
+// Menus: a soft backdrop under the bar, then the state worth showing.
+const STEPS = {
+  'pill-navbar': { hover: '.pn-pill li:nth-child(3) a' },
+  'split-nav': { hover: '.sn-side a' },
+  'dropdown-nav': { hover: '.dn-parent' },
+  'drawer-menu': { click: '.bm-burger' },
+  'circle-menu': { click: '.cm-button' },
+  'curtain-menu': { click: '.bm-burger' },
+  'image-menu': { click: '.bm-burger', hover: '.im-links li:nth-child(2) a' },
+  'tab-bar-nav': { hover: '.tbn li:nth-child(2) a' }
+};
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rbb-previews-'));
 fs.mkdirSync(OUT, { recursive: true });
@@ -78,6 +89,16 @@ async function shoot(p) {
       await page.waitForTimeout(45);
     }
     await page.waitForTimeout(1400);
+    const steps = STEPS[p.slug];
+    if (steps) {
+      await page.evaluate(() => (document.body.style.background = 'linear-gradient(135deg, #dbeafe, #fce7f3)'));
+      if (steps.click) await page.click(steps.click);
+      if (steps.click) await page.waitForTimeout(1600);
+      if (steps.hover) await page.hover(steps.hover);
+      await page.waitForTimeout(900);
+      await page.screenshot({ path: path.join(tmp, `${p.slug}.rest.png`) });
+      return;
+    }
     await page.screenshot({ path: path.join(tmp, `${p.slug}.rest.png`) });
     // Pointer still moving: trails and cursor effects are visible.
     for (let i = 0; i <= 16; i++) {

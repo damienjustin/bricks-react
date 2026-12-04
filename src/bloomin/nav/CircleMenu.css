@@ -1,0 +1,112 @@
+/* Circle Menu (Bloomin). */
+:where(.cm[data-open]) :where(.bm-bar) {
+  background: transparent;
+  color: var(--bm-panel-fg);
+}
+
+:where(.cm-button) {
+  position: relative;
+  z-index: 1001;
+  display: grid;
+  place-items: center;
+  width: var(--cm-size);
+  height: var(--cm-size);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--bm-accent);
+  color: var(--bm-accent-fg);
+  cursor: pointer;
+  transition: transform .5s cubic-bezier(.3, .7, .4, 1.4), background-color .5s, color .5s;
+}
+
+:where(.cm-button):hover {
+  transform: scale(1.08);
+}
+
+:where(.cm[data-open]) :where(.cm-button) {
+  background: var(--bm-panel-fg);
+  color: var(--bm-panel-bg);
+}
+
+:where(.cm-button) .bm-burger-lines {
+  width: 36%;
+}
+
+:where(.cm[data-open]) :where(.cm-button) .bm-burger-lines i:first-child {
+  top: 5px;
+  transform: rotate(45deg);
+}
+
+:where(.cm[data-open]) :where(.cm-button) .bm-burger-lines i:last-child {
+  top: 5px;
+  transform: rotate(-45deg);
+}
+
+:where(.cm-panel) {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 3em;
+  padding: calc(var(--bm-h) + var(--bm-top)) var(--bm-px) 2em;
+  background: var(--bm-panel-bg);
+  color: var(--bm-panel-fg);
+  text-align: center;
+  clip-path: circle(0 at var(--cm-x, 100%) var(--cm-y, 0));
+  visibility: hidden;
+  transition: clip-path .7s var(--bm-ease), visibility 0s .7s;
+}
+
+:where(.cm[data-open]) :where(.cm-panel) {
+  clip-path: circle(150vmax at var(--cm-x, 100%) var(--cm-y, 0));
+  visibility: visible;
+  transition: clip-path .9s var(--bm-ease), visibility 0s;
+}
+
+:where(.cm-panel) li {
+  overflow: hidden;
+}
+
+:where(.cm-panel) li a {
+  display: inline-block;
+  padding: .05em .1em;
+  font-size: min(4em, 13vw);
+  font-weight: 500;
+  letter-spacing: -.04em;
+  line-height: 1.05;
+  transform: translateY(110%) rotate(4deg);
+  transition: transform .4s var(--bm-ease), opacity .4s;
+}
+
+:where(.cm[data-open]) :where(.cm-panel) li a {
+  transform: none;
+  transition: transform .9s var(--bm-ease) calc(.3s + var(--i, 0) * var(--bm-stagger)), opacity .4s;
+}
+
+:where(.cm-panel) ul:hover a:not(:hover) {
+  opacity: .3;
+}
+
+:where(.cm-panel) a[aria-current] {
+  font-style: italic;
+}
+
+:where(.cm-foot) {
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+:where(.cm[data-open]) :where(.cm-foot) {
+  opacity: 1;
+  transition: opacity .8s var(--bm-ease) calc(.4s + var(--i, 0) * var(--bm-stagger));
+}
+
+:where(.cm-foot) .bm-cta {
+  background: var(--bm-panel-fg);
+  color: var(--bm-panel-bg);
+}

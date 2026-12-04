@@ -1,0 +1,138 @@
+/* Tab Bar (Bloomin). :where() keeps every rule at zero specificity. */
+:where(.tbn) :where(*, *::before, *::after) {
+  box-sizing: border-box;
+}
+
+:where(.tbn-spacer) {
+  height: calc(var(--tbn-h) + 24px + env(safe-area-inset-bottom, 0px));
+}
+
+:where(.tbn-bar) {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  z-index: 995;
+  max-width: 560px;
+  margin: 0 auto;
+  border-radius: 22px;
+  background: var(--tbn-bg);
+  color: var(--tbn-fg);
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, .45);
+}
+
+:where(.tbn[data-builder]) :where(.tbn-bar) {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+}
+
+:where(.tbn[data-builder]) :where(.tbn-spacer) {
+  display: none;
+}
+
+:where(.tbn[data-style="full"]) :where(.tbn-bar) {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  max-width: none;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-radius: 0;
+}
+
+:where(.tbn[data-style="full"]) :where(.tbn-spacer) {
+  height: calc(var(--tbn-h) + env(safe-area-inset-bottom, 0px));
+}
+
+:where(.tbn-bar) ul {
+  display: flex;
+  height: var(--tbn-h);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}
+
+:where(.tbn-bar) li {
+  flex: 1;
+}
+
+:where(.tbn-bar) a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 100%;
+  border-radius: 16px;
+  color: inherit;
+  font-size: 11px;
+  line-height: 1.1;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: color .3s;
+}
+
+:where(.tbn-bar) a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--tbn-bubble);
+  transform: scale(.6);
+  opacity: 0;
+  transition: transform .45s cubic-bezier(.3, .7, .4, 1.3), opacity .3s;
+}
+
+:where(.tbn-bar) a[data-current] {
+  color: var(--tbn-active);
+}
+
+:where(.tbn-bar) a[data-current]::before {
+  transform: none;
+  opacity: 1;
+}
+
+:where(.tbn-bar) a:active::before {
+  transform: scale(.92);
+  opacity: 1;
+}
+
+:where(.tbn-icon) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+}
+
+:where(.tbn-icon) svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(.tbn-icon) i {
+  font-size: 20px;
+}
+
+:where(.tbn-label) {
+  position: relative;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:where(.tbn) .bm-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

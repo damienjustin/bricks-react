@@ -1,0 +1,111 @@
+/* Image Menu (Bloomin). */
+:where(.im[data-open]) :where(.bm-bar) {
+  background: transparent;
+  color: var(--bm-panel-fg);
+}
+
+:where(.im-panel) {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bm-panel-bg);
+  color: var(--bm-panel-fg);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s var(--bm-ease), visibility 0s .5s;
+}
+
+:where(.im[data-open]) :where(.im-panel) {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .5s var(--bm-ease), visibility 0s;
+}
+
+:where(.im-links) {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2.5em;
+  padding: calc(var(--bm-h) + var(--bm-top)) var(--bm-px) 2em;
+  overflow-y: auto;
+}
+
+:where(.im-links) li {
+  overflow: hidden;
+}
+
+:where(.im-links) li a {
+  display: inline-block;
+  padding: .05em 0;
+  font-size: min(3.4em, 11vw);
+  font-weight: 500;
+  letter-spacing: -.03em;
+  line-height: 1.1;
+  opacity: .4;
+  transform: translateY(105%);
+  transition: transform .3s, opacity .4s var(--bm-ease);
+}
+
+:where(.im-links) li a[data-active] {
+  opacity: 1;
+}
+
+:where(.im[data-open]) :where(.im-links) li a {
+  transform: none;
+  transition: transform .9s var(--bm-ease) calc(.2s + var(--i, 0) * var(--bm-stagger)), opacity .4s var(--bm-ease);
+}
+
+:where(.im-foot) {
+  opacity: 0;
+  transition: opacity .2s;
+}
+
+:where(.im[data-open]) :where(.im-foot) {
+  opacity: 1;
+  transition: opacity .8s var(--bm-ease) calc(.3s + var(--i, 0) * var(--bm-stagger));
+}
+
+:where(.im-foot) .bm-cta {
+  background: var(--bm-panel-fg);
+  color: var(--bm-panel-bg);
+}
+
+:where(.im-media) {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(0 0 0 100%);
+  transition: clip-path .5s var(--bm-ease);
+}
+
+:where(.im[data-open]) :where(.im-media) {
+  clip-path: inset(0);
+  transition: clip-path 1s var(--bm-ease) .15s;
+}
+
+:where(.im-media) img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity .6s var(--bm-ease), transform 1.2s var(--bm-ease);
+}
+
+:where(.im-media) img[data-active] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (max-width: 800px) {
+  :where(.im-panel) {
+    grid-template-columns: 1fr;
+  }
+  :where(.im-media) {
+    display: none;
+  }
+}

@@ -22,10 +22,10 @@ function wp_get_nav_menu_items( $id ) {
 	if ( 7 !== $id ) {
 		return false;
 	}
-	$item = function ( $title, $url, $parent = 0, $target = '' ) {
-		return (object) [ 'title' => $title, 'url' => $url, 'menu_item_parent' => $parent, 'target' => $target ];
+	$item = function ( $id, $title, $url, $parent = 0, $target = '' ) {
+		return (object) [ 'ID' => $id, 'title' => $title, 'url' => $url, 'menu_item_parent' => $parent, 'target' => $target ];
 	};
-	return [ $item( '<b>Work</b>', 'https://site.test/work/' ), $item( 'Sub', 'https://site.test/sub/', 11 ), $item( 'Shop', 'https://shop.test/', 0, '_blank' ) ];
+	return [ $item( 11, '<b>Work</b>', 'https://site.test/work/' ), $item( 12, 'Sub', 'https://site.test/sub/', 11 ), $item( 13, 'Deep', 'https://site.test/deep/', 12 ), $item( 14, 'Shop', 'https://shop.test/', 0, '_blank' ) ];
 }
 require dirname( __DIR__ ) . '/includes/class-props.php';
 require dirname( __DIR__ ) . '/includes/class-markup.php';
@@ -171,8 +171,8 @@ same( 'React Bits elements get no palette', '', Markup::mount_style( [], [ 'rbbP
 
 $menu = [ 'props' => [ 'menu' => [ 'kind' => 'menu' ] ] ];
 same(
-	'WordPress menu: top-level items as links',
-	[ 'menu' => [ [ 'label' => 'Work', 'link' => 'https://site.test/work/', 'newTab' => false ], [ 'label' => 'Shop', 'link' => 'https://shop.test/', 'newTab' => true ] ] ],
+	'WordPress menu: items as links, sub-items under their parent',
+	[ 'menu' => [ [ 'label' => 'Work', 'link' => 'https://site.test/work/', 'newTab' => false, 'children' => [ [ 'label' => 'Sub', 'link' => 'https://site.test/sub/', 'newTab' => false ] ] ], [ 'label' => 'Shop', 'link' => 'https://shop.test/', 'newTab' => true ] ] ],
 	Props::build( $menu, [ 'menu' => '7' ] )
 );
 same( 'unknown or empty menu: the links repeater is used', [], Props::build( $menu, [ 'menu' => '99' ] ) );

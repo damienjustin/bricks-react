@@ -12,7 +12,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 | React Bits · Backgrounds | 68 | Aurora, Silk, Galaxy, Hyperspeed, Particles, Liquid Ether, Beams… |
 | React Bits · Micro | 35 | Hold Button, Squish Switch, Jelly Radio, Peek Rating, Swipe Toast… |
 | CrafterUI | 17 | Corridor Carousel, Hero Carousel, Works Wheel, Mercury Menu, Dynamic Island, Theme Toggle… |
-| Bloomin | 11 | Navigation Bar, FAQ Accordion, Testimonials, Before After, Tabs, Highlight Text, Image Reveal, Parallax Image, Scroll Progress, Back To Top, Sticker Click |
+| Bloomin | 19 | Navigation Bar, Pill Navbar, Split Nav, Dropdown Nav, Drawer Menu, Circle Menu, Curtain Menu, Image Menu, Tab Bar, FAQ Accordion, Testimonials, Before After, Tabs, Highlight Text, Image Reveal, Parallax Image, Scroll Progress, Back To Top, Sticker Click |
 | Hyperiux | 75 | Arc Light, Opal Flow, Shiny Button, Ellipse Carousel, Flickering Text, Block Transition, Fractal Glass… |
 
 ## Ce que fait le plugin
@@ -27,7 +27,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - CrafterUI est écrit en Tailwind : ses classes sont compilées une fois dans une feuille partagée (9 Ko gzip), entièrement préfixée par `.rbb-cui`, chargée seulement avec un élément CrafterUI. Elle ne touche ni au thème, ni à Bricks, ni au reste de la page ;
   - Hyperiux aussi est en Tailwind, préfixé par `.rbb-hx` : une petite base partagée, puis une feuille par effet, chargée seulement avec cet effet ;
   - côté PHP, seul un index léger (64 Ko) est lu à chaque requête ; les réglages d'un élément ne sont chargés que s'il est utilisé ; les éléments désactivés ne sont pas enregistrés du tout.
-- **Tableau de bord** (menu *React Bits*). Les 326 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
+- **Tableau de bord** (menu *React Bits*). Les 334 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
 - **Le texte des composants se règle dans l'onglet Contenu.** La *Typographie* native de Bricks s'applique à la boîte de l'élément, que les styles internes du composant recouvrent. Chaque élément qui affiche du texte HTML a donc, dans l'onglet Contenu comme les éléments natifs de Bricks, un groupe *Style du texte* (police, taille, graisse, couleur, interlignage…) qui atteint tout son texte, par-dessus ses propres styles. Les textes dessinés dans un canvas ou en WebGL se règlent avec les réglages du composant (*Font family*, *Font size*, *Color*…), dans l'onglet Contenu.
@@ -42,6 +42,15 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 - **Transitions de page Hyperiux.** Block Transition et Chess Grid Transition se placent une fois, dans le template d'en-tête ou de pied de page : elles couvrent la page au clic sur un lien interne, puis révèlent la suivante. Un lien avec `data-no-transition` ou la classe `rbb-no-transition` y échappe.
 - **Éléments Bloomin.** Écrits pour ce plugin, sans code tiers :
   - *Navigation Bar* : logo, liens (un menu WordPress ou un répéteur) et bouton d'action, en barre pleine largeur ou flottante aux coins arrondis. Fixée en haut, elle s'efface quand on descend et revient dès qu'on remonte. Sous le point de bascule (900 px par défaut), les liens passent dans un menu plein écran qui se déroule (ou une carte sous la barre), liens qui montent un par un, Échap pour fermer. La page courante est soulignée. Dans le builder, elle reste dans le flux de la page pour être éditable ;
+  - *Huit autres menus*, qui partagent les mêmes réglages (menu WordPress ou répéteur, bouton d'action, couleurs, hauteur, barre fixe qui s'efface au défilement ou posée par-dessus la page, point de bascule, Échap pour fermer, focus géré) :
+    - *Pill Navbar* : les liens dans une pilule, une pastille glisse sous le lien survolé ;
+    - *Split Nav* : logo au centre, liens répartis de chaque côté, lettres qui roulent au survol ;
+    - *Dropdown Nav* : sous-menus en cartes au survol ou au clic (sous-éléments du menu WordPress, ou lignes « Libellé | URL »), accordéon sur mobile ;
+    - *Drawer Menu* : panneau latéral (gauche ou droite) avec liens numérotés et un pied de panneau (adresse, contact) ;
+    - *Circle Menu* : un bouton rond, le menu s'ouvre en cercle depuis le bouton ;
+    - *Curtain Menu* : des rideaux de couleur tombent l'un après l'autre, liens numérotés et filets ;
+    - *Image Menu* : menu plein écran coupé en deux, chaque lien survolé affiche son image ;
+    - *Tab Bar* : barre d'onglets en bas de l'écran comme une app, icônes au choix, sur mobile seulement ou partout ;
   - *Sticker Click* : chaque clic dans la zone (ou sur toute la page) colle un autocollant à l'endroit du clic, légèrement tourné, avec un bord découpé et une ombre. Huit autocollants sont fournis, ou prenez vos propres PNG, WebP ou SVG transparents. Le nombre maximum, la durée de vie, la taille et la rotation se règlent. L'élément enveloppe les éléments Bricks que vous y déposez ;
   - *FAQ Accordion* : questions qui s'ouvrent en douceur (une ou plusieurs à la fois), réponses en texte riche, données structurées FAQPage pour Google ;
   - *Testimonials* : un témoignage à la fois, en fondu ou en glissé, avec photo, nom et rôle, lecture automatique qui s'arrête au survol, flèches, points de progression et glisser au doigt ;
@@ -137,7 +146,7 @@ src/
   core.tsx                    Monte React, slots Bricks, couleurs, liens
   adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper, Arrow Tooltip…)
   crafterui/                  Tailwind de CrafterUI (thème, variantes) et remplacement de next-themes
-  bloomin/                    Éléments Bloomin (Navigation Bar, Sticker Click)
+  bloomin/                    Éléments Bloomin (nav/ pour les menus)
   hyperiux/                   Tailwind de Hyperiux et remplacements de next/font, next-transition-router, lenis/react
 manifest/
   components.json             Props extraits de React Bits (nom, type, défaut, description)

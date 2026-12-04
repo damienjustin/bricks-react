@@ -16,6 +16,123 @@ const prop = (name, group, spec, description) => ({ name, group, spec: { ...spec
 const num = (def, min, max, step, label) => ({ kind: 'number', default: def, min, max, step, ...(label ? { label } : {}) });
 const link = url => ({ type: 'external', url });
 
+/* ───────────── menus ───────────── */
+
+const LINK_FIELDS = { label: { type: 'text', label: 'Label' }, link: { type: 'link', label: 'Link' }, newTab: { type: 'checkbox', label: 'Open in new tab' } };
+const DEMO_LINKS = ['Work', 'About', 'Services', 'Journal', 'Contact'];
+
+/**
+ * Settings every Bloomin menu shares. Options:
+ *   fields   extra repeater fields (sub-links, image, icon)
+ *   panel    has an opening menu (labels and panel colors)
+ *   bar      has a top bar (logo, height, position, hide on scroll)
+ *   cta      has a call-to-action button
+ *   narrow   default breakpoint, or false when the menu has none
+ *   colors   defaults of background, color, accent, accentText, panelBackground, panelColor
+ *   position default position
+ */
+function navProps({ fields = {}, panel = true, bar = true, cta = true, narrow = 900, colors = {}, position = 'fixed', links = DEMO_LINKS.slice(0, 4), demoRows = null } = {}) {
+  const c = { background: '#ffffff', color: '#111111', accent: '#111111', accentText: '#ffffff', panelBackground: '#111111', panelColor: '#ffffff', ...colors };
+  const out = [];
+  if (bar) {
+    out.push(
+      prop('logo', C, { kind: 'image', label: 'Logo' }, 'Replaces the logo text when set.'),
+      prop('logoText', C, { kind: 'text', default: 'Studio', label: 'Logo text' }),
+      prop('logoLink', C, { kind: 'link', label: 'Logo link' }, 'Empty: the home page.')
+    );
+  }
+  out.push(
+    prop('menu', C, { kind: 'menu', label: 'WordPress menu' }, 'Its items replace the links below.'),
+    prop('links', C, { kind: 'items', label: 'Links', title: 'label', fields: { ...LINK_FIELDS, ...fields }, default: demoRows || links.map(label => ({ label, link: link('#') })) })
+  );
+  if (cta) out.push(prop('ctaLabel', C, { kind: 'text', default: 'Get in touch', label: 'Button text' }, 'Empty: no button.'), prop('ctaLink', C, { kind: 'link', label: 'Button link' }));
+  if (panel) out.push(prop('menuLabel', C, { kind: 'text', default: 'Menu', label: 'Menu label' }), prop('closeLabel', C, { kind: 'text', default: 'Close', label: 'Close label' }));
+  if (bar) out.push(prop('background', A, { kind: 'color', default: c.background, label: 'Bar background' }));
+  out.push(prop('color', A, { kind: 'color', default: c.color, label: 'Text color' }));
+  if (cta || c.accentOnly) out.push(prop('accent', A, { kind: 'color', default: c.accent, label: c.accentLabel || 'Button color' }), prop('accentText', A, { kind: 'color', default: c.accentText, label: c.accentTextLabel || 'Button text color' }));
+  if (panel) out.push(prop('panelBackground', A, { kind: 'color', default: c.panelBackground, label: 'Menu background' }), prop('panelColor', A, { kind: 'color', default: c.panelColor, label: 'Menu text color' }));
+  if (bar) {
+    out.push(
+      prop('height', A, num(72, 40, 200, 1, 'Height (px)')),
+      prop('fontSize', A, num(15, 10, 40, 1, 'Text size (px)')),
+      prop('logoHeight', A, num(28, 12, 160, 1, 'Logo height (px)')),
+      prop('maxWidth', A, num(1280, 0, 3000, 1, 'Content max width (px)'), '0: full width.'),
+      prop('paddingX', A, num(24, 0, 200, 1, 'Side padding (px)')),
+      prop('position', I, { kind: 'select', default: position, options: ['fixed', 'overlay', 'static'], labels: { fixed: 'Fixed, keeps its space', overlay: 'Fixed, over the page', static: 'In the page flow' }, label: 'Position' }, 'Over the page: the bar floats over the first section (hero). In the builder it always stays in the page flow.'),
+      prop('hideOnScroll', I, { kind: 'bool', default: position !== 'overlay', label: 'Hide while scrolling down' })
+    );
+  }
+  if (narrow) out.push(prop('breakpoint', I, num(narrow, 0, 2000, 1, 'Small screens below (px)')));
+  if (panel) out.push(prop('stagger', M, num(0.06, 0, 0.5, 0.01, 'Links stagger (s)')));
+  return out;
+}
+
+const menu = (name, label, keywords, props) => ({ name, label, category: 'Bloomin', library: 'bloomin', keywords: ['menu', 'navigation', 'navbar', 'header', ...keywords], props });
+
+const MENUS = [
+  menu('PillNavbar', 'Pill Navbar', ['pill', 'floating'], [
+    ...navProps({ colors: { background: 'transparent' } }),
+    prop('pillBackground', A, { kind: 'color', default: '#ffffff', label: 'Pill background' }),
+    prop('highlight', A, { kind: 'color', default: '#111111', label: 'Highlight' }),
+    prop('highlightText', A, { kind: 'color', default: '#ffffff', label: 'Highlighted link text' })
+  ]),
+  menu('SplitNav', 'Split Navbar', ['split', 'centered logo'], navProps()),
+  menu('DropdownNav', 'Dropdown Navbar', ['dropdown', 'submenu', 'mega'], [
+    ...navProps({
+      panel: false,
+      fields: { sub: { type: 'linklist', as: 'href', label: 'Sub-links (one per line: Label | URL)' } },
+      demoRows: [
+        { label: 'Services', link: link('#'), sub: 'Websites | #\nOnline shops | #\nE-learning | #\nMaintenance | #' },
+        { label: 'Work', link: link('#') },
+        { label: 'About', link: link('#'), sub: 'Story | #\nProcess | #' },
+        { label: 'Journal', link: link('#') }
+      ]
+    }),
+    prop('menuLabel', C, { kind: 'text', default: 'Menu', label: 'Menu label' }),
+    prop('closeLabel', C, { kind: 'text', default: 'Close', label: 'Close label' }),
+    prop('dropdownBackground', A, { kind: 'color', default: '#ffffff', label: 'Dropdown background' }),
+    prop('dropdownColor', A, { kind: 'color', default: '#111111', label: 'Dropdown text color' }),
+    prop('stagger', M, num(0.06, 0, 0.5, 0.01, 'Links stagger (s)'))
+  ]),
+  menu('DrawerMenu', 'Drawer Menu', ['drawer', 'side', 'panel', 'offcanvas'], [
+    ...navProps({ narrow: false, links: DEMO_LINKS }),
+    prop('footerText', C, { kind: 'textarea', default: 'hello@studio.com\nLausanne, Switzerland', label: 'Note under the links' }),
+    prop('side', I, { kind: 'select', default: 'right', options: ['right', 'left'], labels: { right: 'From the right', left: 'From the left' }, label: 'Side' }),
+    prop('panelWidth', A, num(480, 240, 1200, 1, 'Panel width (px)')),
+    prop('numbers', A, { kind: 'bool', default: true, label: 'Numbers' }),
+    prop('barCta', A, { kind: 'bool', default: true, label: 'Button in the bar too' })
+  ]),
+  menu('CircleMenu', 'Circle Menu', ['circle', 'reveal', 'fullscreen', 'overlay'], [
+    ...navProps({ narrow: false, position: 'overlay', links: DEMO_LINKS, colors: { background: 'transparent' } }),
+    prop('buttonSize', A, num(56, 32, 120, 1, 'Button size (px)'))
+  ]),
+  menu('CurtainMenu', 'Curtain Menu', ['curtain', 'layers', 'fullscreen', 'overlay'], [
+    ...navProps({ narrow: false, links: DEMO_LINKS }),
+    prop('layers', A, { kind: 'colors', default: ['#FFB38A', '#FF7A6B'], label: 'Curtain colors' }, 'Layers that drop before the menu, in order.'),
+    prop('uppercase', A, { kind: 'bool', default: false, label: 'Uppercase links' })
+  ]),
+  menu('ImageMenu', 'Image Menu', ['image', 'hover', 'fullscreen', 'overlay'], [
+    ...navProps({ narrow: false, links: DEMO_LINKS, fields: { image: { type: 'image', label: 'Image' } }, colors: { panelBackground: '#0d0d0d' } }),
+    prop('images', C, { kind: 'images', label: 'Images (for a WordPress menu)' }, 'One per link, in order, when the links come from a WordPress menu.')
+  ]),
+  menu('TabBarNav', 'Tab Bar', ['tab bar', 'bottom', 'mobile', 'app'], [
+    ...navProps({
+      bar: false,
+      panel: false,
+      cta: false,
+      fields: { icon: { type: 'icon', label: 'Icon' } },
+      links: ['Home', 'Work', 'About', 'Contact'],
+      colors: { color: '#9a9a9a', accent: 'rgba(255,255,255,.12)', accentOnly: true, accentLabel: 'Active bubble', accentTextLabel: 'Active text' }
+    }).filter(x => x.name !== 'accentText'),
+    prop('background', A, { kind: 'color', default: '#111111', label: 'Background' }),
+    prop('activeColor', A, { kind: 'color', default: '#ffffff', label: 'Current page color' }),
+    prop('height', A, num(64, 44, 120, 1, 'Height (px)')),
+    prop('barStyle', A, { kind: 'select', default: 'floating', options: ['floating', 'full'], labels: { floating: 'Floating', full: 'Full width' }, label: 'Style' }),
+    prop('labels', A, { kind: 'bool', default: true, label: 'Labels' }),
+    prop('showOn', I, { kind: 'select', default: 'mobile', options: ['mobile', 'always'], labels: { mobile: 'Small screens only', always: 'Always' }, label: 'Show on' })
+  ])
+];
+
 export const components = [
   {
     name: 'StickerClick',
@@ -282,6 +399,8 @@ export const components = [
       prop('gap', A, num(32, 0, 200, 1, 'Space above panels (px)'))
     ]
   }
+  ,
+  ...MENUS
 ];
 
 const content = text => [{ name: 'block', label: 'Content', children: [{ name: 'heading', settings: { text, tag: 'h2' } }] }];
@@ -300,6 +419,8 @@ export const overrides = {
       children: [{ name: 'heading', settings: { text: t, tag: 'h3' } }, { name: 'text-basic', settings: { text: `What the ${t.toLowerCase()} part of a project looks like. Replace this block with any Bricks elements.` } }]
     }))
   },
+  ...Object.fromEntries(MENUS.filter(m => m.name !== 'TabBarNav').map(m => [m.name, { layout: 'block', eager: true, theme: 'light', module: `nav/${m.name.replace(/bar$/, '')}` }])),
+  TabBarNav: { layout: 'block', eager: true, module: 'nav/TabBarNav', theme: 'light' },
   // Loaded at once: it sits at the top of every page.
   NavigationBar: { layout: 'block', eager: true }
 };

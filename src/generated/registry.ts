@@ -327,5 +327,13 @@ export const registry: Registry = {
   'parallax-image': { load: () => import('../bloomin/ParallaxImage'), meta: {"layout":"block"} },
   'image-reveal': { load: () => import('../bloomin/ImageReveal'), meta: {"layout":"block","colors":["curtainColor"]} },
   'highlight-text': { load: () => import('../bloomin/HighlightText'), meta: {"layout":"text","colors":["color","highlightedText"]} },
-  'tabs': { load: () => import('../bloomin/Tabs'), meta: {"layout":"block","colors":["accent","activeColor","color","trackColor"],"slots":{"mode":"list","prop":"children"}} }
+  'tabs': { load: () => import('../bloomin/Tabs'), meta: {"layout":"block","colors":["accent","activeColor","color","trackColor"],"slots":{"mode":"list","prop":"children"}} },
+  'pill-navbar': { load: () => import('../bloomin/nav/PillNav'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor","pillBackground","highlight","highlightText"],"eager":true} },
+  'split-nav': { load: () => import('../bloomin/nav/SplitNav'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} },
+  'dropdown-nav': { load: () => import('../bloomin/nav/DropdownNav'), meta: {"layout":"block","colors":["background","color","accent","accentText","dropdownBackground","dropdownColor"],"eager":true} },
+  'drawer-menu': { load: () => import('../bloomin/nav/DrawerMenu'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} },
+  'circle-menu': { load: () => import('../bloomin/nav/CircleMenu'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} },
+  'curtain-menu': { load: () => import('../bloomin/nav/CurtainMenu'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor","layers.*"],"eager":true} },
+  'image-menu': { load: () => import('../bloomin/nav/ImageMenu'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} },
+  'tab-bar-nav': { load: () => import('../bloomin/nav/TabBarNav'), meta: {"layout":"block","colors":["color","accent","background","activeColor"],"nodes":["links.*.icon"],"eager":true} }
 };

@@ -1313,3 +1313,35 @@ final class Highlight_Text extends \BricksReactBits\Element {
 final class Tabs extends \BricksReactBits\Element {
 	public $name = 'rbb-tabs';
 }
+
+final class Pill_Navbar extends \BricksReactBits\Element {
+	public $name = 'rbb-pill-navbar';
+}
+
+final class Split_Nav extends \BricksReactBits\Element {
+	public $name = 'rbb-split-nav';
+}
+
+final class Dropdown_Nav extends \BricksReactBits\Element {
+	public $name = 'rbb-dropdown-nav';
+}
+
+final class Drawer_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-drawer-menu';
+}
+
+final class Circle_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-circle-menu';
+}
+
+final class Curtain_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-curtain-menu';
+}
+
+final class Image_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-image-menu';
+}
+
+final class Tab_Bar_Nav extends \BricksReactBits\Element {
+	public $name = 'rbb-tab-bar-nav';
+}

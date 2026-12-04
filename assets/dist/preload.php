@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 'runtime' => 'runtime.js',
-'core' => ['chunks/core-DLcXszFt.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
+'core' => ['chunks/core-DGuIMM-G.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
 'elements' => [
 	'ascii-text' => [
 	'js' => ['chunks/ASCIIText-sriPMvw0.js'],
@@ -355,7 +355,7 @@ return [
 	'css' => ['chunks/DepthCarousel-BR_AV3PG.css']
 ],
 	'dock' => [
-	'js' => ['chunks/Dock-2h9dkZC5.js'],
+	'js' => ['chunks/Dock-DlkfoMuB.js'],
 	'css' => ['chunks/Dock-B1iIgtxZ.css']
 ],
 	'dome-gallery' => [
@@ -1309,6 +1309,38 @@ return [
 	'tabs' => [
 	'js' => ['chunks/Tabs-B75SjOED.js'],
 	'css' => ['chunks/Tabs-B-9YE2X6.css']
+],
+	'pill-navbar' => [
+	'js' => ['chunks/PillNav-DaNAtmnx.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/PillNav-LHQUWZRv.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'split-nav' => [
+	'js' => ['chunks/SplitNav-P0h3SBkR.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/SplitNav-CZBVv5Cx.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'dropdown-nav' => [
+	'js' => ['chunks/DropdownNav-BiWyRKzd.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/DropdownNav-8NB4aUVD.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'drawer-menu' => [
+	'js' => ['chunks/DrawerMenu-CNFAs51G.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/DrawerMenu-CflM9ki9.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'circle-menu' => [
+	'js' => ['chunks/CircleMenu-D6DONzGg.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/CircleMenu-Czw6cxBj.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'curtain-menu' => [
+	'js' => ['chunks/CurtainMenu-DWfAkiwh.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/CurtainMenu-2c7BcV3K.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'image-menu' => [
+	'js' => ['chunks/ImageMenu-CrTnbExp.js', 'chunks/demo-CnhPSpA9.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/ImageMenu-CoR0Z92G.css', 'chunks/shared-DaG0Z-xt.css']
+],
+	'tab-bar-nav' => [
+	'js' => ['chunks/TabBarNav-7OGSTckk.js', 'chunks/shared-BxVP_lIs.js'],
+	'css' => ['chunks/TabBarNav-BfSR9BBL.css', 'chunks/shared-DaG0Z-xt.css']
 ]
 ]
 ];

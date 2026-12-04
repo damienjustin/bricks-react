@@ -329,8 +329,8 @@ final class Props {
 	}
 
 	/**
-	 * Selected WordPress menu → its top-level items, in the shape of a links
-	 * repeater: [ { label, link, newTab } ].
+	 * Selected WordPress menu → its items, in the shape of a links repeater:
+	 * [ { label, link, newTab, children: [ … ] } ], two levels deep.
 	 */
 	public static function menu( $raw ) {
 		$id = is_array( $raw ) ? reset( $raw ) : $raw;
@@ -341,18 +341,23 @@ final class Props {
 		if ( ! $items ) {
 			return null;
 		}
-		$out = [];
+		$top   = [];
+		$index = [];
 		foreach ( $items as $item ) {
-			if ( (int) $item->menu_item_parent ) {
-				continue;
-			}
-			$out[] = [
+			$entry = [
 				'label'  => wp_strip_all_tags( $item->title ),
 				'link'   => esc_url_raw( $item->url ),
 				'newTab' => '_blank' === $item->target,
 			];
+			$parent = (int) $item->menu_item_parent;
+			if ( ! $parent ) {
+				$top[]                                  = $entry;
+				$index[ isset( $item->ID ) ? (int) $item->ID : -1 ] = count( $top ) - 1;
+			} elseif ( isset( $index[ $parent ] ) ) {
+				$top[ $index[ $parent ] ]['children'][] = $entry;
+			}
 		}
-		return $out ? $out : null;
+		return $top ? $top : null;
 	}
 
 	/** Bricks icon control value → HTML markup. */

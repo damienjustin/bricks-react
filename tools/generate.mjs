@@ -458,6 +458,7 @@ for (const c of components) {
   const o = overrides[c.name] || {};
   const cat = CATEGORY[c.category];
   const slug = kebab(c.name);
+  if (php[slug]) throw new Error(`Two elements share the slug "${slug}" (${c.name}): rename one.`);
   const hx = c.library === 'hyperiux';
   const layout = o.layout || (hx && HX_LAYOUT[c.group]) || cat.layout;
   const hxGroups = {};
@@ -568,7 +569,7 @@ for (const c of components) {
   registry.push({
     slug,
     name: c.name,
-    importPath: hx ? `./hyperiux/${c.module.split('/')[1]}` : c.library === 'bloomin' ? `../bloomin/${c.name}` : c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
+    importPath: hx ? `./hyperiux/${c.module.split('/')[1]}` : c.library === 'bloomin' ? `../bloomin/${o.module || c.name}` : c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
     meta: {
       layout,
       ...(colorPaths.length ? { colors: colorPaths } : {}),
