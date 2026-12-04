@@ -18,6 +18,8 @@ export type CallChipIcon = 'terminal' | 'file' | 'search' | 'edit';
 
 export interface CallChipProps {
   icon?: CallChipIcon | ReactNode;
+  // Bricks: an icon shown instead of the preset one.
+  customIcon?: ReactNode;
   name?: string;
   argument?: string;
   status?: CallChipStatus;
@@ -56,6 +58,7 @@ const glyphOf = (s: CallChipStatus): Glyph => (s === 'done' ? 'check' : s === 'e
 
 const CallChip: React.FC<CallChipProps> = ({
   icon = 'terminal',
+  customIcon, // Bricks
   name = 'bash',
   argument = 'npm test',
   status = 'running',
@@ -174,7 +177,7 @@ const CallChip: React.FC<CallChipProps> = ({
 
   const font = Math.max(11, Math.round(size * 0.38));
   const glyphState = (g: Glyph) => (g === roll.current.cur ? 'in' : g === roll.current.prev ? 'out' : undefined);
-  const toolIcon = typeof icon === 'string' ? (ICONS[icon as CallChipIcon] ?? ICONS.terminal) : null;
+  const toolIcon = customIcon ? null : typeof icon === 'string' ? (ICONS[icon as CallChipIcon] ?? ICONS.terminal) : null; // Bricks: customIcon wins
   const iconSize = font + 2;
 
   return (
@@ -208,7 +211,7 @@ const CallChip: React.FC<CallChipProps> = ({
       <span ref={fillRef} className="call-chip__fill" aria-hidden="true" />
       <span className="call-chip__slot" aria-hidden="true">
         <span className="call-chip__glyph" data-state={glyphState('tool')}>
-          {toolIcon ? <HugeiconsIcon icon={toolIcon} size={iconSize} strokeWidth={1.8} /> : icon}
+          {toolIcon ? <HugeiconsIcon icon={toolIcon} size={iconSize} strokeWidth={1.8} /> : (customIcon ?? icon)}
         </span>
         <span className="call-chip__glyph" data-state={glyphState('check')}>
           <HugeiconsIcon icon={Tick02Icon} size={iconSize} strokeWidth={2.2} />

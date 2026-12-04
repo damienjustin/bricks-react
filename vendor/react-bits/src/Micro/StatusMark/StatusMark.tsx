@@ -11,6 +11,8 @@ export interface StatusMarkProps {
   status?: StatusMarkStatus;
   progress?: number;
   label?: ReactNode;
+  // Bricks: words read out for each status (pending, running, done, failed, cancelled).
+  statusLabels?: Partial<Record<StatusMarkStatus, string>>;
   color?: string;
   doneColor?: string;
   errorColor?: string;
@@ -47,6 +49,7 @@ const StatusMark: React.FC<StatusMarkProps> = ({
   status = 'pending',
   progress,
   label,
+  statusLabels, // Bricks
   color = 'currentColor',
   doneColor = '#22c55e',
   errorColor = '#ef4444',
@@ -132,7 +135,8 @@ const StatusMark: React.FC<StatusMarkProps> = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [status, determinate, targetArc, reduce, C, P, spinDuration]);
 
-  const spoken = TEXT[status] + (determinate ? `, ${Math.round(clamp01(progress as number) * 100)}%` : '');
+  const spoken = ({ ...TEXT, ...statusLabels } as Record<StatusMarkStatus, string>)[status] // Bricks: editable status words
+    + (determinate ? `, ${Math.round(clamp01(progress as number) * 100)}%` : '');
   const hasLabel = label !== undefined && label !== null;
 
   return (

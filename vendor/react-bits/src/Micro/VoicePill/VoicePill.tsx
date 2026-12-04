@@ -7,7 +7,8 @@ import React, {
   type CSSProperties,
   type KeyboardEvent,
   type MouseEvent,
-  type PointerEvent
+  type PointerEvent,
+  type ReactNode // Bricks
 } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { ArrowLeft01Icon, Mic01Icon } from '@hugeicons/core-free-icons';
@@ -49,6 +50,9 @@ export interface VoicePillProps {
   reactive?: VoicePillSource;
   disabled?: boolean;
   ariaLabel?: string;
+  // Bricks: the slide-to-cancel hint and an icon replacing the microphone.
+  cancelLabel?: string;
+  icon?: ReactNode;
   onStart?: (info: { source: VoicePillSource }) => void;
   onStop?: (info: { reason: VoicePillStopReason; duration: number }) => void;
   className?: string;
@@ -243,6 +247,8 @@ const VoicePill: React.FC<VoicePillProps> = ({
   reactive = 'simulated',
   disabled = false,
   ariaLabel = 'Dictate',
+  cancelLabel = 'Cancel', // Bricks
+  icon, // Bricks
   onStart,
   onStop,
   className = ''
@@ -496,7 +502,7 @@ const VoicePill: React.FC<VoicePillProps> = ({
       {slideToCancel ? (
         <span className="voice-pill__cancel" aria-hidden="true">
           <HugeiconsIcon icon={ArrowLeft01Icon} size={12} strokeWidth={2.2} />
-          <span>Cancel</span>
+          <span>{cancelLabel /* Bricks */}</span>
         </span>
       ) : null}
       {showTime ? (
@@ -506,7 +512,7 @@ const VoicePill: React.FC<VoicePillProps> = ({
       ) : null}
       <span className="voice-pill__glyph">
         <span className="voice-pill__mic">
-          <HugeiconsIcon icon={Mic01Icon} size={Math.round(size * 0.54)} strokeWidth={2} />
+          {icon ?? <HugeiconsIcon icon={Mic01Icon} size={Math.round(size * 0.54)} strokeWidth={2} />}
         </span>
         <span className="voice-pill__stop" aria-hidden="true" />
       </span>

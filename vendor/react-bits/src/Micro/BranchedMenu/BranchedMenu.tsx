@@ -18,13 +18,25 @@ export interface BranchedMenuChild {
   value: string;
   label: string;
   icon?: ReactNode | IconSvgElement;
+  // Bricks: optional link, rendered as <a>.
+  href?: string;
+  newTab?: boolean;
 }
 
 export interface BranchedMenuItem {
   label: string;
   value?: string;
   children?: BranchedMenuChild[];
+  // Bricks: optional link of a section without children, rendered as <a>.
+  href?: string;
+  newTab?: boolean;
 }
+
+// Bricks: attributes of a head or item, a link when it has an href.
+const linkProps = (it: { href?: string; newTab?: boolean }) =>
+  it.href
+    ? { href: it.href, ...(it.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
+    : { type: 'button' as const };
 
 export interface BranchedMenuProps {
   items?: BranchedMenuItem[];
@@ -101,7 +113,7 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
     return first?.children?.[0]?.value ?? '';
   });
   const navRef = useRef<HTMLElement>(null);
-  const heads = useRef<(HTMLButtonElement | null)[]>([]);
+  const heads = useRef<(HTMLElement | null)[]>([]); // Bricks: heads can be links
   const markerRef = useRef<HTMLSpanElement>(null);
   const latest = useRef<{ onSelect?: BranchedMenuProps['onSelect']; onToggle?: BranchedMenuProps['onToggle'] }>({});
   latest.current = { onSelect, onToggle };
@@ -183,13 +195,14 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
         const leafValue = item.value ?? item.label;
         const leafActive = !kids && leafValue === active;
         const bodyH = kids ? PAD * 2 + kids.length * rowHeight : 0;
+        const HeadTag = (!kids && item.href ? 'a' : 'button') as 'button'; // Bricks: link heads
         return (
           <div key={item.value ?? item.label} className="branched-menu__section" data-open={isOpen ? '' : undefined}>
-            <button
-              ref={el => {
+            <HeadTag
+              ref={(el: HTMLElement | null) => {
                 heads.current[i] = el;
               }}
-              type="button"
+              {...(kids ? { type: 'button' as const } : linkProps(item))}
               className="branched-menu__head"
               aria-expanded={kids ? isOpen : undefined}
               aria-current={leafActive ? 'true' : undefined}
@@ -197,7 +210,7 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
               onClick={() => (kids ? toggle(i) : select(leafValue, item))}
             >
               {item.label}
-            </button>
+            </HeadTag>
             {kids ? (
               <div className="branched-menu__body">
                 <div className="branched-menu__fold">
@@ -219,10 +232,12 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
                         />
                       ))}
                     </svg>
-                    {kids.map(kid => (
-                      <button
+                    {kids.map(kid => {
+                      const ItemTag = (kid.href ? 'a' : 'button') as 'button'; // Bricks: link items
+                      return (
+                      <ItemTag
                         key={kid.value}
-                        type="button"
+                        {...linkProps(kid)}
                         className="branched-menu__item"
                         aria-current={kid.value === active ? 'true' : undefined}
                         data-active={kid.value === active ? '' : undefined}
@@ -235,8 +250,9 @@ const BranchedMenu: React.FC<BranchedMenuProps> = ({
                           </span>
                         ) : null}
                         <span className="branched-menu__label">{kid.label}</span>
-                      </button>
-                    ))}
+                      </ItemTag>
+                      );
+                    })}
                   </div>
                 </div>
               </div>

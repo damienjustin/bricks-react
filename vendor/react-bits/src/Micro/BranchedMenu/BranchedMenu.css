@@ -60,6 +60,7 @@
 }
 
 .branched-menu__head {
+  text-decoration: none; /* Bricks: heads and items can be links */
   display: block;
   margin: 0;
   padding: 9px 0;
@@ -141,6 +142,7 @@
 }
 
 .branched-menu__item {
+  text-decoration: none; /* Bricks: heads and items can be links */
   display: flex;
   align-items: center;
   gap: 8px;

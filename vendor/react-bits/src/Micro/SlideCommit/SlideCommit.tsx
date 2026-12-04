@@ -13,6 +13,8 @@ export interface SlideCommitProps {
   label?: ReactNode;
   doneLabel?: ReactNode;
   errorLabel?: ReactNode;
+  // Bricks: announced while the confirmation is pending.
+  pendingLabel?: string;
   onConfirm?: () => void | Promise<unknown>;
   onDone?: () => void;
   onError?: (reason: unknown) => void;
@@ -74,6 +76,7 @@ const SlideCommit: React.FC<SlideCommitProps> = ({
   label = 'Slide to pay',
   doneLabel = 'Paid',
   errorLabel = 'Payment failed',
+  pendingLabel = 'Working', // Bricks
   onConfirm,
   onDone,
   onError,
@@ -391,7 +394,8 @@ const SlideCommit: React.FC<SlideCommitProps> = ({
           </motion.div>
         </motion.div>
         <span className="slide-commit__sr" aria-live="polite">
-          {phase === 'pending' ? 'Working' : phase === 'done' ? doneLabel : phase === 'error' ? errorLabel : ''}
+          {/* Bricks: editable pending word */}
+          {phase === 'pending' ? pendingLabel : phase === 'done' ? doneLabel : phase === 'error' ? errorLabel : ''}
         </span>
       </motion.div>
     </div>

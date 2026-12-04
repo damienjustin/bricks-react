@@ -19,6 +19,9 @@ export type SlingAxis = 'any' | 'horizontal' | 'vertical';
 
 export interface SlingButtonProps {
   children?: ReactNode;
+  // Bricks: icon shown when there is no label (children), and the screen reader hint.
+  icon?: ReactNode;
+  hint?: string;
   onSend?: () => void;
   padColor?: string;
   iconColor?: string;
@@ -72,6 +75,7 @@ const rubberband = (o: number, dim: number, c = 0.55) => (o * dim * c) / (dim + 
 
 const SlingButton: React.FC<SlingButtonProps> = ({
   children,
+  icon, // Bricks
   onSend,
   padColor = '#f5f5f5',
   iconColor = '#18181b',
@@ -91,6 +95,7 @@ const SlingButton: React.FC<SlingButtonProps> = ({
   tapSends = true,
   disabled = false,
   ariaLabel = 'Send',
+  hint = 'Press Enter to send, or drag away and release.', // Bricks
   className = ''
 }) => {
   const reduce = useReducedMotion();
@@ -447,13 +452,14 @@ const SlingButton: React.FC<SlingButtonProps> = ({
         >
           <span className="sling-button__face">
             <span ref={iconRef} className="sling-button__icon">
-              {children ?? <HugeiconsIcon icon={ArrowUp02Icon} size={Math.round(size * 0.4)} strokeWidth={2.2} />}
+              {children ?? icon ?? <HugeiconsIcon icon={ArrowUp02Icon} size={Math.round(size * 0.4)} strokeWidth={2.2} />}
             </span>
           </span>
         </button>
       </motion.span>
       <span id={hintId} className="sling-button__sr">
-        Press Enter to send, or drag away and release.
+        {/* Bricks: editable hint */}
+        {hint}
       </span>
     </span>
   );

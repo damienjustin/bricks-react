@@ -54,6 +54,8 @@ export interface TearTicketProps {
   recenter?: boolean;
   disabled?: boolean;
   ariaLabel?: string;
+  // Bricks: announced once the stub is torn off.
+  usedLabel?: string;
   className?: string;
 }
 
@@ -244,6 +246,7 @@ const TearTicket: React.FC<TearTicketProps> = ({
   recenter = true,
   disabled = false,
   ariaLabel = 'Tear off the stub',
+  usedLabel = 'Used', // Bricks
   className = ''
 }) => {
   const reduce = useReducedMotion();
@@ -739,7 +742,7 @@ const TearTicket: React.FC<TearTicketProps> = ({
         </motion.div>
       </div>
       <span className="tear-ticket__sr" role="status">
-        {used ? 'Used' : ''}
+        {used ? usedLabel : '' /* Bricks */}
       </span>
     </div>
   );

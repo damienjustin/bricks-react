@@ -17,6 +17,9 @@ export interface FuseButtonProps {
   undoLabel?: string;
   doneLabel?: string;
   icon?: ReactNode;
+  // Bricks: icons of the undo and done faces.
+  undoIcon?: ReactNode;
+  doneIcon?: ReactNode;
   color?: string;
   background?: string;
   fuseColor?: string;
@@ -60,6 +63,8 @@ const FuseButton: React.FC<FuseButtonProps> = ({
   undoLabel = 'Undo',
   doneLabel = 'Archived',
   icon,
+  undoIcon, // Bricks
+  doneIcon, // Bricks
   color = '#f5f5f5',
   background = '#27272a',
   fuseColor = '#f5a524',
@@ -274,14 +279,14 @@ const FuseButton: React.FC<FuseButtonProps> = ({
         onClick={undo}
       >
         <span className="fuse-button__icon fuse-button__icon--undo" aria-hidden="true">
-          <HugeiconsIcon icon={Undo02Icon} size={preset.icon} strokeWidth={2} />
+          {undoIcon ?? <HugeiconsIcon icon={Undo02Icon} size={preset.icon} strokeWidth={2} />}
         </span>
         {undoLabel}
         {fuse !== 'outline' ? line : null}
       </button>
       <span className="fuse-button__face fuse-button__settled" inert={phase !== 'settled'}>
         <span className="fuse-button__icon" aria-hidden="true">
-          <HugeiconsIcon icon={Tick02Icon} size={preset.icon} strokeWidth={2.2} />
+          {doneIcon ?? <HugeiconsIcon icon={Tick02Icon} size={preset.icon} strokeWidth={2.2} />}
         </span>
         {doneLabel}
       </span>

@@ -12,6 +12,8 @@ export interface HoldButtonProps {
   doneLabel?: ReactNode;
   icon?: ReactNode;
   doneIcon?: ReactNode;
+  // Bricks: screen reader hint; {seconds} is replaced by the hold time.
+  hint?: string;
   backgroundColor?: string;
   fillColor?: string;
   textColor?: string;
@@ -63,6 +65,7 @@ const HoldButton: React.FC<HoldButtonProps> = ({
   doneLabel = 'Deleted',
   icon = null,
   doneIcon = null,
+  hint = 'Press and hold for {seconds} seconds to confirm', // Bricks
   backgroundColor = '#27272a',
   fillColor = '#5227FF',
   textColor = '#f5f5f5',
@@ -310,7 +313,8 @@ const HoldButton: React.FC<HoldButtonProps> = ({
         </span>
       </span>
       <span id={hintId} className="hold-button__sr">
-        Press and hold for {Math.round(holdTime / 100) / 10} seconds to confirm
+        {/* Bricks: editable hint */}
+        {hint.replace('{seconds}', String(Math.round(holdTime / 100) / 10))}
       </span>
     </button>
   );

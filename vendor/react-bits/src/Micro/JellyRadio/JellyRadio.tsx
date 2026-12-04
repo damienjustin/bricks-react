@@ -111,7 +111,7 @@ const JellyRadio: React.FC<JellyRadioProps> = ({
   ariaLabel = 'Options',
   className = ''
 }) => {
-  const list = items.map(it => (typeof it === 'string' ? { value: it, label: it } : it));
+  const list = items.map(it => (typeof it === 'string' ? { value: it, label: it } : { ...it, value: it.value ?? String(it.label) })); // Bricks: value defaults to the label
   const [inner, setInner] = useState(() => defaultValue ?? list[0]?.value);
   const current = value ?? inner;
   const at = Math.max(

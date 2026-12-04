@@ -16,6 +16,8 @@ export interface SwipeToastProps {
   description?: ReactNode;
   icon?: ReactNode;
   actionLabel?: ReactNode;
+  // Bricks: accessible name of the close button.
+  closeLabel?: string;
   onAction?: () => void;
   open?: boolean;
   onClose?: (reason: SwipeToastCloseReason) => void;
@@ -75,6 +77,7 @@ const SwipeToast: React.FC<SwipeToastProps> = ({
   description = '',
   icon,
   actionLabel = '',
+  closeLabel = 'Close', // Bricks
   onAction,
   open = true,
   onClose,
@@ -360,7 +363,7 @@ const SwipeToast: React.FC<SwipeToastProps> = ({
               </button>
             ) : null}
             {closeButton ? (
-              <button type="button" className="swipe-toast__close" aria-label="Close" onClick={() => close('close')}>
+              <button type="button" className="swipe-toast__close" aria-label={closeLabel /* Bricks */} onClick={() => close('close')}>
                 <HugeiconsIcon icon={Cancel01Icon} size={12} strokeWidth={2.5} />
               </button>
             ) : null}
