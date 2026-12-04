@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: arrow color, autoplay delay, chapter fallback and button labels as props.
 "use client";
 
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
@@ -42,6 +43,11 @@ type ParallaxStripSliderProps = {
   showClue?: boolean;
   clueText?: string;
   accentColor?: string;
+  iconColor?: string;
+  autoplayDelay?: number;
+  chapterPrefix?: string;
+  prevLabel?: string;
+  nextLabel?: string;
 };
 
 const DEFAULT_SLIDES: Slide[] = [
@@ -90,6 +96,11 @@ export default function ParallaxStripSlider({
   showClue = true,
   clueText = "Click either side and watch the next strip cut through.",
   accentColor = "#ffffff",
+  iconColor = "#000000",
+  autoplayDelay = AUTOPLAY_INTERVAL,
+  chapterPrefix = "Collection",
+  prevLabel = "Previous slide",
+  nextLabel = "Next slide",
 }: ParallaxStripSliderProps) {
   const [current, setCurrent] = useState(0);
   const [incoming, setIncoming] = useState<number | null>(null);
@@ -153,9 +164,9 @@ export default function ParallaxStripSlider({
     if (typeof window !== "undefined" && prefersReducedMotion()) return;
     const id = window.setInterval(() => {
       if (!isAnimating.current) onNext();
-    }, AUTOPLAY_INTERVAL);
+    }, Math.max(1000, autoplayDelay));
     return () => window.clearInterval(id);
-  }, [autoplay, total, onNext]);
+  }, [autoplay, autoplayDelay, total, onNext]);
 
   useLayoutEffect(
     () => {
@@ -555,7 +566,7 @@ export default function ParallaxStripSlider({
           style={{ color: accentColor }}
         >
           {activeSlide.chapter ??
-            `Collection ${String(caption + 1).padStart(2, "0")}`}
+            `${chapterPrefix} ${String(caption + 1).padStart(2, "0")}`}
         </span>
       </div>
 
@@ -578,7 +589,7 @@ export default function ParallaxStripSlider({
                 <button
                   key={dir}
                   type="button"
-                  aria-label={dir === "prev" ? "Previous slide" : "Next slide"}
+                  aria-label={dir === "prev" ? prevLabel : nextLabel}
                   onClick={dir === "prev" ? onPrev : onNext}
                   className="flex size-18 items-center justify-center rounded-full max-md:size-14"
                   style={{ backgroundColor: accentColor }}
@@ -586,7 +597,7 @@ export default function ParallaxStripSlider({
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
-                    stroke="#000000"
+                    stroke={iconColor}
                     strokeWidth="2"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -632,12 +643,12 @@ export default function ParallaxStripSlider({
               <span
                 ref={line1Ref}
                 className="absolute left-1/2 top-1/2 h-0.5 w-4"
-                style={{ backgroundColor: "#000000" }}
+                style={{ backgroundColor: iconColor }}
               />
               <span
                 ref={line2Ref}
                 className="absolute left-1/2 top-1/2 h-0.5 w-4"
-                style={{ backgroundColor: "#000000" }}
+                style={{ backgroundColor: iconColor }}
               />
             </div>
           </div>

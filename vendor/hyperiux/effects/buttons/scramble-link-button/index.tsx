@@ -1,7 +1,8 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: scramble characters and the icon (also a React node) as props.
 "use client";
 
-import React, { useEffect, useRef, useState, type ComponentPropsWithoutRef, type ComponentType, type CSSProperties, type MouseEventHandler, type PointerEvent, type ReactNode } from "react";
+import React, { isValidElement, useEffect, useRef, useState, type ComponentPropsWithoutRef, type ComponentType, type CSSProperties, type MouseEventHandler, type PointerEvent, type ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 
 const DEFAULT_TEXT = "Hover me";
@@ -18,6 +19,7 @@ interface GetScrambledTextOptions {
   iteration: number;
   maxIterations: number;
   revealStagger: number;
+  glyphs?: string;
 }
 
 function getScrambledText({
@@ -25,6 +27,7 @@ function getScrambledText({
   iteration,
   maxIterations,
   revealStagger,
+  glyphs = GLYPHS,
 }: GetScrambledTextOptions): string {
   let output = "";
 
@@ -44,7 +47,7 @@ function getScrambledText({
       continue;
     }
 
-    output += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    output += glyphs[Math.floor(Math.random() * glyphs.length)];
   }
 
   return output;
@@ -62,8 +65,9 @@ export interface ScrambleLinkButtonOwnProps {
   showLine?: boolean;
   lineClassName?: string;
   showArrow?: boolean;
-  icon?: ComponentType<{ className?: string }>;
+  icon?: ComponentType<{ className?: string }> | ReactNode;
   iconClassName?: string;
+  glyphs?: string;
   scrambleDuration?: number;
   stepMs?: number;
   revealStagger?: number;
@@ -167,6 +171,7 @@ export default function ScrambleLinkButton({
         iteration,
         maxIterations,
         revealStagger,
+        glyphs: glyphs || GLYPHS,
       });
 
       if (iteration >= maxIterations) {
@@ -238,7 +243,14 @@ export default function ScrambleLinkButton({
 
       {showArrow && Icon && (
         <span className={`inline-flex items-center justify-center ${iconClassName}`}>
-          <Icon className="transition-transform duration-300 ease-in-out motion-reduce:rotate-0 motion-reduce:transition-none motion-safe:group-hover:-rotate-45 motion-safe:group-data-[pressed=true]:-rotate-45" />
+          {isValidElement(Icon) || typeof Icon === "string" ? (
+            <span className="inline-flex size-[1em] items-center justify-center transition-transform duration-300 ease-in-out motion-reduce:rotate-0 motion-reduce:transition-none motion-safe:group-hover:-rotate-45 motion-safe:group-data-[pressed=true]:-rotate-45 [&_svg]:size-full">{Icon as ReactNode}</span>
+          ) : (
+            (() => {
+              const IconComponent = Icon as ComponentType<{ className?: string }>;
+              return <IconComponent className="transition-transform duration-300 ease-in-out motion-reduce:rotate-0 motion-reduce:transition-none motion-safe:group-hover:-rotate-45 motion-safe:group-data-[pressed=true]:-rotate-45" />;
+            })()
+          )}
         </span>
       )}
     </a>

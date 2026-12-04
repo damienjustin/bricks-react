@@ -1,7 +1,8 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: word drawn when no images are given as a prop.
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 
 const DEFAULT_ROOT_MARGIN = "256px";
 
@@ -298,7 +299,7 @@ const toDataUri = (svg: string): string => `data:image/svg+xml,${encodeURICompon
 
 const letterMark = (letter: string): string =>
   toDataUri(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="92" fill="#fff">${letter}</text></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text x="50" y="50" text-anchor="middle" dominant-baseline="central" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="92" fill="#fff">${letter.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</text></svg>`,
   );
 
 const DEFAULT_IMAGES = "HYPERIUX".split("").map(letterMark);
@@ -328,10 +329,13 @@ interface DotTransitionProps {
   dotColor?: string;
   backgroundColor?: string;
   className?: string;
+  /** Letters drawn one after another when no images are given. */
+  word?: string;
 }
 
 export default function DotTransition({
-  images = DEFAULT_IMAGES,
+  images: imagesProp,
+  word = "HYPERIUX",
   spacing = DEFAULT_SPACING,
   dotSize = DEFAULT_DOT_SIZE,
   maxDotSize = DEFAULT_MAX_DOT_SIZE,
@@ -344,6 +348,13 @@ export default function DotTransition({
   backgroundColor = DEFAULT_BACKGROUND_COLOR,
   className = "",
 }: DotTransitionProps) {
+  const imagesKey = imagesProp && imagesProp.length ? imagesProp.join("|") : "";
+  const images = useMemo(() => {
+    if (imagesProp && imagesProp.length) return imagesProp;
+    const letters = Array.from(word || "").filter((letter) => letter.trim());
+    return letters.length && word !== "HYPERIUX" ? letters.map(letterMark) : DEFAULT_IMAGES;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [imagesKey, word]);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {

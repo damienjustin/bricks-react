@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: mobile hint texts and toggle as props.
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -387,6 +388,8 @@ interface DottedGridProps {
   trailFadeMs?: number;
   backgroundColor?: string;
   showDesktopHint?: boolean;
+  hideMobileHint?: boolean;
+  mobileHintDetail?: string;
   desktopHint?: string;
   mobileHint?: string;
   className?: string;
@@ -403,6 +406,8 @@ export default function DottedGrid({
   showDesktopHint = true,
   desktopHint = "Click anywhere to change the pattern.",
   mobileHint = "Works best on desktop",
+  hideMobileHint = false,
+  mobileHintDetail = "Here, tap & drag to explore",
   className = "",
 }: DottedGridProps) {
   const canvasRef  = useRef<HTMLCanvasElement | null>(null);
@@ -701,10 +706,12 @@ export default function DottedGrid({
           {desktopHint}
         </div>
       ) : null}
+      {!hideMobileHint ? (
       <div className="hidden max-lg:flex fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md text-white text-center text-sm leading-tight pointer-events-none">
         {mobileHint} <br />
-        Here, tap & drag to explore
+        {mobileHintDetail}
       </div>
+      ) : null}
 
     </section>
   );

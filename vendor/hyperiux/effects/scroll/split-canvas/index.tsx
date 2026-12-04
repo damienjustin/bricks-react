@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: sections (number, title, text, image) and text color as props.
 "use client";
 
 import gsap from "gsap";
@@ -440,6 +441,7 @@ interface PixelScrollCanvasProps {
  gridSize?: number;
  numSlices?: number;
  canvasSize?: number;
+ images?: string[];
 }
 
 function SplitCanvasComp({
@@ -447,7 +449,9 @@ function SplitCanvasComp({
  gridSize = 16,
  numSlices = 32,
  canvasSize: canvasSizeProp = 599,
+ images = imageSources,
 }: PixelScrollCanvasProps) {
+ const imagesKey = images.join("|");
  const containerRef = useRef<HTMLDivElement | null>(null);
  const hasInit = useRef(false);
 
@@ -525,7 +529,7 @@ function SplitCanvasComp({
  // Transition happens when section border passes through canvas
  // Border enters at bottom of canvas, exits at top
 
- const numSections = imageSources.length;
+ const numSections = images.length;
  const viewportHeight = window.innerHeight;
  const sectionHeight = viewportHeight; // 100vh per section
 
@@ -607,7 +611,7 @@ function SplitCanvasComp({
  const loadAllImages = async () => {
  try {
  const canvases = await Promise.all(
- imageSources.map(src => loadSvgAsCanvas(src, canvasSize))
+ images.map(src => loadSvgAsCanvas(src, canvasSize))
  );
 
  const canvasTextures = canvases.map(canvas => {
@@ -643,7 +647,8 @@ function SplitCanvasComp({
  container.innerHTML ='';
  }
  };
- }, [wrapperRef, gridSize, numSlices, canvasSizeProp]);
+ // eslint-disable-next-line react-hooks/exhaustive-deps
+ }, [wrapperRef, gridSize, numSlices, canvasSizeProp, imagesKey]);
 
  return (
  <div
@@ -658,22 +663,28 @@ interface SplitCanvasProps {
     gridSize?: number;
     numSlices?: number;
     canvasSize?: number;
+    items?: { number?: string; title?: string; description?: string; image?: string }[];
+    textColor?: string;
 }
 export default function SplitCanvas({
     bgColor = "#F5F5F0",
     gridSize = 16,
     numSlices = 32,
     canvasSize = 599,
+    items,
+    textColor,
 }: SplitCanvasProps) {
     const wrapperRef = useRef<HTMLDivElement | null>(null);
+    const list = items && items.length ? items : sections.map((section, i) => ({ ...section, image: imageSources[i] }));
+    const images = list.map((item, i) => item.image || imageSources[i % imageSources.length]);
 
     return (
         <ReactLenis root options={{ autoRaf: true, duration: 1.5 }}>
-            <main className="min-h-screen text-black" style={{ backgroundColor: bgColor }}>
+            <main className="min-h-screen text-black" style={{ backgroundColor: bgColor, ...(textColor ? { color: textColor } : {}) }}>
                 <div
                     ref={wrapperRef}
                     className="relative"
-                    style={{ height: `${sections.length * 100}vh` }}
+                    style={{ height: `${list.length * 100}vh` }}
                 >
                     {/* Fixed Canvas Container - higher z-index to be visible */}
                     <div className="sticky top-0 overflow-hidden h-screen w-full flex items-center justify-center z-30 max-md:items-center">
@@ -682,12 +693,13 @@ export default function SplitCanvas({
                             gridSize={gridSize}
                             numSlices={numSlices}
                             canvasSize={canvasSize}
+                            images={images}
                         />
                     </div>
 
                     {/* Content Sections */}
                     <div className="absolute inset-0 z-30 pointer-events-none px-10 max-lg:px-6 ">
-                        {sections.map((section, i) => (
+                        {list.map((section, i) => (
                             <div
                                 key={i}
                                 className="h-screen flex py-24 max-md:py-10 border-t border-black/40 max-lg:pb-20 max-md:pb-20 "

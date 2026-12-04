@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: heading, numbers, suffixes, replay button and colors of the demo as props.
 "use client";
 
 import gsap from "gsap";
@@ -109,7 +110,7 @@ const StatItem = memo(({ stat, textColor, textSize, fontWeight, trigger, duratio
  <div className="flex flex-col items-center justify-start h-fit gap-[1vw] w-fit max-md:flex-row max-md:justify-between max-md:pl-[4vw] max-md:gap-[4vw]">
  <h3
  dir="ltr"
- className={`${(fontWeight && __NumberCounterOne_FONT_WEIGHTS[fontWeight]) ||"font-normal"} leading-[1.2] flex items-center max-lg:text-[7vw] max-md:text-[12vw] ${textSize}`}
+ className={`hx-counter-value ${(fontWeight && __NumberCounterOne_FONT_WEIGHTS[fontWeight]) ||"font-normal"} leading-[1.2] flex items-center max-lg:text-[7vw] max-md:text-[12vw] ${textSize}`}
  >
  {prefix && <span style={{ color: textColor }}>{prefix}</span>}
  {renderDigits(value, textColor, trigger, duration, stagger, reducedMotion)}
@@ -266,7 +267,7 @@ const NumberCounterTwo = ({
  return (
  <div ref={containerRef} className="flex items-end gap-[2vw] w-fit max-lg:gap-0">
  <div
- className={`flex items-end font-display leading-none ${textSize} ${(fontWeight && __NumberCounterTwo_FONT_WEIGHTS[fontWeight]) ||'font-normal'}`}
+ className={`hx-counter-value flex items-end font-display leading-none ${textSize} ${(fontWeight && __NumberCounterTwo_FONT_WEIGHTS[fontWeight]) ||'font-normal'}`}
  style={{ color }}
  >
  {cleanValue.split('').map((digit, index) => (
@@ -406,7 +407,7 @@ const NumberCounterThree = ({
 
  return (
  <div
- className={`flex items-end gap-[0.05em] max-lg:gap-0 ${textSize}`}
+ className={`hx-counter-value flex items-end gap-[0.05em] max-lg:gap-0 ${textSize}`}
  style={{
  fontWeight,
  color: textColor,
@@ -443,6 +444,30 @@ export default function NumberCounter({
     duration = 1.5,
     stagger = 0.1,
     textColor = "#021A54",
+    heading = "Numbers That Speak for Themselves",
+    firstValue = "936",
+    firstSuffix = "",
+    secondValue = "594",
+    thirdValue = "246",
+    thirdSuffix = "",
+    replayLabel = "Replay",
+    hideReplay = false,
+    backgroundColor,
+    headingColor,
+}: {
+    duration?: number;
+    stagger?: number;
+    textColor?: string;
+    heading?: string;
+    firstValue?: string;
+    firstSuffix?: string;
+    secondValue?: string;
+    thirdValue?: string;
+    thirdSuffix?: string;
+    replayLabel?: string;
+    hideReplay?: boolean;
+    backgroundColor?: string;
+    headingColor?: string;
 }) {
     const prefersReducedMotion = usePrefersReducedMotion()
     const [replayOneKey, setReplayOneKey] = useState(0)
@@ -455,41 +480,43 @@ export default function NumberCounter({
 
     return (
         <>
-            <div className="min-h-screen w-screen bg-white flex items-center justify-center p-10">
+            <div className="min-h-screen w-screen bg-white flex items-center justify-center p-10" style={backgroundColor ? { backgroundColor } : undefined}>
                 <div className="w-full max-w-6xl max-md:pt-10 flex flex-col items-center gap-10">
-                    <h1 className="text-[3vw] max-lg:text-[4vw] max-md:text-[7vw] text-[#111111] text-center">
-                        Numbers That Speak for Themselves
+                    {heading ? (
+                    <h1 className="text-[3vw] max-lg:text-[4vw] max-md:text-[7vw] text-[#111111] text-center" style={headingColor ? { color: headingColor } : undefined}>
+                        {heading}
                     </h1>
+                    ) : null}
 
                     <div className={`w-full flex flex-col md:flex-row items-stretch justify-center gap-8 ${prefersReducedMotion ? 'animate-[number-counter-static-fade_420ms_ease-out_both]' : ''}`}>
                         <div className="flex-1 min-w-65 rounded-md border border-black/10 bg-white shadow-sm p-8 flex flex-col items-center">
                             <div className="flex-1 w-full flex items-center justify-center">
                                 <NumberCounterOne
-                                    key={`${replayOneKey}-${duration}-${stagger}-${textColor}`}
+                                    key={`${replayOneKey}-${duration}-${stagger}-${textColor}-${firstValue}-${firstSuffix}`}
                                     textColor={textColor}
                                     textSize="text-[5vw] md:text-[3.2vw]"
                                     fontWeight="normal"
-                                    stats={[{ value: "936", suffix: "" }]}
+                                    stats={[{ value: firstValue, suffix: firstSuffix }]}
                                     duration={duration}
                                     stagger={stagger}
                                     reducedMotion={prefersReducedMotion}
                                 />
                             </div>
-                            <button
+                            {!hideReplay && <button
                                 type="button"
                                 onClick={handleReplayOne}
                                 disabled={prefersReducedMotion}
                                 className="mt-6 px-5 py-2 rounded-full bg-[#111111] text-white text-sm max-md:text-sm max-lg:text-lg cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
                             >
-                                Replay
-                            </button>
+                                {replayLabel}
+                            </button>}
                         </div>
 
                         <div className="flex-1 min-w-[260px] rounded-md border border-black/10 bg-white shadow-sm p-8 flex flex-col items-center">
                             <div className="flex-1 w-full flex items-center justify-center">
                                 <NumberCounterTwo
-                                    key={`${replayTwoKey}-${duration}-${stagger}-${textColor}`}
-                                    value="594"
+                                    key={`${replayTwoKey}-${duration}-${stagger}-${textColor}-${secondValue}`}
+                                    value={secondValue}
                                     textSize="text-[5vw] max-lg:text-[7vw] max-md:text-[12vw] md:text-[3.2vw]"
                                     color={textColor}
                                     fontWeight="normal"
@@ -498,21 +525,22 @@ export default function NumberCounter({
                                     reducedMotion={prefersReducedMotion}
                                 />
                             </div>
-                            <button
+                            {!hideReplay && <button
                                 type="button"
                                 onClick={handleReplayTwo}
                                 disabled={prefersReducedMotion}
                                 className="mt-6 px-5 py-2 max-md:text-sm max-lg:text-lg rounded-full bg-[#111111] text-white text-sm cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
                             >
-                                Replay
-                            </button>
+                                {replayLabel}
+                            </button>}
                         </div>
 
                         <div className="flex-1 min-w-[260px] rounded-md border border-black/10 bg-white shadow-sm p-8 flex flex-col items-center">
                             <div className="flex-1 w-full flex items-center justify-center">
                                 <NumberCounterThree
-                                    key={`${replayThreeKey}-${duration}-${stagger}-${textColor}`}
-                                    value="246"
+                                    key={`${replayThreeKey}-${duration}-${stagger}-${textColor}-${thirdValue}-${thirdSuffix}`}
+                                    value={thirdValue}
+                                    suffix={thirdSuffix}
                                     duration={duration}
                                     stagger={stagger}
                                     fontWeight="medium"
@@ -521,14 +549,14 @@ export default function NumberCounter({
                                     reducedMotion={prefersReducedMotion}
                                 />
                             </div>
-                            <button
+                            {!hideReplay && <button
                                 type="button"
                                 onClick={handleReplayThree}
                                 disabled={prefersReducedMotion}
                                 className="mt-6 px-5 py-2 max-md:text-sm max-lg:text-lg rounded-full bg-[#111111] text-white text-sm cursor-pointer disabled:cursor-not-allowed disabled:opacity-45"
                             >
-                                Replay
-                            </button>
+                                {replayLabel}
+                            </button>}
                         </div>
                     </div>
                     <style>{`

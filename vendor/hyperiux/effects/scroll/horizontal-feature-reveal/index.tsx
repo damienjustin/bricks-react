@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: items (number, title, paragraphs, image) as a prop; scroll length and travel follow the item count.
 
 "use client";
 
@@ -30,6 +31,7 @@ interface FeatureRevealProperty {
   title?: string;
   contentClass?: string;
   paragraphs?: string[];
+  alt?: string;
   triggers?: FeatureRevealTriggers;
 }
 
@@ -60,6 +62,9 @@ function HorizontalScrollComp({
   cardGap = 15,
 }: HorizontalScrollCompProps) {
   const travel = Math.max(0, translateX);
+  const cardCount = Math.max(1, propertiesData.length);
+  // Container shift that brings the last card in (79% for the four demo cards).
+  const shift = cardCount === 4 && cardGap === 15 ? 79 : (((cardCount - 1) * (80 + cardGap) + 3) / (cardCount * 80 + (cardCount - 1) * cardGap)) * 100;
   const uid = useId().replace(/:/g, "");
   const sectionId = `industries-${uid}`;
 
@@ -74,7 +79,7 @@ function HorizontalScrollComp({
       );
 
       gsap.to(".industry-container", {
-        xPercent: -79,
+        xPercent: -shift,
         ease: "none",
         scrollTrigger: {
           trigger: `#${sectionId}`,
@@ -218,12 +223,12 @@ function HorizontalScrollComp({
     });
 
     return () => ctx.revert();
-  }, [propertiesData, sectionId, travel]);
+  }, [propertiesData, sectionId, travel, shift]);
 
   return (
     <section
-      className="w-screen h-[600vh] relative z-10 max-lg:mt-0 max-lg:h-fit max-lg:py-[15%] max-lg:px-[7vw]"
-      style={{ backgroundColor: bgColor, color: textColor }}
+      className="w-screen h-[calc(var(--hfr-cards,4)*150vh)] relative z-10 max-lg:mt-0 max-lg:h-fit max-lg:py-[15%] max-lg:px-[7vw]"
+      style={{ backgroundColor: bgColor, color: textColor, "--hfr-cards": cardCount } as CSSProperties}
       id={sectionId}
     >
 
@@ -241,7 +246,7 @@ function HorizontalScrollComp({
               <div className="w-[40vw] h-screen overflow-hidden max-md:h-[110vw] max-lg:w-full max-md:rounded-[4vw] max-lg:h-[80vw] max-lg:rounded-[2vw]">
                 <img
                   src={property.image}
-                  alt={`property-img-${index + 1}`}
+                  alt={property.alt || `property-img-${index + 1}`}
                   className={`w-full h-full object-cover opacity-0 industry-img industry-${property.imgClass} max-lg:opacity-100`}
                   width={500}
                   height={1080}
@@ -263,7 +268,7 @@ function HorizontalScrollComp({
                   </h3>
 
                   <div className="space-y-[1.5vw] max-lg:text-[2.5vw] max-md:text-[4.2vw]">
-                    {(property.paragraphs as string[]).map((para, pIndex) => (
+                    {(property.paragraphs || []).map((para, pIndex) => (
                       <p
                         key={pIndex}
                         className={`opacity-0 industry-content max-lg:opacity-100 ${property.contentClass}`}
@@ -361,17 +366,42 @@ const PROPERTIES_DATA = [
   },
 ];
 
+/** Reveal timings of a card the demo data has none for, spread over the scroll. */
+const triggersFor = (index: number, count: number): FeatureRevealTriggers => {
+  if (count === PROPERTIES_DATA.length) return PROPERTIES_DATA[index].triggers;
+  const text = index === 0 ? -1 : Math.round((index * 66) / Math.max(1, count - 1));
+  const range = { start: `${text}% top`, end: `${text + 5}% top` };
+  return { img: { start: `${text - 20}% top`, end: `${text + 20}% top` }, no: range, title: range, content: range };
+};
+
 export const HorizontalFeatureReveal = ({
   bgColor = "#ffffff",
   textColor = "#000000",
   translateX = 30,
   cardGap = 15,
+  items,
+}: {
+  bgColor?: string;
+  textColor?: string;
+  translateX?: number;
+  cardGap?: number;
+  items?: FeatureRevealProperty[];
 }) => {
+  const data = items && items.length
+    ? items.map((item, i) => ({
+        ...item,
+        no: String(i + 1),
+        imgClass: `img-${i + 1}`,
+        titleClass: `property-title-${i + 1}`,
+        contentClass: `property-content-${i + 1}`,
+        triggers: item.triggers || triggersFor(i, items.length),
+      }))
+    : PROPERTIES_DATA;
   return (
 
       <div>
         <HorizontalScrollComp
-          propertiesData={PROPERTIES_DATA}
+          propertiesData={data}
           bgColor={bgColor}
           textColor={textColor}
           translateX={translateX}

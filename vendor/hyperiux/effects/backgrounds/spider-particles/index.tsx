@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: background color and the overlay texts as props.
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -326,6 +327,19 @@ interface SpiderParticlesProps {
   particleColor?: string | number;
   webColor?: string | number;
   centerColor?: string | number;
+  backgroundColor?: string;
+  hideOverlay?: boolean;
+  title?: string;
+  subtitle?: string;
+  trackingLabel?: string;
+  idleLabel?: string;
+  particlesLabel?: string;
+  radiusLabel?: string;
+  reachLabel?: string;
+  hint?: string;
+  positionLabel?: string;
+  mobileTitle?: string;
+  mobileText?: string;
 }
 
 // Component
@@ -341,6 +355,19 @@ export default function SpiderParticles({
   particleColor = 0xffffff,
   webColor = 0xffffff,
   centerColor = 0xffffff,
+  backgroundColor = "#000000",
+  hideOverlay = false,
+  title = "Spider Web",
+  subtitle = "Interactive particle field",
+  trackingLabel = "Tracking",
+  idleLabel = "Idle",
+  particlesLabel = "Particles",
+  radiusLabel = "Radius",
+  reachLabel = "Reach",
+  hint = "Move your cursor to explore",
+  positionLabel = "Position",
+  mobileTitle = "Open on desktop",
+  mobileText = "This effect is designed to be experienced with a cursor",
 }: SpiderParticlesProps) {
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(false);
@@ -361,7 +388,7 @@ export default function SpiderParticles({
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(width, height);
-    renderer.setClearColor(0x000000, 1);
+    renderer.setClearColor(new THREE.Color(backgroundColor), 1);
     mount.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
@@ -687,22 +714,24 @@ export default function SpiderParticles({
     particleColor,
     webColor,
     centerColor,
+    backgroundColor,
   ]);
 
   // UI
 
   const stats = [
-    { label: "Particles", value: particleCount },
-    { label: "Radius",    value: spotlightRadius },
-    { label: "Reach",     value: mouseConnectDist },
+    { label: particlesLabel, value: particleCount },
+    { label: radiusLabel,    value: spotlightRadius },
+    { label: reachLabel,     value: mouseConnectDist },
   ];
 
   return (
     <div
       ref={mountRef}
       className="relative w-full h-screen bg-black overflow-hidden cursor-none max-md:cursor-default"
+      style={{ backgroundColor }}
     >
-      <div className="absolute inset-0 z-10 pointer-events-none flex flex-col justify-between p-10">
+      {!hideOverlay && <div className="absolute inset-0 z-10 pointer-events-none flex flex-col justify-between p-10">
 
         {/* Top row */}
         <div className="flex items-start pt-15 justify-between">
@@ -718,20 +747,20 @@ export default function SpiderParticles({
                   active ? "text-white/50" : "text-white/20"
                 }`}
               >
-                {active ? "Tracking" : "Idle"}
+                {active ? trackingLabel : idleLabel}
               </span>
             </div>
             <h1 className="text-4xl font-light text-white/90 tracking-tight leading-none">
-              Spider Web
+              {title}
             </h1>
             <p className="text-md text-white/30 tracking-wide">
-              Interactive particle field
+              {subtitle}
             </p>
           </div>
 
           <div className="flex gap-6 max-lg:hidden">
-            {stats.map(({ label, value }) => (
-              <div key={label} className="flex flex-col gap-0.5 text-right">
+            {stats.map(({ label, value }, statIndex) => (
+              <div key={statIndex} className="flex flex-col gap-0.5 text-right">
                 <span className="text-sm uppercase tracking-widest text-white/25">
                   {label}
                 </span>
@@ -746,10 +775,10 @@ export default function SpiderParticles({
         {/* Mobile overlay - desktop-only effect notice */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-3 pointer-events-none select-none z-20 hidden max-lg:flex w-full px-14 text-center">
           <p className="text-white text-3xl font-light tracking-tight">
-            Open on desktop
+            {mobileTitle}
           </p>
           <p className="text-base text-white/50 tracking-wide">
-            This effect is designed to be experienced with a cursor
+            {mobileText}
           </p>
         </div>
 
@@ -759,7 +788,7 @@ export default function SpiderParticles({
             className={`transition-opacity duration-700 ${active ? "opacity-0" : "opacity-40"}`}
           >
             <p className="text-sm text-white tracking-widest uppercase">
-              Move your cursor to explore
+              {hint}
             </p>
             <div className="mt-1.5 w-8 h-px bg-white/20" />
           </div>
@@ -768,7 +797,7 @@ export default function SpiderParticles({
             className={`flex flex-col gap-1 text-right transition-opacity duration-500 ${active ? "opacity-100" : "opacity-0"}`}
           >
             <span className="text-sm uppercase tracking-widest text-white/25">
-              Position
+              {positionLabel}
             </span>
             <span className="font-mono text-md text-white/50 tracking-wider">
               {Math.round(pos.x)} · {Math.round(pos.y)}
@@ -776,7 +805,7 @@ export default function SpiderParticles({
           </div>
         </div>
 
-      </div>
+      </div>}
     </div>
   );
 }

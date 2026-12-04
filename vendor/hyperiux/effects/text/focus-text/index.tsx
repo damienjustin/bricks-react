@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: replay button label as a prop.
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -26,6 +27,7 @@ interface FocusTextProps {
   backgroundColor?: string;
   textColor?: string;
   showReplayButton?: boolean;
+  replayLabel?: string;
 }
 
 const DEFAULT_TEXT =
@@ -49,6 +51,7 @@ export default function FocusText({
   backgroundColor = "#000000",
   textColor = "#ffffff",
   showReplayButton = true,
+  replayLabel = "Replay animation",
 }: FocusTextProps) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const tweenRef = useRef<gsap.core.Tween | null>(null);
@@ -231,7 +234,7 @@ export default function FocusText({
           onClick={handleReplay}
           className="absolute inset-x-0 bottom-8 mx-auto inline-flex w-fit items-center justify-center rounded-full border border-white/20 bg-white/8 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.28em] text-white transition hover:border-white/40 hover:bg-white/14"
         >
-          Replay animation
+          {replayLabel}
         </button>
       )}
     </section>

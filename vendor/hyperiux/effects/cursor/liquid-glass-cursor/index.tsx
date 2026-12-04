@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: background color as a prop.
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
@@ -20,6 +21,7 @@ interface LiquidGlassCursorProps {
   distortion?: number;
   aberration?: number;
   className?: string;
+  backgroundColor?: string;
 }
 
 const TEXT_SELECTOR =
@@ -37,6 +39,7 @@ export default function LiquidGlassCursor({
   distortion = 36,
   aberration = 0.2,
   className = "",
+  backgroundColor,
 }: LiquidGlassCursorProps) {
   const ref = useRef<HTMLDivElement>(null);
   const rawId = useId();
@@ -185,6 +188,7 @@ export default function LiquidGlassCursor({
         targetH.set(size);
       }}
       className={`relative overflow-hidden bg-[#0c0d12] [cursor:none] ${className}`}
+      style={backgroundColor ? { backgroundColor } : undefined}
     >
       {children}
 

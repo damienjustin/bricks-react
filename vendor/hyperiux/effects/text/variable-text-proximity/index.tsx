@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: text as a prop.
 "use client";
 
 import {
@@ -86,6 +87,7 @@ type VariableTextProximityDemoProps = {
   width?: number;
   italic?: boolean;
   className?: string;
+  text?: string;
 };
 
 type VariableTextProximityDemoStyle = CSSProperties & {
@@ -317,6 +319,7 @@ export default function VariableTextProximity({
   width = 80,
   italic = false,
   className = '',
+  text = VARIABLE_HOVER_COPY,
 }: VariableTextProximityDemoProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const fromFontVariationSettings = `'wght' ${baseWeight}, 'slnt' 0`;
@@ -336,7 +339,7 @@ export default function VariableTextProximity({
     >
       <div ref={stageRef} className="hv-variable-stage relative z-10 mx-auto text-center">
         <VariableProximityLetters
-          label={VARIABLE_HOVER_COPY}
+          label={text || VARIABLE_HOVER_COPY}
           fromFontVariationSettings={fromFontVariationSettings}
           toFontVariationSettings={toFontVariationSettings}
           containerRef={stageRef}

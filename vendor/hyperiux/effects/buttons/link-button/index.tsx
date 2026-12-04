@@ -1,8 +1,9 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: icon also accepts a React node; screen-reader text as a prop.
 "use client";
 
 import { ArrowRight } from "lucide-react";
-import { useLayoutEffect, useState, type ComponentPropsWithoutRef, type ComponentType, type CSSProperties, type MouseEvent, type MouseEventHandler, type ReactNode } from "react";
+import { isValidElement, useLayoutEffect, useState, type ComponentPropsWithoutRef, type ComponentType, type CSSProperties, type MouseEvent, type MouseEventHandler, type ReactNode } from "react";
 
 const TABLET_BREAKPOINT = 1025;
 const DEFAULT_TEXT = "Hover me";
@@ -19,9 +20,10 @@ export interface LinkButtonOwnProps {
   href?: string;
   className?: string;
   linkProps?: Partial<ComponentPropsWithoutRef<"a">>;
-  icon?: ComponentType<{ className?: string }>;
+  icon?: ComponentType<{ className?: string }> | ReactNode;
   iconClassName?: string;
   showIcon?: boolean;
+  srText?: string;
   underlineHeight?: number;
   underlineOnHover?: boolean;
   iconRotation?: number;
@@ -46,6 +48,7 @@ export default function LinkButton({
   icon: Icon = ArrowRight,
   iconClassName = "",
   showIcon = true,
+  srText,
   underlineHeight = 1.5,
   underlineOnHover = true,
   iconRotation = -45,
@@ -131,9 +134,16 @@ export default function LinkButton({
             {displayText}
           </span>
 
-          <span className="sr-only">About {href}</span>
+          <span className="sr-only">{srText ?? `About ${href}`}</span>
 
-          {showIcon && Icon && <Icon className={iconClassNames} />}
+          {showIcon && Icon && (isValidElement(Icon) || typeof Icon === "string" ? (
+            <span className={`${iconClassNames} inline-flex items-center justify-center [&_svg]:size-full`}>{Icon as ReactNode}</span>
+          ) : (
+            (() => {
+              const IconComponent = Icon as ComponentType<{ className?: string }>;
+              return <IconComponent className={iconClassNames} />;
+            })()
+          ))}
         </div>
       </a>
 

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: background color as a prop of the default export.
 "use client";
 
 import gsap from "gsap";
@@ -978,7 +979,7 @@ export default function InfinitePerspectiveSlider(props: Record<string, unknown>
 
     return (
         <>
-            <div className="bg-white">
+            <div className="bg-white" style={typeof props.backgroundColor === "string" && props.backgroundColor ? { backgroundColor: props.backgroundColor } : undefined}>
                 <InfinitePerspectiveSliderComp images={images} {...props} />
             </div>
         </>

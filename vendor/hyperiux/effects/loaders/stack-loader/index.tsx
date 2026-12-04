@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: images, texts and text color as props.
 "use client";
 
 import {
@@ -47,6 +48,11 @@ function clampNumber(value: unknown, min: number, max: number, fallback: number)
 }
 
 interface StackToSpreadIntroProps {
+  images?: string[];
+  leftText?: string;
+  rightText?: string;
+  caption?: string;
+  textColor?: string;
   imageSize?: number;
   duration?: number;
   fadeOutDuration?: number;
@@ -56,6 +62,11 @@ interface StackToSpreadIntroProps {
 
 const StackToSpreadIntro = forwardRef<HTMLElement, StackToSpreadIntroProps>(function StackToSpreadIntro(
   {
+    images = STACK_IMAGE_SOURCES,
+    leftText = "HUMAN THINKERS",
+    rightText = "DIGITAL MAKERS",
+    caption = "Hyperiux Vault",
+    textColor,
     imageSize = 1,
     duration = 1,
     fadeOutDuration = 0.8,
@@ -64,6 +75,7 @@ const StackToSpreadIntro = forwardRef<HTMLElement, StackToSpreadIntroProps>(func
   },
   ref
 ) {
+  const imageSources = images.length ? images : STACK_IMAGE_SOURCES;
   const uid = useId().replace(/:/g, "");
   const loaderWrapperId = `loader-wrapper-${uid}`;
   const imgsWrapperId = `imgs-wrapper-${uid}`;
@@ -366,14 +378,14 @@ const StackToSpreadIntro = forwardRef<HTMLElement, StackToSpreadIntroProps>(func
       }}
       id={loaderWrapperId}
       className="flex h-screen w-full items-center justify-center px-[2.5vw] text-black max-lg:px-[5vw] max-md:px-[6vw]"
-      style={{ backgroundColor }}
+      style={{ backgroundColor, ...(textColor ? { color: textColor } : {}) }}
     >
       <div className="flex w-full items-center justify-between max-lg:flex-col max-lg:justify-center max-lg:gap-[33vh] max-md:gap-[70vw]">
         <h1
           ref={text1Ref}
           className="opacity-0 max-lg:text-[2.8vw] max-md:text-[5vw]"
         >
-          HUMAN THINKERS
+          {leftText}
         </h1>
 
         <div
@@ -384,7 +396,7 @@ const StackToSpreadIntro = forwardRef<HTMLElement, StackToSpreadIntroProps>(func
             height: `clamp(4rem, ${6.5 * safeImageSize}vw, 18rem)`,
           }}
         >
-          {STACK_IMAGE_SOURCES.map((src, index) => (
+          {imageSources.map((src, index) => (
             <div
               key={`${src}-${index}`}
               ref={(element) => {
@@ -407,21 +419,27 @@ const StackToSpreadIntro = forwardRef<HTMLElement, StackToSpreadIntroProps>(func
           ref={text2Ref}
           className="opacity-0 max-lg:text-[2.8vw] max-md:text-[4vw]"
         >
-          DIGITAL MAKERS
+          {rightText}
         </p>
       </div>
 
       <p
         ref={descriptionTextRef}
         className="absolute bottom-[3vw] left-1/2 w-[40vw] -translate-x-1/2 text-center leading-[1.1] text-black opacity-0 max-lg:bottom-[3vw] max-lg:w-[68vw] max-lg:text-[2.4vw] max-md:bottom-[6vw] max-md:w-[90%] max-md:text-[3.5vw]"
+        style={textColor ? { color: textColor } : undefined}
       >
-        Hyperiux Vault
+        {caption}
       </p>
     </section>
   );
 });
 
 interface StackLoaderProps {
+  images?: string[];
+  leftText?: string;
+  rightText?: string;
+  caption?: string;
+  textColor?: string;
   imageSize?: number;
   duration?: number;
   fadeOutDuration?: number;
@@ -435,6 +453,7 @@ export default function StackLoader({
   fadeOutDuration = 0.8,
   backgroundColor = "#fcfcfc",
   onComplete,
+  ...content
 }: StackLoaderProps) {
   const [introInstance, setIntroInstance] = useState(0);
   const stackToSpreadIntroRef = useRef<HTMLElement | null>(null);
@@ -467,7 +486,8 @@ export default function StackLoader({
   return (
     <div className="relative h-screen w-screen overflow-hidden">
       <StackToSpreadIntro
-        key={introInstance}
+        key={`${introInstance}-${(content.images || []).join("|")}`}
+        {...content}
         ref={stackToSpreadIntroRef}
         imageSize={imageSize}
         duration={duration}

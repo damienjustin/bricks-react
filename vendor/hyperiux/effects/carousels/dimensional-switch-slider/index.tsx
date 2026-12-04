@@ -1,7 +1,8 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: slides (image and text), accent color and button labels as props.
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import gsap from "gsap";
 import { CustomEase } from "gsap/CustomEase";
@@ -18,7 +19,7 @@ type CSSLength = string | number;
 const imageUrl = (seed: string, portrait = false) =>
   `https://picsum.photos/seed/assetsimages-${seed}/${portrait ? "1200/1600" : "1600/1200"}`;
 
-const ITEMS: SlideItem[] = [
+const DEFAULT_ITEMS: SlideItem[] = [
   { image: imageUrl("h-06"), text: "Dimensional Switch" },
   { image: imageUrl("h-18"), text: "Hyperiux Vault" },
   { image: imageUrl("h-20"), text: "Motion Systems" },
@@ -68,6 +69,11 @@ export interface DimensionalSwitchSliderProps {
   cardBorderRadius?: CSSLength;
   autoplay?: boolean;
   autoplayDelay?: number;
+  items?: SlideItem[];
+  accentColor?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  goToLabel?: string;
 }
 
 const DimensionalSwitchSlider = ({
@@ -83,7 +89,13 @@ const DimensionalSwitchSlider = ({
   cardBorderRadius = 16,
   autoplay = true,
   autoplayDelay = 2600,
+  items = DEFAULT_ITEMS,
+  accentColor = "#ff5f00",
+  prevLabel = "Previous",
+  nextLabel = "Next",
+  goToLabel = "Go to",
 }: DimensionalSwitchSliderProps = {}) => {
+  const ITEMS = items.length ? items : DEFAULT_ITEMS;
   const isVertical = direction === "vertical";
   const flipAxis = isVertical ? "rotateX" : "rotateY";
   const flipperRef = useRef<HTMLDivElement>(null);
@@ -296,6 +308,7 @@ const DimensionalSwitchSlider = ({
     <>
       <div
         className={`relative flex flex-col items-center justify-center w-full h-screen overflow-hidden gap-4 ${className}`}
+        style={{ "--dss-accent": accentColor } as CSSProperties}
       >
         <div
           className={`dimensional-card relative ${cardClassName}`}
@@ -354,18 +367,18 @@ const DimensionalSwitchSlider = ({
           <button
             type="button"
             onClick={() => switchTo("prev")}
-            aria-label="Previous"
+            aria-label={prevLabel}
             disabled={!infinite && currentIndex === 0}
-            className="flex h-12 w-12 max-lg:h-20 max-lg:w-20 max-md:h-16 max-md:w-16 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white backdrop-blur-[10px] transition-colors duration-300 ease-in-out hover:bg-[#ff5f00] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-black/50"
+            className="flex h-12 w-12 max-lg:h-20 max-lg:w-20 max-md:h-16 max-md:w-16 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white backdrop-blur-[10px] transition-colors duration-300 ease-in-out hover:bg-(--dss-accent) disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-black/50"
           >
             <ArrowLeft />
           </button>
           <button
             type="button"
             onClick={() => switchTo("next")}
-            aria-label="Next"
+            aria-label={nextLabel}
             disabled={!infinite && currentIndex === ITEMS.length - 1}
-            className="flex h-12 w-12 max-lg:h-20 max-lg:w-20 max-md:h-16 max-md:w-16 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white backdrop-blur-[10px] transition-colors duration-300 ease-in-out hover:bg-[#ff5f00] disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-black/50"
+            className="flex h-12 w-12 max-lg:h-20 max-lg:w-20 max-md:h-16 max-md:w-16 items-center justify-center rounded-full border border-white/40 bg-black/50 text-white backdrop-blur-[10px] transition-colors duration-300 ease-in-out hover:bg-(--dss-accent) disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-black/50"
           >
             <ArrowRight />
           </button>
@@ -374,14 +387,14 @@ const DimensionalSwitchSlider = ({
         <div className="flex gap-2 z-10 absolute bottom-30 max-lg:bottom-64">
           {ITEMS.map((item, idx) => (
             <button
-              key={item.text}
+              key={idx}
               type="button"
               onClick={() => goToIndex(idx)}
-              aria-label={`Go to ${item.text}`}
+              aria-label={`${goToLabel} ${item.text}`}
               aria-current={idx === currentIndex}
               className={`h-2 max-lg:h-4 max-md:h-3 rounded-full transition-all duration-300 ease-in-out ${
                 idx === currentIndex
-                  ? "w-6 max-lg:w-8  bg-[#ff5f00]"
+                  ? "w-6 max-lg:w-8  bg-(--dss-accent)"
                   : "w-2 max-lg:w-4 max-md:w-3 bg-black/40 ring-1 ring-white/40 hover:bg-black/60"
               }`}
             />

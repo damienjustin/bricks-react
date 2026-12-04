@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: items, scroll indicator label and working item links as props.
 "use client";
 
 import gsap from "gsap";
@@ -89,7 +90,7 @@ const renderStickyContent = (item: StickyContentItem) => {
         <a
           href={link.href}
           onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
+    if (!link.href || link.href === "#") e.preventDefault();
           }}
           className={`group mt-[1vw] inline-flex w-fit items-center gap-2 text-[1.2vw] leading-[1.2] no-underline ${link.className || ""}`}
           target={link.target}
@@ -137,6 +138,8 @@ interface StickyContentCompProps {
   initialImageScale?: number;
   activeImageScale?: number;
   exitImageScale?: number;
+  scrollLabel?: string;
+  hideScrollIndicator?: boolean;
 }
 
 export function StickyContentComp({
@@ -157,6 +160,8 @@ export function StickyContentComp({
   initialImageScale = 1.5,
   activeImageScale = 1.2,
   exitImageScale = 1,
+  scrollLabel = "scroll",
+  hideScrollIndicator = false,
 }: StickyContentCompProps) {
   // State & refs
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -343,9 +348,9 @@ export function StickyContentComp({
         color: textColor,
       }}
     >
-       <div className="fixed bottom-10 left-[20%] z-30 -translate-x-1/2  flex flex-col gap-[0.5vw] justify-center items-center ">
+       {!hideScrollIndicator && <div className="fixed bottom-10 left-[20%] z-30 -translate-x-1/2  flex flex-col gap-[0.5vw] justify-center items-center ">
        <p className="text-lg">
-        scroll
+        {scrollLabel}
        </p>
                     
                     <svg
@@ -397,7 +402,7 @@ export function StickyContentComp({
                             strokeLinejoin="round"
                         />
                     </svg>
-                </div>
+                </div>}
       <div
         ref={stickyRef}
         className="sticky top-0 flex h-screen w-full justify-between max-lg:h-screen max-lg:flex-col-reverse max-lg:justify-start max-lg:px-[5vw] max-md:px-[6vw]"
@@ -506,11 +511,26 @@ export default function StickyContentWrapper({
  initialImageScale = 1.5,
  activeImageScale = 1.2,
  exitImageScale = 1,
+ items,
+ scrollLabel = "scroll",
+ hideScrollIndicator = false,
+}: {
+ bgColor?: string;
+ textColor?: string;
+ contentEnterYPercent?: number;
+ initialImageScale?: number;
+ activeImageScale?: number;
+ exitImageScale?: number;
+ items?: StickyContentItem[];
+ scrollLabel?: string;
+ hideScrollIndicator?: boolean;
 }) {
  return (
  <section>
  <StickyContentComp
- items={stickyItems}
+ items={items && items.length ? items : stickyItems}
+ scrollLabel={scrollLabel}
+ hideScrollIndicator={hideScrollIndicator}
  bgColor={bgColor}
  textColor={textColor}
  contentEnterYPercent={contentEnterYPercent}

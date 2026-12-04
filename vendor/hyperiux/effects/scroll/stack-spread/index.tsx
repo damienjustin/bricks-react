@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: heading, subheading and images as props.
 
 "use client";
 
@@ -325,6 +326,10 @@ interface StackSpreadStageProps {
   cardRadius?: number;
   textColor?: string;
   textFadeStart?: number;
+  headingStart?: string;
+  headingAccent?: string;
+  headingEnd?: string;
+  subheading?: string;
 }
 
 function StackSpreadStage({
@@ -336,6 +341,10 @@ function StackSpreadStage({
   cardRadius = 8,
   textColor = "#141414",
   textFadeStart = 0.3,
+  headingStart = "Design",
+  headingAccent = "That",
+  headingEnd = "Responds.",
+  subheading = SUB,
 }: StackSpreadStageProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
@@ -382,19 +391,19 @@ function StackSpreadStage({
             className="w-full whitespace-pre-line font-display text-[4.5vw] font-normal leading-none! tracking-tight max-md:text-[10vw]"
             style={{ color: textColor }}
           >
-            Design
+            {headingStart}
 
            <span className="opacity-60"> {" "}
-              That
+              {headingAccent}
                {" "}
               </span>
-              Responds.
+              {headingEnd}
           </h2>
           <p
             className="mt-[1.2vw] w-full max-w-[42ch] text-[1.15vw] leading-relaxed tracking-tight max-md:mt-3 max-md:text-[3.6vw]"
             style={{ color: textColor, opacity: 0.6 }}
           >
-            {SUB}
+            {subheading}
           </p>
         </motion.div>
 
@@ -432,6 +441,12 @@ export interface StackSpreadProps {
   cardRadius?: number;
   textColor?: string;
   textFadeStart?: number;
+  headingStart?: string;
+  headingAccent?: string;
+  headingEnd?: string;
+  subheading?: string;
+  /** Up to eight images, laid out on the eight demo positions. */
+  images?: StackSpreadItem[];
 }
 
 export default function StackSpread({
@@ -442,10 +457,16 @@ export default function StackSpread({
   cardRadius = 8,
   textColor = "#141414",
   textFadeStart = 0.3,
+  images,
+  ...copy
 }: StackSpreadProps) {
+  const cards = images && images.length
+    ? images.slice(0, CARDS.length).map((item, i) => ({ ...CARDS[i], item: { ...CARDS[i].item, ...item } }))
+    : CARDS;
   return (
     <StackSpreadStage
-      cards={CARDS}
+      {...copy}
+      cards={cards}
       scrollLength={scrollLength}
       bgColor={bgColor}
       clusterRotation={clusterRotation}
