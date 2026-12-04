@@ -1277,3 +1277,39 @@ final class Sticker_Click extends \BricksReactBits\Element {
 final class Navigation_Bar extends \BricksReactBits\Element {
 	public $name = 'rbb-navigation-bar';
 }
+
+final class Faq_Accordion extends \BricksReactBits\Element {
+	public $name = 'rbb-faq-accordion';
+}
+
+final class Before_After extends \BricksReactBits\Element {
+	public $name = 'rbb-before-after';
+}
+
+final class Testimonials extends \BricksReactBits\Element {
+	public $name = 'rbb-testimonials';
+}
+
+final class Scroll_Progress extends \BricksReactBits\Element {
+	public $name = 'rbb-scroll-progress';
+}
+
+final class Back_To_Top extends \BricksReactBits\Element {
+	public $name = 'rbb-back-to-top';
+}
+
+final class Parallax_Image extends \BricksReactBits\Element {
+	public $name = 'rbb-parallax-image';
+}
+
+final class Image_Reveal extends \BricksReactBits\Element {
+	public $name = 'rbb-image-reveal';
+}
+
+final class Highlight_Text extends \BricksReactBits\Element {
+	public $name = 'rbb-highlight-text';
+}
+
+final class Tabs extends \BricksReactBits\Element {
+	public $name = 'rbb-tabs';
+}

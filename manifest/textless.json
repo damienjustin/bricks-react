@@ -125,5 +125,9 @@
  "topography",
  "warp-text",
  "waves",
- "web-threads"
+ "web-threads",
+ "scroll-progress",
+ "back-to-top",
+ "parallax-image",
+ "image-reveal"
 ]

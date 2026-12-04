@@ -43,6 +43,10 @@ interface Props {
   hideOnScroll?: boolean;
   breakpoint?: number;
   stagger?: number;
+  barStyle?: 'bar' | 'floating';
+  mobileMenu?: 'fullscreen' | 'dropdown';
+  floatGap?: number;
+  barRadius?: number;
 }
 
 /** Whether a link points at the page being viewed. */
@@ -82,7 +86,9 @@ export default function NavigationBar(p: Props) {
     height = 72,
     breakpoint = 900,
     hideOnScroll = true,
-    stagger = 0.06
+    stagger = 0.06,
+    barStyle = 'bar',
+    mobileMenu = 'fullscreen'
   } = p;
   const builder = Boolean(window.rbbConfig?.builder);
   const fixed = (p.position ?? 'fixed') === 'fixed' && !builder;
@@ -163,7 +169,9 @@ export default function NavigationBar(p: Props) {
     '--bn-logo-h': `${p.logoHeight ?? 28}px`,
     '--bn-max': p.maxWidth ? `${p.maxWidth}px` : 'none',
     '--bn-px': `${p.paddingX ?? 24}px`,
-    '--bn-stagger': `${Math.max(0, stagger)}s`
+    '--bn-stagger': `${Math.max(0, stagger)}s`,
+    '--bn-gap': barStyle === 'floating' ? `${p.floatGap ?? 12}px` : '0px',
+    '--bn-bar-radius': `${p.barRadius ?? 16}px`
   } as CSSProperties;
 
   const linkProps = (it: Item) => ({
@@ -183,6 +191,8 @@ export default function NavigationBar(p: Props) {
       data-mobile={mobile || undefined}
       data-blur={p.blur || undefined}
       data-border={p.border === false ? undefined : true}
+      data-style={barStyle}
+      data-menu={mobileMenu}
     >
       {fixed && <div className="bn-spacer" aria-hidden="true" />}
       <div className="bn-bar">
@@ -223,6 +233,7 @@ export default function NavigationBar(p: Props) {
           </div>
         </div>
       </div>
+      {mobile && mobileMenu === 'dropdown' && <div className="bn-backdrop" aria-hidden="true" onClick={close} />}
       {mobile && (
         <div ref={panel} id={id} className="bn-panel" aria-hidden={!open} inert={!open}>
           <nav aria-label="Main">

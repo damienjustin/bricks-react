@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 'runtime' => 'runtime.js',
-'core' => ['chunks/core-Csxpx8bY.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
+'core' => ['chunks/core-DLcXszFt.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
 'elements' => [
 	'ascii-text' => [
 	'js' => ['chunks/ASCIIText-sriPMvw0.js'],
@@ -355,7 +355,7 @@ return [
 	'css' => ['chunks/DepthCarousel-BR_AV3PG.css']
 ],
 	'dock' => [
-	'js' => ['chunks/Dock-BGGE9SzO.js'],
+	'js' => ['chunks/Dock-2h9dkZC5.js'],
 	'css' => ['chunks/Dock-B1iIgtxZ.css']
 ],
 	'dome-gallery' => [
@@ -1271,8 +1271,44 @@ return [
 	'css' => ['chunks/StickerClick-DFjlFkzs.css']
 ],
 	'navigation-bar' => [
-	'js' => ['chunks/NavigationBar-ChQQfIsE.js'],
-	'css' => ['chunks/NavigationBar-sYhe2IKg.css']
+	'js' => ['chunks/NavigationBar-ZYwWQ8ls.js'],
+	'css' => ['chunks/NavigationBar-C1U1Uuz6.css']
+],
+	'faq-accordion' => [
+	'js' => ['chunks/FaqAccordion-C14bwmej.js'],
+	'css' => ['chunks/FaqAccordion-DsMLqrxS.css']
+],
+	'before-after' => [
+	'js' => ['chunks/BeforeAfter-owxiCQDP.js', 'chunks/demo-CnhPSpA9.js'],
+	'css' => ['chunks/BeforeAfter-hkfdx3Th.css']
+],
+	'testimonials' => [
+	'js' => ['chunks/Testimonials-BifuFfeY.js'],
+	'css' => ['chunks/Testimonials-DxudV01G.css']
+],
+	'scroll-progress' => [
+	'js' => ['chunks/ScrollProgress-DJkI9XVW.js', 'chunks/scroll-BJVMrL0G.js'],
+	'css' => ['chunks/ScrollProgress-cTUjRkPs.css']
+],
+	'back-to-top' => [
+	'js' => ['chunks/BackToTop-BTa_Zrw6.js', 'chunks/scroll-BJVMrL0G.js'],
+	'css' => ['chunks/BackToTop-yXBeaPG-.css']
+],
+	'parallax-image' => [
+	'js' => ['chunks/ParallaxImage-DguIKtwA.js', 'chunks/demo-CnhPSpA9.js'],
+	'css' => ['chunks/ParallaxImage-DH851bsT.css']
+],
+	'image-reveal' => [
+	'js' => ['chunks/ImageReveal-CuonXOQz.js', 'chunks/demo-CnhPSpA9.js', 'chunks/inview-B5GMlGgM.js'],
+	'css' => ['chunks/ImageReveal-D8cbNrIK.css']
+],
+	'highlight-text' => [
+	'js' => ['chunks/HighlightText-sxbL5aNa.js', 'chunks/inview-B5GMlGgM.js'],
+	'css' => ['chunks/HighlightText-Bilphc5S.css']
+],
+	'tabs' => [
+	'js' => ['chunks/Tabs-B75SjOED.js'],
+	'css' => ['chunks/Tabs-B-9YE2X6.css']
 ]
 ]
 ];

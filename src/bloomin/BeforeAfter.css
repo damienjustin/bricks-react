@@ -1,0 +1,137 @@
+/* Before / After (Bloomin). :where() keeps every rule at zero specificity. */
+:where(.ba) {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ba-ratio);
+  border-radius: var(--ba-radius);
+  touch-action: pan-y;
+  user-select: none;
+  cursor: ew-resize;
+  background: #000;
+}
+
+:where(.ba[data-vertical]) {
+  touch-action: pan-x;
+  cursor: ns-resize;
+}
+
+:where(.ba-img) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+:where(.ba-after) {
+  position: absolute;
+  inset: 0;
+}
+
+:where(.ba[data-auto]) :where(.ba-after) {
+  position: relative;
+}
+
+:where(.ba-before) {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 calc(100% - var(--ba-pos)) 0 0);
+}
+
+:where(.ba[data-vertical]) :where(.ba-before) {
+  clip-path: inset(0 0 calc(100% - var(--ba-pos)) 0);
+}
+
+:where(.ba[data-demo]) :where(.ba-before) img {
+  filter: grayscale(1) contrast(.9) brightness(1.1);
+}
+
+:where(.ba-label) {
+  position: absolute;
+  top: 16px;
+  padding: .35em .8em;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .45);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.2;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(.ba-label-before) {
+  left: 16px;
+}
+
+:where(.ba-label-after) {
+  right: 16px;
+}
+
+:where(.ba[data-vertical]) :where(.ba-label-after) {
+  top: auto;
+  bottom: 16px;
+  right: auto;
+  left: 16px;
+}
+
+:where(.ba-handle) {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--ba-pos);
+  width: var(--ba-line);
+  margin-left: calc(var(--ba-line) / -2);
+  background: var(--ba-handle);
+  outline: none;
+}
+
+:where(.ba[data-vertical]) :where(.ba-handle) {
+  top: var(--ba-pos);
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: auto;
+  height: var(--ba-line);
+  margin: calc(var(--ba-line) / -2) 0 0;
+}
+
+:where(.ba-knob) {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ba-handle);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+  transform: translate(-50%, -50%);
+  transition: transform .3s cubic-bezier(.3, .7, .4, 1.3);
+}
+
+:where(.ba:active) :where(.ba-knob),
+:where(.ba-handle:focus-visible) :where(.ba-knob) {
+  transform: translate(-50%, -50%) scale(1.12);
+}
+
+:where(.ba-handle:focus-visible) :where(.ba-knob) {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+:where(.ba-knob) svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #111;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+:where(.ba[data-vertical]) :where(.ba-knob) svg {
+  transform: rotate(90deg);
+}

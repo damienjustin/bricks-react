@@ -543,6 +543,7 @@ for (const c of components) {
     // Backdrop of the dashboard preview: what the component is designed for.
     // manifest/themes.json holds what `npm run previews` measured (light text on light, etc.).
     theme:
+      o.theme ||
       MEASURED_THEMES[slug] ||
       (c.library === 'crafterui' ? 'light' : null) ||
       (['background', 'cursor', 'fill'].includes(layout) ||

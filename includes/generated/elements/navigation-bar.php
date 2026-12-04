@@ -130,6 +130,54 @@ return [
 			'type' => 'text',
 			'default' => 'Close',
 		],
+		'barStyle' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Style',
+			'type' => 'select',
+			'options' => [
+				'bar' => 'Full-width bar',
+				'floating' => 'Floating, rounded',
+			],
+			'inline' => true,
+			'default' => 'bar',
+		],
+		'mobileMenu' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Mobile menu',
+			'type' => 'select',
+			'options' => [
+				'fullscreen' => 'Full screen',
+				'dropdown' => 'Dropdown card',
+			],
+			'inline' => true,
+			'default' => 'fullscreen',
+		],
+		'floatGap' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Floating gap (px)',
+			'description' => 'Space around the floating bar.',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 0,
+			'max' => 80,
+			'inline' => true,
+			'default' => 12,
+		],
+		'barRadius' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Corner radius (px)',
+			'description' => 'Floating bar and dropdown card.',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 0,
+			'max' => 100,
+			'inline' => true,
+			'default' => 16,
+		],
 		'align' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
@@ -416,6 +464,18 @@ return [
 		],
 		'closeLabel' => [
 			'kind' => 'text',
+		],
+		'barStyle' => [
+			'kind' => 'select',
+		],
+		'mobileMenu' => [
+			'kind' => 'select',
+		],
+		'floatGap' => [
+			'kind' => 'number',
+		],
+		'barRadius' => [
+			'kind' => 'number',
 		],
 		'align' => [
 			'kind' => 'select',

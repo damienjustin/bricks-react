@@ -174,6 +174,8 @@ final class Markup {
 			$text = is_array( $props[ $key ] ) ? (string) reset( $props[ $key ] ) : (string) $props[ $key ];
 			break;
 		}
+		// Highlight Text marks its words with == ==: not part of the text.
+		$text = str_replace( '==', '', $text );
 		if ( '' === $text ) {
 			return '';
 		}

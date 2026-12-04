@@ -1,0 +1,43 @@
+/* Highlight Text (Bloomin). :where() keeps every rule at zero specificity. */
+:where(.hl) {
+  display: inline;
+}
+
+:where(.hl-mark) {
+  padding: 0 .08em;
+  margin: 0 -.08em;
+  background-color: transparent;
+  background-image: linear-gradient(var(--hl-color), var(--hl-color));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 0% var(--hl-size);
+  color: inherit;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size var(--hl-dur) cubic-bezier(.65, 0, .25, 1) calc(var(--hl-delay) + var(--hl-i, 0) * var(--hl-stagger)),
+    color var(--hl-dur) ease calc(var(--hl-delay) + var(--hl-i, 0) * var(--hl-stagger));
+}
+
+:where(.hl[data-style="underline"]) :where(.hl-mark) {
+  background-position: 0 96%;
+}
+
+:where(.hl[data-style="block"]) :where(.hl-mark) {
+  background-position: 0 50%;
+  background-size: 0% 100%;
+}
+
+:where(.hl[data-shown]) :where(.hl-mark) {
+  background-size: 100% var(--hl-size);
+  color: var(--hl-fg);
+}
+
+:where(.hl[data-shown][data-style="block"]) :where(.hl-mark) {
+  background-size: 100% 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.hl-mark) {
+    transition: none;
+  }
+}

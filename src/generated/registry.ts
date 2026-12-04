@@ -318,5 +318,14 @@ export const registry: Registry = {
   'hx-interactive-blur-reveal': { load: () => import('./hyperiux/interactive-blur-reveal'), meta: {"layout":"fill"} },
   'hx-milky-way': { load: () => import('./hyperiux/milky-way'), meta: {"layout":"block","colors":["coreColor","accentColor","outerColor","backgroundColor"]} },
   'sticker-click': { load: () => import('../bloomin/StickerClick'), meta: {"layout":"block","colors":["outlineColor"],"slots":{"mode":"wrap"}} },
-  'navigation-bar': { load: () => import('../bloomin/NavigationBar'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} }
+  'navigation-bar': { load: () => import('../bloomin/NavigationBar'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} },
+  'faq-accordion': { load: () => import('../bloomin/FaqAccordion'), meta: {"layout":"block","colors":["color","answerColor","iconColor","dividerColor"],"nodes":["items.*.answer"]} },
+  'before-after': { load: () => import('../bloomin/BeforeAfter'), meta: {"layout":"block","colors":["handleColor"]} },
+  'testimonials': { load: () => import('../bloomin/Testimonials'), meta: {"layout":"block","colors":["color","mutedColor","accent"]} },
+  'scroll-progress': { load: () => import('../bloomin/ScrollProgress'), meta: {"layout":"cursor","colors":["color","track"],"eager":true} },
+  'back-to-top': { load: () => import('../bloomin/BackToTop'), meta: {"layout":"cursor","colors":["background","color","ringColor"],"eager":true} },
+  'parallax-image': { load: () => import('../bloomin/ParallaxImage'), meta: {"layout":"block"} },
+  'image-reveal': { load: () => import('../bloomin/ImageReveal'), meta: {"layout":"block","colors":["curtainColor"]} },
+  'highlight-text': { load: () => import('../bloomin/HighlightText'), meta: {"layout":"text","colors":["color","highlightedText"]} },
+  'tabs': { load: () => import('../bloomin/Tabs'), meta: {"layout":"block","colors":["accent","activeColor","color","trackColor"],"slots":{"mode":"list","prop":"children"}} }
 };

@@ -1,0 +1,1 @@
+function o(r,e,{threshold:t=.25,once:i=!0}={}){if(window.rbbConfig?.builder||!("IntersectionObserver"in window))return e(!0),()=>{};const n=new IntersectionObserver(([s])=>{s.isIntersecting?(e(!0),i&&n.disconnect()):i||e(!1)},{threshold:t});return n.observe(r),()=>n.disconnect()}export{o as w};
