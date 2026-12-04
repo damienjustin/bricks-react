@@ -291,4 +291,11 @@ Let every detail guide focus.',
 			'kind' => 'text',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text font',
+			'type' => 'text',
+		],
+	],
 ];

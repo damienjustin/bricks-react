@@ -118,16 +118,19 @@ function rbbParts(): Plugin {
         if (at < 0 || out.indexOf(match, at + 1) >= 0) this.error(`Part "${key}" of ${file}: "${match}" must occur exactly once`);
         // The opening tag around the match: from its className, else from the tag name.
         let cls = out.lastIndexOf('className=', at);
+        let lead = '';
         if (cls < 0 || /<|\/>/.test(out.slice(cls, at))) {
+          // No className: right after the tag name (`<span>` included).
           const open = out.lastIndexOf('<', at);
-          const name = open < 0 ? null : /^<([A-Za-z][\w.]*)\s/.exec(out.slice(open, at + 1));
+          const name = open < 0 ? null : /^<([A-Za-z][\w.]*)[\s>/]/.exec(out.slice(open, at + match.length + 1));
           if (!name || scan(out, open + 1, '>') < at) this.error(`Part "${key}" of ${file}: "${match}" is not inside an opening tag`);
-          cls = open + name![0].length;
+          cls = open + 1 + name![1].length;
+          lead = ' ';
         }
         const end = scan(out, cls, '>');
         const moved = moveInlineStyle(out.slice(cls, end));
         px ||= moved.tag.includes('__rbbPx(');
-        out = out.slice(0, cls) + `data-rbb-part="${key}"${moved.attrs} ` + moved.tag + out.slice(end);
+        out = out.slice(0, cls) + `${lead}data-rbb-part="${key}"${moved.attrs} ` + moved.tag.replace(/^\s+/, '') + out.slice(end);
       }
       if (px) out += `\nconst __rbbPx = (v: unknown) => (typeof v === 'number' ? v + 'px' : v);\n`;
       return { code: out, map: null };

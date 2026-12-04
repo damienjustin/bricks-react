@@ -27,6 +27,7 @@ return [
 		'hx_size' => 'Size',
 		'hx_button' => 'Button Hover',
 		'hx_filter' => 'Filter',
+		'rbbAppearance' => 'Appearance',
 	],
 	'controls' => [
 		'size' => [
@@ -113,6 +114,16 @@ return [
 			'inline' => true,
 			'default' => 0.2,
 		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#0c0d12',
+			],
+		],
 	],
 	'props' => [
 		'size' => [
@@ -135,6 +146,21 @@ return [
 		],
 		'aberration' => [
 			'kind' => 'number',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'lens',
+			'label' => 'Lens',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'lensShadow',
+			'label' => 'Lens shadow',
+			'type' => 'surface',
 		],
 	],
 ];

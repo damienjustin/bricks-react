@@ -17,6 +17,9 @@ return [
 		'hx_tilt' => 'Tilt',
 		'hx_gallery' => 'Gallery',
 		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbInteraction' => 'Interaction',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'backgroundColor' => [
@@ -393,7 +396,7 @@ return [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Items',
+			'label' => 'Images',
 			'type' => 'repeater',
 			'titleProperty' => 'alt',
 			'fields' => [
@@ -406,6 +409,185 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-0/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 1',
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-1/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 2',
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-2/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 3',
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-3/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 4',
+				],
+				[
+					'id' => 'rbb4',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-4/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 5',
+				],
+				[
+					'id' => 'rbb5',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-5/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 6',
+				],
+				[
+					'id' => 'rbb6',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-6/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 7',
+				],
+				[
+					'id' => 'rbb7',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-7/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 8',
+				],
+				[
+					'id' => 'rbb8',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-8/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 9',
+				],
+				[
+					'id' => 'rbb9',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-9/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 10',
+				],
+				[
+					'id' => 'rbb10',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-10/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 11',
+				],
+				[
+					'id' => 'rbb11',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-11/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 12',
+				],
+				[
+					'id' => 'rbb12',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-12/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 13',
+				],
+				[
+					'id' => 'rbb13',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-13/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 14',
+				],
+				[
+					'id' => 'rbb14',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-14/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 15',
+				],
+				[
+					'id' => 'rbb15',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-15/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 16',
+				],
+			],
+		],
+		'initialMode' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'First layout',
+			'type' => 'select',
+			'options' => [
+				'flat' => 'Flat',
+				'tilt' => 'Tilt',
+				'ring' => 'Ring',
+				'gallery' => 'Gallery',
+			],
+			'inline' => true,
+			'default' => 'flat',
+		],
+		'hideModes' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Hide the layout buttons',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'flatLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Flat button',
+			'type' => 'text',
+			'default' => 'Flat',
+		],
+		'tiltLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbInteraction',
+			'label' => 'Tilt button',
+			'type' => 'text',
+			'default' => 'Tilt',
+		],
+		'ringLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Ring button',
+			'type' => 'text',
+			'default' => 'Ring',
+		],
+		'galleryLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Gallery button',
+			'type' => 'text',
+			'default' => 'Gallery',
 		],
 	],
 	'props' => [
@@ -522,6 +704,166 @@ return [
 				],
 			],
 			'autoId' => 'id',
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-0/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 1',
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-1/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 2',
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-2/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 3',
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-3/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 4',
+				],
+				[
+					'id' => 'rbb4',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-4/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 5',
+				],
+				[
+					'id' => 'rbb5',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-5/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 6',
+				],
+				[
+					'id' => 'rbb6',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-6/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 7',
+				],
+				[
+					'id' => 'rbb7',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-7/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 8',
+				],
+				[
+					'id' => 'rbb8',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-8/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 9',
+				],
+				[
+					'id' => 'rbb9',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-9/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 10',
+				],
+				[
+					'id' => 'rbb10',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-10/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 11',
+				],
+				[
+					'id' => 'rbb11',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-11/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 12',
+				],
+				[
+					'id' => 'rbb12',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-12/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 13',
+				],
+				[
+					'id' => 'rbb13',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-13/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 14',
+				],
+				[
+					'id' => 'rbb14',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-14/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 15',
+				],
+				[
+					'id' => 'rbb15',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/orbit-flip-slider-15/400/500',
+						'external' => true,
+					],
+					'alt' => 'Selected work 16',
+				],
+			],
+		],
+		'initialMode' => [
+			'kind' => 'select',
+		],
+		'hideModes' => [
+			'kind' => 'bool',
+		],
+		'flatLabel' => [
+			'kind' => 'text',
+		],
+		'tiltLabel' => [
+			'kind' => 'text',
+		],
+		'ringLabel' => [
+			'kind' => 'text',
+		],
+		'galleryLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'modes',
+			'label' => 'Layout buttons',
+			'type' => 'box',
 		],
 	],
 ];

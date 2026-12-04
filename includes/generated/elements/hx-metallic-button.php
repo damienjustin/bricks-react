@@ -29,9 +29,14 @@ return [
 		'viewMode' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
-			'label' => 'View mode',
+			'label' => 'Show',
 			'description' => 'Renders the label or a single sparkle icon.',
-			'type' => 'text',
+			'type' => 'select',
+			'options' => [
+				'text' => 'Label',
+				'icon' => 'Icon',
+			],
+			'inline' => true,
 			'default' => 'text',
 		],
 		'baseColor' => [
@@ -176,13 +181,30 @@ return [
 			'inline' => true,
 			'default' => 2.4,
 		],
+		'labelColor' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Label color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#666666',
+			],
+		],
+		'icon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Shown in icon mode instead of the sparkles.',
+			'type' => 'icon',
+		],
 	],
 	'props' => [
 		'label' => [
 			'kind' => 'text',
 		],
 		'viewMode' => [
-			'kind' => 'text',
+			'kind' => 'select',
 		],
 		'baseColor' => [
 			'kind' => 'color',
@@ -219,6 +241,19 @@ return [
 		],
 		'clickSpeed' => [
 			'kind' => 'number',
+		],
+		'labelColor' => [
+			'kind' => 'color',
+		],
+		'icon' => [
+			'kind' => 'icon',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
 		],
 	],
 ];

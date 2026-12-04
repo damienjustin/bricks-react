@@ -15,6 +15,7 @@ return [
 		'hx_motion' => 'Motion',
 		'hx_behavior' => 'Behavior',
 		'rbbContent' => 'Content',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'backgroundColor' => [
@@ -162,6 +163,13 @@ return [
 Designed with thoughtful motion.
 Made to feel unforgettable.',
 		],
+		'replayLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Replay button',
+			'type' => 'text',
+			'default' => 'Replay animation',
+		],
 	],
 	'props' => [
 		'backgroundColor' => [
@@ -205,6 +213,21 @@ Made to feel unforgettable.',
 		],
 		'text' => [
 			'kind' => 'textarea',
+		],
+		'replayLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'replay',
+			'label' => 'Replay button',
+			'type' => 'box',
 		],
 	],
 ];

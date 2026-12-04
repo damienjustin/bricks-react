@@ -13,6 +13,8 @@ return [
 		'hx_controls' => 'Controls',
 		'hx_motion' => 'Motion',
 		'hx_style' => 'Style',
+		'rbbContent' => 'Content',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'imageSize' => [
@@ -62,6 +64,44 @@ return [
 				'hex' => '#fcfcfc',
 			],
 		],
+		'images' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Images',
+			'type' => 'image-gallery',
+			'description' => 'Leave empty to show the demo images.',
+		],
+		'leftText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Left text',
+			'type' => 'text',
+			'default' => 'HUMAN THINKERS',
+		],
+		'rightText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Right text',
+			'type' => 'text',
+			'default' => 'DIGITAL MAKERS',
+		],
+		'caption' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Caption',
+			'type' => 'text',
+			'default' => 'Hyperiux Vault',
+		],
+		'textColor' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#000000',
+			],
+		],
 	],
 	'props' => [
 		'imageSize' => [
@@ -75,6 +115,68 @@ return [
 		],
 		'backgroundColor' => [
 			'kind' => 'color',
+		],
+		'images' => [
+			'kind' => 'images',
+			'demo' => [
+				'images' => [
+					[
+						'url' => 'https://picsum.photos/seed/v01/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/v02/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/v03/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/v04/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/v05/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/v06/1600/1200',
+					],
+					[
+						'url' => 'https://picsum.photos/seed/v07/1600/1200',
+					],
+				],
+			],
+		],
+		'leftText' => [
+			'kind' => 'text',
+		],
+		'rightText' => [
+			'kind' => 'text',
+		],
+		'caption' => [
+			'kind' => 'text',
+		],
+		'textColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'leftText',
+			'label' => 'Left text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'rightText',
+			'label' => 'Right text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Caption',
+			'type' => 'text',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'surface',
 		],
 	],
 ];

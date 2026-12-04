@@ -211,6 +211,64 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h11/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 1',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h12/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 2',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h13/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 3',
+				],
+				[
+					'id' => 'rbb3',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h14/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 4',
+				],
+				[
+					'id' => 'rbb4',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h15/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 5',
+				],
+				[
+					'id' => 'rbb5',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h01/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 6',
+				],
+				[
+					'id' => 'rbb6',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h02/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 7',
+				],
+			],
 		],
 		'cursorOffsetX' => [
 			'tab' => 'content',
@@ -356,6 +414,64 @@ return [
 					'type' => 'text',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h11/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 1',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h12/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 2',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h13/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 3',
+				],
+				[
+					'id' => 'rbb3',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h14/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 4',
+				],
+				[
+					'id' => 'rbb4',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h15/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 5',
+				],
+				[
+					'id' => 'rbb5',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h01/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 6',
+				],
+				[
+					'id' => 'rbb6',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/h02/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Gradient 7',
+				],
+			],
 		],
 		'cursorOffsetX' => [
 			'kind' => 'number',
@@ -389,6 +505,13 @@ return [
 		],
 		'fadeEase' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'box',
 		],
 	],
 ];

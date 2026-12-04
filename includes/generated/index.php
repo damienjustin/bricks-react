@@ -4128,6 +4128,7 @@ return [
 		'icon' => 'ti-shine',
 		'layout' => 'inline',
 		'nestable' => false,
+		'action' => 'onClick',
 		'theme' => 'light',
 		'library' => 'hyperiux',
 		'keywords' => [
@@ -4163,6 +4164,7 @@ return [
 		'icon' => 'ti-shine',
 		'layout' => 'inline',
 		'nestable' => false,
+		'action' => 'onClick',
 		'theme' => 'light',
 		'library' => 'hyperiux',
 		'keywords' => [

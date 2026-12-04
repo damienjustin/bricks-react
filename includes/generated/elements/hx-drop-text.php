@@ -337,4 +337,11 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+		],
+	],
 ];

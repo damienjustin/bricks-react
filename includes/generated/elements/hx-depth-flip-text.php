@@ -178,4 +178,12 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'phrase',
+			'label' => 'Phrases',
+			'type' => 'text',
+			'selector' => 'h2, h1, p.m-0.w-full',
+		],
+	],
 ];

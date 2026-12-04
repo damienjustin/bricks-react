@@ -49,7 +49,7 @@ return [
 		'textColor' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Text color',
+			'label' => 'Digits color',
 			'description' => 'Digit color.',
 			'type' => 'color',
 			'inline' => true,
@@ -60,13 +60,55 @@ return [
 		'backgroundColor' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
-			'label' => 'Background color',
+			'label' => 'Tunnel background',
 			'description' => 'Tunnel background color.',
 			'type' => 'color',
 			'inline' => true,
 			'default' => [
 				'hex' => '#000000',
 			],
+		],
+		'heading' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Revealed heading',
+			'description' => 'Shown on the page the tunnel opens onto.',
+			'type' => 'text',
+			'default' => 'HYPERIUX VAULT',
+		],
+		'headingColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Revealed heading color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#000000',
+			],
+		],
+		'pageColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Revealed page color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#ffffff',
+			],
+		],
+		'replayLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Replay button',
+			'type' => 'text',
+			'default' => '↻ Replay',
+		],
+		'hideReplay' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Hide the replay button',
+			'type' => 'checkbox',
+			'inline' => true,
 		],
 	],
 	'props' => [
@@ -84,6 +126,33 @@ return [
 		],
 		'backgroundColor' => [
 			'kind' => 'color',
+		],
+		'heading' => [
+			'kind' => 'text',
+		],
+		'headingColor' => [
+			'kind' => 'color',
+		],
+		'pageColor' => [
+			'kind' => 'color',
+		],
+		'replayLabel' => [
+			'kind' => 'text',
+		],
+		'hideReplay' => [
+			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'heading',
+			'label' => 'Revealed heading',
+			'type' => 'text',
+		],
+		[
+			'key' => 'replay',
+			'label' => 'Replay button',
+			'type' => 'box',
 		],
 	],
 ];

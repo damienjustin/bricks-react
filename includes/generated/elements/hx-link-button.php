@@ -31,7 +31,7 @@ return [
 		'mobileText' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Mobile text',
+			'label' => 'Text on mobile',
 			'description' => 'Label used on compact viewports.',
 			'type' => 'text',
 			'default' => 'Click me',
@@ -105,9 +105,24 @@ return [
 		'href' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Href',
+			'label' => 'Link',
 			'description' => 'Link destination URL, also read in the screen-reader label.',
 			'type' => 'link',
+		],
+		'icon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Replaces the arrow.',
+			'type' => 'icon',
+		],
+		'srText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Screen reader text',
+			'description' => 'Read by screen readers after the text. Empty: "About" and the link.',
+			'placeholder' => 'About #',
+			'type' => 'text',
 		],
 	],
 	'props' => [
@@ -137,6 +152,24 @@ return [
 		],
 		'href' => [
 			'kind' => 'link',
+		],
+		'icon' => [
+			'kind' => 'icon',
+		],
+		'srText' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'link',
+			'label' => 'Link',
+			'type' => 'box',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
 		],
 	],
 ];

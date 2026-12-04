@@ -13,6 +13,7 @@ return [
 		'hx_look' => 'Look',
 		'hx_motion' => 'Motion',
 		'hx_cursor' => 'Cursor',
+		'rbbAppearance' => 'Appearance',
 	],
 	'controls' => [
 		'mossColor' => [
@@ -210,6 +211,16 @@ return [
 			'inline' => true,
 			'default' => 1.2,
 		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#0d0d0d',
+			],
+		],
 	],
 	'props' => [
 		'mossColor' => [
@@ -262,6 +273,9 @@ return [
 		],
 		'cursorRadius' => [
 			'kind' => 'number',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
 		],
 	],
 ];

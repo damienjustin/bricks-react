@@ -12,6 +12,9 @@ return [
 	'groups' => [
 		'hx_motion' => 'Motion',
 		'hx_style' => 'Style',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'duration' => [
@@ -49,6 +52,83 @@ return [
 				'hex' => '#021a54',
 			],
 		],
+		'heading' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Heading',
+			'type' => 'textarea',
+			'default' => 'Numbers That Speak for Themselves',
+		],
+		'headingColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Heading color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#111111',
+			],
+		],
+		'firstValue' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'First number',
+			'description' => 'Digits roll; other characters stay still.',
+			'type' => 'text',
+			'default' => '936',
+		],
+		'firstSuffix' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'First number suffix',
+			'placeholder' => '+',
+			'type' => 'text',
+		],
+		'secondValue' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Second number',
+			'type' => 'text',
+			'default' => '594',
+		],
+		'thirdValue' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Third number',
+			'type' => 'text',
+			'default' => '246',
+		],
+		'thirdSuffix' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Third number suffix',
+			'placeholder' => '%',
+			'type' => 'text',
+		],
+		'replayLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Replay buttons',
+			'type' => 'text',
+			'default' => 'Replay',
+		],
+		'hideReplay' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Hide the replay buttons',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#ffffff',
+			],
+		],
 	],
 	'props' => [
 		'duration' => [
@@ -59,6 +139,61 @@ return [
 		],
 		'textColor' => [
 			'kind' => 'color',
+		],
+		'heading' => [
+			'kind' => 'textarea',
+		],
+		'headingColor' => [
+			'kind' => 'color',
+		],
+		'firstValue' => [
+			'kind' => 'text',
+		],
+		'firstSuffix' => [
+			'kind' => 'text',
+		],
+		'secondValue' => [
+			'kind' => 'text',
+		],
+		'thirdValue' => [
+			'kind' => 'text',
+		],
+		'thirdSuffix' => [
+			'kind' => 'text',
+		],
+		'replayLabel' => [
+			'kind' => 'text',
+		],
+		'hideReplay' => [
+			'kind' => 'bool',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'heading',
+			'label' => 'Heading',
+			'type' => 'text',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.rounded-md.shadow-sm',
+		],
+		[
+			'key' => 'value',
+			'label' => 'Numbers',
+			'type' => 'text',
+			'selector' => '.hx-counter-value',
+		],
+		[
+			'key' => 'replay',
+			'label' => 'Replay buttons',
+			'type' => 'box',
+			'selector' => '.rounded-md.shadow-sm button',
 		],
 	],
 ];

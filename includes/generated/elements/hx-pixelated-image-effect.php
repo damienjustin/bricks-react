@@ -13,6 +13,7 @@ return [
 		'hx_controls' => 'Controls',
 		'hx_motion' => 'Motion',
 		'rbbContent' => 'Content',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'src' => [
@@ -53,8 +54,30 @@ return [
 		'alt' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Alt',
+			'label' => 'Alt text',
 			'type' => 'text',
+			'default' => 'pixelates-image',
+		],
+		'heading' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Heading',
+			'type' => 'textarea',
+			'default' => 'Move cursor left in the image block for a clear image, right for more pixelation.',
+		],
+		'mobileHeading' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Heading on mobile',
+			'type' => 'textarea',
+			'default' => 'Click left in image block for clear image, right for more pixelated',
+		],
+		'hideHeading' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Hide the heading',
+			'type' => 'checkbox',
+			'inline' => true,
 		],
 	],
 	'props' => [
@@ -69,6 +92,32 @@ return [
 		],
 		'alt' => [
 			'kind' => 'text',
+		],
+		'heading' => [
+			'kind' => 'textarea',
+		],
+		'mobileHeading' => [
+			'kind' => 'textarea',
+		],
+		'hideHeading' => [
+			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'heading',
+			'label' => 'Heading',
+			'type' => 'text',
+		],
+		[
+			'key' => 'mobileHeading',
+			'label' => 'Heading on mobile',
+			'type' => 'text',
+		],
+		[
+			'key' => 'frame',
+			'label' => 'Image frame',
+			'type' => 'box',
 		],
 	],
 ];

@@ -13,6 +13,10 @@ return [
 		'hx_density' => 'Density',
 		'hx_interaction' => 'Interactions',
 		'hx_appearance' => 'Appearance',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'particleCount' => [
@@ -136,6 +140,101 @@ return [
 				'hex' => '#ffffff',
 			],
 		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#000000',
+			],
+		],
+		'hideOverlay' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Hide the overlay texts',
+			'description' => 'Title, status, numbers and hints drawn over the particles.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'title' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Title',
+			'type' => 'text',
+			'default' => 'Spider Web',
+		],
+		'subtitle' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Subtitle',
+			'type' => 'text',
+			'default' => 'Interactive particle field',
+		],
+		'trackingLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Status while the pointer moves',
+			'type' => 'text',
+			'default' => 'Tracking',
+		],
+		'idleLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Status at rest',
+			'type' => 'text',
+			'default' => 'Idle',
+		],
+		'particlesLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Particles label',
+			'type' => 'text',
+			'default' => 'Particles',
+		],
+		'radiusLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Radius label',
+			'type' => 'text',
+			'default' => 'Radius',
+		],
+		'reachLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Reach label',
+			'type' => 'text',
+			'default' => 'Reach',
+		],
+		'hint' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Hint',
+			'type' => 'text',
+			'default' => 'Move your cursor to explore',
+		],
+		'positionLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Position label',
+			'type' => 'text',
+			'default' => 'Position',
+		],
+		'mobileTitle' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Mobile notice title',
+			'type' => 'text',
+			'default' => 'Open on desktop',
+		],
+		'mobileText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Mobile notice text',
+			'type' => 'textarea',
+			'default' => 'This effect is designed to be experienced with a cursor',
+		],
 	],
 	'props' => [
 		'particleCount' => [
@@ -170,6 +269,99 @@ return [
 		],
 		'glowColor' => [
 			'kind' => 'color',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'hideOverlay' => [
+			'kind' => 'bool',
+		],
+		'title' => [
+			'kind' => 'text',
+		],
+		'subtitle' => [
+			'kind' => 'text',
+		],
+		'trackingLabel' => [
+			'kind' => 'text',
+		],
+		'idleLabel' => [
+			'kind' => 'text',
+		],
+		'particlesLabel' => [
+			'kind' => 'text',
+		],
+		'radiusLabel' => [
+			'kind' => 'text',
+		],
+		'reachLabel' => [
+			'kind' => 'text',
+		],
+		'hint' => [
+			'kind' => 'text',
+		],
+		'positionLabel' => [
+			'kind' => 'text',
+		],
+		'mobileTitle' => [
+			'kind' => 'text',
+		],
+		'mobileText' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'subtitle',
+			'label' => 'Subtitle',
+			'type' => 'text',
+		],
+		[
+			'key' => 'status',
+			'label' => 'Status',
+			'type' => 'text',
+		],
+		[
+			'key' => 'stats',
+			'label' => 'Numbers',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'statLabel',
+			'label' => 'Number labels',
+			'type' => 'text',
+			'selector' => '[data-rbb-part=stats] span:first-child',
+		],
+		[
+			'key' => 'statValue',
+			'label' => 'Number values',
+			'type' => 'text',
+			'selector' => '[data-rbb-part=stats] span:last-child',
+		],
+		[
+			'key' => 'hint',
+			'label' => 'Hint',
+			'type' => 'text',
+		],
+		[
+			'key' => 'position',
+			'label' => 'Position',
+			'type' => 'text',
+		],
+		[
+			'key' => 'mobileTitle',
+			'label' => 'Mobile notice title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'mobileText',
+			'label' => 'Mobile notice text',
+			'type' => 'text',
 		],
 	],
 ];

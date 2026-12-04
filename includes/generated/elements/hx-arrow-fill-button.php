@@ -14,12 +14,13 @@ return [
 		'hx_colors' => 'Colors',
 		'hx_hover' => 'Hover',
 		'rbbContent' => 'Content',
+		'rbbAnimation' => 'Animation',
 	],
 	'controls' => [
 		'btnText' => [
 			'tab' => 'content',
 			'group' => 'hx_content',
-			'label' => 'Btn text',
+			'label' => 'Button text',
 			'description' => 'Button label text.',
 			'type' => 'text',
 			'default' => 'Hover Me',
@@ -109,9 +110,27 @@ return [
 		'href' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Href',
+			'label' => 'Link',
 			'description' => 'Link destination URL for the anchor.',
 			'type' => 'link',
+		],
+		'icon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Replaces the arrow.',
+			'type' => 'icon',
+		],
+		'animationDuration' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Animation duration (s)',
+			'type' => 'number',
+			'step' => 0.05,
+			'min' => 0.1,
+			'max' => 2,
+			'inline' => true,
+			'default' => 0.45,
 		],
 	],
 	'props' => [
@@ -144,6 +163,30 @@ return [
 		],
 		'href' => [
 			'kind' => 'link',
+		],
+		'icon' => [
+			'kind' => 'icon',
+		],
+		'animationDuration' => [
+			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.pb-px',
+		],
+		[
+			'key' => 'circle',
+			'label' => 'Arrow circle',
+			'type' => 'button',
 		],
 	],
 ];

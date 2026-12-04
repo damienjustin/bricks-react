@@ -37,11 +37,58 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/crimson-drift.jpg',
+						'external' => true,
+					],
+					'title' => 'Crimson Drift',
+					'alt' => 'Woman tossing her hair in red and amber light, motion-blurred',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/night-rider.jpg',
+						'external' => true,
+					],
+					'title' => 'Night Rider',
+					'alt' => 'Cyclist in an orange jacket panning past city lights at night',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/light-trails.jpg',
+						'external' => true,
+					],
+					'title' => 'Light Trails',
+					'alt' => 'Dark SUV streaking past with headlight trails',
+				],
+				[
+					'id' => 'rbb3',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/ember-motion.jpg',
+						'external' => true,
+					],
+					'title' => 'Ember Motion',
+					'alt' => 'Dancers blurred mid-movement in an orange-lit room',
+				],
+				[
+					'id' => 'rbb4',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/platform-wind.jpg',
+						'external' => true,
+					],
+					'title' => 'Platform Wind',
+					'alt' => 'Woman on a subway platform, hair swept by a passing train',
+				],
+			],
 		],
 		'label' => [
 			'tab' => 'content',
 			'group' => 'hx_preview',
-			'label' => 'Label',
+			'label' => 'Cursor label',
 			'description' => 'Text on the tag that sits at the cursor.',
 			'type' => 'text',
 			'default' => 'Next',
@@ -114,6 +161,53 @@ return [
 					'type' => 'text',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/crimson-drift.jpg',
+						'external' => true,
+					],
+					'title' => 'Crimson Drift',
+					'alt' => 'Woman tossing her hair in red and amber light, motion-blurred',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/night-rider.jpg',
+						'external' => true,
+					],
+					'title' => 'Night Rider',
+					'alt' => 'Cyclist in an orange jacket panning past city lights at night',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/light-trails.jpg',
+						'external' => true,
+					],
+					'title' => 'Light Trails',
+					'alt' => 'Dark SUV streaking past with headlight trails',
+				],
+				[
+					'id' => 'rbb3',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/ember-motion.jpg',
+						'external' => true,
+					],
+					'title' => 'Ember Motion',
+					'alt' => 'Dancers blurred mid-movement in an orange-lit room',
+				],
+				[
+					'id' => 'rbb4',
+					'src' => [
+						'url' => 'https://pub-8abee449136941f5b0a1cd2c014534e9.r2.dev/vault-listing-images/assets-images/portal-carousel/platform-wind.jpg',
+						'external' => true,
+					],
+					'title' => 'Platform Wind',
+					'alt' => 'Woman on a subway platform, hair swept by a passing train',
+				],
+			],
 		],
 		'label' => [
 			'kind' => 'text',
@@ -129,6 +223,34 @@ return [
 		],
 		'ease' => [
 			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'tag',
+			'label' => 'Cursor label',
+			'type' => 'box',
+		],
+		[
+			'key' => 'thumb',
+			'label' => 'Next image preview',
+			'type' => 'box',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Counter and title',
+			'type' => 'box',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '[data-rbb-part=caption] > span:nth-child(2)',
 		],
 	],
 ];

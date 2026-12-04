@@ -12,7 +12,10 @@ return [
 	'groups' => [
 		'hx_behavior' => 'Behavior',
 		'hx_style' => 'Style',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
 		'rbbAnimation' => 'Animation',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'infinite' => [
@@ -125,6 +128,98 @@ return [
 			'inline' => true,
 			'default' => 16,
 		],
+		'items' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Slides',
+			'type' => 'repeater',
+			'titleProperty' => 'text',
+			'fields' => [
+				'image' => [
+					'label' => 'Image',
+					'type' => 'image',
+				],
+				'text' => [
+					'label' => 'Text',
+					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-06/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Dimensional Switch',
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-18/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Hyperiux Vault',
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-20/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Motion Systems',
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-11/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Interaction Design',
+				],
+				[
+					'id' => 'rbb4',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-15/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Source-First',
+				],
+			],
+		],
+		'accentColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Accent color',
+			'description' => 'Active dot and arrow buttons on hover.',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#ff5f00',
+			],
+		],
+		'prevLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Previous button label (screen readers)',
+			'type' => 'text',
+			'default' => 'Previous',
+		],
+		'nextLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Next button label (screen readers)',
+			'type' => 'text',
+			'default' => 'Next',
+		],
+		'goToLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Dot label (screen readers)',
+			'description' => 'Followed by the slide text.',
+			'type' => 'text',
+			'default' => 'Go to',
+		],
 	],
 	'props' => [
 		'infinite' => [
@@ -156,6 +251,102 @@ return [
 		],
 		'cardBorderRadius' => [
 			'kind' => 'number',
+		],
+		'items' => [
+			'kind' => 'items',
+			'fields' => [
+				'image' => [
+					'type' => 'image',
+				],
+				'text' => [
+					'type' => 'text',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-06/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Dimensional Switch',
+				],
+				[
+					'id' => 'rbb1',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-18/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Hyperiux Vault',
+				],
+				[
+					'id' => 'rbb2',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-20/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Motion Systems',
+				],
+				[
+					'id' => 'rbb3',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-11/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Interaction Design',
+				],
+				[
+					'id' => 'rbb4',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/assetsimages-h-15/1600/1200',
+						'external' => true,
+					],
+					'text' => 'Source-First',
+				],
+			],
+		],
+		'accentColor' => [
+			'kind' => 'color',
+		],
+		'prevLabel' => [
+			'kind' => 'text',
+		],
+		'nextLabel' => [
+			'kind' => 'text',
+		],
+		'goToLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.prev-text, .next-text',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'arrows',
+			'label' => 'Arrow buttons',
+			'type' => 'button',
+			'selector' => 'button:not([aria-current])',
+		],
+		[
+			'key' => 'dots',
+			'label' => 'Dots',
+			'type' => 'surface',
+			'selector' => 'button[aria-current]',
+		],
+		[
+			'key' => 'activeDot',
+			'label' => 'Active dot',
+			'type' => 'surface',
+			'selector' => 'button[aria-current=true]',
 		],
 	],
 ];

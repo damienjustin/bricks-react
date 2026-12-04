@@ -15,6 +15,7 @@ return [
 		'hx_layout' => 'Layout',
 		'hx_colors' => 'Colors',
 		'rbbContent' => 'Content',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'spacing' => [
@@ -139,8 +140,16 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Images',
-			'description' => 'Images to cycle through. Any white/light silhouette on a transparent or dark background works best.',
+			'description' => 'White shapes on a transparent background, drawn one after another. They replace the word.',
 			'type' => 'image-gallery',
+		],
+		'word' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Word',
+			'description' => 'Letters drawn one after another while no images are set.',
+			'type' => 'text',
+			'default' => 'HYPERIUX',
 		],
 	],
 	'props' => [
@@ -176,6 +185,9 @@ return [
 		],
 		'images' => [
 			'kind' => 'images',
+		],
+		'word' => [
+			'kind' => 'text',
 		],
 	],
 ];

@@ -13,6 +13,7 @@ return [
 		'hx_colors' => 'Colors',
 		'hx_motion' => 'Motion',
 		'hx_type' => 'Type',
+		'rbbContent' => 'Content',
 	],
 	'controls' => [
 		'backgroundColor' => [
@@ -159,6 +160,29 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'lines' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Lines',
+			'type' => 'repeater',
+			'titleProperty' => 'text',
+			'fields' => [
+				'text' => [
+					'label' => 'Text',
+					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'text' => 'FLICKERING',
+				],
+				[
+					'id' => 'rbb1',
+					'text' => 'TEXT',
+				],
+			],
+		],
 	],
 	'props' => [
 		'backgroundColor' => [
@@ -199,6 +223,16 @@ return [
 		],
 		'glow' => [
 			'kind' => 'bool',
+		],
+		'lines' => [
+			'kind' => 'strings',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'line',
+			'label' => 'Lines',
+			'type' => 'text',
 		],
 	],
 ];

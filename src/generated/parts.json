@@ -418,5 +418,463 @@
    "key": "listItem",
    "match": "focus-visible:outline-foreground cursor-pointer transition-colors"
   }
+ ],
+ "vendor/hyperiux/effects/backgrounds/dotted-grid/index.tsx": [
+  {
+   "key": "desktopHint",
+   "match": "max-lg:hidden fixed bottom-15 left-1/2"
+  },
+  {
+   "key": "mobileHint",
+   "match": "hidden max-lg:flex fixed bottom-20 left-1/2"
+  }
+ ],
+ "vendor/hyperiux/effects/backgrounds/spider-particles/index.tsx": [
+  {
+   "key": "title",
+   "match": "text-4xl font-light text-white/90"
+  },
+  {
+   "key": "subtitle",
+   "match": "text-md text-white/30 tracking-wide"
+  },
+  {
+   "key": "status",
+   "match": "text-sm tracking-widest uppercase transition-colors"
+  },
+  {
+   "key": "stats",
+   "match": "flex gap-6 max-lg:hidden"
+  },
+  {
+   "key": "hint",
+   "match": "text-sm text-white tracking-widest uppercase"
+  },
+  {
+   "key": "position",
+   "match": "font-mono text-md text-white/50"
+  },
+  {
+   "key": "mobileTitle",
+   "match": "text-white text-3xl font-light"
+  },
+  {
+   "key": "mobileText",
+   "match": "text-base text-white/50 tracking-wide"
+  }
+ ],
+ "vendor/hyperiux/effects/buttons/arrow-fill-button/index.tsx": [
+  {
+   "key": "button",
+   "match": "group relative inline-flex h-[4.2vw]"
+  },
+  {
+   "key": "circle",
+   "match": "pointer-events-none absolute right-[var(--icon-right)]"
+  }
+ ],
+ "vendor/hyperiux/effects/buttons/link-button/index.tsx": [
+  {
+   "key": "link",
+   "match": "group block w-fit cursor-pointer scale-150"
+  },
+  {
+   "key": "text",
+   "match": "className={underlineClassNames}"
+  }
+ ],
+ "vendor/hyperiux/effects/buttons/metallic-button/index.tsx": [
+  {
+   "key": "label",
+   "match": "text-sm font-normal whitespace-nowrap text-[#666666]"
+  }
+ ],
+ "vendor/hyperiux/effects/buttons/scramble-link-button/index.tsx": [
+  {
+   "key": "link",
+   "match": "group inline-flex w-fit items-center gap-2 cursor-pointer text-[1.1vw]"
+  },
+  {
+   "key": "text",
+   "match": "className={innerClassName}"
+  }
+ ],
+ "vendor/hyperiux/effects/buttons/shiny-button/index.tsx": [
+  {
+   "key": "button",
+   "match": "className={`${scope} ${className}`}"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/arc-flow-carousel/index.tsx": [
+  {
+   "key": "card",
+   "match": "relative h-full w-full overflow-hidden rounded-[10px] bg-black/5"
+  },
+  {
+   "key": "caption",
+   "match": "pointer-events-none absolute inset-x-0 bottom-0 p-4 text-white"
+  },
+  {
+   "key": "title",
+   "match": "text-[1.4vw] font-medium uppercase"
+  },
+  {
+   "key": "description",
+   "match": "mt-2 max-w-[22ch] text-[1.1vw]"
+  },
+  {
+   "key": "label",
+   "match": "absolute bottom-3 left-1/2 -translate-x-1/2 text-[0.7rem]"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/dimensional-switch-slider/index.tsx": [
+  {
+   "key": "card",
+   "match": "dimensional-card relative"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/ellipse-carousel/index.tsx": [
+  {
+   "key": "centerLabel",
+   "match": "text-[3.4vw] font-medium tracking-tight text-black/90"
+  },
+  {
+   "key": "card",
+   "match": "absolute left-0 top-0 overflow-hidden shadow-xl will-change-transform"
+  },
+  {
+   "key": "cardTitle",
+   "match": "text-2xl font-black leading-none"
+  },
+  {
+   "key": "cardSubtitle",
+   "match": "text-[0.6rem] uppercase tracking-[0.2em] opacity-70"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/orbit-flip-slider/index.tsx": [
+  {
+   "key": "card",
+   "match": "orbit-flip-slider-card-inner relative"
+  },
+  {
+   "key": "modes",
+   "match": "onClick={() => handleModeChange(m.key)}"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/parallax-strip-slider/index.tsx": [
+  {
+   "key": "chapter",
+   "match": "ref={chapterRef}"
+  },
+  {
+   "key": "title",
+   "match": "ref={titleRef}"
+  },
+  {
+   "key": "counter",
+   "match": "ref={counterRef}"
+  },
+  {
+   "key": "clue",
+   "match": "pointer-events-none absolute bottom-8 left-1/2 z-50"
+  },
+  {
+   "key": "progress",
+   "match": "ref={progressRef}"
+  },
+  {
+   "key": "navButton",
+   "match": "onClick={dir === \"prev\" ? onPrev : onNext}"
+  },
+  {
+   "key": "cursor",
+   "match": "flex size-15 items-center justify-center rounded-full"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/portal-carousel/index.tsx": [
+  {
+   "key": "tag",
+   "match": "ref={tagRef}"
+  },
+  {
+   "key": "thumb",
+   "match": "ref={thumbRef}"
+  },
+  {
+   "key": "caption",
+   "match": "pointer-events-none absolute left-[10%] top-1/2"
+  },
+  {
+   "key": "counter",
+   "match": "flex items-baseline gap-1 text-sm font-medium tabular-nums"
+  }
+ ],
+ "vendor/hyperiux/effects/carousels/zoom-slider/index.tsx": [
+  {
+   "key": "heading",
+   "match": "className=\"text-4xl text-white max-md:text-2xl\""
+  },
+  {
+   "key": "subheading",
+   "match": "mt-3 text-sm tracking-[0.08em]"
+  },
+  {
+   "key": "number",
+   "match": "text-[10px] font-bold uppercase leading-none tracking-[0.18em]"
+  },
+  {
+   "key": "slideTitle",
+   "match": "text-[13px] font-extrabold uppercase"
+  },
+  {
+   "key": "desc",
+   "match": "text-[10px] select-none font-normal"
+  }
+ ],
+ "vendor/hyperiux/effects/cursor/liquid-glass-cursor/index.tsx": [
+  {
+   "key": "lens",
+   "match": "pointer-events-none absolute left-0 top-0 z-20 overflow-hidden rounded-full"
+  },
+  {
+   "key": "lensShadow",
+   "match": "rounded-full bg-black/45 blur-xl"
+  }
+ ],
+ "vendor/hyperiux/effects/cursor/phantom-image-trail/index.tsx": [
+  {
+   "key": "image",
+   "match": "pointer-events-none absolute left-0 top-0 h-[18vw] w-[17vw]"
+  }
+ ],
+ "vendor/hyperiux/effects/cursor/pixelated-image-effect/index.tsx": [
+  {
+   "key": "heading",
+   "match": "text-5xl text-center max-lg:hidden"
+  },
+  {
+   "key": "mobileHeading",
+   "match": "hidden max-lg:block  w-[60%]"
+  },
+  {
+   "key": "frame",
+   "match": "relative h-[55vh] w-full"
+  }
+ ],
+ "vendor/hyperiux/effects/loaders/numeric-tunnel/index.tsx": [
+  {
+   "key": "heading",
+   "match": "text-black text-[4vw] font-bold"
+  },
+  {
+   "key": "replay",
+   "match": "onClick={handleReplay}"
+  }
+ ],
+ "vendor/hyperiux/effects/loaders/stack-loader/index.tsx": [
+  {
+   "key": "leftText",
+   "match": "ref={text1Ref}"
+  },
+  {
+   "key": "rightText",
+   "match": "ref={text2Ref}"
+  },
+  {
+   "key": "caption",
+   "match": "ref={descriptionTextRef}"
+  },
+  {
+   "key": "image",
+   "match": "absolute top-0 left-0 size-full overflow-hidden rounded-sm opacity-0"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/circular-split-roll/index.tsx": [
+  {
+   "key": "title",
+   "match": "circular-scroll-showcase__left-item pointer-events-none"
+  },
+  {
+   "key": "card",
+   "match": "relative h-full w-full overflow-hidden rounded-[18px] bg-[#f5f2eb]"
+  },
+  {
+   "key": "gridCard",
+   "match": "relative aspect-square w-full overflow-hidden rounded-[18px]"
+  },
+  {
+   "key": "gridTitle",
+   "match": "mt-3 text-center text-[clamp(18px,4vw,30px)]"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/horizontal-feature-reveal/index.tsx": [
+  {
+   "key": "number",
+   "match": "text-[6em] font-medium font-display"
+  },
+  {
+   "key": "title",
+   "match": "text-[4em] opacity-0 industry-title"
+  },
+  {
+   "key": "paragraph",
+   "match": "opacity-0 industry-content max-lg:opacity-100"
+  },
+  {
+   "key": "image",
+   "match": "w-[40vw] h-screen overflow-hidden"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/infinite-perspective-slider/index.tsx": [
+  {
+   "key": "number",
+   "match": "mb-2 text-2xl leading-none tracking-tight text-black"
+  },
+  {
+   "key": "image",
+   "match": "relative h-[50vh] w-full overflow-hidden bg-white"
+  },
+  {
+   "key": "title",
+   "match": "text-xl uppercase leading-none tracking-[0.04em]"
+  },
+  {
+   "key": "desc",
+   "match": "text-sm leading-none text-black/70"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/rotation-slider/index.tsx": [
+  {
+   "key": "card",
+   "match": "absolute h-[45vh] w-[38vw] origin-right"
+  },
+  {
+   "key": "caption",
+   "match": "absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 text-center text-[1.4vw]"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/split-canvas/index.tsx": [
+  {
+   "key": "section",
+   "match": "h-screen flex py-24 max-md:py-10 border-t"
+  },
+  {
+   "key": "number",
+   "match": "text-[1.5vw] tracking-wider text-black/40"
+  },
+  {
+   "key": "title",
+   "match": "text-[3.5vw] max-lg:text-[7vw]"
+  },
+  {
+   "key": "description",
+   "match": "text-[1.2vw] leading-[1.2] max-lg:text-[2.5vw] max-md:text-[3vw]"
+  },
+  {
+   "key": "descriptionMobile",
+   "match": "hidden max-md:block mt-4"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/stack-spread/index.tsx": [
+  {
+   "key": "heading",
+   "match": "w-full whitespace-pre-line font-display text-[4.5vw]"
+  },
+  {
+   "key": "accent",
+   "match": "className=\"opacity-60\""
+  },
+  {
+   "key": "subheading",
+   "match": "mt-[1.2vw] w-full max-w-[42ch]"
+  },
+  {
+   "key": "card",
+   "match": "relative h-full w-full overflow-hidden max-md:rounded-[4vw]"
+  }
+ ],
+ "vendor/hyperiux/effects/scroll/text-convergence/index.tsx": [
+  {
+   "key": "text",
+   "match": "ref={textRef}"
+  },
+  {
+   "key": "eyebrow",
+   "match": "m-0 font-mono text-xs uppercase tracking-[0.3vw]"
+  },
+  {
+   "key": "heading",
+   "match": "m-0 max-w-[14ch] text-center font-serif"
+  },
+  {
+   "key": "accent",
+   "match": "className=\"text-white/45 italic\""
+  },
+  {
+   "key": "description",
+   "match": "m-0 max-w-100 text-center font-mono"
+  },
+  {
+   "key": "scrollLabel",
+   "match": "font-mono text-xs uppercase tracking-[0.25vw]"
+  },
+  {
+   "key": "tag",
+   "match": "absolute bottom-[2.2rem] left-[2.4rem]"
+  }
+ ],
+ "vendor/hyperiux/effects/text/drop-text/index.tsx": [
+  {
+   "key": "text",
+   "match": "m-0 block w-full select-none whitespace-pre-wrap"
+  }
+ ],
+ "vendor/hyperiux/effects/text/flickering-text/index.tsx": [
+  {
+   "key": "line",
+   "match": "m-0 w-full whitespace-nowrap text-center uppercase"
+  }
+ ],
+ "vendor/hyperiux/effects/text/focus-text/index.tsx": [
+  {
+   "key": "text",
+   "match": "m-0 w-full  font-black uppercase"
+  },
+  {
+   "key": "replay",
+   "match": "onClick={handleReplay}"
+  }
+ ],
+ "vendor/hyperiux/effects/text/glowing-text/index.tsx": [
+  {
+   "key": "eyebrow",
+   "match": "glowing-text-eyebrow mb-8"
+  },
+  {
+   "key": "divider",
+   "match": "mb-9 h-px w-24"
+  },
+  {
+   "key": "copy",
+   "match": "glowing-text-copy font-mono"
+  }
+ ],
+ "vendor/hyperiux/effects/text/number-counter/index.tsx": [
+  {
+   "key": "heading",
+   "match": "text-[3vw] max-lg:text-[4vw] max-md:text-[7vw] text-[#111111]"
+  }
+ ],
+ "vendor/hyperiux/effects/text/pixel-text-fill/index.tsx": [
+  {
+   "key": "text",
+   "match": "className=\"m-0 text-transparent\""
+  }
+ ],
+ "vendor/hyperiux/effects/text/rolling-text/index.tsx": [
+  {
+   "key": "text",
+   "match": "aria-label={text}"
+  }
  ]
 }

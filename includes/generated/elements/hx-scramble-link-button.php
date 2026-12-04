@@ -14,6 +14,7 @@ return [
 		'hx_appearance' => 'Appearance',
 		'hx_motion' => 'Motion',
 		'rbbContent' => 'Content',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'text' => [
@@ -102,9 +103,23 @@ return [
 		'href' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Href',
+			'label' => 'Link',
 			'description' => 'Link destination URL for the anchor.',
 			'type' => 'link',
+		],
+		'glyphs' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Scramble characters',
+			'type' => 'text',
+			'default' => 'abcdefghijklmnopqrstuvwxyz0123456789',
+		],
+		'icon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Icon',
+			'description' => 'Shown when Show arrow is on; replaces the arrow.',
+			'type' => 'icon',
 		],
 	],
 	'props' => [
@@ -134,6 +149,24 @@ return [
 		],
 		'href' => [
 			'kind' => 'link',
+		],
+		'glyphs' => [
+			'kind' => 'text',
+		],
+		'icon' => [
+			'kind' => 'icon',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'link',
+			'label' => 'Link',
+			'type' => 'box',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
 		],
 	],
 ];

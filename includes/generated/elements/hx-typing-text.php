@@ -374,4 +374,12 @@ return [
 			'kind' => 'strings',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'line',
+			'label' => 'Lines',
+			'type' => 'text',
+			'selector' => '.typing-text-line',
+		],
+	],
 ];

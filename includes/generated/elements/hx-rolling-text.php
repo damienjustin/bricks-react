@@ -13,6 +13,7 @@ return [
 		'hx_content' => 'Content',
 		'hx_colors' => 'Colors',
 		'hx_motion' => 'Motion',
+		'rbbAppearance' => 'Appearance',
 	],
 	'controls' => [
 		'text' => [
@@ -82,6 +83,23 @@ return [
 			'inline' => true,
 			'default' => 1.2,
 		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#0a0a0a',
+			],
+		],
+		'fontFamily' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Font family',
+			'type' => 'textarea',
+			'default' => 'Helvetica Neue, Arial Narrow, system-ui, sans-serif',
+		],
 	],
 	'props' => [
 		'text' => [
@@ -101,6 +119,19 @@ return [
 		],
 		'durationVariance' => [
 			'kind' => 'number',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'fontFamily' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
 		],
 	],
 ];

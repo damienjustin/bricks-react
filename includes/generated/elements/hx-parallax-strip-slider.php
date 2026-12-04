@@ -16,6 +16,8 @@ return [
 		'hx_ui' => 'UI',
 		'hx_style' => 'Style',
 		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
 		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
@@ -163,13 +165,85 @@ return [
 					'type' => 'text',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/strip1/1600/1200',
+						'external' => true,
+					],
+					'title' => 'Fire',
+					'chapter' => 'Collection 01',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/strip2/1600/1200',
+						'external' => true,
+					],
+					'title' => 'Allure',
+					'chapter' => 'Collection 02',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/strip3/1600/1200',
+						'external' => true,
+					],
+					'title' => 'Ember',
+					'chapter' => 'Collection 03',
+				],
+			],
 		],
 		'clueText' => [
 			'tab' => 'content',
-			'group' => 'rbbSettings',
+			'group' => 'rbbContent',
 			'label' => 'Clue text',
 			'type' => 'textarea',
 			'default' => 'Click either side and watch the next strip cut through.',
+		],
+		'chapterPrefix' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Chapter word',
+			'description' => 'Shown with the slide number when a slide has no chapter.',
+			'type' => 'text',
+			'default' => 'Collection',
+		],
+		'iconColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Arrow color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'hex' => '#000000',
+			],
+		],
+		'autoplayDelay' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Autoplay delay (ms)',
+			'type' => 'number',
+			'step' => 100,
+			'min' => 1000,
+			'max' => 20000,
+			'inline' => true,
+			'default' => 5000,
+		],
+		'prevLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Previous button label (screen readers)',
+			'type' => 'text',
+			'default' => 'Previous slide',
+		],
+		'nextLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Next button label (screen readers)',
+			'type' => 'text',
+			'default' => 'Next slide',
 		],
 	],
 	'props' => [
@@ -222,9 +296,90 @@ return [
 					'type' => 'text',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/strip1/1600/1200',
+						'external' => true,
+					],
+					'title' => 'Fire',
+					'chapter' => 'Collection 01',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/strip2/1600/1200',
+						'external' => true,
+					],
+					'title' => 'Allure',
+					'chapter' => 'Collection 02',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/strip3/1600/1200',
+						'external' => true,
+					],
+					'title' => 'Ember',
+					'chapter' => 'Collection 03',
+				],
+			],
 		],
 		'clueText' => [
+			'kind' => 'textarea',
+		],
+		'chapterPrefix' => [
 			'kind' => 'text',
+		],
+		'iconColor' => [
+			'kind' => 'color',
+		],
+		'autoplayDelay' => [
+			'kind' => 'number',
+		],
+		'prevLabel' => [
+			'kind' => 'text',
+		],
+		'nextLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'chapter',
+			'label' => 'Chapter',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+		],
+		[
+			'key' => 'clue',
+			'label' => 'Clue',
+			'type' => 'box',
+		],
+		[
+			'key' => 'progress',
+			'label' => 'Progress bar',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'navButton',
+			'label' => 'Arrow buttons (mobile)',
+			'type' => 'button',
+		],
+		[
+			'key' => 'cursor',
+			'label' => 'Cursor',
+			'type' => 'button',
 		],
 	],
 ];

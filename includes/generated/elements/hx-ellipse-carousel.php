@@ -172,7 +172,8 @@ return [
 		'items' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Items',
+			'label' => 'Cards',
+			'description' => 'A card shows its image, or else its title and subtitle on its color.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -199,6 +200,119 @@ return [
 				'textColor' => [
 					'label' => 'Text color',
 					'type' => 'color',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'bgColor' => [
+						'hex' => '#f5f5f2',
+					],
+					'textColor' => [
+						'hex' => '#111111',
+					],
+					'title' => '↑',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Coastal landscape painting',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Studio portrait',
+				],
+				[
+					'id' => 'rbb3',
+					'bgColor' => [
+						'hex' => '#ffffff',
+					],
+					'textColor' => [
+						'hex' => '#111111',
+					],
+					'title' => 'M',
+				],
+				[
+					'id' => 'rbb4',
+					'bgColor' => [
+						'hex' => '#0a0a0a',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => '⌒',
+					'subtitle' => 'Nike',
+				],
+				[
+					'id' => 'rbb5',
+					'bgColor' => [
+						'hex' => '#f2c94c',
+					],
+					'textColor' => [
+						'hex' => '#111111',
+					],
+					'title' => 'Parks',
+				],
+				[
+					'id' => 'rbb6',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Mountain range',
+				],
+				[
+					'id' => 'rbb7',
+					'bgColor' => [
+						'hex' => '#111111',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => 'Ext',
+				],
+				[
+					'id' => 'rbb8',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Night sky',
+				],
+				[
+					'id' => 'rbb9',
+					'bgColor' => [
+						'hex' => '#dd4b39',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => 'ÖH',
+				],
+				[
+					'id' => 'rbb10',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Profile portrait',
+				],
+				[
+					'id' => 'rbb11',
+					'bgColor' => [
+						'hex' => '#2b3a67',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => 'SSSIII',
 				],
 			],
 		],
@@ -282,12 +396,147 @@ return [
 					'type' => 'color',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'bgColor' => [
+						'hex' => '#f5f5f2',
+					],
+					'textColor' => [
+						'hex' => '#111111',
+					],
+					'title' => '↑',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1500534623283-312aade485b7?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Coastal landscape painting',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Studio portrait',
+				],
+				[
+					'id' => 'rbb3',
+					'bgColor' => [
+						'hex' => '#ffffff',
+					],
+					'textColor' => [
+						'hex' => '#111111',
+					],
+					'title' => 'M',
+				],
+				[
+					'id' => 'rbb4',
+					'bgColor' => [
+						'hex' => '#0a0a0a',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => '⌒',
+					'subtitle' => 'Nike',
+				],
+				[
+					'id' => 'rbb5',
+					'bgColor' => [
+						'hex' => '#f2c94c',
+					],
+					'textColor' => [
+						'hex' => '#111111',
+					],
+					'title' => 'Parks',
+				],
+				[
+					'id' => 'rbb6',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Mountain range',
+				],
+				[
+					'id' => 'rbb7',
+					'bgColor' => [
+						'hex' => '#111111',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => 'Ext',
+				],
+				[
+					'id' => 'rbb8',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Night sky',
+				],
+				[
+					'id' => 'rbb9',
+					'bgColor' => [
+						'hex' => '#dd4b39',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => 'ÖH',
+				],
+				[
+					'id' => 'rbb10',
+					'src' => [
+						'url' => 'https://images.unsplash.com/photo-1506863530036-1efeddceb993?w=600&h=900&fit=crop',
+						'external' => true,
+					],
+					'alt' => 'Profile portrait',
+				],
+				[
+					'id' => 'rbb11',
+					'bgColor' => [
+						'hex' => '#2b3a67',
+					],
+					'textColor' => [
+						'hex' => '#ffffff',
+					],
+					'title' => 'SSSIII',
+				],
+			],
 		],
 		'cardAspect' => [
 			'kind' => 'number',
 		],
 		'stepEase' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'centerLabel',
+			'label' => 'Center label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'cardTitle',
+			'label' => 'Card title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'cardSubtitle',
+			'label' => 'Card subtitle',
+			'type' => 'text',
 		],
 	],
 ];

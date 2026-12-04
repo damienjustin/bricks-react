@@ -103,7 +103,7 @@ return [
 		'showDesktopHint' => [
 			'tab' => 'content',
 			'group' => 'hx_content',
-			'label' => 'Show desktop hint',
+			'label' => 'Show the desktop hint',
 			'description' => 'Shows or hides the desktop hint.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -124,6 +124,20 @@ return [
 			'description' => 'Mobile hint text shown above the touch instruction.',
 			'type' => 'text',
 			'default' => 'Works best on desktop',
+		],
+		'mobileHintDetail' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Mobile hint, second line',
+			'type' => 'text',
+			'default' => 'Here, tap & drag to explore',
+		],
+		'hideMobileHint' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Hide the mobile hint',
+			'type' => 'checkbox',
+			'inline' => true,
 		],
 	],
 	'props' => [
@@ -156,6 +170,24 @@ return [
 		],
 		'mobileHint' => [
 			'kind' => 'text',
+		],
+		'mobileHintDetail' => [
+			'kind' => 'text',
+		],
+		'hideMobileHint' => [
+			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'desktopHint',
+			'label' => 'Desktop hint',
+			'type' => 'box',
+		],
+		[
+			'key' => 'mobileHint',
+			'label' => 'Mobile hint',
+			'type' => 'box',
 		],
 	],
 ];

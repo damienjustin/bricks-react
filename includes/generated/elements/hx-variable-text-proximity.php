@@ -13,6 +13,7 @@ return [
 		'hx_motion' => 'Motion',
 		'hx_colors' => 'Colors',
 		'hx_type' => 'Type',
+		'rbbContent' => 'Content',
 	],
 	'controls' => [
 		'radius' => [
@@ -131,6 +132,13 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
+		'text' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text',
+			'type' => 'textarea',
+			'default' => 'Every letter keeps its own distance from the cursor. Drift across the paragraph and the nearest glyphs gain weight first, then the surrounding words settle back into place.',
+		],
 	],
 	'props' => [
 		'radius' => [
@@ -162,6 +170,17 @@ return [
 		],
 		'italic' => [
 			'kind' => 'bool',
+		],
+		'text' => [
+			'kind' => 'textarea',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.hv-variable-heading',
 		],
 	],
 ];

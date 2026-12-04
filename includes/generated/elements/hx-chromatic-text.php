@@ -12,6 +12,7 @@ return [
 	'groups' => [
 		'hx_colors' => 'Colors',
 		'hx_type' => 'Type',
+		'rbbContent' => 'Content',
 	],
 	'controls' => [
 		'baseTextColor' => [
@@ -82,6 +83,13 @@ return [
 				'hex' => '#111111',
 			],
 		],
+		'text' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text',
+			'type' => 'textarea',
+			'default' => 'Scroll to See Chromatic Effect',
+		],
 	],
 	'props' => [
 		'baseTextColor' => [
@@ -101,6 +109,17 @@ return [
 		],
 		'backgroundColor' => [
 			'kind' => 'color',
+		],
+		'text' => [
+			'kind' => 'textarea',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text (all three layers)',
+			'type' => 'text',
+			'selector' => 'section p',
 		],
 	],
 ];

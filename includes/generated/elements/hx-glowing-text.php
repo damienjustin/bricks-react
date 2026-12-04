@@ -150,6 +150,7 @@ Welcome in. Build something that glows.',
 			'group' => 'rbbSettings',
 			'label' => 'Eyebrow',
 			'type' => 'text',
+			'default' => 'VAULT TRANSMISSION',
 		],
 	],
 	'props' => [
@@ -188,6 +189,23 @@ Welcome in. Build something that glows.',
 		],
 		'eyebrow' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'eyebrow',
+			'label' => 'Eyebrow',
+			'type' => 'text',
+		],
+		[
+			'key' => 'divider',
+			'label' => 'Divider',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'copy',
+			'label' => 'Text',
+			'type' => 'text',
 		],
 	],
 ];

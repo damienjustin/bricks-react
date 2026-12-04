@@ -13,7 +13,9 @@ return [
 		'hx_motion' => 'Motion',
 		'hx_style' => 'Style',
 		'hx_text' => 'Text',
+		'rbbContent' => 'Content',
 		'rbbAnimation' => 'Animation',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'scrollLength' => [
@@ -93,6 +95,118 @@ return [
 			'inline' => true,
 			'default' => 0.3,
 		],
+		'headingStart' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Heading',
+			'type' => 'text',
+			'default' => 'Design',
+		],
+		'headingAccent' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Heading, faded words',
+			'type' => 'text',
+			'default' => 'That',
+		],
+		'headingEnd' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Heading, end',
+			'type' => 'text',
+			'default' => 'Responds.',
+		],
+		'subheading' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Subheading',
+			'type' => 'textarea',
+			'default' => 'Digital products, interfaces, and experiences built around people.',
+		],
+		'images' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Images',
+			'description' => 'Up to eight images; each one takes the place of a demo card.',
+			'type' => 'repeater',
+			'titleProperty' => 'alt',
+			'fields' => [
+				'src' => [
+					'label' => 'Image',
+					'type' => 'image',
+				],
+				'alt' => [
+					'label' => 'Alt text',
+					'type' => 'text',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread8/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Colour stripes',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread7/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Wildflower meadow',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread6/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Figure in a leather jacket',
+				],
+				[
+					'id' => 'rbb3',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread5/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Footballer mid-kick',
+				],
+				[
+					'id' => 'rbb4',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread4/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Terrier in profile',
+				],
+				[
+					'id' => 'rbb5',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread3/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Breakdancer holding a pose',
+				],
+				[
+					'id' => 'rbb6',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread2/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Renaissance fresco detail',
+				],
+				[
+					'id' => 'rbb7',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread1/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Vintage fighter plane',
+				],
+			],
+		],
 	],
 	'props' => [
 		'scrollLength' => [
@@ -115,6 +229,117 @@ return [
 		],
 		'textFadeStart' => [
 			'kind' => 'number',
+		],
+		'headingStart' => [
+			'kind' => 'text',
+		],
+		'headingAccent' => [
+			'kind' => 'text',
+		],
+		'headingEnd' => [
+			'kind' => 'text',
+		],
+		'subheading' => [
+			'kind' => 'textarea',
+		],
+		'images' => [
+			'kind' => 'items',
+			'fields' => [
+				'src' => [
+					'type' => 'image',
+				],
+				'alt' => [
+					'type' => 'text',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread8/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Colour stripes',
+				],
+				[
+					'id' => 'rbb1',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread7/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Wildflower meadow',
+				],
+				[
+					'id' => 'rbb2',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread6/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Figure in a leather jacket',
+				],
+				[
+					'id' => 'rbb3',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread5/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Footballer mid-kick',
+				],
+				[
+					'id' => 'rbb4',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread4/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Terrier in profile',
+				],
+				[
+					'id' => 'rbb5',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread3/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Breakdancer holding a pose',
+				],
+				[
+					'id' => 'rbb6',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread2/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Renaissance fresco detail',
+				],
+				[
+					'id' => 'rbb7',
+					'src' => [
+						'url' => 'https://picsum.photos/seed/stackspread1/1600/1200',
+						'external' => true,
+					],
+					'alt' => 'Vintage fighter plane',
+				],
+			],
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'heading',
+			'label' => 'Heading',
+			'type' => 'text',
+		],
+		[
+			'key' => 'accent',
+			'label' => 'Heading, faded words',
+			'type' => 'text',
+		],
+		[
+			'key' => 'subheading',
+			'label' => 'Subheading',
+			'type' => 'text',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
 		],
 	],
 ];
