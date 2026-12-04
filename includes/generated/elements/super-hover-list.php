@@ -1,0 +1,222 @@
+<?php
+/**
+ * GENERATED FILE — do not edit by hand.
+ * Source: manifest/components.json + manifest/overrides.mjs (run `npm run generate`).
+ *
+ * @package BricksReactBits
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+return [
+	'groups' => [
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbAnimation' => 'Animation',
+	],
+	'controls' => [
+		'items' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Items',
+			'description' => 'Rows to render in the index.',
+			'type' => 'repeater',
+			'titleProperty' => 'title',
+			'fields' => [
+				'title' => [
+					'label' => 'Title',
+					'type' => 'text',
+				],
+				'subtitle' => [
+					'label' => 'Subtitle',
+					'type' => 'text',
+				],
+				'meta' => [
+					'label' => 'Meta',
+					'type' => 'text',
+				],
+				'image' => [
+					'label' => 'Image',
+					'type' => 'image',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'title' => 'Northern Lights',
+					'subtitle' => 'Aurora Field',
+					'meta' => '3:42',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb150/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'title' => 'Glass Cities',
+					'subtitle' => 'Paper Planes',
+					'meta' => '4:05',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb151/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'title' => 'Low Tide',
+					'subtitle' => 'Coastline',
+					'meta' => '2:58',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb152/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'title' => 'Slow Motion',
+					'subtitle' => 'Neon Garden',
+					'meta' => '3:21',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb153/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'title' => 'Afterglow',
+					'subtitle' => 'Night Drive',
+					'meta' => '4:47',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb154/800/800',
+						'external' => true,
+					],
+				],
+			],
+		],
+		'mode' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Mode',
+			'description' => '`super` keeps the active row in sync while scrolling under a still cursor; `native` uses the browser\'s `:hover` (only updates when the pointer moves).',
+			'type' => 'select',
+			'options' => [
+				'super' => 'Super',
+				'native' => 'Native',
+			],
+			'inline' => true,
+			'default' => 'super',
+		],
+		'autoplay' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Autoplay',
+			'description' => 'Auto-scroll the list and walk the active row down it (great for previews and showcasing the effect without a pointer). Pauses while hovered.',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'speed' => [
+			'tab' => 'content',
+			'group' => 'rbbAnimation',
+			'label' => 'Speed',
+			'description' => 'Auto-scroll speed in pixels per frame when `autoplay` is on.',
+			'type' => 'number',
+			'step' => 0.1,
+			'inline' => true,
+			'default' => 0.3,
+		],
+		'artworkSize' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Artwork size',
+			'description' => 'Edge length of the revealed artwork in pixels.',
+			'type' => 'number',
+			'step' => 1,
+			'inline' => true,
+			'default' => 112,
+		],
+	],
+	'props' => [
+		'items' => [
+			'kind' => 'items',
+			'fields' => [
+				'title' => [
+					'type' => 'text',
+				],
+				'subtitle' => [
+					'type' => 'text',
+				],
+				'meta' => [
+					'type' => 'text',
+				],
+				'image' => [
+					'type' => 'image',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'title' => 'Northern Lights',
+					'subtitle' => 'Aurora Field',
+					'meta' => '3:42',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb150/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'title' => 'Glass Cities',
+					'subtitle' => 'Paper Planes',
+					'meta' => '4:05',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb151/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb2',
+					'title' => 'Low Tide',
+					'subtitle' => 'Coastline',
+					'meta' => '2:58',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb152/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'title' => 'Slow Motion',
+					'subtitle' => 'Neon Garden',
+					'meta' => '3:21',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb153/800/800',
+						'external' => true,
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'title' => 'Afterglow',
+					'subtitle' => 'Night Drive',
+					'meta' => '4:47',
+					'image' => [
+						'url' => 'https://picsum.photos/seed/rbb154/800/800',
+						'external' => true,
+					],
+				],
+			],
+		],
+		'mode' => [
+			'kind' => 'select',
+		],
+		'autoplay' => [
+			'kind' => 'bool',
+		],
+		'speed' => [
+			'kind' => 'number',
+		],
+		'artworkSize' => [
+			'kind' => 'number',
+		],
+	],
+];

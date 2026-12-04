@@ -24,7 +24,7 @@ function localFonts(): Plugin {
     name: 'local-fonts',
     enforce: 'pre',
     transform(code, id) {
-      if (!id.includes('/vendor/react-bits/') || !code.includes('fonts.googleapis.com')) return null;
+      if (!/\/vendor\/(react-bits|crafterui)\//.test(id) || !code.includes('fonts.googleapis.com')) return null;
       const file = id.split('?')[0];
       if (file.endsWith('.css')) {
         // @import url('https://fonts.googleapis.com/...') becomes local @font-face rules.
@@ -38,6 +38,8 @@ function localFonts(): Plugin {
         });
       }
       let out = code
+        // CrafterUI writes `@import url('https://fonts.googleapis.com/...')` inside a <style> template literal.
+        .replace(/@import url\((['"])https:\/\/fonts\.googleapis\.com\/css2\?family=([A-Za-z+]+)[^'"]*\1\);/g, (_m, q, family) => `@import url(${q}\${__rbbLocalFontCss(${JSON.stringify(key(family))})}${q});`)
         // CircularGallery parses stylesheets itself; let it recognise the blob: URL.
         .replace("url.includes('fonts.googleapis.com')", "(url.includes('fonts.googleapis.com') || url.startsWith('blob:'))")
         .replace(new RegExp(`(['"\`])${GOOGLE.source}\\1`, 'g'), (_m, _q, family) => `__rbbLocalFontCss(${JSON.stringify(key(family))})`);
@@ -56,7 +58,13 @@ export default defineConfig(({ mode }) => ({
   base: './',
   plugins: [localFonts(), react()],
   resolve: {
-    alias: { '@rb': fileURLToPath(new URL('./vendor/react-bits/src', import.meta.url)) }
+    alias: [
+      { find: '@rb', replacement: fileURLToPath(new URL('./vendor/react-bits/src', import.meta.url)) },
+      // CrafterUI: its own imports (`@/lib/utils`, `@/registry/crafterui/ui/…`) and ours (`@cui/ui/…`).
+      { find: '@cui', replacement: fileURLToPath(new URL('./vendor/crafterui/registry/crafterui', import.meta.url)) },
+      { find: /^@\//, replacement: fileURLToPath(new URL('./vendor/crafterui/', import.meta.url)) },
+      { find: /^next-themes$/, replacement: fileURLToPath(new URL('./src/crafterui/next-themes.ts', import.meta.url)) }
+    ]
   },
   define: {
     'process.env.NODE_ENV': JSON.stringify(mode === 'development' ? 'development' : 'production')
@@ -79,6 +87,8 @@ export default defineConfig(({ mode }) => ({
         assetFileNames: 'chunks/[name]-[hash][extname]',
         manualChunks(id) {
           if (id.includes('preload-helper') || id.includes('commonjsHelpers')) return 'helpers';
+          // CrafterUI's shared pieces: cn() and the scoped Tailwind stylesheet.
+          if (id.includes('/vendor/crafterui/lib/') || id.includes('/src/generated/crafterui.css')) return 'crafterui';
           if (!id.includes('node_modules')) return undefined;
           if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
           if (/node_modules\/three\//.test(id)) return 'three';
@@ -87,6 +97,7 @@ export default defineConfig(({ mode }) => ({
           if (/node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//.test(id)) return 'motion';
           if (/node_modules\/ogl\//.test(id)) return 'ogl';
           if (/node_modules\/@hugeicons\//.test(id)) return 'icons';
+          if (/node_modules\/(@radix-ui|@floating-ui)\//.test(id)) return 'radix';
           return undefined;
         }
       },

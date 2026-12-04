@@ -1,5 +1,6 @@
 /**
- * Sets the plugin version everywhere and rebuilds assets/dist (committed, so a
+ * Sets the plugin version everywhere (plugin header, RBB_VERSION, readme.txt,
+ * package.json, package-lock.json) and rebuilds assets/dist (committed, so a
  * plain download of the repository works too), ready to commit and push.
  * Usage: npm run release -- patch | minor | major | 1.4.0
  *
@@ -38,6 +39,13 @@ fs.writeFileSync(
 const pkg = JSON.parse(fs.readFileSync(PKG, 'utf8'));
 pkg.version = next;
 fs.writeFileSync(PKG, JSON.stringify(pkg, null, 2) + '\n');
+const LOCK = path.join(ROOT, 'package-lock.json');
+if (fs.existsSync(LOCK)) {
+  const lock = JSON.parse(fs.readFileSync(LOCK, 'utf8'));
+  lock.version = next;
+  if (lock.packages && lock.packages['']) lock.packages[''].version = next;
+  fs.writeFileSync(LOCK, JSON.stringify(lock, null, 2) + '\n');
+}
 
 const readme = path.join(ROOT, 'readme.txt');
 if (fs.existsSync(readme)) {

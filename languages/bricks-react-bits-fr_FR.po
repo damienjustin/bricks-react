@@ -385,3 +385,12 @@ msgstr "Tous les composants React Bits en éléments natifs de Bricks Builder."
 
 msgid "Could not prepare the update folder."
 msgstr "Impossible de préparer le dossier de mise à jour."
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Color scheme"
+msgstr "Palette"
+
+msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well."
+msgstr "Palette du composant. Une classe dark sur la page (élément Theme Toggle) le passe aussi en sombre."

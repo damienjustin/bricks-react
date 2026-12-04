@@ -71,311 +71,323 @@ msgstr ""
 msgid "Micro interactions"
 msgstr ""
 
-#: includes/class-admin.php:247
+#: includes/class-admin.php:248
 msgid "Wraps any Bricks element you drop inside it."
 msgstr ""
 
-#: includes/class-admin.php:248
+#: includes/class-admin.php:249
 msgid "Its cards or faces are Bricks elements you drop inside it."
 msgstr ""
 
-#: includes/class-admin.php:251
+#: includes/class-admin.php:252
 msgid "Text animation. The text is also output as HTML, for search engines."
 msgstr ""
 
-#: includes/class-admin.php:252
+#: includes/class-admin.php:253
 msgid "Full-width component."
 msgstr ""
 
-#: includes/class-admin.php:253
+#: includes/class-admin.php:254
 msgid "Compact component, sized by its content."
 msgstr ""
 
-#: includes/class-admin.php:254
+#: includes/class-admin.php:255
 msgid "Fills its container: give it a height in Bricks."
 msgstr ""
 
-#: includes/class-admin.php:255
+#: includes/class-admin.php:256
 msgid "Animated background: drop any Bricks element on top of it."
 msgstr ""
 
-#: includes/class-admin.php:256
+#: includes/class-admin.php:257
 msgid "Cursor effect over the whole page."
 msgstr ""
 
-#: includes/class-admin.php:257
+#: includes/class-admin.php:258
 msgid "Layer on top of its container."
 msgstr ""
 
-#: includes/class-admin.php:266
+#: includes/class-admin.php:267
 msgid "Global element or component"
 msgstr ""
 
-#: includes/class-admin.php:277
+#: includes/class-admin.php:278
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-admin.php:286
+#: includes/class-admin.php:287
 msgid "%1$s of %2$s elements on"
 msgstr ""
 
-#: includes/class-admin.php:287
+#: includes/class-admin.php:288
 msgid "Turn off what you do not use: the Bricks panel stays short and light."
 msgstr ""
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:289
 msgid "In use on your site"
 msgstr ""
 
-#: includes/class-admin.php:289
+#: includes/class-admin.php:290
 msgid "Elements found in your pages, templates and global elements."
 msgstr ""
 
-#: includes/class-admin.php:290
+#: includes/class-admin.php:291
 msgid "Search an element"
 msgstr ""
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:292
 msgid "All"
 msgstr ""
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:293
 msgid "Show"
 msgstr ""
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:294
 msgid "Every element"
 msgstr ""
 
-#: includes/class-admin.php:294
+#: includes/class-admin.php:295
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-admin.php:295
+#: includes/class-admin.php:296
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-admin.php:296
+#: includes/class-admin.php:297
 msgid "In use"
 msgstr ""
 
-#: includes/class-admin.php:297
+#: includes/class-admin.php:298
 msgid "Never used"
 msgstr ""
 
-#: includes/class-admin.php:298
+#: includes/class-admin.php:299
 msgid "Bulk actions"
 msgstr ""
 
-#: includes/class-admin.php:299
+#: includes/class-admin.php:300
 msgid "Turn on the elements shown"
 msgstr ""
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:301
 msgid "Turn off the elements shown"
 msgstr ""
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:302
 msgid "Turn off every unused element"
 msgstr ""
 
-#: includes/class-admin.php:302
+#: includes/class-admin.php:303
 msgid "%s elements"
 msgstr ""
 
-#: includes/class-admin.php:303
+#: includes/class-admin.php:304
 msgid "%s element"
 msgstr ""
 
-#: includes/class-admin.php:304
+#: includes/class-admin.php:305
 msgid "No element matches “%s”."
 msgstr ""
 
-#: includes/class-admin.php:305
+#: includes/class-admin.php:306
 msgid "No element here."
 msgstr ""
 
-#: includes/class-admin.php:306
+#: includes/class-admin.php:307
 msgid "Clear the filters"
 msgstr ""
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:308
 msgid "Used on %s page"
 msgstr ""
 
-#: includes/class-admin.php:308
+#: includes/class-admin.php:309
 msgid "Used on %s pages"
 msgstr ""
 
-#: includes/class-admin.php:309
+#: includes/class-admin.php:310
 msgid "Preview"
 msgstr ""
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:311
 msgid "Turn on %s"
 msgstr ""
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:312
 msgid "On"
 msgstr ""
 
-#: includes/class-admin.php:312
+#: includes/class-admin.php:313
 msgid "Off"
 msgstr ""
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:314
 msgid "Live preview"
 msgstr ""
 
-#: includes/class-admin.php:314
+#: includes/class-admin.php:315
 msgid "Light"
 msgstr ""
 
-#: includes/class-admin.php:315
+#: includes/class-admin.php:316
 msgid "Dark"
 msgstr ""
 
-#: includes/class-admin.php:316
+#: includes/class-admin.php:317
 msgid "Replay"
 msgstr ""
 
-#: includes/class-admin.php:317
+#: includes/class-admin.php:318
 msgid "Open in a new tab"
 msgstr ""
 
-#: includes/class-admin.php:318
+#: includes/class-admin.php:319
 msgid "Close"
 msgstr ""
 
-#: includes/class-admin.php:319
+#: includes/class-admin.php:320
 msgid "Previous element"
 msgstr ""
 
-#: includes/class-admin.php:320
+#: includes/class-admin.php:321
 msgid "Next element"
 msgstr ""
 
-#: includes/class-admin.php:321
+#: includes/class-admin.php:322
 msgid "Available in the Bricks builder"
 msgstr ""
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:323
 msgid "Hidden from the Bricks builder"
 msgstr ""
 
-#: includes/class-admin.php:323
+#: includes/class-admin.php:324
 msgid "Used on"
 msgstr ""
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:325
 msgid "Not used on your site yet."
 msgstr ""
 
-#: includes/class-admin.php:325
+#: includes/class-admin.php:326
 msgid "and %s more"
 msgstr ""
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:327
 msgid "Shown with its default settings. Everything can be changed in the Bricks panel."
 msgstr ""
 
-#: includes/class-admin.php:327
+#: includes/class-admin.php:328
 msgid "Turn off an element in use?"
 msgstr ""
 
-#: includes/class-admin.php:328
+#: includes/class-admin.php:329
 msgid "%1$s is used on %2$s. Once off, it disappears from those pages until you turn it back on."
 msgstr ""
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:330
 msgid "%s of these elements are in use. Once off, they disappear from your pages until you turn them back on."
 msgstr ""
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:331
 msgid "Turn off"
 msgstr ""
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:332
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:333
 msgid "Saved"
 msgstr ""
 
-#: includes/class-admin.php:333
+#: includes/class-admin.php:334
 msgid "%s turned off"
 msgstr ""
 
-#: includes/class-admin.php:334
+#: includes/class-admin.php:335
 msgid "%s turned on"
 msgstr ""
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:336
 msgid "Could not save. Check your connection and try again."
 msgstr ""
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:337
 msgid "1 page"
 msgstr ""
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:338
 msgid "%s pages"
 msgstr ""
 
-#: includes/class-element.php:77
+#: includes/class-element.php:78
+msgid "Appearance"
+msgstr ""
+
+#: includes/class-element.php:83
 msgid "Loading & behaviour"
 msgstr ""
 
-#: includes/class-element.php:90
+#: includes/class-element.php:96
 msgid "HTML tag"
 msgstr ""
 
-#: includes/class-element.php:105
+#: includes/class-element.php:111
 msgid "Wrapper tag, for SEO and document outline."
 msgstr ""
 
-#: includes/class-element.php:117
+#: includes/class-element.php:123
 msgid "Link"
 msgstr ""
 
-#: includes/class-element.php:119
+#: includes/class-element.php:125
 msgid "Opened when the visitor completes the interaction."
 msgstr ""
 
-#: includes/class-element.php:124
+#: includes/class-element.php:130
 msgid "Link delay (ms)"
 msgstr ""
 
-#: includes/class-element.php:128
+#: includes/class-element.php:134
 msgid "Lets the animation finish before navigating."
 msgstr ""
 
-#: includes/class-element.php:135
-msgid "Load"
-msgstr ""
-
-#: includes/class-element.php:139
-msgid "When near the viewport"
-msgstr ""
-
-#: includes/class-element.php:140
-msgid "Immediately"
-msgstr ""
-
-#: includes/class-element.php:143
-msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
-msgstr ""
-
-#: includes/class-element.php:148
-msgid "Keep animated for reduced motion"
+#: includes/class-element.php:142
+msgid "Color scheme"
 msgstr ""
 
 #: includes/class-element.php:150
+msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well."
+msgstr ""
+
+#: includes/class-element.php:157
+msgid "Load"
+msgstr ""
+
+#: includes/class-element.php:161
+msgid "When near the viewport"
+msgstr ""
+
+#: includes/class-element.php:162
+msgid "Immediately"
+msgstr ""
+
+#: includes/class-element.php:165
+msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
+msgstr ""
+
+#: includes/class-element.php:170
+msgid "Keep animated for reduced motion"
+msgstr ""
+
+#: includes/class-element.php:172
 msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
 msgstr ""
 
-#: includes/class-element.php:197
+#: includes/class-element.php:219
 msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
 msgstr ""
 

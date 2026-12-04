@@ -901,3 +901,71 @@ final class Wake_Slider extends \BricksReactBits\Element {
 final class Warm_Tooltip extends \BricksReactBits\Element {
 	public $name = 'rbb-warm-tooltip';
 }
+
+final class Arrow_Tooltip extends \BricksReactBits\Element {
+	public $name = 'rbb-arrow-tooltip';
+}
+
+final class Corridor_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-corridor-carousel';
+}
+
+final class Countdown_Timer extends \BricksReactBits\Element {
+	public $name = 'rbb-countdown-timer';
+}
+
+final class Dither_Helix_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-dither-helix-carousel';
+}
+
+final class Dynamic_Island extends \BricksReactBits\Element {
+	public $name = 'rbb-dynamic-island';
+}
+
+final class Glass_Lens_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-glass-lens-carousel';
+}
+
+final class Handwritten_Response extends \BricksReactBits\Element {
+	public $name = 'rbb-handwritten-response';
+}
+
+final class Hero_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-hero-carousel';
+}
+
+final class Letter_Reveal extends \BricksReactBits\Element {
+	public $name = 'rbb-letter-reveal';
+}
+
+final class Mercury_Dial extends \BricksReactBits\Element {
+	public $name = 'rbb-mercury-dial';
+}
+
+final class Mercury_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-mercury-menu';
+}
+
+final class Molten_Ring_Carousel extends \BricksReactBits\Element {
+	public $name = 'rbb-molten-ring-carousel';
+}
+
+final class Spine_Accordion extends \BricksReactBits\Element {
+	public $name = 'rbb-spine-accordion';
+}
+
+final class Super_Hover_List extends \BricksReactBits\Element {
+	public $name = 'rbb-super-hover-list';
+}
+
+final class Theme_Toggle extends \BricksReactBits\Element {
+	public $name = 'rbb-theme-toggle';
+}
+
+final class Username_Reel extends \BricksReactBits\Element {
+	public $name = 'rbb-username-reel';
+}
+
+final class Works_Wheel extends \BricksReactBits\Element {
+	public $name = 'rbb-works-wheel';
+}

@@ -58,6 +58,7 @@ foreach ( Manifest::all() as $slug => $meta ) {
 		'label'    => $meta['label'],
 		'layout'   => $meta['layout'],
 		'category' => $meta['category'],
+		'library'  => isset( $meta['library'] ) ? $meta['library'] : 'react-bits',
 		'theme'    => Preview::theme( $slug, $overrides ? Preview::settings( $slug, $overrides ) : null ),
 	];
 }

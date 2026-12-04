@@ -393,6 +393,9 @@ final class Props {
 				return self::html( $raw, $element );
 			case 'linklist':
 				return self::link_list( (string) $raw, isset( $field['as'] ) ? $field['as'] : 'href', $element );
+			case 'lines':
+				// One entry per line.
+				return array_values( array_filter( array_map( 'trim', preg_split( '/\R/', (string) self::text( $raw, $element ) ) ), 'strlen' ) );
 			default:
 				return self::text( $raw, $element );
 		}

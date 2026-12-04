@@ -73,6 +73,12 @@ abstract class Element extends \Bricks\Element {
 				'tab'   => 'content',
 			];
 		}
+		if ( Markup::is_crafterui( $rbb ) && ! isset( $this->control_groups['rbbAppearance'] ) ) {
+			$this->control_groups['rbbAppearance'] = [
+				'title' => esc_html__( 'Appearance', 'bricks-react-bits' ),
+				'tab'   => 'content',
+			];
+		}
 		$this->control_groups['rbbLoading'] = [
 			'title' => esc_html__( 'Loading & behaviour', 'bricks-react-bits' ),
 			'tab'   => 'content',
@@ -126,6 +132,22 @@ abstract class Element extends \Bricks\Element {
 				'inline'      => true,
 				'placeholder' => '0',
 				'description' => esc_html__( 'Lets the animation finish before navigating.', 'bricks-react-bits' ),
+			];
+		}
+
+		if ( Markup::is_crafterui( $rbb ) ) {
+			$this->controls['rbbScheme'] = [
+				'tab'         => 'content',
+				'group'       => 'rbbAppearance',
+				'label'       => esc_html__( 'Color scheme', 'bricks-react-bits' ),
+				'type'        => 'select',
+				'inline'      => true,
+				'options'     => [
+					'light' => esc_html__( 'Light', 'bricks-react-bits' ),
+					'dark'  => esc_html__( 'Dark', 'bricks-react-bits' ),
+				],
+				'placeholder' => esc_html__( 'Light', 'bricks-react-bits' ),
+				'description' => esc_html__( 'Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well.', 'bricks-react-bits' ),
 			];
 		}
 

@@ -25,6 +25,25 @@ final class Markup {
 		return $classes;
 	}
 
+	/**
+	 * Classes of the mount: CrafterUI elements get the scope of their
+	 * stylesheet (.rbb-cui) and, with a dark Color scheme, .dark.
+	 */
+	public static function mount_classes( array $rbb, array $settings ) {
+		$classes = 'rbb-mount';
+		if ( self::is_crafterui( $rbb ) ) {
+			$classes .= ' rbb-cui';
+			if ( isset( $settings['rbbScheme'] ) && 'dark' === $settings['rbbScheme'] ) {
+				$classes .= ' dark';
+			}
+		}
+		return $classes;
+	}
+
+	public static function is_crafterui( array $rbb ) {
+		return isset( $rbb['library'] ) && 'crafterui' === $rbb['library'];
+	}
+
 	public static function layout( array $rbb ) {
 		return isset( $rbb['layout'] ) ? $rbb['layout'] : 'block';
 	}
@@ -67,7 +86,11 @@ final class Markup {
 		$aria      = in_array( $layout, [ 'background', 'cursor', 'overlay' ], true ) ? ' aria-hidden="true"' : '';
 
 		$html  = '<' . $tag . ' ' . trim( $root_attrs ) . $data . '>';
-		$html .= '<' . $mount_tag . ' class="rbb-mount"' . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
+		if ( 'theme-toggle' === $slug ) {
+			// Restores the visitor's choice as early as possible (the toggle sits high on the page).
+			$html .= '<script>try{var t=localStorage.getItem("rbb-theme");if(t){document.documentElement.classList.toggle("dark",t==="dark");document.documentElement.style.colorScheme=t}}catch(e){}</script>';
+		}
+		$html .= '<' . $mount_tag . ' class="' . esc_attr( self::mount_classes( $rbb, $settings ) ) . '"' . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
 		if ( null !== $children ) {
 			$html .= '<div class="' . ( 'background' === $layout ? 'rbb-content' : 'rbb-children' ) . '">' . $children . '</div>';
 		}
