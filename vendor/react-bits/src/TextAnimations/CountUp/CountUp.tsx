@@ -48,6 +48,7 @@ type Play = { id: number; from: number; to: number; spin: boolean; wait?: boolea
 
 type Live = {
   formatValue: (value: number) => string;
+  formatBody: (value: number) => string; // Bricks
   onStart?: () => void;
   onEnd?: () => void;
   model: Roll | null;
@@ -227,14 +228,19 @@ export default function CountUp({
   const compact = format === 'compact';
   const places = decimals ?? Math.max(getDecimalPlaces(from), getDecimalPlaces(to));
 
-  const formatValue = useCallback(
+  // Bricks: the number alone, so the prefix and suffix get spans of their own (styled as parts).
+  const formatBody = useCallback(
     (latest: number) => {
       const { size, label, digits } = scaleFor(latest, compact, decimals, places);
       const parts = splitNumber(latest, digits, size);
       const body = `${parts.negative ? '-' : ''}${group(parts.int, separator)}${parts.frac ? `.${parts.frac}` : ''}`;
-      return `${prefix}${body}${label}${suffix}`;
+      return `${body}${label}`;
     },
-    [compact, decimals, places, separator, prefix, suffix]
+    [compact, decimals, places, separator]
+  );
+  const formatValue = useCallback(
+    (latest: number) => `${prefix}${formatBody(latest)}${suffix}`,
+    [formatBody, prefix, suffix]
   );
 
   const model = useMemo(() => {
@@ -244,12 +250,13 @@ export default function CountUp({
     return buildRoll(a, b, !!play?.spin, { compact, decimals, places, separator });
   }, [mode, play, startValue, endValue, compact, decimals, places, separator]);
 
-  const [initialText] = useState(() => formatValue(startValue));
+  const [initialText] = useState(() => formatBody(startValue)); // Bricks
   const latestRef = useRef<Live | null>(null);
 
   useIsoLayoutEffect(() => {
     latestRef.current = {
       formatValue,
+      formatBody, // Bricks
       onStart,
       onEnd,
       model,
@@ -263,9 +270,9 @@ export default function CountUp({
   useIsoLayoutEffect(() => {
     if (!startedRef.current) valueRef.current = startValue;
     if (mode === 'count' && !runningRef.current && textRef.current) {
-      textRef.current.textContent = formatValue(valueRef.current);
+      textRef.current.textContent = formatBody(valueRef.current); // Bricks
     }
-  }, [mode, startValue, formatValue]);
+  }, [mode, startValue, formatBody]);
 
   useEffect(() => {
     if (!active || !startWhen) return;
@@ -379,7 +386,7 @@ export default function CountUp({
       render = (t: number) => {
         const value = play.from + (play.to - play.from) * ease(progress(t));
         valueRef.current = value;
-        if (textRef.current) textRef.current.textContent = latestRef.current?.formatValue(value) ?? '';
+        if (textRef.current) textRef.current.textContent = latestRef.current?.formatBody(value) ?? ''; // Bricks
       };
     }
 
@@ -437,7 +444,11 @@ export default function CountUp({
             aria-hidden="true"
             style={{ display: 'inline-flex', whiteSpace: 'pre', userSelect: 'none' }}
           >
-            {prefix && <span style={SLOT_STYLE}>{prefix}</span>}
+            {prefix && (
+              <span className="count-up__prefix" style={SLOT_STYLE}>
+                {prefix}
+              </span>
+            )}
             {model.slots.map((slot, index) => {
               const hidden =
                 'char' in slot
@@ -482,7 +493,11 @@ export default function CountUp({
               );
             })}
             {model.label && <span style={SLOT_STYLE}>{model.label}</span>}
-            {suffix && <span style={SLOT_STYLE}>{suffix}</span>}
+            {suffix && (
+              <span className="count-up__suffix" style={SLOT_STYLE}>
+                {suffix}
+              </span>
+            )}
           </span>
           <span style={SR_ONLY}>{finalText}</span>
           <svg aria-hidden="true" width="0" height="0" style={{ position: 'absolute' }}>
@@ -509,9 +524,14 @@ export default function CountUp({
           </svg>
         </>
       ) : (
-        <span key="count" ref={textRef}>
-          {initialText}
-        </span>
+        <>
+          {/* Bricks: prefix and suffix in spans of their own */}
+          {prefix && <span className="count-up__prefix">{prefix}</span>}
+          <span key="count" ref={textRef}>
+            {initialText}
+          </span>
+          {suffix && <span className="count-up__suffix">{suffix}</span>}
+        </>
       )}
     </span>
   );

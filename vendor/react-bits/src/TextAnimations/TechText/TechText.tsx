@@ -61,11 +61,27 @@ export interface TechTextProps {
   intro?: 'none' | 'type' | 'assemble' | 'metrics';
   introDuration?: number;
   guides?: boolean;
+  // Bricks: wording of the metric labels (were fixed English words).
+  labelBaseline?: string;
+  labelXHeight?: string;
+  labelCapHeight?: string;
+  labelAscender?: string;
+  labelDescender?: string;
   className?: string;
   style?: CSSProperties;
 }
 
 type Settings = Required<Omit<TechTextProps, 'className' | 'style'>>;
+
+// Bricks: label of a metric line, as set in the props.
+const LINE_LABELS: Record<string, keyof Settings> = {
+  baseline: 'labelBaseline',
+  'x-height': 'labelXHeight',
+  'cap height': 'labelCapHeight',
+  ascender: 'labelAscender',
+  descender: 'labelDescender'
+};
+const lineLabel = (s: Settings, label: string) => String(s[LINE_LABELS[label]] ?? label);
 
 const LABEL_FONT = '10px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
 const FALLOFF_STEPS = 8;
@@ -124,6 +140,11 @@ const TechText = ({
   intro = 'none',
   introDuration = 2,
   guides = false,
+  labelBaseline = 'baseline', // Bricks
+  labelXHeight = 'x-height', // Bricks
+  labelCapHeight = 'cap height', // Bricks
+  labelAscender = 'ascender', // Bricks
+  labelDescender = 'descender', // Bricks
   className = '',
   style
 }: TechTextProps) => {
@@ -159,7 +180,12 @@ const TechText = ({
       clickKick,
       intro,
       introDuration,
-      guides
+      guides,
+      labelBaseline, // Bricks
+      labelXHeight,
+      labelCapHeight,
+      labelAscender,
+      labelDescender
     };
     wakeRef.current();
   });
@@ -616,7 +642,7 @@ const TechText = ({
         ctx.fillRect(Math.round(end) - 1, Math.round(line.y) - 1, 3, 3);
         if (s.labels) {
           ctx.globalAlpha = alpha * 0.62 * smoothstep(0.7, 1, grow);
-          ctx.fillText(line.label, room ? x2 + 8 : x1 - 8, Math.round(line.y));
+          ctx.fillText(lineLabel(s, line.label), room ? x2 + 8 : x1 - 8, Math.round(line.y));
         }
       });
       ctx.textAlign = 'left';

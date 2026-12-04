@@ -32,6 +32,8 @@ export interface ScrollExpandProps {
   alt?: string;
   title?: string;
   scrollHint?: string;
+  // Bricks: tag of the title (was always a div).
+  titleTag?: 'div' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'span';
   startWidth?: number;
   startHeight?: number;
   startRadius?: number;
@@ -56,6 +58,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   alt = '',
   title = '',
   scrollHint = '',
+  titleTag = 'div', // Bricks
   startWidth = 42,
   startHeight = 58,
   startRadius = 24,
@@ -78,6 +81,7 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
   const frameRef = useRef<HTMLDivElement | null>(null);
   const mediaRef = useRef<HTMLImageElement & HTMLVideoElement>(null);
   const titleRef = useRef<HTMLDivElement | null>(null);
+  const TitleTag = titleTag as 'div'; // Bricks
   const overlayRef = useRef<HTMLDivElement | null>(null);
   const scrimRef = useRef<HTMLDivElement | null>(null);
   const hintRef = useRef<HTMLDivElement | null>(null);
@@ -262,9 +266,9 @@ const ScrollExpand: React.FC<ScrollExpandProps> = ({
             ) : null}
           </div>
           {title ? (
-            <div ref={titleRef} className="scroll-expand__title">
+            <TitleTag ref={titleRef} className="scroll-expand__title">
               {title}
-            </div>
+            </TitleTag>
           ) : null}
           {scrollHint ? (
             <div ref={hintRef} className="scroll-expand__hint">

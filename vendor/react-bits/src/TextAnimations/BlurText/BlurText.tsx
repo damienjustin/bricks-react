@@ -34,6 +34,9 @@ type BlurTextProps = {
   color?: string;
   fromColor?: string;
   focusOnHover?: boolean;
+  // Bricks: tag of the wrapper (was always p) and alignment of the words (a flex row ignores text-align).
+  tag?: 'p' | 'div' | 'span' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
+  align?: 'left' | 'center' | 'right';
 };
 
 interface EffectConfig {
@@ -60,6 +63,9 @@ const AXES: Record<NonNullable<BlurTextProps['direction']>, ['x' | 'y', number]>
   left: ['x', -1],
   right: ['x', 1]
 };
+
+// Bricks: alignment → justify-content of the flex row.
+const ALIGN = { left: 'flex-start', center: 'center', right: 'flex-end' } as const;
 
 const EASE_OUT: Easing = [0.33, 1, 0.68, 1];
 const EASE_IN_OUT: Easing = [0.65, 0, 0.35, 1];
@@ -249,8 +255,11 @@ const BlurText = ({
   loopDelay = 2,
   color,
   fromColor,
-  focusOnHover = false
+  focusOnHover = false,
+  tag = 'p', // Bricks
+  align // Bricks
 }: BlurTextProps) => {
+  const Tag = tag as 'p'; // Bricks
   const ref = useRef<HTMLParagraphElement>(null);
   const [phase, setPhase] = useState<Phase>(() => startPhase(trigger));
   const firstPhase = useRef(phase).current;
@@ -403,6 +412,7 @@ const BlurText = ({
     return (
       <motion.span
         aria-hidden="true"
+        data-blur-piece="" /* Bricks: styled as a part */
         key={piece.key}
         style={style}
         initial={firstPhase === 'rest' ? false : fromSnapshot}
@@ -427,10 +437,10 @@ const BlurText = ({
 
   return (
     <MotionConfig reducedMotion="user">
-      <p
+      <Tag
         ref={ref}
         className={className}
-        style={{ display: 'flex', flexWrap: 'wrap', color, cursor: trigger === 'click' ? 'pointer' : undefined }}
+        style={{ display: 'flex', flexWrap: 'wrap', justifyContent: align ? ALIGN[align] : undefined, color, cursor: trigger === 'click' ? 'pointer' : undefined }}
         onPointerEnter={trigger === 'hover' ? handleEnter : undefined}
         onClick={trigger === 'click' ? replay : undefined}
       >
@@ -445,7 +455,7 @@ const BlurText = ({
             {indices.map(renderPiece)}
           </span>
         ))}
-      </p>
+      </Tag>
     </MotionConfig>
   );
 };

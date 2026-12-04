@@ -20,6 +20,8 @@ export interface TargetCursorProps {
   dotSize?: number;
   blendMode?: CSSProperties['mixBlendMode'];
   showLabel?: boolean;
+  // Bricks: label shown on targets without a data-cursor-label attribute.
+  label?: string;
   clickEffect?: boolean;
   container?: RefObject<HTMLElement | null> | HTMLElement | null;
 }
@@ -57,6 +59,7 @@ const TargetCursor = ({
   dotSize = 4,
   blendMode = 'difference',
   showLabel = true,
+  label = '', // Bricks
   clickEffect = true,
   container
 }: TargetCursorProps) => {
@@ -81,6 +84,7 @@ const TargetCursor = ({
     matchRadius,
     dotSize: Math.max(0, dotSize),
     showLabel,
+    label, // Bricks
     clickEffect,
     container
   };
@@ -261,7 +265,7 @@ const TargetCursor = ({
 
       const label = labelRef.current;
       if (label) {
-        const text = s.showLabel && target ? target.getAttribute('data-cursor-label') || '' : '';
+        const text = s.showLabel && target ? target.getAttribute('data-cursor-label') || s.label || '' : '';
         if (text && text !== lastLabel) label.textContent = text;
         if (text) lastLabel = text;
         const shown = text ? Math.max(0, Math.min(1, lock.x)) : 0;
