@@ -1,0 +1,111 @@
+/* Variation Swatches (Bloomin · WooCommerce): inserted next to WooCommerce's selects. */
+.rbb-sw-select {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  clip-path: inset(50%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.rbb-sw {
+  --sw-size: 36px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+
+.rbb-sw-current {
+  margin-left: .4em;
+  color: var(--w-muted, color-mix(in srgb, currentColor 60%, transparent));
+  font-weight: 400;
+}
+
+.rbb-sw-current:empty {
+  display: none;
+}
+
+.rbb-sw .rbb-sw-item {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--sw-size);
+  height: var(--sw-size);
+  margin: 0;
+  padding: 0 .9em;
+  border: 1px solid var(--w-border, color-mix(in srgb, currentColor 18%, transparent));
+  border-radius: var(--w-radius, 10px);
+  background: var(--w-bg, transparent);
+  color: var(--w-fg, inherit);
+  font: inherit;
+  font-size: .92em;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color .25s, background-color .25s, color .25s, transform .25s;
+}
+
+.rbb-sw .rbb-sw-item:hover {
+  border-color: var(--w-fg, currentColor);
+}
+
+.rbb-sw .rbb-sw-item[aria-checked="true"] {
+  border-color: var(--w-accent, #111);
+  background: var(--w-accent, #111);
+  color: var(--w-accent-fg, #fff);
+}
+
+.rbb-sw[data-kind="colors"] .rbb-sw-item {
+  width: var(--sw-size);
+  padding: 3px;
+  border-color: transparent;
+  background: none;
+}
+
+.rbb-sw[data-kind="colors"][data-shape="round"] .rbb-sw-item,
+.rbb-sw[data-kind="colors"][data-shape="round"] .rbb-sw-dot {
+  border-radius: 50%;
+}
+
+.rbb-sw[data-kind="colors"] .rbb-sw-item[aria-checked="true"] {
+  border-color: var(--w-accent, #111);
+  background: none;
+}
+
+.rbb-sw-dot {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: calc(var(--w-radius, 10px) * .7);
+  background: var(--sw-color);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12);
+}
+
+.rbb-sw .rbb-sw-item[data-off] {
+  opacity: .35;
+}
+
+.rbb-sw .rbb-sw-item[data-off]::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 50%;
+  height: 1px;
+  background: currentColor;
+  transform: rotate(-30deg);
+}
+
+.rbb-sw[data-kind="colors"] .rbb-sw-item[data-off]::after {
+  background: var(--w-fg, #111);
+}
+
+:where(.sw-demo) {
+  display: grid;
+  gap: 14px;
+}
+
+:where(.sw-demo-label) {
+  font-weight: 600;
+}

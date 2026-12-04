@@ -197,7 +197,7 @@ final class Admin {
 				'slug'     => $slug,
 				'label'    => $meta['label'],
 				'category' => $meta['category'],
-				'kind'     => self::kind( $meta ),
+				'kind'     => self::kind( $meta ) . ( Manifest::available( $slug ) ? '' : ' ' . __( 'Needs WooCommerce, which is not active on this site.', 'bricks-react-bits' ) ),
 				'theme'    => Preview::theme( $slug ),
 				'enabled'  => ! isset( $disabled[ $slug ] ),
 				'uses'     => isset( $usage[ $slug ] ) ? count( $usage[ $slug ] ) : 0,
@@ -239,12 +239,16 @@ final class Admin {
 			'rbb-crafterui'   => 'CrafterUI',
 			'rbb-hyperiux'    => 'Hyperiux',
 			'rbb-bloomin'     => 'Bloomin',
+			'rbb-woo'         => 'WooCommerce',
 		];
 		return isset( $labels[ $key ] ) ? $labels[ $key ] : $fallback;
 	}
 
 	/** What kind of element it is, in a few words, for the preview panel. */
 	private static function kind( array $meta ) {
+		if ( ! empty( $meta['server'] ) ) {
+			return __( 'Built on WooCommerce\'s own forms: payment methods, fields and extensions keep working.', 'bricks-react-bits' );
+		}
 		if ( ! empty( $meta['slots'] ) ) {
 			return 'wrap' === $meta['slots']
 				? __( 'Wraps any Bricks element you drop inside it.', 'bricks-react-bits' )

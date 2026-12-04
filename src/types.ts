@@ -45,6 +45,21 @@ export interface RbbConfig {
   lazyMargin?: string;
   reducedMotion?: 'ignore' | 'static';
   debug?: boolean;
+  /** WooCommerce active: Store API access and shop pages (includes/class-woo.php). */
+  woo?: WooConfig;
+}
+
+export interface WooConfig {
+  api: string;
+  nonce: string;
+  cart: string;
+  checkout: string;
+  shop: string;
+  account: string;
+  taxIncl: boolean;
+  placeholder?: string;
+  freeShipping: number;
+  i18n: Record<string, string>;
 }
 
 declare global {

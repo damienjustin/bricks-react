@@ -151,6 +151,13 @@ final class Markup {
 			$html .= '<script>try{var t=localStorage.getItem("rbb-theme");if(t){document.documentElement.classList.toggle("dark",t==="dark");document.documentElement.style.colorScheme=t}}catch(e){}</script>';
 		}
 		$style = self::mount_style( $rbb, $settings );
+		if ( ! empty( $rbb['server'] ) ) {
+			// WooCommerce forms (checkout, account, login): rendered here so they
+			// work with WooCommerce's own handlers, scripts and payment gateways;
+			// the script (mounted next to them) only enhances them in place.
+			$html .= '<div class="rbb-server">' . Woo::render( $slug, $props, $settings ) . '</div><div class="rbb-mount"></div>';
+			return $html . '</' . $tag . '>';
+		}
 		$html .= '<' . $mount_tag . ' class="' . esc_attr( self::mount_classes( $rbb, $settings ) ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
 		if ( null !== $children ) {
 			$html .= '<div class="' . ( 'background' === $layout ? 'rbb-content' : 'rbb-children' ) . '">' . $children . '</div>';

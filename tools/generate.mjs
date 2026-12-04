@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import overrides from '../manifest/overrides.mjs';
 import * as bloomin from '../manifest/bloomin.mjs';
+import * as woo from '../manifest/woo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES_FILE = path.join(ROOT, 'manifest/themes.json');
@@ -26,9 +27,11 @@ const components = [
   // Hyperiux Vault free effects (vendor/hyperiux), extracted by tools/extract-hyperiux.mjs.
   ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/hyperiux.json'), 'utf8')),
   // Bloomin's own elements (src/bloomin), declared in manifest/bloomin.mjs.
-  ...bloomin.components
+  ...bloomin.components,
+  // Bloomin · WooCommerce (src/bloomin/woo), declared in manifest/woo.mjs.
+  ...woo.components
 ];
-Object.assign(overrides, bloomin.overrides);
+Object.assign(overrides, bloomin.overrides, woo.overrides);
 
 const CATEGORY = {
   TextAnimations: { key: 'rbb-text', label: 'React Bits · Text', icon: 'ti-text', layout: 'text' },
@@ -38,7 +41,8 @@ const CATEGORY = {
   Micro: { key: 'rbb-micro', label: 'React Bits · Micro', icon: 'ti-hand-point-up', layout: 'inline' },
   CrafterUI: { key: 'rbb-crafterui', label: 'CrafterUI', icon: 'ti-star', layout: 'block' },
   Hyperiux: { key: 'rbb-hyperiux', label: 'Hyperiux', icon: 'ti-shine', layout: 'block' },
-  Bloomin: { key: 'rbb-bloomin', label: 'Bloomin', icon: 'ti-heart', layout: 'block' }
+  Bloomin: { key: 'rbb-bloomin', label: 'Bloomin', icon: 'ti-heart', layout: 'block' },
+  Woo: { key: 'rbb-woo', label: 'Bloomin · WooCommerce', icon: 'ti-shopping-cart', layout: 'block' }
 };
 
 /* Hyperiux sorts its effects in categories of its own: how each one sits in a Bricks page. */
@@ -304,7 +308,7 @@ function fieldControl(key, f) {
 function buildControl(name, spec, p, group) {
   const label = spec.label || title(name);
   const description = spec.description || (p?.description ? p.description.replace(/\s+/g, ' ').slice(0, 300) : undefined);
-  const base = { tab: 'content', group, label, ...(description ? { description } : {}) };
+  const base = { tab: 'content', group, label, ...(description ? { description } : {}), ...(spec.placeholder ? { placeholder: spec.placeholder } : {}) };
   const out = {};
   const def = spec.default;
   switch (spec.kind) {
@@ -530,7 +534,12 @@ for (const c of components) {
     const src = fs.readdirSync(dir).filter(f => f.endsWith('.tsx')).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n');
     if (SCREEN_HEIGHT.test(src)) height = o.height || HX_HEIGHT[layout] || '100vh';
   }
-  const style = c.library === 'crafterui' ? crafteruiStyle(c, o, adapter ? adapterFile : null) : {};
+  // Bloomin elements tag their parts themselves (data-rbb-part): no source matching.
+  const style = c.library === 'crafterui'
+    ? crafteruiStyle(c, o, adapter ? adapterFile : null)
+    : o.parts
+    ? { parts: o.parts.map(({ key, label, type }) => ({ key, label, type: type || 'text' })) }
+    : {};
   php[slug] = {
     component: c.name,
     label: c.label || labelOf(c.name),
@@ -554,6 +563,11 @@ for (const c of components) {
     ...(c.library ? { library: c.library } : {}),
     ...(height ? { height } : {}),
     ...(o.eager ? { eager: true } : {}),
+    // WooCommerce elements: registered only with WooCommerce active; `server`
+    // renders their HTML in PHP (forms), `data` adds props computed in PHP.
+    ...(o.requires ? { requires: o.requires } : {}),
+    ...(o.server ? { server: true } : {}),
+    ...(o.data ? { data: true } : {}),
     ...(o.textStyle === false || (TEXTLESS.has(slug) && o.textStyle !== true) ? { text: false } : {}),
     keywords: [...new Set(hx
       ? ['hyperiux', 'react', ...c.label.toLowerCase().split(' '), c.group]

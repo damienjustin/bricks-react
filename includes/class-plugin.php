@@ -52,7 +52,7 @@ final class Plugin {
 		$file     = RBB_DIR . 'includes/generated/elements.php';
 		$disabled = array_flip( Settings::disabled() );
 		foreach ( array_keys( Manifest::all() ) as $slug ) {
-			if ( isset( $disabled[ $slug ] ) ) {
+			if ( isset( $disabled[ $slug ] ) || ! Manifest::available( $slug ) ) {
 				continue;
 			}
 			\Bricks\Elements::register_element( $file, 'rbb-' . $slug, Manifest::class_name( $slug ) );

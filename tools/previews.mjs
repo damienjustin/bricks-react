@@ -56,7 +56,19 @@ const STEPS = {
   'circle-menu': { click: '.cm-button' },
   'curtain-menu': { click: '.bm-burger' },
   'image-menu': { click: '.bm-burger', hover: '.im-links li:nth-child(2) a' },
-  'tab-bar-nav': { hover: '.tbn li:nth-child(2) a' }
+  'tab-bar-nav': { hover: '.tbn li:nth-child(2) a' },
+  // WooCommerce: small controls are enlarged, windows opened.
+  'cart-button': { zoom: 3, bg: false },
+  'add-to-cart-button': { zoom: 2, bg: false },
+  'wishlist-button': { zoom: 3, click: '.wb', bg: false },
+  'quantity-stepper': { zoom: 2.5, bg: false },
+  'variation-swatches': { zoom: 2, bg: false },
+  'quick-view': { click: '.qv-btn', bg: false },
+  'account-menu': { zoom: 1.6, click: '.am-btn', bg: false },
+  'sale-countdown': { zoom: 2, bg: false },
+  'stock-bar': { zoom: 1.6, bg: false },
+  'free-shipping-bar': { zoom: 1.4, bg: false },
+  'sticky-add-to-cart': { zoom: 1.4, bg: false }
 };
 const hash = s => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rbb-previews-'));
@@ -91,7 +103,8 @@ async function shoot(p) {
     await page.waitForTimeout(1400);
     const steps = STEPS[p.slug];
     if (steps) {
-      await page.evaluate(() => (document.body.style.background = 'linear-gradient(135deg, #dbeafe, #fce7f3)'));
+      if (steps.bg !== false) await page.evaluate(() => (document.body.style.background = 'linear-gradient(135deg, #dbeafe, #fce7f3)'));
+      if (steps.zoom) await page.evaluate(z => (document.body.style.zoom = String(z)), steps.zoom);
       if (steps.click) await page.click(steps.click);
       if (steps.click) await page.waitForTimeout(1600);
       if (steps.hover) await page.hover(steps.hover);

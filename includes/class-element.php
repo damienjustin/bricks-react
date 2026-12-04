@@ -86,6 +86,8 @@ abstract class Element extends \Bricks\Element {
 				'title' => esc_html__( 'Component colors', 'bricks-react-bits' ),
 				'tab'   => 'content',
 			];
+		}
+		if ( self::parts( $rbb ) ) {
 			foreach ( self::parts( $rbb ) as $part ) {
 				$this->control_groups[ 'rbbPart_' . $part['key'] ] = [
 					/* translators: %s: part of the component (Title, Caption…) */
@@ -112,6 +114,11 @@ abstract class Element extends \Bricks\Element {
 	 * are scoped as `.rbb-cui .class`) whatever root selector Bricks writes.
 	 */
 	const INSIDE = '.rbb-mount.rbb-mount';
+
+	/** Same for elements whose HTML is rendered in PHP (WooCommerce forms). */
+	private static function inside( array $rbb ) {
+		return empty( $rbb['server'] ) ? self::INSIDE : '.rbb-server.rbb-server';
+	}
 
 	/** Elements whose text CSS can reach (not drawn in a canvas, see manifest/textless.json). */
 	private static function has_text( array $rbb ) {
@@ -151,10 +158,17 @@ abstract class Element extends \Bricks\Element {
 				'description' => $labels[ $token ][1],
 			];
 		}
+	}
 
+	/**
+	 * For each part of the component (CrafterUI: tagged at build time; Bloomin:
+	 * tagged in its markup), Bricks' own typography, background, border,
+	 * padding and size controls aimed at its data-rbb-part element.
+	 */
+	private function part_controls( array $rbb ) {
 		foreach ( self::parts( $rbb ) as $part ) {
 			$group = 'rbbPart_' . $part['key'];
-			$sel   = self::INSIDE . ' [data-rbb-part=' . $part['key'] . ']';
+			$sel   = self::inside( $rbb ) . ' [data-rbb-part=' . $part['key'] . ']';
 			$type  = isset( $part['type'] ) ? $part['type'] : 'text';
 			$key   = 'rbbPart_' . $part['key'] . '_';
 
@@ -278,6 +292,7 @@ abstract class Element extends \Bricks\Element {
 			];
 			$this->crafterui_controls( $rbb );
 		}
+		$this->part_controls( $rbb );
 
 		if ( ! empty( $rbb['height'] ) ) {
 			$this->controls['rbbHeight'] = [
@@ -300,7 +315,7 @@ abstract class Element extends \Bricks\Element {
 				'group'       => 'rbbText',
 				'label'       => esc_html__( 'Typography', 'bricks-react-bits' ),
 				'type'        => 'typography',
-				'css'         => [ [ 'property' => 'font', 'selector' => self::INSIDE . ' *' ] ],
+				'css'         => [ [ 'property' => 'font', 'selector' => self::inside( $rbb ) . ' *' ] ],
 				'description' => esc_html__( 'Applies to all the text of the component, over its own styles.', 'bricks-react-bits' ),
 			];
 		}

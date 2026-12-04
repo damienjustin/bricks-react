@@ -1345,3 +1345,83 @@ final class Image_Menu extends \BricksReactBits\Element {
 final class Tab_Bar_Nav extends \BricksReactBits\Element {
 	public $name = 'rbb-tab-bar-nav';
 }
+
+final class Side_Cart extends \BricksReactBits\Element {
+	public $name = 'rbb-side-cart';
+}
+
+final class Cart_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-cart-button';
+}
+
+final class Add_To_Cart_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-add-to-cart-button';
+}
+
+final class Free_Shipping_Bar extends \BricksReactBits\Element {
+	public $name = 'rbb-free-shipping-bar';
+}
+
+final class Quantity_Stepper extends \BricksReactBits\Element {
+	public $name = 'rbb-quantity-stepper';
+}
+
+final class Variation_Swatches extends \BricksReactBits\Element {
+	public $name = 'rbb-variation-swatches';
+}
+
+final class Sticky_Add_To_Cart extends \BricksReactBits\Element {
+	public $name = 'rbb-sticky-add-to-cart';
+}
+
+final class Quick_View extends \BricksReactBits\Element {
+	public $name = 'rbb-quick-view';
+}
+
+final class Wishlist_Button extends \BricksReactBits\Element {
+	public $name = 'rbb-wishlist-button';
+}
+
+final class Wishlist extends \BricksReactBits\Element {
+	public $name = 'rbb-wishlist';
+}
+
+final class Recently_Viewed extends \BricksReactBits\Element {
+	public $name = 'rbb-recently-viewed';
+}
+
+final class Sale_Countdown extends \BricksReactBits\Element {
+	public $name = 'rbb-sale-countdown';
+}
+
+final class Rating_Summary extends \BricksReactBits\Element {
+	public $name = 'rbb-rating-summary';
+}
+
+final class Stock_Bar extends \BricksReactBits\Element {
+	public $name = 'rbb-stock-bar';
+}
+
+final class Woo_Toasts extends \BricksReactBits\Element {
+	public $name = 'rbb-woo-toasts';
+}
+
+final class Checkout extends \BricksReactBits\Element {
+	public $name = 'rbb-checkout';
+}
+
+final class Login_Register extends \BricksReactBits\Element {
+	public $name = 'rbb-login-register';
+}
+
+final class Account_Dashboard extends \BricksReactBits\Element {
+	public $name = 'rbb-account-dashboard';
+}
+
+final class Account_Menu extends \BricksReactBits\Element {
+	public $name = 'rbb-account-menu';
+}
+
+final class Order_Timeline extends \BricksReactBits\Element {
+	public $name = 'rbb-order-timeline';
+}

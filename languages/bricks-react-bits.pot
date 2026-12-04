@@ -51,6 +51,10 @@ msgstr ""
 msgid "This page needs JavaScript."
 msgstr ""
 
+#: includes/class-admin.php:200
+msgid "Needs WooCommerce, which is not active on this site."
+msgstr ""
+
 #: includes/class-admin.php:234
 msgid "Text"
 msgstr ""
@@ -71,255 +75,259 @@ msgstr ""
 msgid "Micro interactions"
 msgstr ""
 
-#: includes/class-admin.php:249
-msgid "Wraps any Bricks element you drop inside it."
-msgstr ""
-
 #: includes/class-admin.php:250
-msgid "Its cards or faces are Bricks elements you drop inside it."
-msgstr ""
-
-#: includes/class-admin.php:253
-msgid "Text animation. The text is also output as HTML, for search engines."
+msgid "Built on WooCommerce's own forms: payment methods, fields and extensions keep working."
 msgstr ""
 
 #: includes/class-admin.php:254
-msgid "Full-width component."
+msgid "Wraps any Bricks element you drop inside it."
 msgstr ""
 
 #: includes/class-admin.php:255
-msgid "Compact component, sized by its content."
-msgstr ""
-
-#: includes/class-admin.php:256
-msgid "Fills its container: give it a height in Bricks."
-msgstr ""
-
-#: includes/class-admin.php:257
-msgid "Animated background: drop any Bricks element on top of it."
+msgid "Its cards or faces are Bricks elements you drop inside it."
 msgstr ""
 
 #: includes/class-admin.php:258
-msgid "Cursor effect over the whole page."
+msgid "Text animation. The text is also output as HTML, for search engines."
 msgstr ""
 
 #: includes/class-admin.php:259
+msgid "Full-width component."
+msgstr ""
+
+#: includes/class-admin.php:260
+msgid "Compact component, sized by its content."
+msgstr ""
+
+#: includes/class-admin.php:261
+msgid "Fills its container: give it a height in Bricks."
+msgstr ""
+
+#: includes/class-admin.php:262
+msgid "Animated background: drop any Bricks element on top of it."
+msgstr ""
+
+#: includes/class-admin.php:263
+msgid "Cursor effect over the whole page."
+msgstr ""
+
+#: includes/class-admin.php:264
 msgid "Layer on top of its container."
 msgstr ""
 
-#: includes/class-admin.php:268
+#: includes/class-admin.php:273
 msgid "Global element or component"
 msgstr ""
 
-#: includes/class-admin.php:279
+#: includes/class-admin.php:284
 msgid "(no title)"
 msgstr ""
 
-#: includes/class-admin.php:288
+#: includes/class-admin.php:293
 msgid "%1$s of %2$s elements on"
 msgstr ""
 
-#: includes/class-admin.php:289
+#: includes/class-admin.php:294
 msgid "Turn off what you do not use: the Bricks panel stays short and light."
 msgstr ""
 
-#: includes/class-admin.php:290
+#: includes/class-admin.php:295
 msgid "In use on your site"
 msgstr ""
 
-#: includes/class-admin.php:291
+#: includes/class-admin.php:296
 msgid "Elements found in your pages, templates and global elements."
 msgstr ""
 
-#: includes/class-admin.php:292
+#: includes/class-admin.php:297
 msgid "Search an element"
 msgstr ""
 
-#: includes/class-admin.php:293
+#: includes/class-admin.php:298
 msgid "All"
 msgstr ""
 
-#: includes/class-admin.php:294
+#: includes/class-admin.php:299
 msgid "Show"
 msgstr ""
 
-#: includes/class-admin.php:295
+#: includes/class-admin.php:300
 msgid "Every element"
 msgstr ""
 
-#: includes/class-admin.php:296
+#: includes/class-admin.php:301
 msgid "Enabled"
 msgstr ""
 
-#: includes/class-admin.php:297
+#: includes/class-admin.php:302
 msgid "Disabled"
 msgstr ""
 
-#: includes/class-admin.php:298
+#: includes/class-admin.php:303
 msgid "In use"
 msgstr ""
 
-#: includes/class-admin.php:299
+#: includes/class-admin.php:304
 msgid "Never used"
 msgstr ""
 
-#: includes/class-admin.php:300
+#: includes/class-admin.php:305
 msgid "Bulk actions"
 msgstr ""
 
-#: includes/class-admin.php:301
+#: includes/class-admin.php:306
 msgid "Turn on the elements shown"
 msgstr ""
 
-#: includes/class-admin.php:302
+#: includes/class-admin.php:307
 msgid "Turn off the elements shown"
 msgstr ""
 
-#: includes/class-admin.php:303
+#: includes/class-admin.php:308
 msgid "Turn off every unused element"
 msgstr ""
 
-#: includes/class-admin.php:304
+#: includes/class-admin.php:309
 msgid "%s elements"
 msgstr ""
 
-#: includes/class-admin.php:305
+#: includes/class-admin.php:310
 msgid "%s element"
 msgstr ""
 
-#: includes/class-admin.php:306
+#: includes/class-admin.php:311
 msgid "No element matches “%s”."
 msgstr ""
 
-#: includes/class-admin.php:307
+#: includes/class-admin.php:312
 msgid "No element here."
 msgstr ""
 
-#: includes/class-admin.php:308
+#: includes/class-admin.php:313
 msgid "Clear the filters"
 msgstr ""
 
-#: includes/class-admin.php:309
+#: includes/class-admin.php:314
 msgid "Used on %s page"
 msgstr ""
 
-#: includes/class-admin.php:310
+#: includes/class-admin.php:315
 msgid "Used on %s pages"
 msgstr ""
 
-#: includes/class-admin.php:311
+#: includes/class-admin.php:316
 msgid "Preview"
 msgstr ""
 
-#: includes/class-admin.php:312
+#: includes/class-admin.php:317
 msgid "Turn on %s"
 msgstr ""
 
-#: includes/class-admin.php:313
+#: includes/class-admin.php:318
 msgid "On"
 msgstr ""
 
-#: includes/class-admin.php:314
+#: includes/class-admin.php:319
 msgid "Off"
 msgstr ""
 
-#: includes/class-admin.php:315
+#: includes/class-admin.php:320
 msgid "Live preview"
 msgstr ""
 
-#: includes/class-admin.php:316
+#: includes/class-admin.php:321
 msgid "Light"
 msgstr ""
 
-#: includes/class-admin.php:317
+#: includes/class-admin.php:322
 msgid "Dark"
 msgstr ""
 
-#: includes/class-admin.php:318
+#: includes/class-admin.php:323
 msgid "Replay"
 msgstr ""
 
-#: includes/class-admin.php:319
+#: includes/class-admin.php:324
 msgid "Open in a new tab"
 msgstr ""
 
-#: includes/class-admin.php:320
+#: includes/class-admin.php:325
 msgid "Close"
 msgstr ""
 
-#: includes/class-admin.php:321
+#: includes/class-admin.php:326
 msgid "Previous element"
 msgstr ""
 
-#: includes/class-admin.php:322
+#: includes/class-admin.php:327
 msgid "Next element"
 msgstr ""
 
-#: includes/class-admin.php:323
+#: includes/class-admin.php:328
 msgid "Available in the Bricks builder"
 msgstr ""
 
-#: includes/class-admin.php:324
+#: includes/class-admin.php:329
 msgid "Hidden from the Bricks builder"
 msgstr ""
 
-#: includes/class-admin.php:325
+#: includes/class-admin.php:330
 msgid "Used on"
 msgstr ""
 
-#: includes/class-admin.php:326
+#: includes/class-admin.php:331
 msgid "Not used on your site yet."
 msgstr ""
 
-#: includes/class-admin.php:327
+#: includes/class-admin.php:332
 msgid "and %s more"
 msgstr ""
 
-#: includes/class-admin.php:328
+#: includes/class-admin.php:333
 msgid "Shown with its default settings. Everything can be changed in the Bricks panel."
 msgstr ""
 
-#: includes/class-admin.php:329
+#: includes/class-admin.php:334
 msgid "Turn off an element in use?"
 msgstr ""
 
-#: includes/class-admin.php:330
+#: includes/class-admin.php:335
 msgid "%1$s is used on %2$s. Once off, it disappears from those pages until you turn it back on."
 msgstr ""
 
-#: includes/class-admin.php:331
+#: includes/class-admin.php:336
 msgid "%s of these elements are in use. Once off, they disappear from your pages until you turn them back on."
 msgstr ""
 
-#: includes/class-admin.php:332
+#: includes/class-admin.php:337
 msgid "Turn off"
 msgstr ""
 
-#: includes/class-admin.php:333
+#: includes/class-admin.php:338
 msgid "Cancel"
 msgstr ""
 
-#: includes/class-admin.php:334
+#: includes/class-admin.php:339
 msgid "Saved"
 msgstr ""
 
-#: includes/class-admin.php:335
+#: includes/class-admin.php:340
 msgid "%s turned off"
 msgstr ""
 
-#: includes/class-admin.php:336
+#: includes/class-admin.php:341
 msgid "%s turned on"
 msgstr ""
 
-#: includes/class-admin.php:337
+#: includes/class-admin.php:342
 msgid "Could not save. Check your connection and try again."
 msgstr ""
 
-#: includes/class-admin.php:338
+#: includes/class-admin.php:343
 msgid "1 page"
 msgstr ""
 
-#: includes/class-admin.php:339
+#: includes/class-admin.php:344
 msgid "%s pages"
 msgstr ""
 
@@ -331,139 +339,139 @@ msgstr ""
 msgid "Component colors"
 msgstr ""
 
-#: includes/class-element.php:92
+#: includes/class-element.php:94
 msgid "Style: %s"
 msgstr ""
 
-#: includes/class-element.php:99
+#: includes/class-element.php:101
 msgid "Size"
 msgstr ""
 
-#: includes/class-element.php:104
+#: includes/class-element.php:106
 msgid "Loading & behaviour"
 msgstr ""
 
-#: includes/class-element.php:133
+#: includes/class-element.php:140
 msgid "Background"
 msgstr ""
 
-#: includes/class-element.php:133
+#: includes/class-element.php:140
 msgid "Painted over the Background set in the Style tab."
 msgstr ""
 
-#: includes/class-element.php:135
+#: includes/class-element.php:142
 msgid "Secondary text"
 msgstr ""
 
-#: includes/class-element.php:136
+#: includes/class-element.php:143
 msgid "Surfaces"
 msgstr ""
 
-#: includes/class-element.php:136
+#: includes/class-element.php:143
 msgid "Behind images while they load, and secondary surfaces."
 msgstr ""
 
-#: includes/class-element.php:137
+#: includes/class-element.php:144
 msgid "Borders"
 msgstr ""
 
-#: includes/class-element.php:138
+#: includes/class-element.php:145
 msgid "Accent"
 msgstr ""
 
-#: includes/class-element.php:139
+#: includes/class-element.php:146
 msgid "Text on accent"
 msgstr ""
 
-#: includes/class-element.php:165
+#: includes/class-element.php:179
 msgid "Typography"
 msgstr ""
 
-#: includes/class-element.php:176
+#: includes/class-element.php:190
 msgid "Background color"
 msgstr ""
 
-#: includes/class-element.php:183
+#: includes/class-element.php:197
 msgid "Border"
 msgstr ""
 
-#: includes/class-element.php:198
+#: includes/class-element.php:212
 msgid "Width and height of round buttons. Text buttons keep their own width: use Padding."
 msgstr ""
 
-#: includes/class-element.php:204
+#: includes/class-element.php:218
 msgid "Padding"
 msgstr ""
 
-#: includes/class-element.php:219
+#: includes/class-element.php:233
 msgid "HTML tag"
 msgstr ""
 
-#: includes/class-element.php:234
+#: includes/class-element.php:248
 msgid "Wrapper tag, for SEO and document outline."
 msgstr ""
 
-#: includes/class-element.php:246
+#: includes/class-element.php:264
 msgid "Link"
 msgstr ""
 
-#: includes/class-element.php:248
+#: includes/class-element.php:266
 msgid "Opened when the visitor completes the interaction."
 msgstr ""
 
-#: includes/class-element.php:253
+#: includes/class-element.php:271
 msgid "Link delay (ms)"
 msgstr ""
 
-#: includes/class-element.php:257
+#: includes/class-element.php:275
 msgid "Lets the animation finish before navigating."
 msgstr ""
 
-#: includes/class-element.php:265
+#: includes/class-element.php:283
 msgid "Color scheme"
 msgstr ""
 
-#: includes/class-element.php:273
+#: includes/class-element.php:291
 msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it."
 msgstr ""
 
-#: includes/class-element.php:282
+#: includes/class-element.php:301
 msgid "Height"
 msgstr ""
 
-#: includes/class-element.php:287
+#: includes/class-element.php:306
 msgid "This effect was designed to fill the screen. Any CSS height replaces the screen height: 600px, 80vh, auto…"
 msgstr ""
 
-#: includes/class-element.php:300
+#: includes/class-element.php:319
 msgid "Applies to all the text of the component, over its own styles."
 msgstr ""
 
-#: includes/class-element.php:307
+#: includes/class-element.php:326
 msgid "Load"
 msgstr ""
 
-#: includes/class-element.php:311
+#: includes/class-element.php:330
 msgid "When near the viewport"
 msgstr ""
 
-#: includes/class-element.php:312
+#: includes/class-element.php:331
 msgid "Immediately"
 msgstr ""
 
-#: includes/class-element.php:315
+#: includes/class-element.php:334
 msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
 msgstr ""
 
-#: includes/class-element.php:320
+#: includes/class-element.php:339
 msgid "Keep animated for reduced motion"
 msgstr ""
 
-#: includes/class-element.php:322
+#: includes/class-element.php:341
 msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
 msgstr ""
 
-#: includes/class-element.php:369
+#: includes/class-element.php:397
 msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
 msgstr ""
 
@@ -601,4 +609,304 @@ msgstr ""
 
 #: includes/class-updater.php:216
 msgid "Could not prepare the update folder."
+msgstr ""
+
+#: includes/class-woo.php:51
+msgid "Your cart"
+msgstr ""
+
+#: includes/class-woo.php:52
+msgid "Your cart is empty."
+msgstr ""
+
+#: includes/class-woo.php:53
+msgid "Continue shopping"
+msgstr ""
+
+#: includes/class-woo.php:54
+msgid "Checkout"
+msgstr ""
+
+#: includes/class-woo.php:55
+msgid "View cart"
+msgstr ""
+
+#: includes/class-woo.php:56
+msgid "Subtotal"
+msgstr ""
+
+#: includes/class-woo.php:57
+msgid "Discount"
+msgstr ""
+
+#: includes/class-woo.php:59
+msgid "Coupon code"
+msgstr ""
+
+#: includes/class-woo.php:60
+msgid "Apply"
+msgstr ""
+
+#: includes/class-woo.php:61
+msgid "Shipping and taxes calculated at checkout."
+msgstr ""
+
+#: includes/class-woo.php:62
+msgid "Add {amount} more for free shipping"
+msgstr ""
+
+#: includes/class-woo.php:63
+msgid "Free shipping unlocked"
+msgstr ""
+
+#: includes/class-woo.php:64
+msgid "Add to cart"
+msgstr ""
+
+#: includes/class-woo.php:65
+msgid "Added"
+msgstr ""
+
+#: includes/class-woo.php:66
+msgid "Choose options"
+msgstr ""
+
+#: includes/class-woo.php:67
+msgid "Out of stock"
+msgstr ""
+
+#: includes/class-woo.php:68
+msgid "Quick view"
+msgstr ""
+
+#: includes/class-woo.php:69
+msgid "View details"
+msgstr ""
+
+#: includes/class-woo.php:70
+msgid "Add to wishlist"
+msgstr ""
+
+#: includes/class-woo.php:71
+msgid "Remove from wishlist"
+msgstr ""
+
+#: includes/class-woo.php:72
+msgid "Your wishlist is empty."
+msgstr ""
+
+#: includes/class-woo.php:73
+msgid "Recently viewed"
+msgstr ""
+
+#: includes/class-woo.php:74
+msgid "Offer ends in"
+msgstr ""
+
+#: includes/class-woo.php:75
+msgid "days"
+msgstr ""
+
+#: includes/class-woo.php:76
+msgid "hours"
+msgstr ""
+
+#: includes/class-woo.php:77
+msgid "min"
+msgstr ""
+
+#: includes/class-woo.php:78
+msgid "sec"
+msgstr ""
+
+#: includes/class-woo.php:79
+msgid "Only {count} left in stock"
+msgstr ""
+
+#: includes/class-woo.php:80
+msgid "In stock"
+msgstr ""
+
+#: includes/class-woo.php:81
+msgid "{count} reviews"
+msgstr ""
+
+#: includes/class-woo.php:82
+msgid "{count} review"
+msgstr ""
+
+#: includes/class-woo.php:83
+msgid "out of 5"
+msgstr ""
+
+#: includes/class-woo.php:84
+msgid "{name} has been added to your cart."
+msgstr ""
+
+#: includes/class-woo.php:86
+msgid "Quantity"
+msgstr ""
+
+#: includes/class-woo.php:87
+msgid "Decrease quantity"
+msgstr ""
+
+#: includes/class-woo.php:88
+msgid "Increase quantity"
+msgstr ""
+
+#: includes/class-woo.php:89
+msgid "Log in"
+msgstr ""
+
+#: includes/class-woo.php:90
+msgid "Log out"
+msgstr ""
+
+#: includes/class-woo.php:91
+msgid "My account"
+msgstr ""
+
+#: includes/class-woo.php:92
+msgid "Hello {name}"
+msgstr ""
+
+#: includes/class-woo.php:93
+msgid "Continue"
+msgstr ""
+
+#: includes/class-woo.php:94
+msgid "Back"
+msgstr ""
+
+#: includes/class-woo.php:95
+msgid "Details"
+msgstr ""
+
+#: includes/class-woo.php:96
+msgid "Shipping"
+msgstr ""
+
+#: includes/class-woo.php:97
+msgid "Payment"
+msgstr ""
+
+#: includes/class-woo.php:98
+msgid "Order summary"
+msgstr ""
+
+#: includes/class-woo.php:99
+msgid "Show order summary"
+msgstr ""
+
+#: includes/class-woo.php:100
+msgid "Hide order summary"
+msgstr ""
+
+#: includes/class-woo.php:101
+msgid "Please fill in the required fields."
+msgstr ""
+
+#: includes/class-woo.php:102
+msgid "Show password"
+msgstr ""
+
+#: includes/class-woo.php:103
+msgid "Hide password"
+msgstr ""
+
+#: includes/class-woo.php:104
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-woo.php:105
+msgid "Wishlist"
+msgstr ""
+
+#: includes/class-woo.php:106
+msgid "Order #{number}"
+msgstr ""
+
+#: includes/class-woo.php:107
+msgid "Order placed"
+msgstr ""
+
+#: includes/class-woo.php:108
+msgid "Payment received"
+msgstr ""
+
+#: includes/class-woo.php:109
+msgid "Preparing"
+msgstr ""
+
+#: includes/class-woo.php:110
+msgid "Completed"
+msgstr ""
+
+#: includes/class-woo.php:395
+msgid "Create an account"
+msgstr ""
+
+#: includes/class-woo.php:434
+msgid "Username or email address"
+msgstr ""
+
+#: includes/class-woo.php:436
+msgid "Password"
+msgstr ""
+
+#: includes/class-woo.php:438
+msgid "Remember me"
+msgstr ""
+
+#: includes/class-woo.php:439
+msgid "Lost your password?"
+msgstr ""
+
+#: includes/class-woo.php:453
+msgid "Username"
+msgstr ""
+
+#: includes/class-woo.php:456
+msgid "Email address"
+msgstr ""
+
+#: includes/class-woo.php:461
+msgid "A link to set a new password will be sent to your email address."
+msgstr ""
+
+#: includes/class-woo.php:465
+msgid "Create my account"
+msgstr ""
+
+#: includes/class-woo.php:544
+msgid "Account pages"
+msgstr ""
+
+#: includes/class-woo.php:599
+msgid "Orders"
+msgstr ""
+
+#: includes/class-woo.php:600
+msgid "Addresses"
+msgstr ""
+
+#: includes/class-woo.php:600
+msgid "Add an address"
+msgstr ""
+
+#: includes/class-woo.php:601
+msgid "Account details"
+msgstr ""
+
+#: includes/class-woo.php:635
+msgid "Follow your orders, manage your addresses and update your details."
+msgstr ""
+
+#: includes/class-woo.php:643
+msgid "Recent orders"
+msgstr ""
+
+#: includes/class-woo.php:643
+msgid "See all"
 msgstr ""

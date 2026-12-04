@@ -1,0 +1,211 @@
+/* Quick View (Bloomin · WooCommerce). :where() keeps every rule at zero specificity. */
+:where(.qv-layer) {
+  --qv-overlay: rgba(0, 0, 0, .45);
+  position: fixed;
+  inset: 0;
+  z-index: 100000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+:where(.qv-scrim) {
+  position: absolute;
+  inset: 0;
+  background: var(--qv-overlay);
+  animation: qv-fade .4s ease both;
+}
+
+:where(.qv-dialog) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  width: min(980px, 100%);
+  max-height: min(680px, calc(100vh - 40px));
+  overflow: hidden;
+  border-radius: calc(var(--w-radius) + 8px);
+  background: var(--w-bg);
+  color: var(--w-fg);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, .25);
+  animation: qv-in .6s var(--w-ease) both;
+}
+
+@keyframes qv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes qv-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(.98);
+  }
+}
+
+:where(.qv-close) {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  background: var(--w-bg);
+}
+
+:where(.qv-loading) {
+  display: grid;
+  grid-column: 1 / -1;
+  place-items: center;
+  min-height: 320px;
+}
+
+:where(.qv-media) {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  background: var(--w-soft);
+}
+
+:where(.qv-main) {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--w-radius);
+}
+
+:where(.qv-main) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 560px;
+  object-fit: cover;
+  animation: qv-fade .5s ease;
+}
+
+:where(.qv-thumbs) {
+  display: flex;
+  gap: 8px;
+}
+
+:where(.qv-thumbs) button {
+  width: 58px;
+  height: 58px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: calc(var(--w-radius) * .6);
+  background: none;
+  cursor: pointer;
+}
+
+:where(.qv-thumbs) button[aria-current="true"] {
+  border-color: var(--w-accent);
+}
+
+:where(.qv-thumbs) img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+:where(.qv-info) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 40px 32px 32px;
+  overflow-y: auto;
+}
+
+:where(.qv-name) {
+  margin: 0;
+  padding-right: 32px;
+  font-size: 1.6em;
+  line-height: 1.15;
+}
+
+:where(.qv-price) {
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+:where(.qv-desc) {
+  color: var(--w-muted);
+  line-height: 1.6;
+}
+
+:where(.qv-desc) > :first-child {
+  margin-top: 0;
+}
+
+:where(.qv-desc) > :last-child {
+  margin-bottom: 0;
+}
+
+:where(.qv-attr) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(.qv-attr) legend {
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+:where(.qv-attr) legend span {
+  margin-left: .5em;
+  color: var(--w-muted);
+  font-weight: 400;
+}
+
+:where(.qv-buy) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+:where(.qv-buy) :where(.w-qty) {
+  height: 3em;
+}
+
+:where(.qv-buy) :where(.w-btn) {
+  flex: 1;
+}
+
+:where(.qv-error) {
+  margin: 0;
+  color: #b3261e;
+  font-size: .9em;
+}
+
+:where(.qv-more) {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  color: inherit;
+  font-weight: 500;
+}
+
+:where(.qv-more) .w-icon {
+  width: 1em;
+  height: 1em;
+}
+
+@media (max-width: 760px) {
+  :where(.qv-dialog) {
+    grid-template-columns: 1fr;
+    overflow-y: auto;
+  }
+
+  :where(.qv-main) img {
+    max-height: 42vh;
+  }
+
+  :where(.qv-info) {
+    padding: 24px 20px;
+    overflow: visible;
+  }
+}

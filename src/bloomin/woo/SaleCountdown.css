@@ -1,0 +1,71 @@
+/* Sale Countdown (Bloomin · WooCommerce). :where() keeps every rule at zero specificity. */
+:where(.scd) {
+  --scd-box: var(--w-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .8em 1em;
+}
+
+:where(.scd-label) {
+  font-weight: 600;
+}
+
+:where(.scd-parts) {
+  display: flex;
+  gap: 8px;
+}
+
+:where(.scd[data-variant="boxes"]) :where(.scd-part) {
+  display: grid;
+  justify-items: center;
+  min-width: 3.6em;
+  padding: .55em .5em .45em;
+  border-radius: var(--w-radius);
+  background: var(--scd-box);
+}
+
+:where(.scd-num) {
+  display: block;
+  font-size: 1.45em;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: scd-tick .5s var(--w-ease);
+}
+
+:where(.scd-unit) {
+  margin-top: .3em;
+  color: var(--w-muted);
+  font-size: .72em;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+:where(.scd[data-variant="inline"]) :where(.scd-parts) {
+  gap: .6em;
+}
+
+:where(.scd[data-variant="inline"]) :where(.scd-part) {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .2em;
+}
+
+:where(.scd[data-variant="inline"]) :where(.scd-num) {
+  font-size: 1em;
+}
+
+:where(.scd[data-variant="inline"]) :where(.scd-unit) {
+  margin: 0;
+  font-size: .85em;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+@keyframes scd-tick {
+  from {
+    opacity: .2;
+    transform: translateY(-30%);
+  }
+}

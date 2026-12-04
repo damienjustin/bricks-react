@@ -1,0 +1,62 @@
+/* Stock Bar (Bloomin · WooCommerce). :where() keeps every rule at zero specificity. */
+:where(.stb) {
+  --stb-bar: #e5484d;
+  display: grid;
+  gap: .6em;
+  max-width: 420px;
+}
+
+:where(.stb-text) {
+  display: flex;
+  align-items: center;
+  gap: .55em;
+  margin: 0;
+  font-size: .95em;
+  font-weight: 500;
+}
+
+:where(.stb-dot) {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--stb-bar);
+}
+
+:where(.stb-dot)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--stb-bar);
+  animation: stb-pulse 1.6s ease-out infinite;
+}
+
+@keyframes stb-pulse {
+  to {
+    opacity: 0;
+    transform: scale(3);
+  }
+}
+
+:where(.stb-track) {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--w-soft);
+}
+
+:where(.stb-track) span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--stb-bar);
+  transform: scaleX(1);
+  transform-origin: left;
+  transition: transform 1.4s var(--w-ease);
+}
+
+:where(.stb[data-seen]) :where(.stb-track) span {
+  transform: scaleX(var(--stb-w));
+}

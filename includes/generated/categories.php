@@ -17,4 +17,5 @@ return [
 	'rbb-crafterui' => 'CrafterUI',
 	'rbb-hyperiux' => 'Hyperiux',
 	'rbb-bloomin' => 'Bloomin',
+	'rbb-woo' => 'Bloomin · WooCommerce',
 ];

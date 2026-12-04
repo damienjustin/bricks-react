@@ -47,6 +47,11 @@ final class Props {
 			}
 		}
 
+		if ( ! empty( $config['data'] ) && isset( $config['slug'] ) ) {
+			// WooCommerce elements: product, cart, account data read here.
+			$props = Woo::data( $config['slug'], $props, $settings );
+		}
+
 		return $props;
 	}
 

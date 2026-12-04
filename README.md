@@ -13,6 +13,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 | React Bits · Micro | 35 | Hold Button, Squish Switch, Jelly Radio, Peek Rating, Swipe Toast… |
 | CrafterUI | 17 | Corridor Carousel, Hero Carousel, Works Wheel, Mercury Menu, Dynamic Island, Theme Toggle… |
 | Bloomin | 19 | Navigation Bar, Pill Navbar, Split Nav, Dropdown Nav, Drawer Menu, Circle Menu, Curtain Menu, Image Menu, Tab Bar, FAQ Accordion, Testimonials, Before After, Tabs, Highlight Text, Image Reveal, Parallax Image, Scroll Progress, Back To Top, Sticker Click |
+| Bloomin · WooCommerce | 20 | Side Cart, Cart Button, Add To Cart Button, Checkout, Login Register, Account Dashboard, Account Menu, Order Timeline, Quick View, Wishlist… |
 | Hyperiux | 75 | Arc Light, Opal Flow, Shiny Button, Ellipse Carousel, Flickering Text, Block Transition, Fractal Glass… |
 
 ## Ce que fait le plugin
@@ -27,7 +28,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - CrafterUI est écrit en Tailwind : ses classes sont compilées une fois dans une feuille partagée (9 Ko gzip), entièrement préfixée par `.rbb-cui`, chargée seulement avec un élément CrafterUI. Elle ne touche ni au thème, ni à Bricks, ni au reste de la page ;
   - Hyperiux aussi est en Tailwind, préfixé par `.rbb-hx` : une petite base partagée, puis une feuille par effet, chargée seulement avec cet effet ;
   - côté PHP, seul un index léger (64 Ko) est lu à chaque requête ; les réglages d'un élément ne sont chargés que s'il est utilisé ; les éléments désactivés ne sont pas enregistrés du tout.
-- **Tableau de bord** (menu *React Bits*). Les 334 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
+- **Tableau de bord** (menu *React Bits*). Les 354 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
 - **Le texte des composants se règle dans l'onglet Contenu.** La *Typographie* native de Bricks s'applique à la boîte de l'élément, que les styles internes du composant recouvrent. Chaque élément qui affiche du texte HTML a donc, dans l'onglet Contenu comme les éléments natifs de Bricks, un groupe *Style du texte* (police, taille, graisse, couleur, interlignage…) qui atteint tout son texte, par-dessus ses propres styles. Les textes dessinés dans un canvas ou en WebGL se règlent avec les réglages du composant (*Font family*, *Font size*, *Color*…), dans l'onglet Contenu.
@@ -60,6 +61,23 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - *Image Reveal* : une image découverte par un rideau de couleur puis un balayage, avec un léger dézoom ;
   - *Parallax Image* : une image qui glisse plus lentement que la page dans son cadre ;
   - *Scroll Progress* et *Back To Top* : barre de progression de lecture, et bouton de retour en haut avec un anneau de progression. À placer une fois, dans un template.
+- **WooCommerce.** Vingt éléments Bloomin dans la catégorie *Bloomin · WooCommerce*, visibles seulement quand WooCommerce est actif. Chacun a ses couleurs, son arrondi et des groupes de style par partie (panneau, titre, bouton, cartes…) dans l'onglet Style de Bricks. Le panier passe par l'API Store de WooCommerce, sans rechargement, et reste synchronisé avec les fragments et événements de WooCommerce (mini-panier du thème, autres extensions). Dans le builder, chaque élément affiche des données d'exemple pour être stylé.
+  - *Le compte et la commande*, construits sur les formulaires de WooCommerce : moyens de paiement, champs, nonces et extensions continuent de fonctionner.
+    - *Checkout* : à placer sur la page de commande. Le formulaire de WooCommerce en deux colonnes, récapitulatif sur le côté (collant, repliable sur mobile), découpé en étapes Coordonnées, Livraison, Paiement. Chaque étape vérifie ses champs obligatoires avant de passer à la suivante ; une erreur au moment de commander ramène à la bonne étape. Ou en une seule page ;
+    - *Account Dashboard* : à placer sur la page Mon compte. Menu du compte (barre latérale ou onglets) avec icônes, carte du client, vue d'ensemble (commandes, adresse, e-mail, commandes récentes avec leur statut), puis les pages de WooCommerce (commandes, adresses, détails, téléchargements, extensions). Déconnecté, il affiche la connexion et le mot de passe oublié ;
+    - *Login Register* : connexion et création de compte en onglets, afficher le mot de passe, redirection au choix ; suit les réglages de WooCommerce (identifiant et mot de passe générés) ;
+    - *Account Menu* : avatar et prénom dans l'en-tête, menu déroulant vers les pages du compte, lien de connexion quand le visiteur est déconnecté ;
+    - *Order Timeline* : les étapes d'une commande (passée, payée, en préparation, terminée), sur la page de remerciement, sur une commande dans Mon compte, ou la dernière commande du client.
+  - *Le panier et la boutique* :
+    - *Side Cart* : panneau latéral qui s'ouvre à chaque ajout et sur les liens vers le panier ; quantités, suppression, code promo, barre de livraison offerte, total et bouton de commande. À placer une fois, dans un template ;
+    - *Cart Button* : icône du panier avec pastille (qui rebondit à l'ajout, et l'image du produit vole jusqu'à elle), total au choix, ouvre le Side Cart ;
+    - *Add To Cart Button* : ajout sans rechargement, avec chargement puis coche ; les produits variables renvoient à leur page ;
+    - *Sticky Add To Cart* : barre qui apparaît quand le bouton d'ajout du produit sort de l'écran, et suit la variation choisie ;
+    - *Quick View* : fenêtre produit avec galerie, choix des variations, quantité et ajout ;
+    - *Variation Swatches* et *Quantity Stepper* : remplacent les listes de variations (pastilles de couleur ou boutons, options indisponibles barrées) et les champs de quantité de WooCommerce (boutons − et +, mise à jour automatique du panier). À placer une fois ;
+    - *Free Shipping Bar*, *Sale Countdown*, *Stock Bar*, *Rating Summary* : seuil de livraison offerte (lu dans les zones de livraison), fin de la promotion, stock restant, note moyenne et répartition des avis ;
+    - *Wishlist Button*, *Wishlist*, *Recently Viewed* : liste d'envies et produits vus, gardés dans le navigateur du visiteur, sans compte ;
+    - *Woo Toasts* : les messages de WooCommerce (ajouté au panier, erreurs) en notifications qui s'effacent seules.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation
@@ -132,6 +150,7 @@ includes/
   class-props.php             Réglages Bricks → props React (couleurs, images, répéteurs, données dynamiques…)
   class-assets.php            Chargeur JS (module ES), CSS intégré, préchargements
   class-markup.php            HTML d'un élément (partagé par Bricks et l'aperçu)
+  class-woo.php               WooCommerce : données des éléments, formulaires (commande, compte, connexion)
   class-admin.php             Menu React Bits : tableau de bord des éléments
   class-preview.php           Page d'aperçu en direct d'un élément
   class-usage.php             Où chaque élément est utilisé dans Bricks
@@ -146,12 +165,13 @@ src/
   core.tsx                    Monte React, slots Bricks, couleurs, liens
   adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper, Arrow Tooltip…)
   crafterui/                  Tailwind de CrafterUI (thème, variantes) et remplacement de next-themes
-  bloomin/                    Éléments Bloomin (nav/ pour les menus)
+  bloomin/                    Éléments Bloomin (nav/ pour les menus, woo/ pour WooCommerce)
   hyperiux/                   Tailwind de Hyperiux et remplacements de next/font, next-transition-router, lenis/react
 manifest/
   components.json             Props extraits de React Bits (nom, type, défaut, description)
   crafterui.json              Props extraits de CrafterUI (JSDoc des interfaces)
   bloomin.mjs                 Réglages des éléments Bloomin (déclarés à la main)
+  woo.mjs                     Réglages des éléments WooCommerce
   hyperiux.json               Props extraits de Hyperiux (registry.json de chaque effet, types TypeScript)
   hyperiux-overrides.mjs      Ajustements des effets Hyperiux (hauteur, listes d'images, props masqués)
   textless.json               Éléments sans texte HTML (mesuré par tests/check-styles.mjs --save)

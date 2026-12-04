@@ -3,7 +3,7 @@
  * Plugin Name:       React Bits for Bricks
  * Plugin URI:        https://bloomin.agency
  * Description:       Every React Bits and CrafterUI component as a native, drag-and-drop Bricks Builder element, with a dashboard to turn each one on or off. Self-contained: React and all libraries are bundled and loaded only where used. By Bloomin.
- * Version:           1.6.0
+ * Version:           1.7.0
  * Requires at least: 6.3
  * Requires PHP:      7.4
  * Author:            Bloomin
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'RBB_VERSION', '1.6.0' );
+define( 'RBB_VERSION', '1.7.0' );
 define( 'RBB_FILE', __FILE__ );
 define( 'RBB_DIR', plugin_dir_path( __FILE__ ) );
 define( 'RBB_URL', plugin_dir_url( __FILE__ ) );
@@ -31,6 +31,7 @@ if ( ! defined( 'RBB_GITHUB_REPO' ) ) {
 require_once RBB_DIR . 'includes/class-manifest.php';
 require_once RBB_DIR . 'includes/class-props.php';
 require_once RBB_DIR . 'includes/class-markup.php';
+require_once RBB_DIR . 'includes/class-woo.php';
 require_once RBB_DIR . 'includes/class-assets.php';
 require_once RBB_DIR . 'includes/class-settings.php';
 require_once RBB_DIR . 'includes/class-usage.php';

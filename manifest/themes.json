@@ -1,5 +1,6 @@
 {
   "accordion-gallery": "light",
+  "account-dashboard": "light",
   "animated-content": "light",
   "animated-list": "dark",
   "before-after": "light",
@@ -12,6 +13,7 @@
   "card-nav": "light",
   "card-swap": "dark",
   "carousel": "dark",
+  "checkout": "light",
   "chroma-grid": "dark",
   "circular-text": "light",
   "click-spark": "light",
@@ -113,6 +115,7 @@
   "jelly-radio": "light",
   "lattice-loader": "light",
   "line-sidebar": "dark",
+  "login-register": "light",
   "logo-loop": "light",
   "magic-bento": "dark",
   "magnet": "light",
@@ -121,6 +124,7 @@
   "navigation-bar": "dark",
   "noise": "light",
   "orbit-images": "light",
+  "order-timeline": "light",
   "paper-crumple": "light",
   "parallax-image": "light",
   "peek-rating": "light",
@@ -131,6 +135,8 @@
   "profile-card": "dark",
   "prompt-bar": "light",
   "pulse-heart": "light",
+  "rating-summary": "light",
+  "recently-viewed": "light",
   "refine-frame": "light",
   "reflective-card": "dark",
   "rotating-text": "light",
@@ -173,5 +179,6 @@
   "voice-pill": "light",
   "wake-slider": "light",
   "warm-tooltip": "dark",
-  "warp-text": "light"
+  "warp-text": "light",
+  "wishlist": "light"
 }

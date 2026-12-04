@@ -67,6 +67,10 @@ final class Assets {
 			'reducedMotion' => Settings::get( 'reduced_motion' ) ? 'static' : 'ignore',
 			'debug'         => defined( 'WP_DEBUG' ) && WP_DEBUG,
 		];
+		$woo = Woo::config();
+		if ( $woo ) {
+			$config['woo'] = $woo;
+		}
 		// rbbMount exists before the module loads: Bricks may call it as soon as an element renders.
 		wp_add_inline_script( self::HANDLE, 'window.rbbConfig=' . wp_json_encode( $config ) . ';window.rbbMount=window.rbbMount||function(){};', 'before' );
 	}

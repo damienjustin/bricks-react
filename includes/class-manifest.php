@@ -57,6 +57,21 @@ final class Manifest {
 	}
 
 	/**
+	 * Whether what the element needs is there (WooCommerce elements need
+	 * WooCommerce active). Unavailable elements are not registered.
+	 *
+	 * @param string $slug Element slug.
+	 * @return bool
+	 */
+	public static function available( $slug ) {
+		$meta = self::meta( $slug );
+		if ( isset( $meta['requires'] ) && 'woocommerce' === $meta['requires'] ) {
+			return class_exists( 'WooCommerce' );
+		}
+		return true;
+	}
+
+	/**
 	 * Full entry of one element: light entry plus groups, controls, props and
 	 * default children. Loaded from its own file, only when needed.
 	 *

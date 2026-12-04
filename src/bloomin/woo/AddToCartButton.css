@@ -1,0 +1,53 @@
+/* Add To Cart Button (Bloomin · WooCommerce). :where() keeps every rule at zero specificity. */
+:where(.atc) {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+:where(.atc[data-full]) {
+  display: flex;
+}
+
+:where(.atc[data-full]) :where(.w-btn) {
+  flex: 1;
+}
+
+:where(.atc-btn) {
+  position: relative;
+  display: inline-grid;
+  overflow: hidden;
+}
+
+:where(.atc-face) {
+  display: inline-flex;
+  grid-area: 1 / 1;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  transition: transform .5s cubic-bezier(.65, 0, .25, 1), opacity .4s;
+}
+
+:where(.atc-busy, .atc-done) {
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+:where(.atc-btn[data-state="busy"]) :where(.atc-idle),
+:where(.atc-btn[data-state="done"]) :where(.atc-idle) {
+  opacity: 0;
+  transform: translateY(-110%);
+}
+
+:where(.atc-btn[data-state="busy"]) :where(.atc-busy),
+:where(.atc-btn[data-state="done"]) :where(.atc-done) {
+  opacity: 1;
+  transform: none;
+}
+
+:where(.atc-error) {
+  flex-basis: 100%;
+  color: #b3261e;
+  font-size: .88em;
+}

@@ -18,6 +18,8 @@ function esc_url( $s ) { return esc_attr( $s ); }
 function esc_url_raw( $s ) { return filter_var( $s, FILTER_SANITIZE_URL ); }
 function esc_html__( $s ) { return $s; }
 function __( $s ) { return $s; }
+function esc_attr__( $s ) { return esc_attr( $s ); }
+function wp_unique_id( $p = '' ) { static $n = 0; return $p . ( ++$n ); }
 function wp_json_encode( $v, $f = 0 ) { return json_encode( $v, $f ); }
 function wp_strip_all_tags( $s ) { return strip_tags( $s ); }
 function wp_kses_post( $s ) { return $s; }
@@ -36,6 +38,7 @@ define( 'RBB_URL', '/' );
 require $root . '/includes/class-manifest.php';
 require $root . '/includes/class-props.php';
 require $root . '/includes/class-markup.php';
+require $root . '/includes/class-woo.php';
 require $root . '/includes/class-preview.php';
 
 use BricksReactBits\Manifest;

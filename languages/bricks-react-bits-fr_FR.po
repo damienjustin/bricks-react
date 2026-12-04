@@ -458,3 +458,234 @@ msgstr "Hauteur"
 
 msgid "This effect was designed to fill the screen. Any CSS height replaces the screen height: 600px, 80vh, auto…"
 msgstr "Cet effet a été pensé pour remplir l’écran. Toute hauteur CSS remplace celle de l’écran : 600px, 80vh, auto…"
+
+msgid "Needs WooCommerce, which is not active on this site."
+msgstr "Nécessite WooCommerce, qui n’est pas activé sur ce site."
+
+msgid "Built on WooCommerce's own forms: payment methods, fields and extensions keep working."
+msgstr "Construit sur les formulaires de WooCommerce : moyens de paiement, champs et extensions continuent de fonctionner."
+
+msgid "Your cart"
+msgstr "Votre panier"
+
+msgid "Your cart is empty."
+msgstr "Votre panier est vide."
+
+msgid "Continue shopping"
+msgstr "Continuer mes achats"
+
+msgid "Checkout"
+msgstr "Commander"
+
+msgid "View cart"
+msgstr "Voir le panier"
+
+msgid "Subtotal"
+msgstr "Sous-total"
+
+msgid "Discount"
+msgstr "Remise"
+
+msgid "Coupon code"
+msgstr "Code promo"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Shipping and taxes calculated at checkout."
+msgstr "Livraison et taxes calculées à la commande."
+
+msgid "Add {amount} more for free shipping"
+msgstr "Plus que {amount} pour la livraison offerte"
+
+msgid "Free shipping unlocked"
+msgstr "Livraison offerte"
+
+msgid "Add to cart"
+msgstr "Ajouter au panier"
+
+msgid "Added"
+msgstr "Ajouté"
+
+msgid "Choose options"
+msgstr "Choisir les options"
+
+msgid "Out of stock"
+msgstr "Rupture de stock"
+
+msgid "Quick view"
+msgstr "Aperçu rapide"
+
+msgid "View details"
+msgstr "Voir le produit"
+
+msgid "Add to wishlist"
+msgstr "Ajouter à la liste d’envies"
+
+msgid "Remove from wishlist"
+msgstr "Retirer de la liste d’envies"
+
+msgid "Your wishlist is empty."
+msgstr "Votre liste d’envies est vide."
+
+msgid "Recently viewed"
+msgstr "Vus récemment"
+
+msgid "Offer ends in"
+msgstr "L’offre se termine dans"
+
+msgid "days"
+msgstr "jours"
+
+msgid "hours"
+msgstr "heures"
+
+msgid "min"
+msgstr "min"
+
+msgid "sec"
+msgstr "sec"
+
+msgid "Only {count} left in stock"
+msgstr "Plus que {count} en stock"
+
+msgid "In stock"
+msgstr "En stock"
+
+msgid "{count} reviews"
+msgstr "{count} avis"
+
+msgid "{count} review"
+msgstr "{count} avis"
+
+msgid "out of 5"
+msgstr "sur 5"
+
+msgid "{name} has been added to your cart."
+msgstr "{name} a été ajouté à votre panier."
+
+msgid "Quantity"
+msgstr "Quantité"
+
+msgid "Decrease quantity"
+msgstr "Diminuer la quantité"
+
+msgid "Increase quantity"
+msgstr "Augmenter la quantité"
+
+msgid "Log in"
+msgstr "Se connecter"
+
+msgid "Log out"
+msgstr "Se déconnecter"
+
+msgid "My account"
+msgstr "Mon compte"
+
+msgid "Hello {name}"
+msgstr "Bonjour {name}"
+
+msgid "Continue"
+msgstr "Continuer"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Details"
+msgstr "Coordonnées"
+
+msgid "Shipping"
+msgstr "Livraison"
+
+msgid "Payment"
+msgstr "Paiement"
+
+msgid "Order summary"
+msgstr "Récapitulatif"
+
+msgid "Show order summary"
+msgstr "Afficher le récapitulatif"
+
+msgid "Hide order summary"
+msgstr "Masquer le récapitulatif"
+
+msgid "Please fill in the required fields."
+msgstr "Merci de remplir les champs obligatoires."
+
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+msgid "Hide password"
+msgstr "Masquer le mot de passe"
+
+msgid "Something went wrong. Please try again."
+msgstr "Une erreur est survenue. Merci de réessayer."
+
+msgid "Wishlist"
+msgstr "Liste d’envies"
+
+msgid "Order #{number}"
+msgstr "Commande n° {number}"
+
+msgid "Order placed"
+msgstr "Commande passée"
+
+msgid "Payment received"
+msgstr "Paiement reçu"
+
+msgid "Preparing"
+msgstr "En préparation"
+
+msgid "Completed"
+msgstr "Terminée"
+
+msgid "Create an account"
+msgstr "Créer un compte"
+
+msgid "Username or email address"
+msgstr "Identifiant ou adresse e-mail"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+msgid "Lost your password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "Username"
+msgstr "Identifiant"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "A link to set a new password will be sent to your email address."
+msgstr "Un lien pour choisir un nouveau mot de passe sera envoyé à votre adresse e-mail."
+
+msgid "Create my account"
+msgstr "Créer mon compte"
+
+msgid "Account pages"
+msgstr "Pages du compte"
+
+msgid "Orders"
+msgstr "Commandes"
+
+msgid "Addresses"
+msgstr "Adresses"
+
+msgid "Add an address"
+msgstr "Ajouter une adresse"
+
+msgid "Account details"
+msgstr "Détails du compte"
+
+msgid "Follow your orders, manage your addresses and update your details."
+msgstr "Suivez vos commandes, gérez vos adresses et mettez à jour vos informations."
+
+msgid "Recent orders"
+msgstr "Commandes récentes"
+
+msgid "See all"
+msgstr "Tout voir"
