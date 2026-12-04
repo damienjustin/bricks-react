@@ -1,7 +1,10 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: milestones, image and smooth scrolling as props, data-hx-part hooks, for Bricks.
 "use client";
 import {
   type CSSProperties,
+  useId,
+  useMemo,
   useRef,
   useSyncExternalStore,
 } from "react";
@@ -35,6 +38,15 @@ type JourneyItem = {
   year: string;
   month: Month;
   content: string;
+  /** Bricks: heading of a milestone of the element (instead of year and month). */
+  heading?: string;
+};
+
+/** Bricks: a milestone as the element sends it. */
+export type TimelineEntry = {
+  title?: string;
+  text?: string;
+  position?: "top" | "bottom";
 };
 
 type SplitTextInstance = InstanceType<typeof SplitText>;
@@ -48,6 +60,11 @@ type TimelineProps = {
   backgroundColor?: string;
   imageUrl?: string;
   imageAlt?: string;
+  /** Bricks: milestones; empty: the demo's. */
+  items?: TimelineEntry[];
+  showImage?: boolean;
+  /** Smooth scrolling of the whole page (Lenis) while the timeline is on it. */
+  smoothScroll?: boolean;
 };
 
 const ANIMATION_DURATION = 1.2;
@@ -81,7 +98,7 @@ function usePrefersReducedMotion() {
   );
 }
 
-const topJourneyData: JourneyItem[] = [
+const TOP_DEMO: JourneyItem[] = [
   {
     id: "2020-march",
     year: "2020",
@@ -108,7 +125,7 @@ const topJourneyData: JourneyItem[] = [
   },
 ];
 
-const bottomJourneyData: JourneyItem[] = [
+const BOTTOM_DEMO: JourneyItem[] = [
   {
     id: "2020-november",
     year: "2020",
@@ -129,9 +146,9 @@ const bottomJourneyData: JourneyItem[] = [
   },
 ];
 
-const allJourneyItems: JourneyItem[] = [
-  ...topJourneyData,
-  ...bottomJourneyData,
+const ALL_DEMO: JourneyItem[] = [
+  ...TOP_DEMO,
+  ...BOTTOM_DEMO,
 ].sort((a, b) => {
   const yearDiff = Number(a.year) - Number(b.year);
   if (yearDiff !== 0) return yearDiff;
@@ -147,8 +164,30 @@ export default function Timeline({
   backgroundColor = "#ffffff",
   imageUrl = "https://picsum.photos/1600/900",
   imageAlt = "Modern office workspace",
-
+  items: entries,
+  showImage = true,
+  smoothScroll = true,
 }: TimelineProps) {
+  // Bricks: the element's milestones, in two rows, with ids unique to this timeline
+  const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const { topJourneyData, allJourneyItems, bottomJourneyData } = useMemo(() => {
+    if (!entries?.length) return { topJourneyData: TOP_DEMO, bottomJourneyData: BOTTOM_DEMO, allJourneyItems: ALL_DEMO };
+    const list = entries.map((entry, index) => ({
+      id: `m${uid}-${index}`,
+      year: "",
+      month: "January" as Month,
+      heading: entry.title ?? "",
+      content: entry.text ?? "",
+      top: entry.position !== "bottom",
+    }));
+    return {
+      topJourneyData: list.filter((item) => item.top),
+      bottomJourneyData: list.filter((item) => !item.top),
+      allJourneyItems: list,
+    };
+  }, [entries, uid]);
+  const itemsKey = allJourneyItems.map((item) => `${item.id}:${item.heading ?? ""}:${item.content}`).join("|");
+
   const sectionRef = useRef<HTMLElement>(null);
   const wholeSliderRef = useRef<HTMLDivElement>(null);
   const lineProgressRef = useRef<{
@@ -228,7 +267,7 @@ export default function Timeline({
     return () => {
       lineProgressRef.current = null;
     };
-  }, { dependencies: [reducedMotion], scope: sectionRef });
+  }, { dependencies: [reducedMotion, itemsKey], scope: sectionRef, revertOnUpdate: true });
 
   useGSAP(() => {
     const section = sectionRef.current;
@@ -403,7 +442,7 @@ export default function Timeline({
       Object.values(descriptionSplits).forEach((split) => split?.revert?.());
       window.removeEventListener("resize", handleResize);
     };
-  }, { dependencies: [reducedMotion], scope: sectionRef });
+  }, { dependencies: [reducedMotion, itemsKey], scope: sectionRef, revertOnUpdate: true });
 
   const content = (
     <section
@@ -417,6 +456,7 @@ export default function Timeline({
           ref={wholeSliderRef}
           className="mr-[2vw] flex h-[30vw] w-[240vw] items-center gap-[5vw] px-[5vw] max-lg:h-[70vh] max-lg:w-[400vw] max-lg:flex-col max-lg:items-start max-lg:gap-[2vw] max-lg:px-[5vw] max-md:h-[80vh] max-md:w-[800vw] max-md:px-[7vw]"
         >
+          {showImage && (
           <div className="relative h-full w-[30vw] overflow-hidden rounded-[1vw] max-lg:h-[40vw] max-lg:w-[15%] max-lg:rounded-[3vw] max-md:h-[65vw] max-md:w-[85vw] max-md:rounded-[5vw]">
             <img
               src={imageUrl}
@@ -426,10 +466,12 @@ export default function Timeline({
               className="h-full w-full object-cover"
             />
           </div>
+          )}
 
           <div className="relative h-full w-full  max-lg:h-[50%]">
             <div className="w-full absolute left-0 top-[49%] flex items-center h-fit">
               <div
+                data-hx-part="line-end"
                 className="h-[.8vw] w-[.8vw] shrink-0 rounded-full max-md:h-[2vw] max-md:w-[2vw] max-lg:h-[1.5vw] max-lg:w-[1.5vw]"
                 style={activeStyle}
               ></div>
@@ -438,6 +480,7 @@ export default function Timeline({
                 style={activeStyle}
               ></div>
               <div
+                data-hx-part="line-end"
                 className="h-[.8vw] w-[.8vw] shrink-0 rounded-full max-md:h-[2vw] max-md:w-[2vw] max-lg:h-[1.5vw] max-lg:w-[1.5vw]"
                 style={activeStyle}
               ></div>
@@ -458,10 +501,12 @@ export default function Timeline({
                   >
                     <div className="w-full absolute left-0 bottom-0 top-0 h-full max-lg:top-[1%] max-md:top-0 max-lg:flex max-lg:flex-col max-md:block">
                       <div
+                        data-hx-part="dot"
                         className={`size-[1vw] max-md:size-[2.5vw] max-lg:size-[2vw] max-lg:shrink-0 translate-x-[-50%] relative aspect-square rounded-full jd-${item.id}`}
                         style={activeStyle}
                       ></div>
                       <div
+                        data-hx-part="stem"
                         className={`h-[94%] w-px origin-bottom rounded-full max-lg:h-auto max-lg:min-h-0 max-lg:flex-1 max-md:h-[94%] max-md:flex-none jl-${item.id}`}
                         style={activeStyle}
                       ></div>
@@ -469,11 +514,13 @@ export default function Timeline({
 
                     <div className="mt-[-1vw] space-y-[1vw] max-lg:mt-[-1.5vw] max-md:mt-[-2vw]">
                       <h4
+                        data-hx-part="heading"
                         className={`title-${item.id}  text-[2.5vw] leading-none max-lg:text-[5vw] max-md:text-[6.4vw]`}
                       >
-                        {item.year} {item.month}
+                        {item.heading ?? <>{item.year} {item.month}</>}
                       </h4>
                       <p
+                        data-hx-part="text"
                         className={`description-${item.id} w-[90%] text-[1.5vw] leading-[1.15] max-lg:w-[70%] max-lg:text-[3.2vw] max-md:w-[90%] max-md:text-[4.8vw]`}
                         style={mutedTextStyle}
                       >
@@ -503,10 +550,12 @@ export default function Timeline({
                   >
                     <div className="w-full absolute left-0 bottom-[-1%] h-full max-lg:flex max-lg:flex-col max-md:block">
                       <div
+                        data-hx-part="stem"
                         className={`h-[94%] origin-top w-px rounded-full max-lg:h-auto max-lg:min-h-0 max-lg:flex-1 max-md:h-full max-md:flex-none jl-${item.id}`}
                         style={activeStyle}
                       ></div>
                       <div
+                        data-hx-part="dot"
                         className={`size-[1vw] max-md:size-[2.5vw] max-lg:size-[2vw] max-lg:shrink-0 translate-x-[-50%] relative w-auto aspect-square rounded-full jd-${item.id}`}
                         style={activeStyle}
                       ></div>
@@ -514,11 +563,13 @@ export default function Timeline({
 
                     <div className="flex h-full w-full flex-col justify-end space-y-[1vw]">
                       <h4
+                        data-hx-part="heading"
                         className={`title-${item.id}  text-[2.5vw] leading-none max-lg:text-[5vw] max-md:text-[6.4vw]`}
                       >
-                        {item.year} {item.month}
+                        {item.heading ?? <>{item.year} {item.month}</>}
                       </h4>
                       <p
+                        data-hx-part="text"
                         className={`description-${item.id} w-[90%] text-[1.5vw] leading-[1.15] max-lg:w-[70%] max-lg:text-[3.2vw] max-md:w-[90%] max-md:text-[4.8vw]`}
                         style={mutedTextStyle}
                       >
@@ -534,6 +585,8 @@ export default function Timeline({
       </div>
     </section>
   );
+
+  if (!smoothScroll) return content;
 
   return (
     <ReactLenis

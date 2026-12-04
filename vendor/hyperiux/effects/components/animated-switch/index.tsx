@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: label, state, marks, tip and palette colours as props, for Bricks.
 "use client";
 
 import * as React from "react";
@@ -344,6 +345,8 @@ function Switch({
   showMarks = false,
   labelPosition = "right",
   label,
+  onMark = "I",
+  offMark = "O",
   className,
   labelClassName,
   checked,
@@ -354,6 +357,9 @@ function Switch({
 }: Omit<SwitchPrimitive.Root.Props, "children" | "className" | "render"> &
   Partial<SwitchMotion> & {
     label?: React.ReactNode
+    /** Letters on the track when Show marks is on. */
+    onMark?: React.ReactNode
+    offMark?: React.ReactNode
     className?: string
     labelClassName?: string
   }) {
@@ -547,7 +553,7 @@ function Switch({
             )}
             style={{ left: spec.gap, width: travel, opacity: fillOpacity }}
           >
-            I
+            {onMark}
           </motion.span>
           <motion.span
             aria-hidden
@@ -557,7 +563,7 @@ function Switch({
             )}
             style={{ right: spec.gap, width: travel, opacity: offOpacity }}
           >
-            O
+            {offMark}
           </motion.span>
         </>
       )}
@@ -614,9 +620,9 @@ function Switch({
           if (!disabled) rootRef.current?.click()
         }}
       >
-        {(labelPosition === "left" || labelPosition === "top") && <span>{label}</span>}
+        {(labelPosition === "left" || labelPosition === "top") && <span data-hx-part="label">{label}</span>}
         {control}
-        {(labelPosition === "right" || labelPosition === "bottom") && <span>{label}</span>}
+        {(labelPosition === "right" || labelPosition === "bottom") && <span data-hx-part="label">{label}</span>}
       </label>
     </MotionConfig>
   )
@@ -718,10 +724,36 @@ const controls = {
   },
 }
 
-function SwitchDemo(props: Partial<ControlValues>) {
+type SwitchContent = {
+  label?: string
+  /** Label while on, when it should change with the state. */
+  onLabel?: string
+  showLabel?: boolean
+  /** On when the page loads. */
+  defaultOn?: boolean
+  onMark?: string
+  offMark?: string
+  showTip?: boolean
+  /** Empty: the demo's tip for the switch type. */
+  tip?: string
+  ariaLabel?: string
+}
+
+function SwitchDemo({
+  label = "Wi-Fi",
+  onLabel,
+  showLabel = true,
+  defaultOn = true,
+  onMark,
+  offMark,
+  showTip = false,
+  tip,
+  ariaLabel,
+  ...props
+}: Partial<ControlValues> & SwitchContent) {
   const panel = useDemoControls(props)
   const { values } = panel
-  const [on, setOn] = React.useState(true)
+  const [on, setOn] = React.useState(defaultOn)
 
   return (
     <div className="flex flex-col gap-3">
@@ -729,7 +761,10 @@ function SwitchDemo(props: Partial<ControlValues>) {
         <Switch
           checked={on}
           onCheckedChange={setOn}
-          label="Wi-Fi"
+          label={showLabel ? (on && onLabel ? onLabel : label) : undefined}
+          aria-label={showLabel ? undefined : (ariaLabel ?? label)}
+          onMark={onMark}
+          offMark={offMark}
           variant={values.variant as SwitchVariant}
           size={values.size as SwitchSize}
           color={values.color as SwitchColor}
@@ -742,9 +777,11 @@ function SwitchDemo(props: Partial<ControlValues>) {
           bounce={values.bounce}
         />
       </div>
-      <p className="text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
-        {values.variant === "apple" ? "Tip: press and hold to see the glass handle swell, then drag it across and let go past the middle to flip it." : "Tip: press and hold to see the handle squeeze before you let go."}
-      </p>
+      {showTip && (
+        <p className="hx-tip text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
+          {tip ?? (values.variant === "apple" ? "Tip: press and hold to see the glass handle swell, then drag it across and let go past the middle to flip it." : "Tip: press and hold to see the handle squeeze before you let go.")}
+        </p>
+      )}
 
     </div>
   )
@@ -769,14 +806,40 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedSwitchProps extends Partial<ControlValues> {
+// Bricks: palette colours set on the element win over the theme's
+const PALETTE_PROPS = {
+  backgroundColor: "background",
+  foregroundColor: "foreground",
+  primaryColor: "primary",
+  primaryForegroundColor: "primary-foreground",
+  secondaryColor: "secondary",
+  mutedForegroundColor: "muted-foreground",
+  borderColor: "border",
+  ringColor: "ring",
+  successColor: "success",
+  infoColor: "info",
+  warningColor: "warning",
+  destructiveColor: "destructive",
+} as const;
+type PaletteProps = { [K in keyof typeof PALETTE_PROPS]?: string };
+
+function withPalette<T extends { style: React.CSSProperties }>(themed: T, colors: Record<string, unknown>): T {
+  const style: Record<string, unknown> = { ...themed.style };
+  for (const [prop, token] of Object.entries(PALETTE_PROPS)) {
+    const value = colors[prop];
+    if (typeof value === "string" && value) style[`--hx-${token}`] = value;
+  }
+  return { ...themed, style: style as React.CSSProperties };
+}
+
+export interface AnimatedSwitchProps extends Partial<ControlValues>, SwitchContent, PaletteProps {
   theme?: AnimatedSwitchTheme;
   mode?: AnimatedSwitchMode;
   className?: string;
 }
 
 export default function AnimatedSwitch({ theme = "valorant", mode = "dark", className, ...props }: AnimatedSwitchProps) {
-  const themed = themeProps(theme, mode);
+  const themed = withPalette(themeProps(theme, mode), props);
   return (
     <ThemeContext.Provider value={themed}>
       <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>

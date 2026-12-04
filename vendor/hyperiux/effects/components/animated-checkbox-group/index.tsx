@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: ticked options, toolbar, counter and message texts as props, for Bricks.
 "use client";
 
 import * as React from "react";
@@ -36,6 +37,21 @@ export interface CheckboxOption {
   description?: React.ReactNode;
   accent?: string;
   disabled?: boolean;
+  /** Bricks: ticked when the page loads. */
+  checked?: boolean;
+}
+
+/** Bricks: the group's own words. {min} and {max} stand for the limits. */
+export interface CheckboxTexts {
+  selectAllLabel?: string;
+  deselectAllLabel?: string;
+  /** After the count: "3 selected". */
+  selectedLabel?: string;
+  /** Between the count and the limit: "3 of 5". */
+  ofLabel?: string;
+  minOneMessage?: string;
+  minMessage?: string;
+  maxMessage?: string;
 }
 
 // Radius names in px for a 24px box; Motion springs numbers
@@ -339,7 +355,7 @@ export type CheckboxGroupProps = Partial<CheckboxOptions> &
     rangeSelect?: boolean;
     reorder?: boolean;
     onReorder?: (order: string[]) => void;
-  };
+  } & CheckboxTexts;
 
 export function CheckboxGroup({
   value,
@@ -368,6 +384,13 @@ export function CheckboxGroup({
   mutedColor,
   errorColor,
   "aria-label": ariaLabel,
+  selectAllLabel = "Select all",
+  deselectAllLabel = "Deselect all",
+  selectedLabel = "selected",
+  ofLabel = "of",
+  minOneMessage = "Choose at least one.",
+  minMessage = "Choose at least {min}.",
+  maxMessage = "You can choose up to {max}.",
   ...optionProps
 }: CheckboxGroupProps) {
   const reduceMotion = usePrefersReducedMotion();
@@ -505,19 +528,19 @@ export function CheckboxGroup({
                 <div className="flex items-center gap-8 max-md:gap-6">
                   {showSelectAll && (
                     <button type="button" onClick={tickAll} disabled={allTicked} className={toolbarButton}>
-                      Select all
+                      {selectAllLabel}
                     </button>
                   )}
                   {showDeselectAll && (
                     <button type="button" onClick={clearAll} disabled={selected.length === 0} className={toolbarButton}>
-                      Deselect all
+                      {deselectAllLabel}
                     </button>
                   )}
                 </div>
                 {showCounter && (
                   <span className="text-(--checkbox-muted-text) tabular-nums" aria-live="polite">
                     <RollingNumber value={selected.length} />
-                    {max !== undefined && ` of ${max}`} selected
+                    {max !== undefined && ` ${ofLabel} ${max}`} {selectedLabel}
                   </span>
                 )}
               </div>
@@ -555,9 +578,9 @@ export function CheckboxGroup({
                 >
                   {invalid
                     ? min === 1
-                      ? "Choose at least one."
-                      : `Choose at least ${min}.`
-                    : `You can choose up to ${max}.`}
+                      ? minOneMessage
+                      : minMessage.replace("{min}", String(min))
+                    : maxMessage.replace("{max}", String(max))}
                 </motion.p>
               )}
             </AnimatePresence>
@@ -980,9 +1003,14 @@ export default function AnimatedCheckboxGroup({
   colorful = true,
   className,
   "aria-label": ariaLabel = "Options",
+  groupLabel,
   ...groupProps
-}: AnimatedCheckboxGroupProps) {
+}: AnimatedCheckboxGroupProps & { /** Bricks: name of the group for screen readers. */ groupLabel?: string }) {
   const cards = variant === "card";
+  // Bricks: options of the element say which are ticked; the demo ticks its second one
+  const ticked = options === SAMPLE_OPTIONS
+    ? options.slice(1, 2).map((o) => o.value)
+    : options.filter((o) => o.checked).map((o) => o.value);
 
   return (
     <CheckboxGroup
@@ -995,8 +1023,8 @@ export default function AnimatedCheckboxGroup({
       max={max > 0 ? max : undefined}
       min={max > 0 ? Math.min(min, max) : min}
       value={value}
-      defaultValue={value === undefined ? (defaultValue ?? options.slice(1, 2).map((o) => o.value)) : undefined}
-      aria-label={ariaLabel}
+      defaultValue={value === undefined ? (defaultValue ?? ticked) : undefined}
+      aria-label={groupLabel ?? ariaLabel}
       className={cx(
         cards ? "grid grid-cols-2 gap-3 max-md:grid-cols-1" : "flex flex-wrap gap-x-6 gap-y-3 max-md:flex-col",
         className

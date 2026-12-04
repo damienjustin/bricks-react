@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: card content, status texts, replay button, tip and palette colours as props, for Bricks.
 "use client";
 
 import { MotionConfig, animate, stagger, AnimatePresence, motion } from "motion/react";
@@ -688,7 +689,45 @@ function StatusRoll({ children }: { children: string }) {
   )
 }
 
-function SkeletonDemo(props: Partial<ControlValues>) {
+type SkeletonContent = {
+  /** Cover image; empty: the demo's gradient. */
+  image?: string
+  imageAlt?: string
+  /** Avatar image; empty: the initials. */
+  avatar?: string
+  initials?: string
+  name?: string
+  meta?: string
+  body?: string
+  /** Placeholder lines standing in for the body. */
+  lines?: number
+  loadingText?: string
+  loadedText?: string
+  showStatus?: boolean
+  showReplay?: boolean
+  replayLabel?: string
+  showTip?: boolean
+  tip?: string
+}
+
+function SkeletonDemo({
+  image,
+  imageAlt = "",
+  avatar,
+  initials = "LK",
+  name = "Little Kiln Roasters",
+  meta = "Posted 2 hours ago",
+  body,
+  lines = 3,
+  loadingText = "Loading…",
+  loadedText = "Loaded",
+  showStatus = true,
+  showReplay = true,
+  replayLabel = "Replay",
+  showTip = false,
+  tip = "Tip: the placeholders leave before the content arrives, so the card never shows both.",
+  ...props
+}: Partial<ControlValues> & SkeletonContent) {
   const panel = useDemoControls(props)
   const { values } = panel
   const [loading, setLoading] = React.useState(true)
@@ -725,27 +764,33 @@ function SkeletonDemo(props: Partial<ControlValues>) {
             <Skeleton className="h-3 w-[25%]" index={3} />
           </div>
         </div>
-        <SkeletonText lines={3} start={4} />
+        <SkeletonText lines={Math.max(1, Math.round(lines))} start={4} />
       </div>
     </SkeletonGroup>
   )
 
   const content = (
     <div className="flex flex-col gap-4">
-      <div className={cn("h-36 w-full bg-linear-to-br from-(--hx-warning)/40 to-(--hx-destructive)/40", ROUNDED[values.rounded as SkeletonRounded])} />
+      <div className={cn("h-36 w-full overflow-hidden bg-linear-to-br from-(--hx-warning)/40 to-(--hx-destructive)/40", ROUNDED[values.rounded as SkeletonRounded])}>
+        {image && <img src={image} alt={imageAlt} className="size-full object-cover" />}
+      </div>
       <div className="flex items-center gap-3">
-        <div className="flex size-10 shrink-0 items-center justify-center rounded-full bg-(--hx-muted) text-sm font-medium">
-          LK
+        <div className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-(--hx-muted) text-sm font-medium">
+          {avatar ? <img src={avatar} alt="" className="size-full object-cover" /> : initials}
         </div>
         <div className="flex min-w-0 flex-col">
-          <span className="text-sm font-medium">Little Kiln Roasters</span>
-          <span className="text-xs text-(--hx-muted-foreground)">Posted 2 hours ago</span>
+          <span className="text-sm font-medium">{name}</span>
+          <span className="text-xs text-(--hx-muted-foreground)">{meta}</span>
         </div>
       </div>
       <p className="text-sm leading-relaxed text-(--hx-muted-foreground)">
-        This week we&apos;re pouring an Ethiopia Guji — jasmine, peach and black tea, washed and
-        roasted light. It&apos;s bright without ever turning sharp, which makes it a forgiving
-        first pour-over. Bags are roasted on Tuesdays and ship the same afternoon.
+        {body ?? (
+          <>
+            This week we&apos;re pouring an Ethiopia Guji — jasmine, peach and black tea, washed and
+            roasted light. It&apos;s bright without ever turning sharp, which makes it a forgiving
+            first pour-over. Bags are roasted on Tuesdays and ship the same afternoon.
+          </>
+        )}
       </p>
     </div>
   )
@@ -754,11 +799,13 @@ function SkeletonDemo(props: Partial<ControlValues>) {
     <div className="flex flex-col gap-3">
       <div className="flex min-h-96 flex-col gap-4 rounded-lg border px-6 py-6">
         <div className="flex items-center justify-between gap-4">
-          <StatusRoll>{loading ? "Loading…" : "Loaded"}</StatusRoll>
-          <Button variant="outline" size="sm" onClick={replay} disabled={loading}>
-            <RotateCcwIcon />
-            Replay
-          </Button>
+          {showStatus ? <StatusRoll>{loading ? loadingText : loadedText}</StatusRoll> : <span />}
+          {showReplay && (
+            <Button variant="outline" size="sm" onClick={replay} disabled={loading}>
+              <RotateCcwIcon />
+              {replayLabel}
+            </Button>
+          )}
         </div>
 
         <SkeletonSwap
@@ -771,9 +818,7 @@ function SkeletonDemo(props: Partial<ControlValues>) {
           {content}
         </SkeletonSwap>
       </div>
-      <p className="text-center text-sm text-(--hx-muted-foreground)">
-        Tip: the placeholders leave before the content arrives, so the card never shows both.
-      </p>
+      {showTip && <p className="hx-tip text-center text-sm text-(--hx-muted-foreground)">{tip}</p>}
 
     </div>
   )
@@ -798,14 +843,41 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedSkeletonProps extends Partial<ControlValues> {
+// Bricks: palette colours set on the element win over the theme's
+const PALETTE_PROPS = {
+  backgroundColor: "background",
+  foregroundColor: "foreground",
+  primaryColor: "primary",
+  primaryForegroundColor: "primary-foreground",
+  secondaryColor: "secondary",
+  secondaryForegroundColor: "secondary-foreground",
+  mutedColor: "muted",
+  mutedForegroundColor: "muted-foreground",
+  borderColor: "border",
+  inputColor: "input",
+  ringColor: "ring",
+  warningColor: "warning",
+  destructiveColor: "destructive",
+} as const;
+type PaletteProps = { [K in keyof typeof PALETTE_PROPS]?: string };
+
+function withPalette<T extends { style: React.CSSProperties }>(themed: T, colors: Record<string, unknown>): T {
+  const style: Record<string, unknown> = { ...themed.style };
+  for (const [prop, token] of Object.entries(PALETTE_PROPS)) {
+    const value = colors[prop];
+    if (typeof value === "string" && value) style[`--hx-${token}`] = value;
+  }
+  return { ...themed, style: style as React.CSSProperties };
+}
+
+export interface AnimatedSkeletonProps extends Partial<ControlValues>, SkeletonContent, PaletteProps {
   theme?: AnimatedSkeletonTheme;
   mode?: AnimatedSkeletonMode;
   className?: string;
 }
 
 export default function AnimatedSkeleton({ theme = "spotify", mode = "dark", className, ...props }: AnimatedSkeletonProps) {
-  const themed = themeProps(theme, mode);
+  const themed = withPalette(themeProps(theme, mode), props);
   return (
     <ThemeContext.Provider value={themed}>
       <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>

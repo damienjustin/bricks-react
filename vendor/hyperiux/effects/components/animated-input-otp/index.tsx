@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: code, messages, buttons, tip, success action and palette colours as props, for Bricks.
 "use client";
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
@@ -406,11 +407,27 @@ const RULE: Record<InputOTPAllow, string> = {
   mixed: "Use letters, numbers or special characters.",
 }
 
+/** Bricks: the words of the rejection messages. {char} stands for the character. */
+type RejectTexts = {
+  spaceText?: string
+  pastedSpaceText?: string
+  rejectText?: string
+  pastedRejectText?: string
+  numbersRule?: string
+  lettersRule?: string
+  symbolsRule?: string
+  mixedRule?: string
+}
+
 /** Why a character was turned away, in words people can act on. */
-function rejectMessage(char: string, allowedCharacters: InputOTPAllow, pasted: boolean) {
-  if (/\s/u.test(char)) return pasted ? "The pasted code has a space in it. Spaces aren't allowed." : "Spaces aren't allowed."
-  const what = pasted ? `The pasted code has "${char}", which isn't allowed here.` : `"${char}" isn't allowed here.`
-  return `${what} ${RULE[allowedCharacters]}`
+function rejectMessage(char: string, allowedCharacters: InputOTPAllow, pasted: boolean, texts: RejectTexts = {}) {
+  if (/\s/u.test(char))
+    return pasted
+      ? (texts.pastedSpaceText ?? "The pasted code has a space in it. Spaces aren't allowed.")
+      : (texts.spaceText ?? "Spaces aren't allowed.")
+  const what = (pasted ? (texts.pastedRejectText ?? `The pasted code has "{char}", which isn't allowed here.`) : (texts.rejectText ?? `"{char}" isn't allowed here.`)).replace("{char}", char)
+  const rule = texts[`${allowedCharacters}Rule`] ?? RULE[allowedCharacters]
+  return `${what} ${rule}`
 }
 
 /** How long rejected boxes stay red, ms. */
@@ -469,6 +486,7 @@ function InputOTP({
   joined = false,
   allowedCharacters = "mixed",
   onReject,
+  rejectTexts,
   ...props
 }: React.ComponentProps<typeof OTPInput> &
   Partial<InputOTPMotion> & {
@@ -477,6 +495,7 @@ function InputOTP({
     allowedCharacters?: InputOTPAllow
     /** Called with a ready-to-show message when a typed or pasted character is blocked. */
     onReject?: (message: string, char: string) => void
+    rejectTexts?: RejectTexts
     /** Wrong code: red boxes, shake. */
     invalid?: boolean
     /** Right code: green wave, tick. */
@@ -521,7 +540,7 @@ function InputOTP({
   const flashTimer = React.useRef<ReturnType<typeof setTimeout>>(undefined)
   React.useEffect(() => () => clearTimeout(flashTimer.current), [])
   const reject = (char: string, pasted: boolean) => {
-    onReject?.(rejectMessage(char, allowedCharacters, pasted), char)
+    onReject?.(rejectMessage(char, allowedCharacters, pasted, rejectTexts), char)
     shake()
     setRejecting(true)
     clearTimeout(flashTimer.current)
@@ -845,11 +864,63 @@ const controls = {
   },
 }
 
-function InputOTPDemo(props: Partial<ControlValues>) {
+type OtpContent = RejectTexts & {
+  /** The right code; empty: the demo's code for the allowed characters. */
+  code?: string
+  /** Boxes per group, between dashes. 0: one group. */
+  groupSize?: number
+  promptText?: string
+  /** Bricks: show the prompt / success / error line (hidden on the site by default, like the demo tips). */
+  showMessage?: boolean
+  successText?: string
+  errorText?: string
+  showPasteButton?: boolean
+  pasteLabel?: string
+  showClearButton?: boolean
+  clearLabel?: string
+  showTip?: boolean
+  /** {code} stands for the right code. */
+  tip?: string
+  ariaLabel?: string
+  /** Fired once the right code is in (Bricks: the element's link). */
+  onSuccess?: () => void
+}
+
+function InputOTPDemo({
+  code: rightCode,
+  groupSize = 3,
+  promptText = "Enter the code we emailed you.",
+  showMessage = false,
+  successText = "Verified. Your delivery is confirmed.",
+  errorText = "That code isn't right. Check the email and try again.",
+  showPasteButton = true,
+  pasteLabel = "Paste the right code",
+  showClearButton = true,
+  clearLabel = "Clear",
+  showTip = false,
+  tip,
+  ariaLabel = "Verification code",
+  onSuccess,
+  spaceText,
+  pastedSpaceText,
+  rejectText,
+  pastedRejectText,
+  numbersRule,
+  lettersRule,
+  symbolsRule,
+  mixedRule,
+  ...props
+}: Partial<ControlValues> & OtpContent) {
   const panel = useDemoControls(props)
   const { values } = panel
   const allowedCharacters = values.allowedCharacters as InputOTPAllow
-  const CODE = CODES[allowedCharacters]
+  const CODE = rightCode?.trim() || CODES[allowedCharacters]
+  const rejectTexts = { spaceText, pastedSpaceText, rejectText, pastedRejectText, numbersRule, lettersRule, symbolsRule, mixedRule }
+  // Boxes in groups of groupSize, a dash between groups
+  const size = groupSize > 0 ? Math.round(groupSize) : CODE.length
+  const groups = Array.from({ length: Math.ceil(CODE.length / size) }, (_, g) =>
+    Array.from({ length: Math.min(size, CODE.length - g * size) }, (_, i) => g * size + i)
+  )
   const [code, setCode] = React.useState("")
   const [error, setError] = React.useState<string | null>(null)
 
@@ -870,6 +941,13 @@ function InputOTPDemo(props: Partial<ControlValues>) {
   const success = complete && code === CODE
   const invalid = complete && code !== CODE
 
+  // Bricks: the right code runs the element's link, once per success
+  const succeeded = React.useRef(false)
+  React.useEffect(() => {
+    if (success && !succeeded.current) onSuccess?.()
+    succeeded.current = success
+  }, [success, onSuccess])
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex min-h-72 max-sm:min-h-56 flex-col items-center justify-center gap-4 px-4">
@@ -879,9 +957,10 @@ function InputOTPDemo(props: Partial<ControlValues>) {
           onChange={change}
           allowedCharacters={allowedCharacters}
           onReject={setError}
+          rejectTexts={rejectTexts}
           invalid={invalid}
           success={success}
-          aria-label="Verification code"
+          aria-label={ariaLabel}
           glideRing={values.glideRing}
           charAnimation={values.charAnimation as InputOTPCharAnimation}
           pasteStagger={values.pasteStagger}
@@ -891,20 +970,20 @@ function InputOTPDemo(props: Partial<ControlValues>) {
           rounded={values.rounded as InputOTPRounded}
           joined={values.joined}
         >
-          <InputOTPGroup>
-            <InputOTPSlot index={0} />
-            <InputOTPSlot index={1} />
-            <InputOTPSlot index={2} />
-          </InputOTPGroup>
-          <InputOTPSeparator />
-          <InputOTPGroup>
-            <InputOTPSlot index={3} />
-            <InputOTPSlot index={4} />
-            <InputOTPSlot index={5} />
-          </InputOTPGroup>
+          {groups.map((slots, g) => (
+            <React.Fragment key={g}>
+              {g > 0 && <InputOTPSeparator />}
+              <InputOTPGroup>
+                {slots.map((index) => (
+                  <InputOTPSlot key={index} index={index} />
+                ))}
+              </InputOTPGroup>
+            </React.Fragment>
+          ))}
         </InputOTP>
         <p
           className={cn(
+            showMessage && "hx-message",
             "text-center text-sm text-(--hx-muted-foreground)",
             (error || invalid) && "text-(--hx-destructive)"
           )}
@@ -913,34 +992,48 @@ function InputOTPDemo(props: Partial<ControlValues>) {
           {error
             ? error
             : success
-              ? "Verified. Your delivery is confirmed."
+              ? successText
               : invalid
-                ? "That code isn't right. Check the email and try again."
-                : "Enter the code we emailed you."}
+                ? errorText
+                : promptText}
         </p>
+        {(showPasteButton || showClearButton) && (
         <div className="flex gap-2">
+          {showPasteButton && (
           <Button
             variant="ghost"
             size="sm"
             className={cn(LINE_BUTTON, "hover:bg-transparent in-data-[theme=dark]:hover:bg-transparent")}
             onClick={() => change(CODE)}
           >
-            <span className={LINE_TEXT}>Paste the right code</span>
+            <span className={LINE_TEXT}>{pasteLabel}</span>
           </Button>
+          )}
+          {showClearButton && (
           <Button
             variant="ghost"
             size="sm"
             className={cn(LINE_BUTTON, "hover:bg-transparent in-data-[theme=dark]:hover:bg-transparent")}
             onClick={() => change("")}
           >
-            <span className={LINE_TEXT}>Clear</span>
+            <span className={LINE_TEXT}>{clearLabel}</span>
           </Button>
+          )}
         </div>
+        )}
       </div>
-      <p className="text-center text-sm text-(--hx-muted-foreground) w-[70%] max-sm:w-full mx-auto">
-        Tip: the right code is {CODE}. Any other six characters shows the error, and a character
-        that isn&apos;t allowed is blocked with a message.
-      </p>
+      {showTip && (
+        <p className="hx-tip text-center text-sm text-(--hx-muted-foreground) w-[70%] max-sm:w-full mx-auto">
+          {tip !== undefined ? (
+            tip.replace("{code}", CODE)
+          ) : (
+            <>
+              Tip: the right code is {CODE}. Any other six characters shows the error, and a character
+              that isn&apos;t allowed is blocked with a message.
+            </>
+          )}
+        </p>
+      )}
 
     </div>
   )
@@ -965,14 +1058,41 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedInputOtpProps extends Partial<ControlValues> {
+// Bricks: palette colours set on the element win over the theme's
+const PALETTE_PROPS = {
+  backgroundColor: "background",
+  foregroundColor: "foreground",
+  primaryColor: "primary",
+  primaryForegroundColor: "primary-foreground",
+  secondaryColor: "secondary",
+  secondaryForegroundColor: "secondary-foreground",
+  mutedColor: "muted",
+  mutedForegroundColor: "muted-foreground",
+  borderColor: "border",
+  inputColor: "input",
+  ringColor: "ring",
+  destructiveColor: "destructive",
+  successColor: "success",
+} as const;
+type PaletteProps = { [K in keyof typeof PALETTE_PROPS]?: string };
+
+function withPalette<T extends { style: React.CSSProperties }>(themed: T, colors: Record<string, unknown>): T {
+  const style: Record<string, unknown> = { ...themed.style };
+  for (const [prop, token] of Object.entries(PALETTE_PROPS)) {
+    const value = colors[prop];
+    if (typeof value === "string" && value) style[`--hx-${token}`] = value;
+  }
+  return { ...themed, style: style as React.CSSProperties };
+}
+
+export interface AnimatedInputOtpProps extends Partial<ControlValues>, OtpContent, PaletteProps {
   theme?: AnimatedInputOtpTheme;
   mode?: AnimatedInputOtpMode;
   className?: string;
 }
 
 export default function AnimatedInputOtp({ theme = "ghibli", mode = "dark", className, ...props }: AnimatedInputOtpProps) {
-  const themed = themeProps(theme, mode);
+  const themed = withPalette(themeProps(theme, mode), props);
   return (
     <ThemeContext.Provider value={themed}>
       <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: questions, answers and icon size as props (items), for Bricks.
 "use client";
 
 import { ChevronDown, ChevronRight } from "lucide-react";
@@ -659,9 +660,23 @@ const faqItems: FAQItem[] = [
   },
 ];
 
+/** One question of the list, as Bricks sends it (answer: text or rich text). */
+export interface AnimatedFaqItem {
+  question?: ReactNode;
+  answer?: ReactNode;
+  open?: boolean;
+}
+
+// Rich-text answers: lists and paragraphs spaced like the demo's second answer
+const ANSWER_CLASS =
+  "[&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li+li]:mt-1 [&_:is(p,ul,ol)+*]:mt-3 [&_a]:underline";
+
 export type AnimatedFaqProps = Pick<FAQGroupProps, "allowMultiple" | "openOnHover"> &
-  Pick<FAQWrapperProps, "duration" | "elastic" | "bounce" | "delay" | "stagger" | "fill" | "accentColor"> &
-  Pick<FAQTitleProps, "showIcon" | "iconPosition" | "iconMode">;
+  Pick<FAQWrapperProps, "duration" | "elastic" | "bounce" | "delay" | "stagger" | "fill" | "accentColor" | "iconSize" | "iconStrokeWidth"> &
+  Pick<FAQTitleProps, "showIcon" | "iconPosition" | "iconMode"> & {
+    /** Questions and answers. Empty: the demo ones. */
+    items?: AnimatedFaqItem[];
+  };
 
 export default function AnimatedFaq({
   allowMultiple = false,
@@ -669,23 +684,34 @@ export default function AnimatedFaq({
   showIcon,
   iconPosition,
   iconMode,
+  items,
+  iconSize = 16,
+  iconStrokeWidth = 2,
   ...itemProps
 }: AnimatedFaqProps) {
-  const defaultOpenItems = faqItems
+  const list: FAQItem[] = items?.length
+    ? items.map((item, index) => ({
+        id: `faq-${index + 1}`,
+        title: item.question ?? "",
+        content: typeof item.answer === "string" ? item.answer : <div className={ANSWER_CLASS}>{item.answer}</div>,
+        defaultOpen: Boolean(item.open),
+      }))
+    : faqItems;
+  const defaultOpenItems = list
     .filter((item) => item.defaultOpen)
     .map((item) => item.id);
 
   return (
     <div className="mx-auto max-w-4xl space-y-4 bg-black">
       <FAQGroup allowMultiple={allowMultiple} openOnHover={openOnHover} defaultOpenItems={defaultOpenItems}>
-        {faqItems.map((item) => (
+        {list.map((item) => (
           <FAQWrapper
             key={item.id}
             itemId={item.id}
             className="rounded-md border border-white/20 px-6 py-5"
             titleClassName="text-[1.1rem] font-medium text-white"
-            iconSize={16}
-            iconStrokeWidth={2}
+            iconSize={iconSize}
+            iconStrokeWidth={iconStrokeWidth}
             {...itemProps}
           >
             <FAQTitle className="pb-0" showIcon={showIcon} iconPosition={iconPosition} iconMode={iconMode}>

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: rows, links, heading and row colours as props, data-hx-part hooks, for Bricks.
 "use client";
 
 import gsap from "gsap";
@@ -37,7 +38,16 @@ function InteractiveListPreviewComp({
   duration = DEFAULT_DURATION,
   smoothness = DEFAULT_SMOOTHNESS,
   lerp = DEFAULT_LERP,
+  activeTextColor = ACTIVE_ROW_TEXT_COLOR,
+  textColor = INACTIVE_ROW_TEXT_COLOR,
+  imageBlend = "difference",
 }: any) {
+  // Bricks: rows with a link open it on click
+  const go = (item: any) => {
+    if (!item.link) return;
+    if (item.newTab) window.open(item.link, "_blank", "noopener");
+    else window.location.assign(item.link);
+  };
   const imageRefs = useRef<any[]>([]);
   const imageContainerRef = useRef<any>(null);
   const tableRef = useRef<any>(null);
@@ -288,12 +298,12 @@ function InteractiveListPreviewComp({
     }
 
     if (previousIndex !== null && previousIndex !== index) {
-      setRowTextColor(previousIndex, INACTIVE_ROW_TEXT_COLOR);
+      setRowTextColor(previousIndex, textColor);
     }
 
     activeIndexRef.current = index;
 
-    setRowTextColor(index, ACTIVE_ROW_TEXT_COLOR);
+    setRowTextColor(index, activeTextColor);
     moveHighlightToRow(rowElement);
   };
 
@@ -313,7 +323,7 @@ function InteractiveListPreviewComp({
 
   const onTableLeave = () => {
     if (activeIndexRef.current !== null) {
-      setRowTextColor(activeIndexRef.current, INACTIVE_ROW_TEXT_COLOR);
+      setRowTextColor(activeIndexRef.current, textColor);
       activeIndexRef.current = null;
     }
 
@@ -349,6 +359,7 @@ function InteractiveListPreviewComp({
     <>
       <div
         className="relative min-h-[50vh] w-full overflow-hidden bg-neutral-900 font-mono text-white max-lg:hidden"
+        style={{ color: textColor }}
         onMouseMove={onMouseMove}
       >
         <div
@@ -359,7 +370,7 @@ function InteractiveListPreviewComp({
         <div
           ref={imageContainerRef}
           className="pointer-events-none absolute inset-0 z-20"
-          style={{ mixBlendMode: "difference" }}
+          style={{ mixBlendMode: imageBlend }}
         >
           {items.map((item: any, index: number) => (
             <div
@@ -373,7 +384,7 @@ function InteractiveListPreviewComp({
                 zIndex: DEFAULT_IMAGE_Z_INDEX,
               }}
             >
-              <img src={item.img} alt="hover-item-image" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={item.img} alt={item.alt ?? "hover-item-image"} className="absolute inset-0 h-full w-full object-cover" />
             </div>
           ))}
         </div>
@@ -395,24 +406,27 @@ function InteractiveListPreviewComp({
               {items.map((item: any, index: number) => (
                 <tr
                   key={`${item.client}-${index}`}
+                  data-hx-part="row"
+                  onClick={() => go(item)}
+                  style={item.link ? { cursor: "pointer" } : undefined}
                   onMouseEnter={(event) =>
                     onRowEnter(event.currentTarget, index)
                   }
                   onMouseLeave={() => onRowLeave(index)}
                 >
-                  <td className="whitespace-nowrap px-6 py-3 text-xs uppercase tracking-widest">
-                    {item.client}
+                  <td data-hx-part="client" className="whitespace-nowrap px-6 py-3 text-xs uppercase tracking-widest">
+                    {item.link ? <a href={item.link} {...(item.newTab ? { target: "_blank", rel: "noopener" } : {})} onClick={(event) => event.stopPropagation()}>{item.client}</a> : item.client}
                   </td>
 
-                  <td className="whitespace-nowrap px-6 py-3 text-xs uppercase tracking-widest">
+                  <td data-hx-part="platform" className="whitespace-nowrap px-6 py-3 text-xs uppercase tracking-widest">
                     {item.platform}
                   </td>
 
-                  <td className="whitespace-nowrap px-6 py-3 text-center text-xs uppercase tracking-widest">
-                   
+                  <td data-hx-part="extra" className="whitespace-nowrap px-6 py-3 text-center text-xs uppercase tracking-widest">
+                   {item.extra}
                   </td>
 
-                  <td className="whitespace-nowrap px-6 py-3 text-xs uppercase tracking-widest">
+                  <td data-hx-part="services" className="whitespace-nowrap px-6 py-3 text-xs uppercase tracking-widest">
                     {item.services}
                   </td>
                 </tr>
@@ -426,22 +440,22 @@ function InteractiveListPreviewComp({
         </div>
       </div>
 
-      <div className="hidden w-full bg-neutral-900 font-mono text-white max-lg:block">
+      <div className="hidden w-full bg-neutral-900 font-mono text-white max-lg:block" style={{ color: textColor }}>
         {items.map((item: any, index: number) => (
-          <div key={`${item.client}-${index}`} className="flex border-b border-white/10">
+          <div key={`${item.client}-${index}`} data-hx-part="row" className="flex border-b border-white/10">
             <div className="flex w-1/2 flex-col justify-between gap-3 p-4">
               <div className="flex flex-col gap-1">
-                <p className="font-bold uppercase tracking-widest max-md:text-sm max-lg:text-xl">
-                  {item.client}
+                <p data-hx-part="client" className="font-bold uppercase tracking-widest max-md:text-sm max-lg:text-xl">
+                  {item.link ? <a href={item.link} {...(item.newTab ? { target: "_blank", rel: "noopener" } : {})}>{item.client}</a> : item.client}
                 </p>
 
                 {item.platform && (
-                  <p className="uppercase tracking-widest text-white/60 max-md:text-xs max-lg:text-lg">
+                  <p data-hx-part="platform" className="uppercase tracking-widest text-white/60 max-md:text-xs max-lg:text-lg">
                     {item.platform}
                   </p>
                 )}
 
-                <p className="leading-relaxed text-white/50 max-md:text-xs max-lg:text-base">
+                <p data-hx-part="services" className="leading-relaxed text-white/50 max-md:text-xs max-lg:text-base">
                   {item.services}
                 </p>
               </div>
@@ -452,7 +466,7 @@ function InteractiveListPreviewComp({
             <div className="relative aspect-3/4 h-full w-1/2 max-lg:h-[30vh]">
               <img
                 src={item.img}
-                alt={item.client}
+                alt={item.alt ?? item.client}
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
@@ -463,30 +477,55 @@ function InteractiveListPreviewComp({
   );
 }
 
-type InteractiveListPreviewProps = Omit<ComponentProps<typeof InteractiveListPreviewComp>, 'items'>
+type InteractiveListPreviewProps = Omit<ComponentProps<typeof InteractiveListPreviewComp>, 'items'> & {
+  /** Bricks: rows, heading and colours. */
+  items?: { client: string; platform?: string; extra?: string; services?: string; img?: string; alt?: string; link?: string; newTab?: boolean }[];
+  title?: string;
+  subtitle?: string;
+  showHeader?: boolean;
+  showSubtitle?: boolean;
+  activeTextColor?: string;
+  textColor?: string;
+  imageBlend?: string;
+}
 
 const InteractiveListPreview = ({
   imageSize,
   duration,
   smoothness,
   lerp,
+  items,
+  title = "Elevating interaction through motion",
+  subtitle = "Hover on the list to see the effect",
+  showHeader = true,
+  showSubtitle = true,
+  activeTextColor,
+  textColor,
+  imageBlend,
 }: InteractiveListPreviewProps) => {
   return (
     <>
       <div className='flex items-center flex-col gap-20 max-md:gap-20 max-md:py-[15%] max-lg:py-[10%] justify-center h-screen max-lg:h-full bg-neutral-900'>
 
+        {showHeader && (
         <div className='text-center space-y-[1vw] max-lg:space-y-[4vw]'>
           <h2 className='font-mono text-[3vw] max-lg:text-center  max-md:px-10  text-white max-lg:text-5xl max-md:text-4xl capitalize'>
-            Elevating interaction through motion
+            {title}
           </h2>
-          <p>
-            Hover on the list to see the effect
+          {showSubtitle && subtitle && (
+          <p data-hx-part="subtitle">
+            {subtitle}
           </p>
+          )}
 
         </div>
+        )}
 
         <InteractiveListPreviewComp
-          items={projects}
+          items={items?.length ? items : projects}
+          activeTextColor={activeTextColor}
+          textColor={textColor}
+          imageBlend={imageBlend}
           imageSize={imageSize}
           duration={duration}
           smoothness={smoothness}

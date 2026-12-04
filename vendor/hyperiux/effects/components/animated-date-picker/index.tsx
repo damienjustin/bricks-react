@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: placeholders, language and palette colours as props, for Bricks.
 "use client";
 
 import * as React from "react";
@@ -11,6 +12,11 @@ import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { DayPicker, getDefaultClassNames, type DayButton, type Locale } from "react-day-picker";
 import { addMonths, addYears, differenceInCalendarMonths, endOfYear, format, startOfToday, startOfYear } from "date-fns";
+import { de, es, fr, it, nl, pt } from "date-fns/locale";
+
+// Bricks: languages of the month and day names (English: date-fns' own)
+const LOCALES = { de, es, fr, it, nl, pt } as const;
+type DatePickerLanguage = "en" | keyof typeof LOCALES;
 import { twMerge } from "tailwind-merge";
 
 // Motion follows the same setting: transforms and layout animations land instantly when it's on
@@ -1362,6 +1368,8 @@ function DatePicker({
   value,
   onChange,
   placeholder,
+  rangePlaceholder,
+  language = "en",
   dateFormat = "PPP",
   showIcon = true,
   rollingText = true,
@@ -1396,6 +1404,9 @@ function DatePicker({
   range?: DateRange
   onRangeChange?: (range: DateRange | undefined) => void
   placeholder?: string
+  /** Shown before a range is picked. */
+  rangePlaceholder?: string
+  language?: DatePickerLanguage
   dateFormat?: string
   showIcon?: boolean
   rollingText?: boolean
@@ -1440,16 +1451,17 @@ function DatePicker({
     hoverStyle
   )
   const isRange = selectionMode === "range"
+  const locale = language === "en" ? undefined : LOCALES[language]
   const wide = useMinWidth("(min-width: 768px)")
   const twoMonths = isRange && wide
   const anchorDate = isRange ? range?.from : value
   const label = isRange
     ? range?.from
       ? // While the end is still being picked (it equals the start), it reads as open.
-        `${format(range.from, dateFormat)} – ${range.to && range.to.toDateString() !== range.from.toDateString() ? format(range.to, dateFormat) : "…"}`
-      : (placeholder ?? "Pick a date range")
+        `${format(range.from, dateFormat, { locale })} – ${range.to && range.to.toDateString() !== range.from.toDateString() ? format(range.to, dateFormat, { locale }) : "…"}`
+      : (rangePlaceholder ?? placeholder ?? "Pick a date range")
     : value
-      ? format(value, dateFormat)
+      ? format(value, dateFormat, { locale })
       : (placeholder ?? "Pick a date")
   const closeTimer = React.useRef<number>(undefined)
   React.useEffect(() => () => window.clearTimeout(closeTimer.current), [])
@@ -1586,6 +1598,7 @@ function DatePicker({
             >
             {(month, changeMonth) => (
             <Calendar
+              locale={locale}
               {...(isRange
                 ? {
                     mode: "range" as const,
@@ -1856,7 +1869,9 @@ const controls = {
 
 type DatePickerProps = React.ComponentProps<typeof DatePicker>
 
-function DatePickerPage(props: Partial<ControlValues>) {
+type DatePickerContent = Pick<DatePickerProps, "placeholder" | "rangePlaceholder" | "language">
+
+function DatePickerPage({ placeholder, rangePlaceholder, language, ...props }: Partial<ControlValues> & DatePickerContent) {
   const [date, setDate] = React.useState<Date>()
   const [range, setRange] = React.useState<DateRange>()
   const panel = useDemoControls(props)
@@ -1871,6 +1886,9 @@ function DatePickerPage(props: Partial<ControlValues>) {
           selectionMode={values.selectionMode as DatePickerProps["selectionMode"]}
           range={range}
           onRangeChange={setRange}
+          placeholder={placeholder}
+          rangePlaceholder={rangePlaceholder}
+          language={language}
           showIcon={values.showIcon}
           rollingText={values.rollingText}
           dateFormat={values.dateFormat}
@@ -1919,14 +1937,44 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedDatePickerProps extends Partial<ControlValues> {
+// Bricks: palette colours set on the element win over the theme's (the popup too)
+const PALETTE_PROPS = {
+  backgroundColor: "background",
+  foregroundColor: "foreground",
+  primaryColor: "primary",
+  primaryForegroundColor: "primary-foreground",
+  secondaryColor: "secondary",
+  secondaryForegroundColor: "secondary-foreground",
+  mutedColor: "muted",
+  mutedForegroundColor: "muted-foreground",
+  accentColor: "accent",
+  accentForegroundColor: "accent-foreground",
+  popoverColor: "popover",
+  popoverForegroundColor: "popover-foreground",
+  borderColor: "border",
+  inputColor: "input",
+  ringColor: "ring",
+  destructiveColor: "destructive",
+} as const;
+type PaletteProps = { [K in keyof typeof PALETTE_PROPS]?: string };
+
+function withPalette<T extends { style: React.CSSProperties }>(themed: T, colors: Record<string, unknown>): T {
+  const style: Record<string, unknown> = { ...themed.style };
+  for (const [prop, token] of Object.entries(PALETTE_PROPS)) {
+    const value = colors[prop];
+    if (typeof value === "string" && value) style[`--hx-${token}`] = value;
+  }
+  return { ...themed, style: style as React.CSSProperties };
+}
+
+export interface AnimatedDatePickerProps extends Partial<ControlValues>, DatePickerContent, PaletteProps {
   theme?: AnimatedDatePickerTheme;
   mode?: AnimatedDatePickerMode;
   className?: string;
 }
 
 export default function AnimatedDatePicker({ theme = "vscode", mode = "dark", className, ...props }: AnimatedDatePickerProps) {
-  const themed = themeProps(theme, mode);
+  const themed = withPalette(themeProps(theme, mode), props);
   return (
     <ThemeContext.Provider value={themed}>
       <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>

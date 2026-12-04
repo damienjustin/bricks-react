@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: selected option as a prop, part hooks on the dot and highlight, for Bricks.
 "use client";
 
 import * as React from "react";
@@ -14,6 +15,8 @@ export interface RadioOption {
   description?: React.ReactNode;
   accent?: string;
   disabled?: boolean;
+  /** Bricks: selected when the page loads. */
+  checked?: boolean;
 }
 
 const spring = { type: "spring", visualDuration: 0.35, bounce: 0.3 } as const;
@@ -451,6 +454,7 @@ export function RadioGroupItem({
   const filled = group.appearance === "filled";
   const full = group.appearance === "full";
   const dotOnAccent = filled !== onFill;
+  // Bricks: data-hx-part lets the Style tab reach these, whichever way they animate
   const dotClass = cx(
     "pointer-events-none absolute z-10 size-3 rounded-full",
     dotOnAccent ? "bg-(--radio-on-accent)" : "bg-(--radio-accent)"
@@ -517,6 +521,7 @@ export function RadioGroupItem({
             <motion.span
               layoutId={`${group.id}-card`}
               aria-hidden
+              data-hx-part="highlight"
               className={cardHighlight}
               style={{ borderRadius: "var(--radius-md, 0.375rem)" }}
               transition={reduceMotion ? instant : glide}
@@ -525,6 +530,7 @@ export function RadioGroupItem({
         ) : (
           <motion.span
             aria-hidden
+            data-hx-part="highlight"
             className={cardHighlight}
             initial={false}
             animate={{ opacity: checked ? 1 : 0, scale: checked || reduceMotion ? 1 : 0.96 }}
@@ -569,13 +575,14 @@ export function RadioGroupItem({
         {showControl &&
           !full &&
           (group.slideDot ? (
-            checked && <motion.span layoutId={`${group.id}-dot`} aria-hidden className={dotClass} transition={reduceMotion ? instant : glide} />
+            checked && <motion.span layoutId={`${group.id}-dot`} aria-hidden data-hx-part="dot" className={dotClass} transition={reduceMotion ? instant : glide} />
           ) : (
             <AnimatePresence initial={false}>
               {checked && (
                 <motion.span
                   key="dot"
                   aria-hidden
+                  data-hx-part="dot"
                   className={dotClass}
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
@@ -656,9 +663,14 @@ export default function AnimatedRadioGroup({
   colorful = false,
   className,
   "aria-label": ariaLabel = "Options",
+  groupLabel,
   ...groupProps
-}: AnimatedRadioGroupProps) {
+}: AnimatedRadioGroupProps & { /** Bricks: name of the group for screen readers. */ groupLabel?: string }) {
   const cards = variant === "card";
+  // Bricks: options of the element say which is selected; the demo selects its second one
+  const initial = options === SAMPLE_OPTIONS
+    ? (options[1]?.value ?? options[0]?.value)
+    : (options.find((o) => o.checked)?.value ?? "");
 
   return (
     <RadioGroup
@@ -669,8 +681,8 @@ export default function AnimatedRadioGroup({
       mode={mode}
       reorder={reorder}
       value={value}
-      defaultValue={value === undefined ? (defaultValue ?? options[1]?.value ?? options[0]?.value) : undefined}
-      aria-label={ariaLabel}
+      defaultValue={value === undefined ? (defaultValue ?? initial) : undefined}
+      aria-label={groupLabel ?? ariaLabel}
       className={cx(cards ? "grid grid-cols-2 gap-3 max-md:grid-cols-1" : "flex flex-col gap-4", className)}
     >
       {options.map((option) => (
