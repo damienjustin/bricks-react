@@ -5,6 +5,7 @@ interface StepData {
   title?: string;
   description?: string;
   content?: ReactNode;
+  icon?: ReactNode;
 }
 
 const DEMO: StepData[] = [
@@ -13,13 +14,13 @@ const DEMO: StepData[] = [
   { title: 'Finish', description: 'All done', content: 'You made it to the last step.' }
 ];
 
-/** Steps come from a Bricks repeater (title, description, rich content). */
+/** Steps come from a Bricks repeater (title, description, icon, rich content). */
 export default function StepperAdapter({ steps, ...rest }: ComponentProps<typeof Stepper> & { steps?: StepData[] }) {
   const list = steps && steps.length ? steps : DEMO;
   return (
     <Stepper {...rest}>
       {list.map((step, i) => (
-        <Step key={i} title={step.title} description={step.description}>
+        <Step key={i} title={step.title} description={step.description} icon={step.icon}>
           {step.content}
         </Step>
       ))}

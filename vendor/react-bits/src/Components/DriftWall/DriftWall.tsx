@@ -7,6 +7,7 @@ export interface DriftWallItem {
   image: string;
   title?: string;
   href?: string;
+  sameTab?: boolean; // Bricks: open the link in the same tab.
 }
 
 export interface DriftWallProps {
@@ -31,6 +32,7 @@ export interface DriftWallProps {
   dim?: number;
   grayscale?: boolean;
   overlayColor?: string;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
   style?: CSSProperties;
 }
@@ -79,6 +81,7 @@ const DriftWall = ({
   dim = 0.55,
   grayscale = false,
   overlayColor = '#060010',
+  ariaLabel = 'Drifting wall of tiles',
   className = '',
   style
 }: DriftWallProps) => {
@@ -280,7 +283,7 @@ const DriftWall = ({
     };
     if (item.href) {
       return (
-        <a key={id} href={item.href} target="_blank" rel="noreferrer noopener" {...commonProps}>
+        <a key={id} href={item.href} target={item.sameTab ? undefined : '_blank'} rel="noreferrer noopener" {...commonProps}>
           {inner}
         </a>
       );
@@ -305,7 +308,7 @@ const DriftWall = ({
       }}
       onPointerLeave={handlePointerLeaveWall}
       role="group"
-      aria-label="Drifting wall of tiles"
+      aria-label={ariaLabel}
     >
       <div ref={planeRef} className="drift-wall__plane">
         {columnItems.map((col, c) => {

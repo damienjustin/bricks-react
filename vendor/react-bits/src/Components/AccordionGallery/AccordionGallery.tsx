@@ -9,6 +9,7 @@ export interface AccordionGalleryItem {
   image: string;
   label?: string;
   link?: string;
+  newTab?: boolean; // Bricks: opens the link in a new tab.
   alt?: string;
 }
 
@@ -31,6 +32,7 @@ export interface AccordionGalleryProps {
   trigger?: 'hover' | 'click';
   showLabels?: boolean;
   grayscale?: boolean;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
 }
 
@@ -61,6 +63,7 @@ const AccordionGallery = ({
   trigger = 'hover',
   showLabels = true,
   grayscale = true,
+  ariaLabel = 'Image accordion gallery',
   className = ''
 }: AccordionGalleryProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -221,7 +224,7 @@ const AccordionGallery = ({
       className={`accordion-gallery${vertical ? ' accordion-gallery--vertical' : ''}${className ? ` ${className}` : ''}`}
       style={rootStyle}
       role="list"
-      aria-label="Image accordion gallery"
+      aria-label={ariaLabel}
     >
       {items.map((item, i) => {
         const isActive = i === active;
@@ -235,6 +238,7 @@ const AccordionGallery = ({
             className={`ag-panel${isActive ? ' ag-panel--active' : ''}`}
             style={{ borderRadius: `${radius}px` }}
             href={item.link || undefined}
+            {...(item.link && item.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
             onClick={e => handleClick(i, e)}
             onMouseEnter={() => handleEnter(i)}
             onFocus={() => setActive(i)}

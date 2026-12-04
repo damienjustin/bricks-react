@@ -9,6 +9,7 @@ export interface ChromaItem {
   subtitle?: string;
   accent?: string;
   url?: string;
+  sameTab?: boolean; // Bricks: open the link in the same tab.
   alt?: string;
   borderColor?: string;
 }
@@ -294,7 +295,7 @@ export const ChromaGrid = ({
               data-chroma-area=""
               style={cardStyle}
               href={item.url}
-              target="_blank"
+              target={item.sameTab ? undefined : '_blank'}
               rel="noopener noreferrer"
             >
               {body}

@@ -37,6 +37,7 @@ export interface MagicBentoItem {
   description?: string;
   icon?: ReactNode;
   image?: string;
+  alt?: string; // Bricks: alt text of the image.
   visual?: MagicBentoVisual | ReactNode;
   content?: ReactNode;
   href?: string;
@@ -1165,7 +1166,7 @@ const MagicBento = ({
         };
         const body = (
           <>
-            {entry.image && <img className="magic-bento__image" src={entry.image} alt="" draggable={false} />}
+            {entry.image && <img className="magic-bento__image" src={entry.image} alt={entry.alt ?? ''} draggable={false} />}
             {entry.image && <span className="magic-bento__scrim" />}
             {enableSpotlight && <span className="magic-bento__light" />}
             {enableStars && (

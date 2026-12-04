@@ -38,6 +38,11 @@ export interface DepthCarouselProps {
   showControls?: boolean;
   showIndicators?: boolean;
   onChange?: (index: number, item: { image: string; alt?: string }) => void;
+  // Bricks: editable aria labels.
+  ariaLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
+  slideLabel?: string;
   className?: string;
 }
 
@@ -101,6 +106,10 @@ const DepthCarousel = ({
   showControls = true,
   showIndicators = true,
   onChange,
+  ariaLabel = 'Depth carousel',
+  prevLabel = 'Previous slide',
+  nextLabel = 'Next slide',
+  slideLabel = 'Go to slide',
   className = ''
 }: DepthCarouselProps) => {
   const data = useMemo(() => (Array.isArray(items) ? items : []).map(normalizeItem), [items]);
@@ -411,7 +420,7 @@ const DepthCarousel = ({
       style={{ '--dc-perspective': `${perspective}px` } as CSSProperties}
       role="group"
       aria-roledescription="carousel"
-      aria-label="Depth carousel"
+      aria-label={ariaLabel}
       tabIndex={0}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -450,7 +459,7 @@ const DepthCarousel = ({
           <button
             type="button"
             className="depth-carousel__arrow depth-carousel__arrow--prev"
-            aria-label="Previous slide"
+            aria-label={prevLabel}
             onClick={() => navigateBy(-1)}
           >
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -467,7 +476,7 @@ const DepthCarousel = ({
           <button
             type="button"
             className="depth-carousel__arrow depth-carousel__arrow--next"
-            aria-label="Next slide"
+            aria-label={nextLabel}
             onClick={() => navigateBy(1)}
           >
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -492,7 +501,7 @@ const DepthCarousel = ({
               type="button"
               role="tab"
               aria-selected={active === i}
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={`${slideLabel} ${i + 1}`}
               className={`depth-carousel__dot${active === i ? ' is-active' : ''}`}
               onClick={() => setFocus(i, true)}
             />

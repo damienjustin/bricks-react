@@ -25,6 +25,7 @@ export interface OptionWheelProps {
   draggable?: boolean;
   soundUrl?: string;
   soundVolume?: number;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
 }
 
@@ -80,6 +81,7 @@ const OptionWheel = ({
   draggable = true,
   soundUrl = '',
   soundVolume = 0.5,
+  ariaLabel = 'Option wheel',
   className = ''
 }: OptionWheelProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -314,7 +316,7 @@ const OptionWheel = ({
       ref={rootRef}
       role="listbox"
       tabIndex={0}
-      aria-label="Option wheel"
+      aria-label={ariaLabel}
       className={`option-wheel${side === 'right' ? ' option-wheel--right' : ''}${isDragging ? ' option-wheel--dragging' : ''}${className ? ` ${className}` : ''}`}
       style={
         {

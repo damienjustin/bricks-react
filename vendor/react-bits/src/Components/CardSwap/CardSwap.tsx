@@ -26,6 +26,7 @@ export interface CardSwapItem {
   image?: string;
   icon?: ReactNode;
   alt?: string;
+  link?: string; // Bricks: opened when the front card is clicked.
 }
 
 export interface CardSwapHandle {
@@ -56,6 +57,7 @@ export interface CardSwapProps {
   theme?: 'dark' | 'light';
   onCardClick?: (index: number) => void;
   onChange?: (index: number) => void;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
   children?: ReactNode;
 }
@@ -313,12 +315,15 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
       theme = 'dark',
       onCardClick,
       onChange,
+      ariaLabel = 'Card stack',
       className = '',
       children
     },
     ref
   ) => {
     const rootRef = useRef<HTMLDivElement>(null);
+    const itemsRef = useRef(items); // Bricks: item links.
+    itemsRef.current = items;
     const stageRef = useRef<HTMLDivElement>(null);
     const slotRefs = useRef<(HTMLDivElement | null)[]>([]);
     const shadeRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -824,6 +829,7 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
         settingsRef.current.onCardClick?.(index);
         const position = state.order.indexOf(index);
         if (position > 0) goTo(position);
+        else if (itemsRef.current?.[index]?.link) window.location.assign(itemsRef.current[index].link!); // Bricks
       };
 
       const onVisibility = () => schedule();
@@ -934,7 +940,7 @@ const CardSwap = forwardRef<CardSwapHandle, CardSwapProps>(
         tabIndex={0}
         role="region"
         aria-roledescription="carousel"
-        aria-label="Card stack"
+        aria-label={ariaLabel}
         onKeyDown={onKeyDown}
       >
         <div className="card-swap-sizer" aria-hidden="true">

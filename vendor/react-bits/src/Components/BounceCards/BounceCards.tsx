@@ -28,6 +28,7 @@ export type BounceCardsProps = {
   shadow?: boolean;
   transformStyles?: string[];
   onCardClick?: (index: number) => void;
+  links?: string[]; // Bricks: one link per card, in order.
 };
 
 type Slot = { x: number; y: number; rotate: number };
@@ -83,7 +84,8 @@ export default function BounceCards({
   radius = 25,
   shadow = true,
   transformStyles,
-  onCardClick
+  onCardClick,
+  links
 }: BounceCardsProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -111,12 +113,17 @@ export default function BounceCards({
     enableHover,
     pushDistance,
     hoverScale: clamp(hoverScale, 0.5, 2),
-    clickable: typeof onCardClick === 'function'
+    clickable: typeof onCardClick === 'function' || Boolean(links?.some(Boolean))
   };
   const settingsRef = useRef(settings);
   settingsRef.current = settings;
   const clickRef = useRef(onCardClick);
-  clickRef.current = onCardClick;
+  // Bricks: a card with a link opens it.
+  clickRef.current = (index: number) => {
+    onCardClick?.(index);
+    const link = links?.[index];
+    if (link) window.location.assign(link);
+  };
 
   useEffect(() => {
     const root = rootRef.current;

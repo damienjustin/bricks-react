@@ -24,6 +24,7 @@ export interface MasonryItem {
   description?: string;
   alt?: string;
   url?: string;
+  sameTab?: boolean; // Bricks: open the link in the same tab.
   span?: number;
 }
 
@@ -47,6 +48,11 @@ export interface MasonryProps {
   draggable?: boolean;
   onItemClick?: (item: MasonryItem, index: number, event: ReactMouseEvent<HTMLElement>) => void;
   onReorder?: (items: MasonryItem[]) => void;
+  // Bricks: texts of the lightbox.
+  openLabel?: string;
+  closeLabel?: string;
+  prevLabel?: string;
+  nextLabel?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -260,6 +266,10 @@ const Masonry = ({
   draggable = true,
   onItemClick,
   onReorder,
+  openLabel = 'Open',
+  closeLabel = 'Close',
+  prevLabel = 'Previous',
+  nextLabel = 'Next',
   className = '',
   style
 }: MasonryProps) => {
@@ -1051,7 +1061,7 @@ const Masonry = ({
               <a
                 {...shared}
                 href={item.url}
-                target="_blank"
+                target={item.sameTab ? undefined : '_blank'}
                 rel="noopener noreferrer"
                 draggable={false}
                 aria-label={label}
@@ -1113,8 +1123,8 @@ const Masonry = ({
                 {openItem.title && <span>{openItem.title}</span>}
                 {openItem.description && <span className={BOX_MUTED}>{openItem.description}</span>}
                 {openItem.url && (
-                  <a href={openItem.url} target="_blank" rel="noopener noreferrer">
-                    Open
+                  <a href={openItem.url} target={openItem.sameTab ? undefined : '_blank'} rel="noopener noreferrer">
+                    {openLabel}
                     <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} strokeWidth={2} />
                   </a>
                 )}
@@ -1125,7 +1135,7 @@ const Masonry = ({
               className={BOX_CLOSE}
               data-box-fade=""
               data-box-close=""
-              aria-label="Close"
+              aria-label={closeLabel}
               onClick={closeBox}
             >
               <HugeiconsIcon icon={Cancel01Icon} size={20} strokeWidth={2} />
@@ -1136,7 +1146,7 @@ const Masonry = ({
                   type="button"
                   className={BOX_PREV}
                   data-box-fade=""
-                  aria-label="Previous"
+                  aria-label={prevLabel}
                   onClick={() => stepBox(-1)}
                 >
                   <HugeiconsIcon icon={ArrowLeft01Icon} size={20} strokeWidth={2} />
@@ -1145,7 +1155,7 @@ const Masonry = ({
                   type="button"
                   className={BOX_NEXT}
                   data-box-fade=""
-                  aria-label="Next"
+                  aria-label={nextLabel}
                   onClick={() => stepBox(1)}
                 >
                   <HugeiconsIcon icon={ArrowRight01Icon} size={20} strokeWidth={2} />

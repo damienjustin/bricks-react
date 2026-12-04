@@ -48,6 +48,13 @@ export interface PillNavProps {
   collapse?: 'auto' | 'always' | 'never';
   onMenuToggle?: (open: boolean) => void;
   ariaLabel?: string;
+  // Bricks: call-to-action button, menu button labels, WordPress menu replacing `items`.
+  ctaLabel?: string;
+  ctaLink?: string;
+  ctaNewTab?: boolean;
+  openMenuLabel?: string;
+  closeMenuLabel?: string;
+  menu?: { label: string; link?: string }[];
   className?: string;
   style?: CSSProperties;
 }
@@ -227,9 +234,19 @@ const PillNav = ({
   collapse = 'auto',
   onMenuToggle,
   ariaLabel = 'Main',
+  ctaLabel,
+  ctaLink,
+  ctaNewTab = false,
+  openMenuLabel = 'Open menu',
+  closeMenuLabel = 'Close menu',
+  menu,
   className = '',
   style
 }: PillNavProps) => {
+  // Bricks: a WordPress menu replaces the items.
+  if (menu?.length) items = menu.map(m => ({ label: m.label, href: m.link }));
+  const ctaRef = useRef<HTMLSpanElement>(null);
+  const ctaTarget = ctaNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   const LinkComponent = LinkComponentProp as unknown as React.FC<Record<string, unknown>>;
   const panelId = useId();
   const rootRef = useRef<HTMLElement>(null);
@@ -610,9 +627,11 @@ const PillNav = ({
       const pad = readVar(root, '--pn-pad');
       const gap = readVar(root, '--pn-gap');
       const inner = readVar(root, '--pn-inner');
-      const need = joined
+      // Bricks: room for the call-to-action button too.
+      const cta = ctaRef.current ? ctaRef.current.offsetWidth + (joined ? 2 : gap) : 0;
+      const need = cta + (joined
         ? pad * 2 + (hasLogo ? inner + 2 : 0) + listWidth
-        : (hasLogo ? height + gap : 0) + listWidth + pad * 2;
+        : (hasLogo ? height + gap : 0) + listWidth + pad * 2);
       const next = need > available + 0.5;
       if (introRef.current && next !== collapsed) pendingRef.current = next;
       setCollapsed(next);
@@ -622,7 +641,7 @@ const PillNav = ({
     if (root.parentElement) observer.observe(root.parentElement);
     observer.observe(measureEl);
     return () => observer.disconnect();
-  }, [collapse, collapsed, joined, hasLogo, size]);
+  }, [collapse, collapsed, joined, hasLogo, size, ctaLabel]);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -866,6 +885,13 @@ const PillNav = ({
         </div>
       )}
 
+      {/* Bricks: optional call-to-action button after the links. */}
+      {!collapsed && ctaLabel && (
+        <a href={ctaLink || '#'} className="pill-nav__cta" {...ctaTarget}>
+          {ctaLabel}
+        </a>
+      )}
+
       {collapsed && (
         <button
           ref={toggleRef}
@@ -873,7 +899,7 @@ const PillNav = ({
           className={[TOGGLE, joined ? TOGGLE_BARE : SURFACE].join(' ')}
           aria-expanded={open}
           aria-controls={panelId}
-          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-label={open ? closeMenuLabel : openMenuLabel}
           onClick={toggle}
         >
           <span className={BURGER} aria-hidden="true">
@@ -906,6 +932,11 @@ const PillNav = ({
               </li>
             ))}
           </ul>
+          {ctaLabel && (
+            <a href={ctaLink || '#'} className="pill-nav__cta pill-nav__cta--row" tabIndex={open ? undefined : -1} {...ctaTarget}>
+              {ctaLabel}
+            </a>
+          )}
           <span className={RIM} />
         </div>
       )}
@@ -918,6 +949,12 @@ const PillNav = ({
             </span>
           ))}
         </div>
+        {/* Bricks: the call-to-action button's width, measured even while collapsed. */}
+        {ctaLabel && (
+          <span ref={ctaRef} className="pill-nav__cta">
+            {ctaLabel}
+          </span>
+        )}
       </div>
 
       {joined && <span className={ROOT_RIM} />}

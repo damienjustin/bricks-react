@@ -31,6 +31,9 @@ export interface InfiniteMenuProps {
   backgroundColor?: string;
   onActiveChange?: (item: InfiniteMenuItem, index: number) => void;
   onItemClick?: (item: InfiniteMenuItem, index: number) => void;
+  // Bricks: editable aria labels.
+  ariaLabel?: string;
+  actionLabel?: string;
   className?: string;
   style?: React.CSSProperties;
 }
@@ -209,6 +212,8 @@ const InfiniteMenu = ({
   backgroundColor,
   onActiveChange,
   onItemClick,
+  ariaLabel = 'Infinite menu',
+  actionLabel = 'Open',
   className = '',
   style
 }: InfiniteMenuProps) => {
@@ -887,7 +892,7 @@ const InfiniteMenu = ({
       tabIndex={0}
       role="group"
       aria-roledescription="carousel"
-      aria-label={current?.title || 'Infinite menu'}
+      aria-label={current?.title || ariaLabel}
       style={
         {
           backgroundColor,
@@ -916,7 +921,7 @@ const InfiniteMenu = ({
                   href={current.link}
                   target={current.link.startsWith('http') ? '_blank' : undefined}
                   rel={current.link.startsWith('http') ? 'noreferrer' : undefined}
-                  aria-label={current.title ? `Open ${current.title}` : 'Open'}
+                  aria-label={current.title ? `${actionLabel} ${current.title}` : actionLabel}
                   onClick={handleAction}
                 >
                   <ArrowIcon />
@@ -925,7 +930,7 @@ const InfiniteMenu = ({
                 <button
                   type="button"
                   className="infinite-menu__action"
-                  aria-label={current.title ? `Open ${current.title}` : 'Open'}
+                  aria-label={current.title ? `${actionLabel} ${current.title}` : actionLabel}
                   onClick={handleAction}
                 >
                   <ArrowIcon />

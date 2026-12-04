@@ -57,6 +57,7 @@ interface StepperProps extends Omit<HTMLAttributes<HTMLDivElement>, 'children' |
   frame?: boolean;
   radius?: number;
   width?: number | string;
+  stepLabel?: string; // Bricks: word read before the step number.
   className?: string;
   stepCircleContainerClassName?: string;
   stepContainerClassName?: string;
@@ -185,6 +186,7 @@ export default function Stepper({
   backButtonText = 'Back',
   nextButtonText = 'Continue',
   completeButtonText = 'Complete',
+  stepLabel = 'Step',
   backButtonProps = {},
   nextButtonProps = {},
   completedContent,
@@ -395,7 +397,7 @@ export default function Stepper({
                 type="button"
                 className="stepper__dot"
                 data-status={status}
-                aria-label={entry.props.title ? `Step ${number}: ${entry.props.title}` : `Step ${number}`}
+                aria-label={entry.props.title ? `${stepLabel} ${number}: ${entry.props.title}` : `${stepLabel} ${number}`}
                 aria-current={number === current ? 'step' : undefined}
                 disabled={!reachable(number)}
                 onClick={() => go(number)}
@@ -419,7 +421,7 @@ export default function Stepper({
                 type="button"
                 className="stepper__bar"
                 data-status={completed || number < current ? 'complete' : number === current ? 'active' : 'upcoming'}
-                aria-label={entry.props.title ? `Step ${number}: ${entry.props.title}` : `Step ${number}`}
+                aria-label={entry.props.title ? `${stepLabel} ${number}: ${entry.props.title}` : `${stepLabel} ${number}`}
                 aria-current={number === current ? 'step' : undefined}
                 disabled={!reachable(number)}
                 onClick={() => go(number)}
@@ -474,7 +476,7 @@ export default function Stepper({
               type="button"
               className="stepper__segment"
               data-status={status}
-              aria-label={typeof title === 'string' ? `Step ${number}: ${title}` : `Step ${number}`}
+              aria-label={typeof title === 'string' ? `${stepLabel} ${number}: ${title}` : `${stepLabel} ${number}`}
               aria-current={number === current ? 'step' : undefined}
               disabled={!reachable(number)}
               onClick={() => go(number)}

@@ -35,6 +35,9 @@ export interface CircularGalleryProps extends Omit<HTMLAttributes<HTMLDivElement
   onActiveChange?: (index: number) => void;
   dpr?: number;
   style?: CSSProperties;
+  // Bricks: editable aria labels.
+  ariaLabel?: string;
+  closeLabel?: string;
 }
 
 type Settings = {
@@ -377,6 +380,8 @@ const CircularGallery = ({
   dpr,
   className = '',
   style,
+  ariaLabel = 'Image gallery',
+  closeLabel = 'Close',
   ...rest
 }: CircularGalleryProps) => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -1193,7 +1198,7 @@ const CircularGallery = ({
       style={{ color: textColor, ...style }}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Image gallery"
+      aria-label={ariaLabel}
       {...rest}
     >
       <canvas ref={canvasRef} className={CLASSES.canvas} aria-hidden="true" />
@@ -1207,7 +1212,7 @@ const CircularGallery = ({
         data-gallery-close=""
         data-visible={open ? '' : undefined}
         tabIndex={open ? 0 : -1}
-        aria-label="Close"
+        aria-label={closeLabel}
         onClick={() => engineRef.current?.close()}
       >
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">

@@ -15,6 +15,7 @@ type MenuItem = {
     bgColor?: string;
     textColor?: string;
   };
+  newTab?: boolean; // Bricks: opens the link in a new tab.
 };
 
 export type BubbleMenuProps = {
@@ -30,6 +31,11 @@ export type BubbleMenuProps = {
   animationEase?: string;
   animationDuration?: number;
   staggerDelay?: number;
+  // Bricks: logo link and alt text, navigation aria label, WordPress menu replacing `items`.
+  logoLink?: string;
+  logoAlt?: string;
+  ariaLabel?: string;
+  menu?: { label: string; link?: string; newTab?: boolean }[];
 };
 
 const DEFAULT_ITEMS: MenuItem[] = [
@@ -82,7 +88,11 @@ export default function BubbleMenu({
   items,
   animationEase = 'back.out(1.5)',
   animationDuration = 0.5,
-  staggerDelay = 0.12
+  staggerDelay = 0.12,
+  logoLink,
+  logoAlt = 'Logo',
+  ariaLabel = 'Main navigation',
+  menu
 }: BubbleMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [showOverlay, setShowOverlay] = useState(false);
@@ -91,7 +101,12 @@ export default function BubbleMenu({
   const bubblesRef = useRef<HTMLAnchorElement[]>([]);
   const labelRefs = useRef<HTMLSpanElement[]>([]);
 
-  const menuItems = items?.length ? items : DEFAULT_ITEMS;
+  // Bricks: a WordPress menu replaces the items (alternating tilt, like the demo).
+  const menuItems: MenuItem[] = menu?.length
+    ? menu.map((m, i) => ({ label: m.label, href: m.link || '#', newTab: m.newTab, rotation: i % 2 ? 8 : -8 }))
+    : items?.length
+      ? items
+      : DEFAULT_ITEMS;
   const containerClassName = ['bubble-menu', useFixedPosition ? 'fixed' : 'absolute', className]
     .filter(Boolean)
     .join(' ');
@@ -180,11 +195,19 @@ export default function BubbleMenu({
 
   return (
     <>
-      <nav className={containerClassName} style={style} aria-label="Main navigation">
-        <div className="bubble logo-bubble" aria-label="Logo" style={{ background: menuBg }}>
-          <span className="logo-content">
-            {typeof logo === 'string' ? <img src={logo} alt="Logo" className="bubble-logo" /> : logo}
-          </span>
+      <nav className={containerClassName} style={style} aria-label={ariaLabel}>
+        <div className="bubble logo-bubble" aria-label={logoAlt} style={{ background: menuBg }}>
+          {/* Bricks: optional logo link, editable alt text. */}
+          {(() => {
+            const content = typeof logo === 'string' ? <img src={logo} alt={logoAlt} className="bubble-logo" /> : logo;
+            return logoLink ? (
+              <a href={logoLink} className="logo-content">
+                {content}
+              </a>
+            ) : (
+              <span className="logo-content">{content}</span>
+            );
+          })()}
         </div>
 
         <button
@@ -213,6 +236,7 @@ export default function BubbleMenu({
                   href={item.href}
                   aria-label={item.ariaLabel || item.label}
                   className="pill-link"
+                  {...(item.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                   style={
                     {
                       '--item-rot': `${item.rotation ?? 0}deg`,

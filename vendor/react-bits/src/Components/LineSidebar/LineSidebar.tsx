@@ -5,8 +5,16 @@ import './LineSidebar.css';
 
 type Falloff = 'linear' | 'smooth' | 'sharp';
 
+export interface LineSidebarEntry {
+  text: string;
+  link?: string;
+  newTab?: boolean;
+}
+
 export interface LineSidebarProps {
-  items?: string[];
+  // Bricks: an item may carry a link; a WordPress menu replaces `items`.
+  items?: (string | LineSidebarEntry)[];
+  menu?: { label: string; link?: string; newTab?: boolean }[];
   accentColor?: string;
   textColor?: string;
   markerColor?: string;
@@ -67,8 +75,13 @@ const LineSidebar = ({
   smoothing = 100,
   defaultActive = null,
   onItemClick,
+  menu,
   className = ''
 }: LineSidebarProps) => {
+  // Bricks: entries with optional links, from the items or a WordPress menu.
+  const entries: LineSidebarEntry[] = menu?.length
+    ? menu.map(m => ({ text: m.label, link: m.link, newTab: m.newTab }))
+    : items.map(it => (typeof it === 'string' ? { text: it } : it));
   const listRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
   const targetsRef = useRef<number[]>([]);
@@ -181,7 +194,7 @@ const LineSidebar = ({
       }
     >
       <ul ref={listRef} className="line-sidebar__list" onPointerMove={handlePointerMove} onPointerLeave={handlePointerLeave}>
-        {items.map((label, index) => (
+        {entries.map(({ text: label, link, newTab }, index) => (
           <li
             key={`${label}-${index}`}
             ref={el => {
@@ -192,10 +205,22 @@ const LineSidebar = ({
             onClick={() => handleClick(index, label)}
           >
             {showMarker && <span className="line-sidebar__marker" aria-hidden="true" />}
-            <span className="line-sidebar__label">
-              {showIndex && <span className="line-sidebar__index">{String(index + 1).padStart(2, '0')}</span>}
-              <span className="line-sidebar__text">{label}</span>
-            </span>
+            {/* Bricks: a link when the entry has one. */}
+            {link ? (
+              <a
+                className="line-sidebar__label line-sidebar__link"
+                href={link}
+                {...(newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                {showIndex && <span className="line-sidebar__index">{String(index + 1).padStart(2, '0')}</span>}
+                <span className="line-sidebar__text">{label}</span>
+              </a>
+            ) : (
+              <span className="line-sidebar__label">
+                {showIndex && <span className="line-sidebar__index">{String(index + 1).padStart(2, '0')}</span>}
+                <span className="line-sidebar__text">{label}</span>
+              </span>
+            )}
           </li>
         ))}
       </ul>

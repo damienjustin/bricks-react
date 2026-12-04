@@ -3,6 +3,7 @@
 import {
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -48,6 +49,9 @@ export interface FlowingMenuProps {
   activeIndex?: number;
   onItemClick?: (item: FlowingMenuItem, index: number, event: ReactMouseEvent<HTMLElement>) => void;
   ariaLabel?: string;
+  // Bricks: a WordPress menu replacing `items`, with images in the same order.
+  menu?: { label: string; link?: string }[];
+  menuImages?: string[];
   className?: string;
   style?: CSSProperties;
 }
@@ -127,9 +131,17 @@ function FlowingMenu({
   activeIndex,
   onItemClick,
   ariaLabel = 'Menu',
+  menu,
+  menuImages,
   className = '',
   style
 }: FlowingMenuProps) {
+  // Bricks: a WordPress menu replaces the items.
+  const menuItems = useMemo(
+    () => menu?.map((m, i) => ({ text: m.label, link: m.link, image: menuImages?.[i] })),
+    [menu, menuImages]
+  );
+  if (menuItems?.length) items = menuItems;
   const rootRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const rows = useRef<Row[]>([]);

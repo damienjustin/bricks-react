@@ -49,6 +49,9 @@ export interface ElasticSliderProps {
   thumbColor?: string;
   disabled?: boolean;
   ariaLabel?: string;
+  // Bricks: text around the shown value (e.g. "$", "%").
+  valuePrefix?: string;
+  valueSuffix?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -172,6 +175,8 @@ function ElasticSlider({
   thumbColor = '#ffffff',
   disabled = false,
   ariaLabel = 'Slider',
+  valuePrefix = '',
+  valueSuffix = '',
   className = '',
   style
 }: ElasticSliderProps) {
@@ -577,15 +582,16 @@ function ElasticSlider({
     s.onChangeEnd?.(next);
   };
 
-  const label = formatValue
+  const label = (formatValue
     ? formatValue(current)
     : step
       ? current.toFixed(decimalsOf(step))
-      : String(Math.round(current));
+      : String(Math.round(current))) as string;
+  const shown = `${valuePrefix}${label}${valueSuffix}`; // Bricks
   const place = VALUE_POSITIONS.includes(valuePosition) ? valuePosition : 'top';
   const inside = iconPlacement === 'inside';
   const insideStart = inside ? leftIcon : null;
-  const insideEnd = place === 'inside' ? <span>{label}</span> : inside ? rightIcon : null;
+  const insideEnd = place === 'inside' ? <span>{shown}</span> : inside ? rightIcon : null;
   const count = step ? Math.round((hi - lo) / step) : 0;
   const tickValues = Array.isArray(ticks)
     ? ticks
@@ -646,7 +652,7 @@ function ElasticSlider({
     >
       {place === 'top' && (
         <span className={VALUE} aria-hidden="true">
-          {label}
+          {shown}
         </span>
       )}
       <div className={BODY} ref={bodyRef}>
@@ -664,7 +670,7 @@ function ElasticSlider({
           aria-valuemin={lo}
           aria-valuemax={hi}
           aria-valuenow={current}
-          aria-valuetext={label}
+          aria-valuetext={shown}
           aria-orientation={vertical ? 'vertical' : 'horizontal'}
           aria-disabled={disabled || undefined}
           onPointerDown={onPointerDown}
@@ -693,7 +699,7 @@ function ElasticSlider({
           {thumb && <span className={THUMB} ref={thumbRef} aria-hidden="true" />}
           {place === 'bubble' && (
             <span className={BUBBLE} ref={bubbleRef} aria-hidden="true">
-              <span className={BUBBLE_TEXT}>{label}</span>
+              <span className={BUBBLE_TEXT}>{shown}</span>
             </span>
           )}
         </div>

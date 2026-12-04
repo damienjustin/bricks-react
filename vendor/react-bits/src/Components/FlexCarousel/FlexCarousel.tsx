@@ -16,6 +16,7 @@ export interface FlexCarouselItem {
   alt?: string;
   title?: string;
   subtitle?: string;
+  link?: string; // Bricks: opened when the item is clicked.
 }
 
 interface PresetValues {
@@ -47,6 +48,7 @@ export interface FlexCarouselProps extends Partial<PresetValues> {
   captureWheel?: boolean;
   onChange?: (index: number, item: FlexCarouselItem) => void;
   onSelect?: (index: number, item: FlexCarouselItem) => void;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
   style?: CSSProperties;
 }
@@ -403,6 +405,7 @@ const FlexCarousel = ({
   captureWheel = true,
   onChange,
   onSelect,
+  ariaLabel = 'Image carousel',
   className = '',
   style
 }: FlexCarouselProps) => {
@@ -1218,7 +1221,9 @@ const FlexCarousel = ({
       if (!hit) return;
       if (hit.index === activeIndex && Math.abs(goal - pos) < 2) {
         callbacksRef.current.onSelect?.(hit.index, itemsRef.current[hit.index]);
-        if (s.focusOnClick) openFocus(hit.index);
+        const link = itemsRef.current[hit.index]?.link; // Bricks: an item with a link opens it.
+        if (link) window.location.assign(link);
+        else if (s.focusOnClick) openFocus(hit.index);
       } else {
         const rel = (hit.x0 + hit.x1) / 2 - width / 2;
         goal = snapPoint(m, pos + rel);
@@ -1298,7 +1303,9 @@ const FlexCarousel = ({
         e.preventDefault();
         if (closeFocus() || activeIndex < 0) return;
         callbacksRef.current.onSelect?.(activeIndex, itemsRef.current[activeIndex]);
-        if (s.focusOnClick) openFocus(activeIndex);
+        const link = itemsRef.current[activeIndex]?.link; // Bricks: an item with a link opens it.
+        if (link) window.location.assign(link);
+        else if (s.focusOnClick) openFocus(activeIndex);
       }
     };
 
@@ -1376,7 +1383,7 @@ const FlexCarousel = ({
       style={{ ...style, '--flex-carousel-half': `${Math.min(Math.max(cardHeight, 0.05), 1) * 50}%` } as CSSProperties}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Image carousel"
+      aria-label={ariaLabel}
       tabIndex={0}
     >
       {captions && current && revealed && (

@@ -32,6 +32,7 @@ export interface InfiniteSpiralProps {
   pauseOnHover?: boolean;
   imageFit?: CSSProperties['objectFit'];
   grayscale?: number;
+  ariaLabel?: string; // Bricks: editable aria label.
   className?: string;
 }
 
@@ -64,6 +65,7 @@ const InfiniteSpiral = ({
   pauseOnHover = true,
   imageFit = 'cover',
   grayscale = 0,
+  ariaLabel = 'Infinite spiral gallery',
   className = ''
 }: InfiniteSpiralProps) => {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -267,7 +269,7 @@ const InfiniteSpiral = ({
         dragMovedRef.current = false;
       }}
     >
-      <div className="infinite-spiral__stage" role="list" aria-label="Infinite spiral gallery">
+      <div className="infinite-spiral__stage" role="list" aria-label={ariaLabel}>
         {normalizedItems.map((item, index) => {
           const content = (
             <img
