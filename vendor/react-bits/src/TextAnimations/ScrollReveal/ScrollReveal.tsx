@@ -45,6 +45,8 @@ interface ScrollRevealProps {
   textClassName?: string;
   rotationEnd?: string;
   wordAnimationEnd?: string;
+  // Bricks: heading tag of the wrapper (was always h2).
+  tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div' | 'span';
 }
 
 interface RevealLook {
@@ -120,8 +122,10 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   containerClassName = '',
   textClassName = '',
   rotationEnd = 'bottom bottom',
-  wordAnimationEnd = 'bottom bottom'
+  wordAnimationEnd = 'bottom bottom',
+  tag = 'h2' // Bricks
 }) => {
+  const Tag = tag as 'h2'; // Bricks
   const containerRef = useRef<HTMLHeadingElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
@@ -333,7 +337,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
   ]);
 
   return (
-    <h2 ref={containerRef} className={`scroll-reveal ${containerClassName}`} aria-label={text ?? undefined}>
+    <Tag ref={containerRef} className={`scroll-reveal ${containerClassName}`} aria-label={text ?? undefined}>
       <span
         ref={textRef}
         className={`scroll-reveal-text ${textClassName}`}
@@ -341,7 +345,7 @@ const ScrollReveal: React.FC<ScrollRevealProps> = ({
       >
         {splitText ?? children}
       </span>
-    </h2>
+    </Tag>
   );
 };
 

@@ -43,6 +43,8 @@ interface ScrollFloatProps {
   distance?: number;
   stretch?: number;
   smoothing?: number;
+  // Bricks: heading tag of the wrapper (was always h2).
+  tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div' | 'span';
 }
 
 const clampToScroll = (position: string) =>
@@ -95,8 +97,10 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
   stagger = 0.03,
   distance = 120,
   stretch = 2.3,
-  smoothing = 0
+  smoothing = 0,
+  tag = 'h2' // Bricks
 }) => {
+  const Tag = tag as 'h2'; // Bricks
   const containerRef = useRef<HTMLHeadingElement>(null);
   const textRef = useRef<HTMLSpanElement>(null);
 
@@ -275,7 +279,7 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
   ]);
 
   return (
-    <h2
+    <Tag
       ref={containerRef}
       className={`scroll-float ${effect === 'float' ? '' : 'scroll-float--open'} ${containerClassName}`}
     >
@@ -288,7 +292,7 @@ const ScrollFloat: React.FC<ScrollFloatProps> = ({
       >
         {splitText ?? children}
       </span>
-    </h2>
+    </Tag>
   );
 };
 

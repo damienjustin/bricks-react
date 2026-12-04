@@ -21,6 +21,9 @@ interface TrueFocusProps {
   cornerSize?: number;
   borderWidth?: number;
   unfocusedOpacity?: number;
+  // Bricks: alignment of the words (a flex row ignores text-align) and space between them.
+  align?: 'left' | 'center' | 'right';
+  gap?: string;
 }
 
 interface FocusRect {
@@ -56,7 +59,9 @@ const TrueFocus: FC<TrueFocusProps> = ({
   pauseBetweenAnimations = 1,
   cornerSize = 16,
   borderWidth = 3,
-  unfocusedOpacity = 1
+  unfocusedOpacity = 1,
+  align, // Bricks
+  gap // Bricks
 }) => {
   const words = sentence.split(separator).filter(word => word.trim() !== '');
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -153,7 +158,10 @@ const TrueFocus: FC<TrueFocusProps> = ({
     '--highlight-color': `color-mix(in srgb, ${highlightColor ?? borderColor} 30%, transparent)`,
     '--glow-color': glowColor,
     '--corner-size': `${cornerSize}px`,
-    '--border-width': `${borderWidth}px`
+    '--border-width': `${borderWidth}px`,
+    // Bricks
+    ...(align ? { justifyContent: align === 'left' ? 'flex-start' : align === 'right' ? 'flex-end' : 'center' } : null),
+    ...(gap ? { gap: /^\d+(\.\d+)?$/.test(gap) ? `${gap}px` : gap } : null)
   } as CSSProperties;
 
   return (

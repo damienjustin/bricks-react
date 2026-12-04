@@ -27,6 +27,8 @@ interface TextPressureProps {
   strokeWidth?: number;
   className?: string;
   minFontSize?: number;
+  // Bricks: tag of the title (was always h1).
+  tag?: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p' | 'div' | 'span';
 }
 
 interface Point {
@@ -130,8 +132,10 @@ const TextPressure: React.FC<TextPressureProps> = ({
   strokeWidth = 3,
   className = '',
 
-  minFontSize = 24
+  minFontSize = 24,
+  tag = 'h1' // Bricks
 }) => {
+  const Tag = tag as 'h1'; // Bricks
   const containerRef = useRef<HTMLDivElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
   const spansRef = useRef<(HTMLSpanElement | null)[]>([]);
@@ -426,7 +430,7 @@ const TextPressure: React.FC<TextPressureProps> = ({
           -webkit-text-stroke-color: var(--text-pressure-stroke-color);
         }
       `}</style>
-      <h1
+      <Tag
         ref={titleRef}
         aria-label={text}
         className={`text-pressure-title ${stroke ? 'is-stroke' : ''} ${className}`}
@@ -445,7 +449,7 @@ const TextPressure: React.FC<TextPressureProps> = ({
             {char}
           </span>
         ))}
-      </h1>
+      </Tag>
     </div>
   );
 };
