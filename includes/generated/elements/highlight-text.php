@@ -136,4 +136,18 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.hl',
+		],
+		[
+			'key' => 'mark',
+			'label' => 'Highlight',
+			'type' => 'surface',
+			'selector' => '.hl-mark',
+		],
+	],
 ];

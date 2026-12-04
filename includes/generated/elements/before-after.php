@@ -175,4 +175,24 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'labels',
+			'label' => 'Labels',
+			'type' => 'box',
+			'selector' => '.ba-label',
+		],
+		[
+			'key' => 'handle',
+			'label' => 'Divider',
+			'type' => 'surface',
+			'selector' => '.ba-handle',
+		],
+		[
+			'key' => 'knob',
+			'label' => 'Handle',
+			'type' => 'button',
+			'selector' => '.ba-knob',
+		],
+	],
 ];

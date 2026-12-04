@@ -133,4 +133,18 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'button',
+			'selector' => '.bb',
+		],
+		[
+			'key' => 'arrow',
+			'label' => 'Arrow',
+			'type' => 'box',
+			'selector' => '.bb-arrow',
+		],
+	],
 ];

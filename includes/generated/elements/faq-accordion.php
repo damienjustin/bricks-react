@@ -221,4 +221,30 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'item',
+			'label' => 'Item',
+			'type' => 'surface',
+			'selector' => '.bf-item',
+		],
+		[
+			'key' => 'question',
+			'label' => 'Question',
+			'type' => 'box',
+			'selector' => '.bf-q',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'button',
+			'selector' => '.bf-icon',
+		],
+		[
+			'key' => 'answer',
+			'label' => 'Answer',
+			'type' => 'box',
+			'selector' => '.bf-a-inner',
+		],
+	],
 ];

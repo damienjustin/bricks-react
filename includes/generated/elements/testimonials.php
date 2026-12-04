@@ -234,4 +234,42 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'slide',
+			'label' => 'Slide',
+			'type' => 'surface',
+			'selector' => '.bt-slide',
+		],
+		[
+			'key' => 'mark',
+			'label' => 'Quote mark',
+			'type' => 'text',
+			'selector' => '.bt-mark',
+		],
+		[
+			'key' => 'quote',
+			'label' => 'Quote',
+			'type' => 'text',
+			'selector' => '.bt-quote',
+		],
+		[
+			'key' => 'author',
+			'label' => 'Author',
+			'type' => 'box',
+			'selector' => '.bt-author',
+		],
+		[
+			'key' => 'arrows',
+			'label' => 'Arrows',
+			'type' => 'button',
+			'selector' => '.bt-arrow',
+		],
+		[
+			'key' => 'dots',
+			'label' => 'Dots',
+			'type' => 'button',
+			'selector' => '.bt-dot',
+		],
+	],
 ];

@@ -425,4 +425,48 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.bm-bar',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+			'selector' => '.bm-logo',
+		],
+		[
+			'key' => 'button',
+			'label' => 'Round button',
+			'type' => 'button',
+			'selector' => '.cm-button',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Circle',
+			'type' => 'surface',
+			'selector' => '.cm-panel',
+		],
+		[
+			'key' => 'links',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.cm-panel li a',
+		],
+		[
+			'key' => 'foot',
+			'label' => 'Footer',
+			'type' => 'box',
+			'selector' => '.cm-foot',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.bm-cta',
+		],
+	],
 ];

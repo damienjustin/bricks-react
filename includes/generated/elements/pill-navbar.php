@@ -449,4 +449,60 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.bm-bar',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+			'selector' => '.bm-logo',
+		],
+		[
+			'key' => 'pill',
+			'label' => 'Link pill',
+			'type' => 'surface',
+			'selector' => '.pn-pill',
+		],
+		[
+			'key' => 'links',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.pn-pill a',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Hover highlight',
+			'type' => 'surface',
+			'selector' => '.pn-hl',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.bm-cta',
+		],
+		[
+			'key' => 'burger',
+			'label' => 'Menu button',
+			'type' => 'box',
+			'selector' => '.bm-burger',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Mobile menu',
+			'type' => 'surface',
+			'selector' => '.pn-card',
+		],
+		[
+			'key' => 'panelLinks',
+			'label' => 'Mobile menu links',
+			'type' => 'box',
+			'selector' => '.pn-card li a',
+		],
+	],
 ];

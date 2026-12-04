@@ -79,4 +79,18 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'track',
+			'label' => 'Track',
+			'type' => 'surface',
+			'selector' => '.bp',
+		],
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.bp-bar',
+		],
+	],
 ];

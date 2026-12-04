@@ -538,4 +538,48 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.bn-bar',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+			'selector' => '.bn-logo',
+		],
+		[
+			'key' => 'links',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.bn-links a',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.bn-cta',
+		],
+		[
+			'key' => 'toggle',
+			'label' => 'Menu button',
+			'type' => 'box',
+			'selector' => '.bn-toggle',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Mobile menu',
+			'type' => 'surface',
+			'selector' => '.bn-panel',
+		],
+		[
+			'key' => 'panelLinks',
+			'label' => 'Mobile menu links',
+			'type' => 'box',
+			'selector' => '.bn-panel a:not(.bn-cta)',
+		],
+	],
 ];

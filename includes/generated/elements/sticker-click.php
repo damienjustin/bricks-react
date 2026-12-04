@@ -253,4 +253,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'sticker',
+			'label' => 'Stickers',
+			'type' => 'box',
+			'selector' => '.bs-sticker-layer img',
+		],
+	],
 ];

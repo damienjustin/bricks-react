@@ -99,4 +99,12 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'frame',
+			'label' => 'Frame',
+			'type' => 'surface',
+			'selector' => '.pi',
+		],
+	],
 ];

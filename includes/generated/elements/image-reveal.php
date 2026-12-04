@@ -162,4 +162,18 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'frame',
+			'label' => 'Frame',
+			'type' => 'surface',
+			'selector' => '.ir',
+		],
+		[
+			'key' => 'curtain',
+			'label' => 'Curtain',
+			'type' => 'surface',
+			'selector' => '.ir-curtain',
+		],
+	],
 ];

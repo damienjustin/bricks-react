@@ -262,4 +262,30 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.tbn-bar',
+		],
+		[
+			'key' => 'tabs',
+			'label' => 'Tabs',
+			'type' => 'box',
+			'selector' => '.tbn-bar a',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'box',
+			'selector' => '.tbn-icon',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Labels',
+			'type' => 'text',
+			'selector' => '.tbn-label',
+		],
+	],
 ];

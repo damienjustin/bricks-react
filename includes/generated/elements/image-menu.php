@@ -429,4 +429,54 @@ return [
 			'kind' => 'images',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.bm-bar',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+			'selector' => '.bm-logo',
+		],
+		[
+			'key' => 'burger',
+			'label' => 'Menu button',
+			'type' => 'box',
+			'selector' => '.bm-burger',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Menu panel',
+			'type' => 'surface',
+			'selector' => '.im-panel',
+		],
+		[
+			'key' => 'links',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.im-links a',
+		],
+		[
+			'key' => 'media',
+			'label' => 'Image frame',
+			'type' => 'surface',
+			'selector' => '.im-media',
+		],
+		[
+			'key' => 'foot',
+			'label' => 'Footer',
+			'type' => 'box',
+			'selector' => '.im-foot',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.bm-cta',
+		],
+	],
 ];

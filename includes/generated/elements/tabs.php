@@ -195,4 +195,36 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'list',
+			'label' => 'Tab list',
+			'type' => 'surface',
+			'selector' => '.tb-list',
+		],
+		[
+			'key' => 'tab',
+			'label' => 'Tabs',
+			'type' => 'box',
+			'selector' => '.tb-tab',
+		],
+		[
+			'key' => 'active',
+			'label' => 'Active tab',
+			'type' => 'box',
+			'selector' => '.tb-tab[aria-selected="true"]',
+		],
+		[
+			'key' => 'indicator',
+			'label' => 'Indicator',
+			'type' => 'surface',
+			'selector' => '.tb-indicator',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Panels',
+			'type' => 'surface',
+			'selector' => '.tb-panel',
+		],
+	],
 ];
