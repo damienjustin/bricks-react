@@ -1,9 +1,12 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: menu items, dropdown items, button, brand, heading and labels are props; links can open in a new tab.
 "use client";
 
 import gsap from "gsap";
 import { ChevronDown, ChevronRight } from "lucide-react";
-import React, { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+
+const blank = (link: { newTab?: boolean }) => (link.newTab ? { target: "_blank", rel: "noopener" } : {});
 
 const FOCUSABLE_SELECTOR = [
   "a[href]",
@@ -200,8 +203,9 @@ const __ElevateDesktopNav_DEFAULT_CTA = {
 
 export interface ElevateDropdownItem {
   title: string;
-  img: string;
+  img?: string;
   href: string;
+  newTab?: boolean;
 }
 
 export interface ElevateMenuItem {
@@ -209,11 +213,13 @@ export interface ElevateMenuItem {
   href: string;
   isDropdown: boolean;
   dropdown?: ElevateDropdownItem[] | null;
+  newTab?: boolean;
 }
 
 export interface ElevateCta {
   label: string;
   href: string;
+  newTab?: boolean;
 }
 
 interface ElevateTextSwapData {
@@ -250,6 +256,8 @@ export function ElevateNavbarDesktop({
   ctaBackground = DEFAULT_CTA_BACKGROUND,
   ctaHoverBackground = HOVER_CTA_BACKGROUND,
 }: ElevateNavbarDesktopProps) {
+  // Kept out of the JSX: inline colours of styled parts must stay inline.
+  const inactiveStyle = { color: inactiveColor };
   const navWrapRef = useRef<HTMLDivElement | null>(null);
   const navLinksRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const ctaRef = useRef<HTMLAnchorElement | null>(null);
@@ -750,7 +758,7 @@ export function ElevateNavbarDesktop({
     }, navWrapRef);
 
     return () => context.revert();
-  }, [hideWrapper]);
+  }, [hideWrapper, menuItems, cta.label]);
 
   useLayoutEffect(() => {
     if (renderedDropdownIndex === null) return;
@@ -792,13 +800,14 @@ export function ElevateNavbarDesktop({
 
             return (
               <a
-                key={item.name}
+                key={index}
                 ref={(element) => {
                   navLinksRef.current[index] = element;
                 }}
                 href={item.href}
+                {...blank(item)}
                 className="relative flex items-center gap-[0.32vw] py-[0.65vw] text-[0.98vw] uppercase leading-none"
-                style={{ color: inactiveColor }}
+                style={inactiveStyle}
                 onMouseEnter={() => onNavItemEnter(index)}
                 onMouseLeave={() => onNavItemLeave(index)}
               >
@@ -827,9 +836,10 @@ export function ElevateNavbarDesktop({
           })}
         </div>
 
-        <a
+        {cta.label && <a
           ref={ctaRef}
           href={cta.href}
+          {...blank(cta)}
           style={{ backgroundColor: ctaBackground }}
           className="relative overflow-hidden rounded-[0.26vw] px-[0.65vw] py-[0.65vw] text-[0.98vw] leading-none text-black"
           onMouseEnter={() => onCtaHover(true)}
@@ -845,7 +855,7 @@ export function ElevateNavbarDesktop({
           >
             {cta.label}
           </span>
-        </a>
+        </a>}
 
         <div
           ref={dropdownRef}
@@ -864,12 +874,13 @@ export function ElevateNavbarDesktop({
               >
                 <a
                   href={item.href}
+                  {...blank(item)}
                   onMouseEnter={() => onDropdownItemEnter(index)}
                   onMouseLeave={() => onDropdownItemLeave(index)}
                   className="flex items-center justify-between rounded-[0.55vw] bg-[#363737] p-[0.52vw] text-[0.98vw] text-white transition-all duration-300 hover:scale-[1.02] hover:bg-white hover:text-black! motion-reduce:scale-100 motion-reduce:bg-[#363737] motion-reduce:text-white! motion-reduce:transition-none"
                 >
                   <div className="flex items-center gap-[1.95vw]">
-                    <div className="size-[6.5vw] overflow-hidden rounded-[0.55vw]">
+                    {item.img && <div className="size-[6.5vw] overflow-hidden rounded-[0.55vw]">
                       <img
                         src={item.img}
                         alt={item.title}
@@ -877,7 +888,7 @@ export function ElevateNavbarDesktop({
                         height={500}
                         className="h-full w-full object-cover"
                       />
-                    </div>
+                    </div>}
 
                     <div className="relative overflow-hidden uppercase leading-none">
                       <span data-default className="block">
@@ -958,6 +969,9 @@ const ACCORDION_DURATION = 0.25;
 interface ElevateNavbarMobileProps {
   menuItems?: ElevateMenuItem[];
   cta?: ElevateCta;
+  brand?: React.ReactNode;
+  labelOpen?: string;
+  labelClose?: string;
   duration?: number;
   ease?: string;
   activeColor?: string;
@@ -971,7 +985,11 @@ export function ElevateNavbarMobile({
   ease = "power3.out",
   activeColor = "#ffffff",
   inactiveColor = "rgba(255,255,255,0.85)",
+  brand = "Hyperiux",
+  labelOpen = "Open menu",
+  labelClose = "Close menu",
 }: ElevateNavbarMobileProps) {
+  const inactiveStyle = { color: inactiveColor };
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeDropdownIndex, setActiveDropdownIndex] = useState<number | null>(null);
 
@@ -1085,7 +1103,7 @@ export function ElevateNavbarMobile({
 
       <div className="flex items-center justify-between gap-[2vw] rounded-[2vw] border border-white/10 bg-[#2f2f2f]/90 px-[3vw] max-lg:py-[1vw] max-md:py-[2vw] backdrop-blur-xl">
         <span className="px-[2vw] text-[3vw] uppercase tracking-wide text-white/80">
-          Hyperiux
+          {brand}
         </span>
 
         <button
@@ -1096,7 +1114,7 @@ export function ElevateNavbarMobile({
             isMenuOpen ? "text-black" : "text-white"
           }`}
           style={{ backgroundColor: isMenuOpen ? activeColor : undefined }}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMenuOpen ? labelClose : labelOpen}
         >
           <span
             aria-hidden="true"
@@ -1141,11 +1159,12 @@ export function ElevateNavbarMobile({
             if (!hasDropdown) {
               return (
                 <a
-                  key={item.name}
+                  key={index}
                   href={item.href}
+                  {...blank(item)}
                   onClick={() => setIsMenuOpen(false)}
                   className="flex items-center justify-between rounded-[1.2vw] px-[3vw] py-[2.5vw] max-lg:text-[2.5vw] max-md:text-[3vw] uppercase text-white/85 transition hover:bg-white/10 motion-reduce:bg-transparent motion-reduce:transition-none"
-                  style={{ color: inactiveColor }}
+                  style={inactiveStyle}
                 >
                   {item.name}
                 </a>
@@ -1153,7 +1172,7 @@ export function ElevateNavbarMobile({
             }
 
             return (
-              <div key={item.name}>
+              <div key={index}>
                 <button
                   type="button"
                   onClick={() =>
@@ -1162,7 +1181,7 @@ export function ElevateNavbarMobile({
                     )
                   }
                   className="flex w-full items-center justify-between rounded-[1.2vw] px-[3vw] py-[2.5vw] max-lg:text-[2.5vw]! max-md:text-[3vw]! uppercase text-white/85 transition hover:bg-white/10 motion-reduce:bg-transparent motion-reduce:transition-none"
-                  style={{ color: inactiveColor }}
+                  style={inactiveStyle}
                 >
                   {item.name}
 
@@ -1184,15 +1203,16 @@ export function ElevateNavbarMobile({
                   }}
                 >
                   <div className="space-y-[2vw] pt-[1vw]">
-                    {(item.dropdown as ElevateDropdownItem[]).map((dropdownItem) => (
+                    {(item.dropdown as ElevateDropdownItem[]).map((dropdownItem, subIndex) => (
                       <a
-                        key={dropdownItem.title}
+                        key={subIndex}
                         href={dropdownItem.href}
+                        {...blank(dropdownItem)}
                         onClick={() => setIsMenuOpen(false)}
                         className="flex items-center gap-[3vw] rounded-[1vw] bg-white/5 p-[2vw] max-md:text-[2.8vw] max-lg:text-[2vw]  uppercase text-white/80 transition hover:bg-white/10 motion-reduce:bg-white/5 motion-reduce:transition-none"
-                        style={{ color: inactiveColor }}
+                        style={inactiveStyle}
                       >
-                        <div className="relative h-[10vw] w-[10vw] overflow-hidden rounded-[1vw] bg-white/25">
+                        {dropdownItem.img && <div className="relative h-[10vw] w-[10vw] overflow-hidden rounded-[1vw] bg-white/25">
                           <img
                             src={dropdownItem.img}
                             alt={dropdownItem.title}
@@ -1200,7 +1220,7 @@ export function ElevateNavbarMobile({
                             height={80}
                             className="h-full w-full object-cover"
                           />
-                        </div>
+                        </div>}
 
                         <span className="flex-1">{dropdownItem.title}</span>
                       </a>
@@ -1211,15 +1231,16 @@ export function ElevateNavbarMobile({
             );
           })}
 
-          <div className="pt-[3vw]">
+          {cta.label && <div className="pt-[3vw]">
             <a
               href={cta.href}
+              {...blank(cta)}
               onClick={() => setIsMenuOpen(false)}
               className="block w-full max-md:py-[3vw] rounded-[1.5vw] bg-white py-[1.5vw] text-center max-md:text-[3vw] max-lg:text-[2.5vw] font-semibold text-black"
             >
               {cta.label}
             </a>
-          </div>
+          </div>}
         </div>
       </div>
     </div>
@@ -1244,12 +1265,103 @@ const NAV_CONFIG = {
 
 type ElevateNavbarConfig = typeof NAV_CONFIG;
 
-interface ElevateNavbarProps extends Partial<ElevateNavbarConfig> {
+/** Menu item as Bricks sends it (repeater row or WordPress menu item). */
+export interface ElevateMenuSetting {
+  name?: string;
+  label?: string;
+  link?: string;
+  newTab?: boolean;
+  children?: { label?: string; link?: string; newTab?: boolean }[];
+}
+
+/** Dropdown item as Bricks sends it: `parent` is the label of its menu item. */
+export interface ElevateDropdownSetting {
+  parent?: string;
+  title?: string;
+  img?: string;
+  link?: string;
+  newTab?: boolean;
+}
+
+interface ElevateNavbarContent {
+  items?: ElevateMenuSetting[];
+  dropdownItems?: ElevateDropdownSetting[];
+  menu?: ElevateMenuSetting[];
+  ctaLabel?: string;
+  ctaLink?: string;
+  ctaNewTab?: boolean;
+  logo?: string;
+  logoText?: string;
+  title?: string;
+  description?: string;
+  labelOpen?: string;
+  labelClose?: string;
+  /** Pieces left out: "heading" (page heading and text), "cta" (the button). */
+  contentHidden?: string[];
+}
+
+interface ElevateNavbarProps extends Partial<ElevateNavbarConfig>, ElevateNavbarContent {
   navConfig?: Partial<ElevateNavbarConfig>;
 }
 
-export default function ElevateNavbar({ navConfig = {}, ...props }: ElevateNavbarProps) {
+const sameLabel = (a?: string, b?: string) => (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+
+/** Repeater rows or WordPress menu items → the navbar's items. */
+function toMenuItems(items?: ElevateMenuSetting[], dropdownItems: ElevateDropdownSetting[] = [], menu?: ElevateMenuSetting[]): ElevateMenuItem[] {
+  if (menu?.length) {
+    return menu
+      .filter((item) => item.label)
+      .map((item) => {
+        const children = (item.children ?? []).filter((child) => child.label);
+        return {
+          name: item.label as string,
+          href: item.link || "#",
+          newTab: item.newTab,
+          isDropdown: children.length > 0,
+          dropdown: children.length ? children.map((child) => ({ title: child.label as string, href: child.link || "#", newTab: child.newTab })) : null,
+        };
+      });
+  }
+  if (!items?.length) return menuItems;
+  return items
+    .filter((item) => item.name)
+    .map((item) => {
+      const dropdown = dropdownItems
+        .filter((sub) => sub.title && sameLabel(sub.parent, item.name))
+        .map((sub) => ({ title: sub.title as string, img: sub.img, href: sub.link || "#", newTab: sub.newTab }));
+      return {
+        name: item.name as string,
+        href: item.link || "#",
+        newTab: item.newTab,
+        isDropdown: dropdown.length > 0,
+        dropdown: dropdown.length ? dropdown : null,
+      };
+    });
+}
+
+export default function ElevateNavbar({
+  navConfig = {},
+  items,
+  dropdownItems,
+  menu,
+  ctaLabel = cta.label,
+  ctaLink = cta.href,
+  ctaNewTab,
+  logo,
+  logoText = "Hyperiux",
+  title = "Elevate Navbar",
+  description = "Hover over the navbar to see the effect. Resize the window to see the responsive design in action.",
+  labelOpen,
+  labelClose,
+  contentHidden = [],
+  ...props
+}: ElevateNavbarProps) {
   const config = { ...NAV_CONFIG, ...navConfig, ...props };
+  const list = useMemo(() => toMenuItems(items, dropdownItems, menu), [items, dropdownItems, menu]);
+  const hideCta = contentHidden.includes("cta");
+  const button = useMemo(() => ({ label: hideCta ? "" : ctaLabel, href: ctaLink, newTab: ctaNewTab }), [hideCta, ctaLabel, ctaLink, ctaNewTab]);
+  const showHeading = !contentHidden.includes("heading");
+  const brand = logo ? <img data-logo-image src={logo} alt={logoText} className="block h-[5vw] w-auto" /> : logoText;
   const durationValue = config.duration ?? config.navTextDuration;
   const [isMobile, setIsMobile] = useState(false);
   const [hasMounted, setHasMounted] = useState(false);
@@ -1280,19 +1392,22 @@ export default function ElevateNavbar({ navConfig = {}, ...props }: ElevateNavba
       style={{ backgroundColor: config.backgroundColor }}
       className="relative h-screen w-full font-mono text-[0.75vw]"
     >
-      <div className="absolute left-1/2 top-[30%] max-md:top-[15%] w-full -translate-x-1/2 -translate-y-1/2 text-center text-[#363737]">
-        <h1 className="text-[8vw] font-black uppercase">
-          Elevate Navbar
-        </h1>
-        <p className="mt-4 text-[1.2vw] max-lg:text-[2vw] max-lg:w-[80%] max-lg:mx-auto max-md:text-[3vw]">
-          Hover over the navbar to see the effect. Resize the window to see the responsive design in action.
-        </p>
-      </div>
+      {showHeading && (title || description) && <div className="absolute left-1/2 top-[30%] max-md:top-[15%] w-full -translate-x-1/2 -translate-y-1/2 text-center text-[#363737]">
+        {title && <h1 className="text-[8vw] font-black uppercase">
+          {title}
+        </h1>}
+        {description && <p className="mt-4 text-[1.2vw] max-lg:text-[2vw] max-lg:w-[80%] max-lg:mx-auto max-md:text-[3vw]">
+          {description}
+        </p>}
+      </div>}
 
       {isMobile ? (
         <ElevateNavbarMobile
-          menuItems={menuItems}
-          cta={cta}
+          menuItems={list}
+          cta={button}
+          brand={brand}
+          labelOpen={labelOpen}
+          labelClose={labelClose}
           duration={durationValue}
           ease={config.ease}
           activeColor={config.activeColor}
@@ -1300,8 +1415,8 @@ export default function ElevateNavbar({ navConfig = {}, ...props }: ElevateNavba
         />
       ) : (
         <ElevateNavbarDesktop
-          menuItems={menuItems}
-          cta={cta}
+          menuItems={list}
+          cta={button}
           navTextDuration={durationValue}
           ctaDuration={durationValue}
           dropdownItemOffsetY={config.dropdownItemOffsetY}
@@ -1318,7 +1433,7 @@ export default function ElevateNavbar({ navConfig = {}, ...props }: ElevateNavba
   );
 }
 
-const menuItems = [
+const menuItems: ElevateMenuItem[] = [
   {
     name: "Effects",
     href: "#",

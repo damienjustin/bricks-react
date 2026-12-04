@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: trigger texts and options are props, options can be links; the menu opens inside the component (its styles reach it).
 "use client";
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
@@ -266,6 +267,9 @@ function themeProps(theme: AnimatedDropdownMenuTheme = "default", mode: Animated
 }
 
 const ThemeContext = React.createContext(themeProps());
+
+// Popups open in this element of the component rather than at the end of the page.
+const PortalContainerContext = React.createContext<React.RefObject<HTMLDivElement | null> | undefined>(undefined);
 
 function ThemeScope({ children }: { children?: React.ReactNode }) {
   const themed = React.useContext(ThemeContext);
@@ -1059,9 +1063,10 @@ function DropdownMenuContent({
     return { getBoundingClientRect: () => unscaledRect(trigger), contextElement: trigger }
   }, [triggerRef])
   const clipsHeight = context.animation === "collapse"
+  const portalContainer = React.useContext(PortalContainerContext)
 
   return (
-    <MenuPrimitive.Portal><ThemeScope>
+    <MenuPrimitive.Portal container={portalContainer}><ThemeScope>
       <MenuPrimitive.Positioner
         anchor={anchor}
         // Morph covers the trigger, so let clicks pass through to it (only the items catch them).
@@ -1327,8 +1332,9 @@ function DropdownMenuSubContent({
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const portalContainer = React.useContext(PortalContainerContext)
   return (
-    <MenuPrimitive.Portal><ThemeScope>
+    <MenuPrimitive.Portal container={portalContainer}><ThemeScope>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}
@@ -1698,11 +1704,49 @@ const controls = {
   typeahead: { group: "Behaviour", type: "checkbox", label: "Type to jump", value: false },
 }
 
-function DropdownMenuPage(props: Partial<ControlValues>) {
+export type DropdownOption = { value?: string; label?: string; description?: string; link?: string; newTab?: boolean }
+
+export type DropdownContentProps = {
+  labelTrigger?: string
+  options?: DropdownOption[]
+  valueSelected?: number
+  labelGroup?: string
+  titleMenu?: string
+  /** Pieces left out: "label" (the line above the value). */
+  contentHidden?: string[]
+}
+
+function DropdownMenuPage({
+  labelTrigger = "Your coffee arrives",
+  options: optionsProp,
+  valueSelected = 2,
+  labelGroup = "Delivery frequency",
+  titleMenu,
+  contentHidden = [],
+  ...props
+}: Partial<ControlValues> & DropdownContentProps) {
+  const list = React.useMemo(
+    () =>
+      ((optionsProp?.length ? optionsProp : options) as DropdownOption[]).map((option, index) => ({
+        ...option,
+        label: option.label ?? "",
+        value: option.value || String(index + 1),
+      })),
+    [optionsProp]
+  )
+  const initial = list[Math.min(Math.max(Math.round(valueSelected) - 1, 0), list.length - 1)]?.value ?? ""
   const panel = useDemoControls(props)
   const { values } = panel
-  const [frequency, setFrequency] = React.useState("fortnightly")
-  const selected = options.find((option) => option.value === frequency) ?? options[1]
+  const [frequency, setFrequency] = React.useState(initial)
+  React.useEffect(() => setFrequency(initial), [initial])
+  const selected = list.find((option) => option.value === frequency) ?? list[0]
+  const choose = (value: string) => {
+    setFrequency(value)
+    const option = list.find((item) => item.value === value)
+    if (!option?.link) return
+    if (option.newTab) window.open(option.link, "_blank", "noopener")
+    else window.location.assign(option.link)
+  }
 
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -1737,11 +1781,13 @@ function DropdownMenuPage(props: Partial<ControlValues>) {
             }
           >
             <span className="flex flex-col items-start gap-0.5 text-left">
-              <span className="text-sm font-normal text-(--hx-muted-foreground)">
-                Your coffee arrives
-              </span>
-              <DropdownMenuValue className="text-base">
-                {selected.label}
+              {labelTrigger && !contentHidden.includes("label") && (
+                <span className="text-sm font-normal text-(--hx-muted-foreground)">
+                  {labelTrigger}
+                </span>
+              )}
+              <DropdownMenuValue className="text-base dd-value">
+                {selected?.label}
               </DropdownMenuValue>
             </span>
             <DropdownMenuTriggerIcon
@@ -1751,8 +1797,9 @@ function DropdownMenuPage(props: Partial<ControlValues>) {
           </DropdownMenuTrigger>
           <DropdownMenuContent className="p-1.5">
             <DropdownMenuGroup>
-              <DropdownMenuRadioGroup aria-label="Delivery frequency" value={frequency} onValueChange={setFrequency}>
-                {options.map((option) => (
+              {titleMenu && <DropdownMenuLabel>{titleMenu}</DropdownMenuLabel>}
+              <DropdownMenuRadioGroup aria-label={labelGroup} value={frequency} onValueChange={choose}>
+                {list.map((option) => (
                   <DropdownMenuRadioItem
                     key={option.value}
                     value={option.value}
@@ -1760,10 +1807,12 @@ function DropdownMenuPage(props: Partial<ControlValues>) {
                     className="py-2"
                   >
                     <span className="flex flex-col gap-0.5">
-                      <DropdownMenuItemTitle>{option.label}</DropdownMenuItemTitle>
-                      <DropdownMenuItemDescription>
-                        {option.description}
-                      </DropdownMenuItemDescription>
+                      <DropdownMenuItemTitle className="dd-option-title">{option.label}</DropdownMenuItemTitle>
+                      {option.description && (
+                        <DropdownMenuItemDescription>
+                          {option.description}
+                        </DropdownMenuItemDescription>
+                      )}
                     </span>
                   </DropdownMenuRadioItem>
                 ))}
@@ -1796,7 +1845,7 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedDropdownMenuProps extends Partial<ControlValues> {
+export interface AnimatedDropdownMenuProps extends Partial<ControlValues>, DropdownContentProps {
   theme?: AnimatedDropdownMenuTheme;
   mode?: AnimatedDropdownMenuMode;
   className?: string;
@@ -1804,13 +1853,17 @@ export interface AnimatedDropdownMenuProps extends Partial<ControlValues> {
 
 export default function AnimatedDropdownMenu({ theme = "ghibli", mode = "dark", className, ...props }: AnimatedDropdownMenuProps) {
   const themed = themeProps(theme, mode);
+  const portal = React.useRef<HTMLDivElement | null>(null);
   return (
     <ThemeContext.Provider value={themed}>
-      <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
-        <ReducedMotionConfig>
-          <DropdownMenuPage {...props} />
-        </ReducedMotionConfig>
-      </div>
+      <PortalContainerContext.Provider value={portal}>
+        <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
+          <ReducedMotionConfig>
+            <DropdownMenuPage {...props} />
+          </ReducedMotionConfig>
+          <div ref={portal} className="contents" />
+        </div>
+      </PortalContainerContext.Provider>
     </ThemeContext.Provider>
   );
 }

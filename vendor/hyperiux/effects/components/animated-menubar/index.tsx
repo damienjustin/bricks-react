@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: menus and their items come from props (or a WordPress menu), items can open links, the tip and the small-screen button label are props, popups open inside the component.
 "use client";
 
 import * as React from "react";
@@ -252,6 +253,9 @@ function themeProps(theme: AnimatedMenubarTheme = "default", mode: AnimatedMenub
 }
 
 const ThemeContext = React.createContext(themeProps());
+
+// Popups open in this element of the component rather than at the end of the page.
+const PortalContainerContext = React.createContext<React.RefObject<HTMLDivElement | null> | undefined>(undefined)
 
 function ThemeScope({ children }: { children?: React.ReactNode }) {
   const themed = React.useContext(ThemeContext);
@@ -985,8 +989,9 @@ function DropdownMenuSubContent({
     MenuPrimitive.Positioner.Props,
     "align" | "alignOffset" | "side" | "sideOffset"
   >) {
+  const portalContainer = React.useContext(PortalContainerContext)
   return (
-    <MenuPrimitive.Portal><ThemeScope>
+    <MenuPrimitive.Portal container={portalContainer}><ThemeScope>
       <MenuPrimitive.Positioner
         className="isolate z-50 outline-none"
         align={align}
@@ -1173,7 +1178,7 @@ function RollText({ className, children }: { className?: string; children: React
   const transition = { duration: reduceMotion ? 0 : 0.4, ease: easeOutCubic }
 
   return (
-    <span className={cn("relative block overflow-hidden", className)}>
+    <span data-item-title className={cn("relative block overflow-hidden", className)}>
       <motion.span
         className="block"
         initial={false}
@@ -1201,7 +1206,7 @@ function DropdownMenuItemTitle({ className, children }: { className?: string; ch
   const weight = bold ? "font-medium" : "font-normal"
 
   if (rollingText) return <RollText className={cn(weight, className)}>{children}</RollText>
-  return <span className={cn("block", weight, className)}>{children}</span>
+  return <span data-item-title className={cn("block", weight, className)}>{children}</span>
 }
 
 function DropdownMenuShortcut({
@@ -1384,10 +1389,11 @@ function Menubar({
   showDescriptions = false,
   size = "md",
   rounded = "lg",
+  labelMenu = "Menu",
   className,
   children,
   ...props
-}: MenubarPrimitive.Props & Partial<MenubarMotion>) {
+}: MenubarPrimitive.Props & Partial<MenubarMotion> & { labelMenu?: string }) {
   const id = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
   const activeRef = React.useRef<string | null>(null)
@@ -1535,7 +1541,7 @@ function Menubar({
       >
         {children as React.ReactNode}
       </MenubarPrimitive>
-      <MobileMenubar>{children as React.ReactNode}</MobileMenubar>
+      <MobileMenubar label={labelMenu}>{children as React.ReactNode}</MobileMenubar>
     </MenubarContext.Provider>
   )
 }
@@ -1971,8 +1977,9 @@ function DesktopMenubarContent({
     }
   }
 
+  const portalContainer = React.useContext(PortalContainerContext)
   return (
-    <MenuPrimitive.Portal><ThemeScope>
+    <MenuPrimitive.Portal container={portalContainer}><ThemeScope>
       <MenuPrimitive.Positioner
         anchor={anchor}
         className="isolate z-50 outline-none"
@@ -2270,7 +2277,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
   )
 }
 
-function MobileMenubar({ children }: { children: React.ReactNode }) {
+function MobileMenubar({ label = "Menu", children }: { label?: string; children: React.ReactNode }) {
   const reduceMotion = useReduceMotion()
   const [open, setOpen] = React.useState(false)
   const id = React.useId()
@@ -2306,13 +2313,13 @@ function MobileMenubar({ children }: { children: React.ReactNode }) {
           className="flex cursor-pointer items-center gap-2 rounded-md border border-[color-mix(in_oklch,var(--hx-foreground)_25%,transparent)] bg-(--hx-background) px-4 py-2.5 text-base font-medium transition-transform motion-reduce:transition-none active:scale-95 motion-reduce:active:scale-100"
         >
           <HamburgerIcon open={open} />
-          Menu
+          {label}
         </button>
         <AnimatePresence>
           {open && (
             <motion.nav
               id={id}
-              aria-label="Menu"
+              aria-label={label}
               data-slot="menubar-mobile-panel"
               // Pages with smooth scrolling (Lenis) would take the wheel; the menu scrolls itself
               data-lenis-prevent
@@ -2799,14 +2806,300 @@ const controls = {
   },
 }
 
-function MenubarDemo(props: Partial<ControlValues>) {
+const MENU_ICONS: Record<string, React.ComponentType> = {
+  cherry: CherryIcon,
+  citrus: CitrusIcon,
+  copy: CopyIcon,
+  file: FileIcon,
+  "file-plus": FilePlusIcon,
+  "file-text": FileTextIcon,
+  flame: FlameIcon,
+  "folder-open": FolderOpenIcon,
+  heart: HeartIcon,
+  leaf: LeafIcon,
+  moon: MoonIcon,
+  mountain: MountainIcon,
+  pencil: PencilIcon,
+  printer: PrinterIcon,
+  redo: RedoIcon,
+  share: ShareIcon,
+  sparkles: SparklesIcon,
+  table: TableIcon,
+  trash: Trash2Icon,
+  undo: UndoIcon,
+}
+
+/**
+ * One row of the menubar, in order. "menu" starts a menu of the bar; the rows
+ * after it fill its panel: "item", "label" (small heading), "separator",
+ * "checkbox", "radio" (consecutive radios form one choice), "submenu" and the
+ * "subitem" rows that follow it. Rows with a column (1, 2…) sit side by side.
+ */
+export interface MenubarRow {
+  type?: string
+  label?: string
+  description?: string
+  shortcut?: string
+  /** Built-in icon (see MENU_ICONS). */
+  iconName?: string
+  /** Any icon: replaces iconName. */
+  icon?: React.ReactNode
+  link?: string
+  newTab?: boolean
+  checked?: boolean
+  destructive?: boolean
+  column?: string
+}
+
+/** WordPress menu item: top level → menus, children → items, grandchildren → a submenu. */
+export interface MenubarMenuSetting {
+  label?: string
+  link?: string
+  newTab?: boolean
+  children?: MenubarMenuSetting[]
+}
+
+const DEFAULT_ROWS: MenubarRow[] = [
+  { type: "menu", label: "File" },
+  { type: "label", label: "Start" },
+  { label: "New brew", shortcut: "⌘N", iconName: "file-plus", description: "A blank recipe, ready to dial in." },
+  { label: "Duplicate", shortcut: "⌘D", iconName: "copy", description: "Copy this recipe and tweak it." },
+  { label: "Open recent", shortcut: "⌘O", iconName: "folder-open", description: "Browse everything you've saved." },
+  { type: "submenu", label: "Export" },
+  { type: "subitem", label: "As a recipe card", iconName: "file-text" },
+  { type: "subitem", label: "As a spreadsheet", iconName: "table" },
+  { type: "subitem", label: "As plain text", iconName: "file" },
+  { type: "separator" },
+  { label: "Share", shortcut: "⇧⌘S", iconName: "share", description: "Send a link your friends can brew from." },
+  { label: "Print", shortcut: "⌘P", iconName: "printer", description: "One page, kitchen friendly." },
+  { type: "menu", label: "Edit" },
+  { label: "Undo", shortcut: "⌘Z", iconName: "undo", description: "Step back one change." },
+  { label: "Redo", shortcut: "⇧⌘Z", iconName: "redo", description: "Put that change back." },
+  { label: "Rename brew", iconName: "pencil", description: "Give this brew a better name." },
+  { label: "Delete brew", iconName: "trash", destructive: true, description: "This can't be undone." },
+  { type: "menu", label: "View" },
+  { type: "checkbox", label: "Brew ratio", checked: true },
+  { type: "checkbox", label: "Timer", checked: true },
+  { type: "checkbox", label: "Tasting notes" },
+  { type: "menu", label: "Roast" },
+  { type: "label", label: "Roast level" },
+  { type: "radio", label: "Light" },
+  { type: "radio", label: "Medium", checked: true },
+  { type: "radio", label: "Dark" },
+  { type: "separator" },
+  { type: "label", label: "Method" },
+  { type: "radio", label: "Pour-over", checked: true },
+  { type: "radio", label: "Espresso" },
+  { type: "radio", label: "French press" },
+  { type: "menu", label: "Beans" },
+  { type: "label", label: "Single origin", column: "1" },
+  { label: "Ethiopia Guji", iconName: "citrus", description: "Jasmine, peach, black tea.", column: "1" },
+  { label: "Colombia Huila", iconName: "cherry", description: "Red apple, caramel, cocoa.", column: "1" },
+  { label: "Kenya Nyeri", iconName: "mountain", description: "Blackcurrant and bright acidity.", column: "1" },
+  { type: "label", label: "Blends & more", column: "2" },
+  { label: "House espresso", iconName: "flame", description: "Dark chocolate, built for milk.", column: "2" },
+  { label: "Swiss water decaf", iconName: "moon", description: "All the flavour, none of the buzz.", column: "2" },
+  { label: "Roaster's pick", iconName: "sparkles", description: "A new lot, only this month.", column: "2" },
+  { type: "separator" },
+  { label: "Favourites", iconName: "heart", description: "Everything you've starred." },
+  { label: "Browse all beans", iconName: "leaf", description: "Organic and direct-trade lots." },
+]
+
+/** WordPress menu → rows. */
+function rowsOfMenu(menu: MenubarMenuSetting[]): MenubarRow[] {
+  return menu.flatMap((top) => [
+    { type: "menu", label: top.label },
+    ...(top.children ?? []).flatMap((child): MenubarRow[] =>
+      child.children?.length
+        ? [
+            { type: "submenu", label: child.label },
+            ...child.children.map((sub) => ({ type: "subitem", label: sub.label, link: sub.link, newTab: sub.newTab })),
+          ]
+        : [{ label: child.label, link: child.link, newTab: child.newTab }]
+    ),
+  ])
+}
+
+function go(href?: string, newTab?: boolean) {
+  if (!href) return
+  if (newTab) window.open(href, "_blank", "noopener")
+  else window.location.assign(href)
+}
+
+type Entry = { row: MenubarRow; index: number }
+
+const typeOf = (row: MenubarRow) => row.type || "item"
+
+function MenubarDemo({
+  items,
+  menu,
+  textTip = "Tip: open a menu, then slide the pointer along the bar or press the arrow keys.",
+  labelMenu,
+  contentHidden = [],
+  ...props
+}: Partial<ControlValues> & {
+  items?: MenubarRow[]
+  menu?: MenubarMenuSetting[]
+  textTip?: string
+  labelMenu?: string
+  contentHidden?: string[]
+}) {
   const panel = useDemoControls(props)
   const { values } = panel
-  const [showRatio, setShowRatio] = React.useState(true)
-  const [showTimer, setShowTimer] = React.useState(true)
-  const [showNotes, setShowNotes] = React.useState(false)
-  const [roast, setRoast] = React.useState("medium")
-  const [method, setMethod] = React.useState("pour-over")
+  const rows = React.useMemo(
+    () => (menu?.length ? rowsOfMenu(menu) : items?.length ? items : DEFAULT_ROWS),
+    [items, menu]
+  )
+
+  // Ticks and radio choices, keyed by row (a radio group by its first row).
+  const initial = React.useMemo(() => {
+    const checks: Record<number, boolean> = {}
+    const radios: Record<number, string> = {}
+    let group = -1
+    rows.forEach((row, index) => {
+      const type = typeOf(row)
+      if (type === "checkbox") checks[index] = !!row.checked
+      if (type === "radio") {
+        if (group < 0) {
+          group = index
+          radios[group] = ""
+        }
+        if (row.checked && radios[group] === "") radios[group] = String(index)
+      } else group = -1
+    })
+    return { checks, radios }
+  }, [rows])
+  const [checks, setChecks] = React.useState(initial.checks)
+  const [radios, setRadios] = React.useState(initial.radios)
+  const [seen, setSeen] = React.useState(initial)
+  if (seen !== initial) {
+    setSeen(initial)
+    setChecks(initial.checks)
+    setRadios(initial.radios)
+  }
+
+  const iconOf = (row: MenubarRow) => {
+    if (row.icon) return row.icon
+    const Icon = row.iconName ? MENU_ICONS[row.iconName] : undefined
+    return Icon ? <Icon /> : undefined
+  }
+
+  const item = ({ row, index }: Entry) => (
+    <MenubarItem
+      key={index}
+      icon={iconOf(row)}
+      description={row.description || undefined}
+      variant={row.destructive ? "destructive" : undefined}
+      onClick={row.link ? () => go(row.link, row.newTab) : undefined}
+    >
+      {row.label ?? ""}
+      {row.shortcut ? <MenubarShortcut>{row.shortcut}</MenubarShortcut> : null}
+    </MenubarItem>
+  )
+
+  // Rows of one group, in order.
+  const renderRows = (entries: Entry[]) => {
+    const out: React.ReactNode[] = []
+    for (let i = 0; i < entries.length; i++) {
+      const entry = entries[i]
+      const { row, index } = entry
+      const type = typeOf(row)
+      if (type === "label") {
+        out.push(<MenubarLabel key={index}>{row.label}</MenubarLabel>)
+      } else if (type === "checkbox") {
+        out.push(
+          <MenubarCheckboxItem
+            key={index}
+            checked={!!checks[index]}
+            onCheckedChange={(checked: boolean) => {
+              setChecks((was) => ({ ...was, [index]: checked }))
+              if (checked) go(row.link, row.newTab)
+            }}
+          >
+            {row.label}
+          </MenubarCheckboxItem>
+        )
+      } else if (type === "radio") {
+        const group: Entry[] = []
+        while (i < entries.length && typeOf(entries[i].row) === "radio") group.push(entries[i++])
+        i--
+        const first = group[0].index
+        out.push(
+          <MenubarRadioGroup
+            key={first}
+            value={radios[first] ?? ""}
+            onValueChange={(value: unknown) => {
+              setRadios((was) => ({ ...was, [first]: String(value) }))
+              const chosen = rows[Number(value)]
+              go(chosen?.link, chosen?.newTab)
+            }}
+          >
+            {group.map((radio) => (
+              <MenubarRadioItem key={radio.index} value={String(radio.index)}>
+                {radio.row.label}
+              </MenubarRadioItem>
+            ))}
+          </MenubarRadioGroup>
+        )
+      } else if (type === "submenu") {
+        const subs: Entry[] = []
+        while (i + 1 < entries.length && typeOf(entries[i + 1].row) === "subitem") subs.push(entries[++i])
+        out.push(
+          <MenubarSub key={index}>
+            <MenubarSubTrigger>{row.label}</MenubarSubTrigger>
+            <MenubarSubContent>{subs.map(item)}</MenubarSubContent>
+          </MenubarSub>
+        )
+      } else {
+        out.push(item(entry))
+      }
+    }
+    return out
+  }
+
+  // A menu's panel: groups between separators; rows with a column sit side by side.
+  const renderPanel = (entries: Entry[]) => {
+    const segments: Entry[][] = [[]]
+    for (const entry of entries) {
+      if (typeOf(entry.row) === "separator") segments.push([])
+      else segments[segments.length - 1].push(entry)
+    }
+    const out: React.ReactNode[] = []
+    segments
+      .filter((segment) => segment.length)
+      .forEach((segment) => {
+        const key = segment[0].index
+        if (out.length) out.push(<MenubarSeparator key={`separator-${key}`} />)
+        if (segment.some((entry) => entry.row.column)) {
+          const columns = new Map<string, Entry[]>()
+          for (const entry of segment) {
+            const column = entry.row.column || "1"
+            columns.set(column, [...(columns.get(column) ?? []), entry])
+          }
+          out.push(
+            <MenubarColumns key={key}>
+              {[...columns.keys()].sort().map((column) => (
+                <MenubarGroup key={column}>{renderRows(columns.get(column) as Entry[])}</MenubarGroup>
+              ))}
+            </MenubarColumns>
+          )
+        } else if (segment.every((entry) => typeOf(entry.row) === "checkbox")) {
+          out.push(<React.Fragment key={key}>{renderRows(segment)}</React.Fragment>)
+        } else {
+          out.push(<MenubarGroup key={key}>{renderRows(segment)}</MenubarGroup>)
+        }
+      })
+    return out
+  }
+
+  const menus: { label: string; index: number; entries: Entry[] }[] = []
+  rows.forEach((row, index) => {
+    if (typeOf(row) === "menu") menus.push({ label: row.label ?? "", index, entries: [] })
+    else {
+      if (!menus.length) menus.push({ label: "Menu", index: -1, entries: [] })
+      menus[menus.length - 1].entries.push({ row, index })
+    }
+  })
 
   return (
     <div className="flex flex-col gap-3">
@@ -2834,163 +3127,22 @@ function MenubarDemo(props: Partial<ControlValues>) {
           showDescriptions={values.showDescriptions}
           size={values.size as MenubarSize}
           rounded={values.rounded as MenubarRounded}
+          labelMenu={labelMenu}
         >
-          <MenubarMenu>
-            <MenubarTrigger>File</MenubarTrigger>
-            <MenubarContent>
-              <MenubarGroup>
-                <MenubarLabel>Start</MenubarLabel>
-                <MenubarItem
-                  icon={<FilePlusIcon />}
-                  description="A blank recipe, ready to dial in."
-                >
-                  New brew <MenubarShortcut>⌘N</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem
-                  icon={<CopyIcon />}
-                  description="Copy this recipe and tweak it."
-                >
-                  Duplicate <MenubarShortcut>⌘D</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem
-                  icon={<FolderOpenIcon />}
-                  description="Browse everything you've saved."
-                >
-                  Open recent <MenubarShortcut>⌘O</MenubarShortcut>
-                </MenubarItem>
-                <MenubarSub>
-                  <MenubarSubTrigger>Export</MenubarSubTrigger>
-                  <MenubarSubContent>
-                    <MenubarItem icon={<FileTextIcon />}>As a recipe card</MenubarItem>
-                    <MenubarItem icon={<TableIcon />}>As a spreadsheet</MenubarItem>
-                    <MenubarItem icon={<FileIcon />}>As plain text</MenubarItem>
-                  </MenubarSubContent>
-                </MenubarSub>
-              </MenubarGroup>
-              <MenubarSeparator />
-              <MenubarGroup>
-                <MenubarItem
-                  icon={<ShareIcon />}
-                  description="Send a link your friends can brew from."
-                >
-                  Share <MenubarShortcut>⇧⌘S</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem icon={<PrinterIcon />} description="One page, kitchen friendly.">
-                  Print <MenubarShortcut>⌘P</MenubarShortcut>
-                </MenubarItem>
-              </MenubarGroup>
-            </MenubarContent>
-          </MenubarMenu>
-
-          <MenubarMenu>
-            <MenubarTrigger>Edit</MenubarTrigger>
-            <MenubarContent>
-              <MenubarGroup>
-                <MenubarItem icon={<UndoIcon />} description="Step back one change.">
-                  Undo <MenubarShortcut>⌘Z</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem icon={<RedoIcon />} description="Put that change back.">
-                  Redo <MenubarShortcut>⇧⌘Z</MenubarShortcut>
-                </MenubarItem>
-                <MenubarItem icon={<PencilIcon />} description="Give this brew a better name.">
-                  Rename brew
-                </MenubarItem>
-                <MenubarItem
-                  icon={<Trash2Icon />}
-                  variant="destructive"
-                  description="This can't be undone."
-                >
-                  Delete brew
-                </MenubarItem>
-              </MenubarGroup>
-            </MenubarContent>
-          </MenubarMenu>
-
-          <MenubarMenu>
-            <MenubarTrigger>View</MenubarTrigger>
-            <MenubarContent>
-              <MenubarCheckboxItem checked={showRatio} onCheckedChange={setShowRatio}>
-                Brew ratio
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem checked={showTimer} onCheckedChange={setShowTimer}>
-                Timer
-              </MenubarCheckboxItem>
-              <MenubarCheckboxItem checked={showNotes} onCheckedChange={setShowNotes}>
-                Tasting notes
-              </MenubarCheckboxItem>
-            </MenubarContent>
-          </MenubarMenu>
-
-          <MenubarMenu>
-            <MenubarTrigger>Roast</MenubarTrigger>
-            <MenubarContent>
-              <MenubarGroup>
-                <MenubarLabel>Roast level</MenubarLabel>
-                <MenubarRadioGroup value={roast} onValueChange={setRoast}>
-                  <MenubarRadioItem value="light">Light</MenubarRadioItem>
-                  <MenubarRadioItem value="medium">Medium</MenubarRadioItem>
-                  <MenubarRadioItem value="dark">Dark</MenubarRadioItem>
-                </MenubarRadioGroup>
-              </MenubarGroup>
-              <MenubarSeparator />
-              <MenubarGroup>
-                <MenubarLabel>Method</MenubarLabel>
-                <MenubarRadioGroup value={method} onValueChange={setMethod}>
-                  <MenubarRadioItem value="pour-over">Pour-over</MenubarRadioItem>
-                  <MenubarRadioItem value="espresso">Espresso</MenubarRadioItem>
-                  <MenubarRadioItem value="french-press">French press</MenubarRadioItem>
-                </MenubarRadioGroup>
-              </MenubarGroup>
-            </MenubarContent>
-          </MenubarMenu>
-
-          <MenubarMenu>
-            <MenubarTrigger>Beans</MenubarTrigger>
-            <MenubarContent>
-              {/* Two columns side by side, with a gap between them. */}
-              <MenubarColumns>
-                <MenubarGroup>
-                  <MenubarLabel>Single origin</MenubarLabel>
-                  <MenubarItem icon={<CitrusIcon />} description="Jasmine, peach, black tea.">
-                    Ethiopia Guji
-                  </MenubarItem>
-                  <MenubarItem icon={<CherryIcon />} description="Red apple, caramel, cocoa.">
-                    Colombia Huila
-                  </MenubarItem>
-                  <MenubarItem icon={<MountainIcon />} description="Blackcurrant and bright acidity.">
-                    Kenya Nyeri
-                  </MenubarItem>
-                </MenubarGroup>
-                <MenubarGroup>
-                  <MenubarLabel>Blends & more</MenubarLabel>
-                  <MenubarItem icon={<FlameIcon />} description="Dark chocolate, built for milk.">
-                    House espresso
-                  </MenubarItem>
-                  <MenubarItem icon={<MoonIcon />} description="All the flavour, none of the buzz.">
-                    Swiss water decaf
-                  </MenubarItem>
-                  <MenubarItem icon={<SparklesIcon />} description="A new lot, only this month.">
-                    Roaster&apos;s pick
-                  </MenubarItem>
-                </MenubarGroup>
-              </MenubarColumns>
-              <MenubarSeparator />
-              <MenubarGroup>
-                <MenubarItem icon={<HeartIcon />} description="Everything you've starred.">
-                  Favourites
-                </MenubarItem>
-                <MenubarItem icon={<LeafIcon />} description="Organic and direct-trade lots.">
-                  Browse all beans
-                </MenubarItem>
-              </MenubarGroup>
-            </MenubarContent>
-          </MenubarMenu>
+          {menus.map((group) => (
+            <MenubarMenu key={group.index}>
+              <MenubarTrigger>{group.label}</MenubarTrigger>
+              <MenubarContent>{renderPanel(group.entries)}</MenubarContent>
+            </MenubarMenu>
+          ))}
         </Menubar>
 
       </div>
-      <p className="text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
-        Tip: open a menu, then slide the pointer along the bar or press the arrow keys.
-      </p>
+      {textTip && !contentHidden.includes("tip") && (
+        <p className="text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
+          {textTip}
+        </p>
+      )}
 
     </div>
   )
@@ -3019,15 +3171,27 @@ export interface AnimatedMenubarProps extends Partial<ControlValues> {
   theme?: AnimatedMenubarTheme;
   mode?: AnimatedMenubarMode;
   className?: string;
+  /** The menubar, row by row (empty: the demo menus). */
+  items?: MenubarRow[];
+  /** Items of a WordPress menu: they replace `items`. */
+  menu?: MenubarMenuSetting[];
+  textTip?: string;
+  labelMenu?: string;
+  /** Pieces left out: "tip". */
+  contentHidden?: string[];
 }
 
 export default function AnimatedMenubar({ theme = "caffeine", mode = "dark", className, ...props }: AnimatedMenubarProps) {
   const themed = themeProps(theme, mode);
+  const portal = React.useRef<HTMLDivElement | null>(null);
   return (
     <ThemeContext.Provider value={themed}>
-      <div {...themed} className={cn("w-full text-(--hx-foreground) motion-reduce:transition-none motion-reduce:**:transition-none [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
-        <MenubarDemo {...props} />
-      </div>
+      <PortalContainerContext.Provider value={portal}>
+        <div {...themed} className={cn("w-full text-(--hx-foreground) motion-reduce:transition-none motion-reduce:**:transition-none [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
+          <MenubarDemo {...props} />
+          <div ref={portal} className="contents" />
+        </div>
+      </PortalContainerContext.Provider>
     </ThemeContext.Provider>
   );
 }

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: trigger, texts and options are props; the drawer opens inside the component (its styles reach it).
 "use client";
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
@@ -279,6 +280,15 @@ function themeProps(theme: AnimatedDrawerTheme = "default", mode: AnimatedDrawer
 }
 
 const ThemeContext = React.createContext(themeProps());
+
+// Popups open in this element of the component rather than at the end of the page.
+const PortalContainerContext = React.createContext<React.RefObject<HTMLDivElement | null> | undefined>(undefined);
+
+function go(href?: string, newTab?: boolean) {
+  if (!href) return;
+  if (newTab) window.open(href, "_blank", "noopener");
+  else window.location.assign(href);
+}
 
 function ThemeScope({ children }: { children?: React.ReactNode }) {
   const themed = React.useContext(ThemeContext);
@@ -665,6 +675,7 @@ function DrawerContent({
     tiltOnSwipe,
     openAnimation,
   } = useDrawer()
+  const portalContainer = React.useContext(PortalContainerContext)
   const fade = openAnimation === "fade"
   const swipeAxis =
     swipeDirection === "down" || swipeDirection === "up" ? "y" : "x"
@@ -692,7 +703,7 @@ function DrawerContent({
   )
 
   return (
-    <DrawerPortal data-slot="drawer-portal"><ThemeScope>
+    <DrawerPortal data-slot="drawer-portal" container={portalContainer}><ThemeScope>
       {modal === true && (
         <DrawerOverlay data-snap-points={hasSnapPoints ? "" : undefined} />
       )}
@@ -921,7 +932,33 @@ const controls = {
   scaleBackground: { group: "Motion", type: "checkbox", label: "Shrink page behind", value: true },
 }
 
-function DrawerDemo(props: Partial<ControlValues>) {
+export type DrawerOption = { name?: string; notes?: string; link?: string; newTab?: boolean }
+
+export type DrawerContentProps = {
+  labelTrigger?: string
+  title?: string
+  description?: string
+  roasts?: DrawerOption[]
+  labelClose?: string
+  textTip?: string
+  /** Pieces left out: "title", "text", "close" (the close link), "tip". */
+  contentHidden?: string[]
+}
+
+function DrawerDemo({
+  labelTrigger = "Choose a roast",
+  title = "Next box",
+  description = "Pick the roast for Friday's delivery.",
+  roasts: roastsProp,
+  labelClose = "Close",
+  textTip = "Tip: drag the drawer back towards its edge to close it.",
+  contentHidden = [],
+  ...props
+}: Partial<ControlValues> & DrawerContentProps) {
+  const list: DrawerOption[] = roastsProp?.length ? roastsProp : roasts
+  const shown = (key: string) => !contentHidden.includes(key)
+  const heading = shown("title") ? title : ""
+  const text = shown("text") ? description : ""
   const panel = useDemoControls(props)
   const { side, scaleBackground, openAnimation, ...options } = panel.values
   const direction = SIDES[side as keyof typeof SIDES]
@@ -944,18 +981,21 @@ function DrawerDemo(props: Partial<ControlValues>) {
                 className="h-auto px-5 py-2.5 text-lg"
                 render={<Button variant="outline" />}
               >
-                Choose a roast
+                {labelTrigger}
               </DrawerTrigger>
               <DrawerContent>
                 <div className="flex w-full flex-1 flex-col">
-                  <DrawerHeader>
-                    <DrawerTitle>Next box</DrawerTitle>
-                    <DrawerDescription>Pick the roast for Friday&apos;s delivery.</DrawerDescription>
-                  </DrawerHeader>
+                  {(heading || text) && (
+                    <DrawerHeader>
+                      {heading && <DrawerTitle>{heading}</DrawerTitle>}
+                      {text && <DrawerDescription>{text}</DrawerDescription>}
+                    </DrawerHeader>
+                  )}
                   <div className="flex flex-col gap-3 px-6 py-2 max-sm:px-4">
-                    {roasts.map((roast) => (
+                    {list.map((roast, index) => (
                       <DrawerClose
-                        key={roast.name}
+                        key={index}
+                        onClick={() => go(roast.link, roast.newTab)}
                         render={
                           // Hover leaves the background alone; the text rolls, like the trigger.
                           <Button
@@ -966,15 +1006,15 @@ function DrawerDemo(props: Partial<ControlValues>) {
                         }
                       >
                         <span className="font-medium">
-                          <RollText>{roast.name}</RollText>
+                          <RollText>{roast.name ?? ""}</RollText>
                         </span>
-                        <span className="text-(--hx-muted-foreground) transition-colors duration-300 group-hover/roll:text-(--hx-primary-foreground)/80 motion-reduce:transition-none">
+                        {roast.notes && <span className="text-(--hx-muted-foreground) transition-colors duration-300 group-hover/roll:text-(--hx-primary-foreground)/80 motion-reduce:transition-none">
                           <RollText>{roast.notes}</RollText>
-                        </span>
+                        </span>}
                       </DrawerClose>
                     ))}
                   </div>
-                  <DrawerFooter>
+                  {labelClose && shown("close") && <DrawerFooter>
                     <DrawerClose
                       render={
                         <Button
@@ -986,17 +1026,19 @@ function DrawerDemo(props: Partial<ControlValues>) {
                     >
                       {/* An underline draws in from the left on hover and leaves to the right. */}
                       <span className="relative after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out group-hover/line:after:origin-left group-hover/line:after:scale-x-100 group-focus-visible/line:after:origin-left group-focus-visible/line:after:scale-x-100 motion-reduce:after:transition-none">
-                        Close
+                        {labelClose}
                       </span>
                     </DrawerClose>
-                  </DrawerFooter>
+                  </DrawerFooter>}
                 </div>
               </DrawerContent>
             </Drawer>
           </div>
-          <p className="text-center text-sm text-(--hx-muted-foreground)">
-            Tip: drag the drawer back towards its edge to close it.
-          </p>
+          {textTip && shown("tip") && (
+            <p className="text-center text-sm text-(--hx-muted-foreground)">
+              {textTip}
+            </p>
+          )}
         </DrawerIndent>
       </div>
 
@@ -1023,7 +1065,7 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedDrawerProps extends Partial<ControlValues> {
+export interface AnimatedDrawerProps extends Partial<ControlValues>, DrawerContentProps {
   theme?: AnimatedDrawerTheme;
   mode?: AnimatedDrawerMode;
   className?: string;
@@ -1031,13 +1073,17 @@ export interface AnimatedDrawerProps extends Partial<ControlValues> {
 
 export default function AnimatedDrawer({ theme = "spotify", mode = "dark", className, ...props }: AnimatedDrawerProps) {
   const themed = themeProps(theme, mode);
+  const portal = React.useRef<HTMLDivElement | null>(null);
   return (
     <ThemeContext.Provider value={themed}>
-      <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
-        <ReducedMotionConfig>
-          <DrawerDemo {...props} />
-        </ReducedMotionConfig>
-      </div>
+      <PortalContainerContext.Provider value={portal}>
+        <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
+          <ReducedMotionConfig>
+            <DrawerDemo {...props} />
+          </ReducedMotionConfig>
+          <div ref={portal} className="contents" />
+        </div>
+      </PortalContainerContext.Provider>
     </ThemeContext.Provider>
   );
 }
