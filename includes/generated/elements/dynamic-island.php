@@ -48,4 +48,34 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'palette' => [
+		'foreground',
+	],
+	'parts' => [
+		[
+			'key' => 'island',
+			'label' => 'Island',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'silentLabel',
+			'label' => 'Silent label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'ringLabel',
+			'label' => 'Ring label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'timerLabel',
+			'label' => 'Timer label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'timer',
+			'label' => 'Timer',
+			'type' => 'text',
+		],
+	],
 ];

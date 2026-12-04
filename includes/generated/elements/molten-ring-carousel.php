@@ -288,4 +288,32 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'muted',
+	],
+	'parts' => [
+		[
+			'key' => 'brand',
+			'label' => 'Brand',
+			'type' => 'text',
+		],
+		[
+			'key' => 'index',
+			'label' => 'Index',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta',
+			'type' => 'text',
+		],
+	],
 ];

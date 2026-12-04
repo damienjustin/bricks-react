@@ -172,4 +172,26 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'hint',
+			'label' => 'Scroll hint',
+			'type' => 'text',
+		],
+		[
+			'key' => 'soundButton',
+			'label' => 'Sound button',
+			'type' => 'button',
+		],
+	],
 ];

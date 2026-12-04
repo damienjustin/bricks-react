@@ -324,70 +324,134 @@ msgid "%s pages"
 msgstr ""
 
 #: includes/class-element.php:78
-msgid "Appearance"
+msgid "Component text"
 msgstr ""
 
-#: includes/class-element.php:83
-msgid "Loading & behaviour"
+#: includes/class-element.php:85
+msgid "Component colors"
 msgstr ""
 
 #: includes/class-element.php:96
-msgid "HTML tag"
-msgstr ""
-
-#: includes/class-element.php:111
-msgid "Wrapper tag, for SEO and document outline."
-msgstr ""
-
-#: includes/class-element.php:123
-msgid "Link"
+msgid "Loading & behaviour"
 msgstr ""
 
 #: includes/class-element.php:125
-msgid "Opened when the visitor completes the interaction."
+msgid "Background"
+msgstr ""
+
+#: includes/class-element.php:125
+msgid "Painted over the Background settings of this tab."
+msgstr ""
+
+#: includes/class-element.php:127
+msgid "Secondary text"
+msgstr ""
+
+#: includes/class-element.php:128
+msgid "Surfaces"
+msgstr ""
+
+#: includes/class-element.php:128
+msgid "Behind images while they load, and secondary surfaces."
+msgstr ""
+
+#: includes/class-element.php:129
+msgid "Borders"
 msgstr ""
 
 #: includes/class-element.php:130
-msgid "Link delay (ms)"
+msgid "Accent"
 msgstr ""
 
-#: includes/class-element.php:134
-msgid "Lets the animation finish before navigating."
-msgstr ""
-
-#: includes/class-element.php:142
-msgid "Color scheme"
-msgstr ""
-
-#: includes/class-element.php:150
-msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well."
+#: includes/class-element.php:131
+msgid "Text on accent"
 msgstr ""
 
 #: includes/class-element.php:157
+msgid "Typography"
+msgstr ""
+
+#: includes/class-element.php:168
+msgid "Background color"
+msgstr ""
+
+#: includes/class-element.php:175
+msgid "Border"
+msgstr ""
+
+#: includes/class-element.php:183
+msgid "Size"
+msgstr ""
+
+#: includes/class-element.php:190
+msgid "Width and height of round buttons. Text buttons keep their own width: use Padding."
+msgstr ""
+
+#: includes/class-element.php:196
+msgid "Padding"
+msgstr ""
+
+#: includes/class-element.php:211
+msgid "HTML tag"
+msgstr ""
+
+#: includes/class-element.php:226
+msgid "Wrapper tag, for SEO and document outline."
+msgstr ""
+
+#: includes/class-element.php:238
+msgid "Link"
+msgstr ""
+
+#: includes/class-element.php:240
+msgid "Opened when the visitor completes the interaction."
+msgstr ""
+
+#: includes/class-element.php:245
+msgid "Link delay (ms)"
+msgstr ""
+
+#: includes/class-element.php:249
+msgid "Lets the animation finish before navigating."
+msgstr ""
+
+#: includes/class-element.php:257
+msgid "Color scheme"
+msgstr ""
+
+#: includes/class-element.php:265
+msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it."
+msgstr ""
+
+#: includes/class-element.php:279
+msgid "Applies to all the text of the component, over its own styles."
+msgstr ""
+
+#: includes/class-element.php:286
 msgid "Load"
 msgstr ""
 
-#: includes/class-element.php:161
+#: includes/class-element.php:290
 msgid "When near the viewport"
 msgstr ""
 
-#: includes/class-element.php:162
+#: includes/class-element.php:291
 msgid "Immediately"
 msgstr ""
 
-#: includes/class-element.php:165
+#: includes/class-element.php:294
 msgid "Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen."
 msgstr ""
 
-#: includes/class-element.php:170
+#: includes/class-element.php:299
 msgid "Keep animated for reduced motion"
 msgstr ""
 
-#: includes/class-element.php:172
+#: includes/class-element.php:301
 msgid "Only used when “Respect reduced motion” is enabled in Settings › React Bits."
 msgstr ""
 
-#: includes/class-element.php:219
+#: includes/class-element.php:348
 msgid "React Bits: compiled scripts missing (assets/dist). Install the bricks-react-bits.zip of a GitHub release."
 msgstr ""
 

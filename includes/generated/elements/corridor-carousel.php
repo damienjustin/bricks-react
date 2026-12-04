@@ -321,4 +321,27 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'muted',
+	],
+	'parts' => [
+		[
+			'key' => 'captionBar',
+			'label' => 'Caption bar',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta',
+			'type' => 'text',
+		],
+	],
 ];

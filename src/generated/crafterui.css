@@ -1604,6 +1604,7 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.178 0 0);
   color: var(--foreground);
+  text-align: start;
 }
 .rbb-cui.dark,
 .dark .rbb-cui {
@@ -1626,6 +1627,12 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+}
+.rbb-cui [data-rbb-fs] {
+  font-size: var(--rbb-fs);
+}
+.rbb-cui [data-rbb-c] {
+  color: var(--rbb-c);
 }
 .rbb-cui * {
   border-color: var(--color-border);

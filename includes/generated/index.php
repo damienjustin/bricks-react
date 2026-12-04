@@ -17,6 +17,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -177,6 +178,7 @@ return [
 		'layout' => 'text',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -417,6 +419,7 @@ return [
 		'layout' => 'text',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -433,6 +436,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -449,6 +453,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -529,6 +534,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -610,6 +616,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -626,6 +633,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -658,6 +666,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -674,6 +683,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -707,6 +717,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -790,6 +801,7 @@ return [
 		'layout' => 'overlay',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -806,6 +818,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -822,6 +835,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -838,6 +852,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -886,6 +901,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -902,6 +918,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -918,6 +935,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -934,6 +952,7 @@ return [
 		'layout' => 'overlay',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -949,6 +968,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -966,6 +986,7 @@ return [
 		'nestable' => true,
 		'slots' => 'named',
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -982,6 +1003,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -999,6 +1021,7 @@ return [
 		'nestable' => true,
 		'slots' => 'named',
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1015,6 +1038,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1030,6 +1054,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1064,6 +1089,7 @@ return [
 		'nestable' => true,
 		'slots' => 'wrap',
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1113,6 +1139,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1129,6 +1156,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1226,6 +1254,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1337,6 +1366,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1368,6 +1398,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1385,6 +1416,7 @@ return [
 		'nestable' => true,
 		'slots' => 'wrap',
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1401,6 +1433,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1432,6 +1465,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1448,6 +1482,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1528,6 +1563,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1608,6 +1644,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1640,6 +1677,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1656,6 +1694,7 @@ return [
 		'layout' => 'fill',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1718,6 +1757,7 @@ return [
 		'layout' => 'block',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1783,6 +1823,7 @@ return [
 		'nestable' => true,
 		'slots' => 'wrap',
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1816,6 +1857,7 @@ return [
 		'nestable' => true,
 		'slots' => 'wrap',
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1884,6 +1926,7 @@ return [
 		'nestable' => true,
 		'slots' => 'list',
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1946,6 +1989,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1962,6 +2006,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1978,6 +2023,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -1993,6 +2039,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2008,6 +2055,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2023,6 +2071,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2038,6 +2087,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2053,6 +2103,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2069,6 +2120,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2085,6 +2137,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2101,6 +2154,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2116,6 +2170,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2132,6 +2187,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2148,6 +2204,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2164,6 +2221,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2180,6 +2238,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2195,6 +2254,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2211,6 +2271,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2227,6 +2288,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2242,6 +2304,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2258,6 +2321,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2274,6 +2338,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2290,6 +2355,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2306,6 +2372,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2321,6 +2388,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2337,6 +2405,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2353,6 +2422,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2369,6 +2439,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2384,6 +2455,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2400,6 +2472,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2415,6 +2488,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2430,6 +2504,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2446,6 +2521,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2462,6 +2538,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2478,6 +2555,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2494,6 +2572,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2509,6 +2588,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2524,6 +2604,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2540,6 +2621,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2556,6 +2638,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2572,6 +2655,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2588,6 +2672,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2604,6 +2689,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2620,6 +2706,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2636,6 +2723,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2652,6 +2740,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2668,6 +2757,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2683,6 +2773,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2698,6 +2789,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2714,6 +2806,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2730,6 +2823,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2746,6 +2840,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2761,6 +2856,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2777,6 +2873,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2792,6 +2889,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2808,6 +2906,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2823,6 +2922,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2839,6 +2939,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2854,6 +2955,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2870,6 +2972,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2886,6 +2989,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2902,6 +3006,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2917,6 +3022,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2933,6 +3039,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2949,6 +3056,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2964,6 +3072,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2979,6 +3088,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -2994,6 +3104,7 @@ return [
 		'layout' => 'background',
 		'nestable' => true,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3432,6 +3543,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'theme' => 'light',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3448,6 +3560,7 @@ return [
 		'layout' => 'inline',
 		'nestable' => false,
 		'theme' => 'dark',
+		'text' => false,
 		'keywords' => [
 			'react bits',
 			'react',
@@ -3725,6 +3838,7 @@ return [
 		'nestable' => false,
 		'theme' => 'light',
 		'library' => 'crafterui',
+		'text' => false,
 		'keywords' => [
 			'crafterui',
 			'react',
@@ -3807,6 +3921,7 @@ return [
 		'nestable' => false,
 		'theme' => 'light',
 		'library' => 'crafterui',
+		'text' => false,
 		'keywords' => [
 			'crafterui',
 			'react',

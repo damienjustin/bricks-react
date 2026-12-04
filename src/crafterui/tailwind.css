@@ -68,6 +68,8 @@
   --input: oklch(0.922 0 0);
   --ring: oklch(0.178 0 0);
   color: var(--foreground);
+  /* Laid out for left-aligned text, whatever the page around sets. */
+  text-align: start;
 }
 
 :root.dark,
@@ -91,6 +93,16 @@
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.556 0 0);
+}
+
+/* Inline font sizes and colours of the parts Bricks styles, moved to variables
+   by the crafterui-parts plugin (vite.config.ts): a Bricks setting on the part
+   is more specific and wins, otherwise the component's own value applies. */
+[data-rbb-fs] {
+  font-size: var(--rbb-fs);
+}
+[data-rbb-c] {
+  color: var(--rbb-c);
 }
 
 @layer base {

@@ -150,4 +150,21 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'prefix',
+			'label' => 'Prefix',
+			'type' => 'text',
+		],
+	],
 ];

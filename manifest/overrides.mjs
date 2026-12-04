@@ -37,6 +37,7 @@ const tags = (def = 'div', list = ['div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'p
   default: def
 });
 const items = (fields, extra = {}) => ({ kind: 'items', fields, ...extra });
+const part = (key, label, match, type = 'text') => ({ key, label, match, type });
 const BLEND = [
   'normal', 'multiply', 'screen', 'overlay', 'darken', 'lighten', 'color-dodge', 'color-burn',
   'hard-light', 'soft-light', 'difference', 'exclusion', 'hue', 'saturation', 'color', 'luminosity'
@@ -123,7 +124,8 @@ export default {
   ParticleText: { layout: 'fill' },
   MetallicPaint: { layout: 'fill' },
   CurvedLoop: { layout: 'block' },
-  TextLoop: { layout: 'block' },
+  // Measures its text with its own Font size: the Style tab's Component text would break the loop.
+  TextLoop: { layout: 'block', textStyle: false },
   WarpText: { layout: 'block' },
 
   /* ───────────────────────── Animations ───────────────────────── */
@@ -184,7 +186,9 @@ export default {
   },
   BorderGlow: { layout: 'inline', slots: { mode: 'wrap' }, children: block('Border Glow') },
   BounceCards: { props: { images: { kind: 'images', label: 'Images', demo: [1, 2, 3, 4, 5].map(n => IMG(n + 30)) }, transformStyles: { kind: 'strings', label: 'Card transforms' } } },
+  // Text shown only once opened or hovered: keep Component text although the check sees none.
   BubbleMenu: {
+    textStyle: true,
     layout: 'fill',
     props: {
       logo: { kind: 'image', label: 'Logo', fallback: 'assets/img/logo-dark.svg' },
@@ -224,9 +228,10 @@ export default {
     }
   },
   CircularCarousel: { layout: 'fill', props: { items: items({ src: F.image(), title: F.text('Title'), subtitle: F.text('Subtitle'), alt: F.text('Alt text') }, { title: 'title' }) } },
-  CircularGallery: { layout: 'fill', props: { fontUrl: { kind: 'text', description: 'Font for the titles: a stylesheet URL or a font file (.woff2, .woff, .ttf, .otf). Its family replaces the one in Font. Leave empty to use Figtree, shipped with the plugin.' }, items: items({ image: F.image(), text: F.text('Text'), description: F.text('Description'), alt: F.text('Alt text') }, { title: 'text' }) } },
+  // Lays out its labels from its own Font and Text color settings.
+  CircularGallery: { textStyle: false, layout: 'fill', props: { fontUrl: { kind: 'text', description: 'Font for the titles: a stylesheet URL or a font file (.woff2, .woff, .ttf, .otf). Its family replaces the one in Font. Leave empty to use Figtree, shipped with the plugin.' }, items: items({ image: F.image(), text: F.text('Text'), description: F.text('Description'), alt: F.text('Alt text') }, { title: 'text' }) } },
   Counter: { props: { format: false, prefix: { kind: 'text' }, suffix: { kind: 'text' }, digitStyle: false } },
-  CurvedInput: { props: { icon: icon() } },
+  CurvedInput: { textStyle: false, props: { icon: icon() } },
   DecayCard: { layout: 'inline', slots: { mode: 'wrap' }, children: [] },
   DepthCarousel: { props: { items: items({ image: F.image(), alt: F.text('Alt text') }) } },
   Dock: { layout: 'fill',
@@ -415,6 +420,7 @@ export default {
     }
   },
   TiltedCard: {
+    textStyle: true,
     props: {
       children: false,
       TiltedCardLayer: false,
@@ -476,7 +482,7 @@ export default {
     props: { children: childrenText('Hold to confirm', 'Label'), doneLabel: { kind: 'text' }, icon: icon(), doneIcon: icon('Done icon') }
   },
   JellyRadio: { props: { items: items({ value: F.text('Value'), label: F.text('Label'), icon: F.icon(), disabled: F.bool('Disabled') }, { title: 'label' }) } },
-  PeekRating: { props: { icon: icon(), labels: { kind: 'strings', label: 'Labels' } } },
+  PeekRating: { textStyle: true, props: { icon: icon(), labels: { kind: 'strings', label: 'Labels' } } },
   PromptBar: {
     props: {
       sources: items({ key: F.text('Key'), name: F.text('Name'), description: F.text('Description'), icon: F.icon(), attach: F.bool('Attach') }, { title: 'name' }),
@@ -529,6 +535,12 @@ export default {
     props: { content: { kind: 'text', default: 'Tooltip content' }, shortcut: { kind: 'text' }, children: false, WarmTooltipGroup: false }
   },
   /* ───────────────────────── CrafterUI ───────────────────────── */
+  // `parts`: pieces of the component styled from the Bricks Style tab. `match`
+  // is a unique piece of the element's class string in the CrafterUI source:
+  // the build tags that element with data-rbb-part (vite.config.ts) and fails
+  // if the string is gone or ambiguous after a CrafterUI update.
+  // Types: text (typography), button (+ background, border, size),
+  // surface (background, border, padding).
   // Item lists use the same demo photos as React Bits; controlled props
   // (index, open, state) are left to the component's own default* props.
   ArrowTooltip: {
@@ -540,7 +552,10 @@ export default {
       side: { kind: 'select', options: ['top', 'right', 'bottom', 'left'], default: 'top' },
       sideOffset: { kind: 'number', label: 'Distance', default: 6 },
       delayDuration: { kind: 'number', label: 'Delay (ms)', default: 0 }
-    }
+    },
+    parts: [
+      part('trigger', 'Trigger text', 'cursor-default text-lg font-medium')
+    ]
   },
   CorridorCarousel: {
     layout: 'fill',
@@ -550,9 +565,19 @@ export default {
         { image: F.image(), title: F.text('Title'), meta: F.text('Meta') },
         { title: 'title', default: ['Prismatic', 'Ember', 'Portal', 'Ribbon', 'Celestial', 'Uplight', 'Marble', 'Launch'].map((title, i) => ({ image: { url: IMG(i + 90), external: true }, title, meta: String(34 + i * 7).padStart(4, '0') })) }
       )
-    }
+    },
+    parts: [
+      part('captionBar', 'Caption bar', 'bg-background/85 absolute inset-x-0 bottom-0', 'surface'),
+      part('title', 'Title', 'truncate font-medium tracking-tight'),
+      part('meta', 'Meta', 'text-muted-foreground shrink-0 tabular-nums')
+    ]
   },
-  CountdownTimer: { layout: 'fill' },
+  CountdownTimer: { layout: 'fill', parts: [
+      part('label', 'Label', 'relative max-w-[12ch] text-[0.7rem]'),
+      part('digits', 'Digits', 'flex items-baseline leading-none font-bold'),
+      part('playButton', 'Play button', 'justify-center rounded-full text-white transition-transform', 'button'),
+      part('resetButton', 'Reset button', 'rounded-full bg-black/[0.06] shadow-sm', 'button')
+    ] },
   DitherHelixCarousel: {
     layout: 'fill',
     props: {
@@ -560,9 +585,20 @@ export default {
         { image: F.image(), title: F.text('Title') },
         { title: 'title', default: ['Field', 'Signal', 'Drift', 'Bloom', 'Tide', 'Ember', 'Halo', 'North'].map((title, i) => ({ image: { url: IMG(i + 100), external: true }, title })) }
       )
-    }
+    },
+    parts: [
+      part('brand', 'Brand', 'absolute top-[6%] left-[5%] text-sm'),
+      part('title', 'Title', 'absolute bottom-[7%] left-[5%] text-2xl'),
+      part('counter', 'Counter', 'text-muted-foreground pointer-events-none absolute right-[5%]')
+    ]
   },
-  DynamicIsland: { layout: 'inline', props: { state: false } },
+  DynamicIsland: { layout: 'inline', props: { state: false }, parts: [
+      part('island', 'Island', 'w-fit overflow-hidden bg-black', 'surface'),
+      part('silentLabel', 'Silent label', 'whitespace-nowrap text-[#FD4F30]'),
+      part('ringLabel', 'Ring label', 'whitespace-nowrap text-white"'),
+      part('timerLabel', 'Timer label', '"text-sm font-semibold"'),
+      part('timer', 'Timer', '"text-2xl font-semibold tabular-nums"')
+    ] },
   GlassLensCarousel: {
     layout: 'fill',
     props: {
@@ -570,11 +606,21 @@ export default {
         { image: F.image(), title: F.text('Title'), caption: F.text('Caption') },
         { title: 'title', default: ['Morning light', 'Salt flats', 'Night drive', 'Glasshouse', 'Low tide', 'Old town'].map((title, i) => ({ image: { url: IMG(i + 110), external: true }, title, caption: 'Drag or click to explore' })) }
       )
-    }
+    },
+    parts: [
+      part('brand', 'Brand', 'absolute top-[6%] left-[5%] text-sm'),
+      part('title', 'Title', 'text-2xl leading-none font-medium tracking-tight'),
+      part('caption', 'Caption', 'text-muted-foreground mt-1.5 text-sm'),
+      part('counter', 'Counter', 'text-muted-foreground pointer-events-none absolute right-[5%]'),
+      part('closeButton', 'Close button', 'border-border bg-background/70 text-foreground', 'button')
+    ]
   },
   HandwrittenResponse: {
     layout: 'block',
-    props: { children: { kind: 'textarea', label: 'Text', default: 'Thanks for reaching out. I read every message myself and will get back to you soon.' } }
+    props: { children: { kind: 'textarea', label: 'Text', default: 'Thanks for reaching out. I read every message myself and will get back to you soon.' } },
+    parts: [
+      part('text', 'Text', 'font-[Caveat] text-[1.75rem]')
+    ]
   },
   HeroCarousel: {
     layout: 'fill',
@@ -593,9 +639,21 @@ export default {
           }))
         }
       )
-    }
+    },
+    parts: [
+      part('backdrop', 'Backdrop', 'overflow-hidden bg-black text-white select-none', 'surface'),
+      part('brand', 'Brand', 'font-semibold tracking-[0.06em]'),
+      part('title', 'Title', 'font-semibold leading-[0.88] tracking-[-0.03em]'),
+      part('credit', 'Credit', 'font-mono uppercase tracking-[0.14em] opacity-80'),
+      part('details', 'Details', 'font-mono whitespace-nowrap uppercase'),
+      part('counter', 'Counter', 'flex justify-between font-mono tabular-nums')
+    ]
   },
-  LetterReveal: { layout: 'block', props: { sound: { kind: 'bool', label: 'Sound', description: 'A soft click as each letter lands (needs a first click or key press on the page).' } } },
+  LetterReveal: { layout: 'block', props: { sound: { kind: 'bool', label: 'Sound', description: 'A soft click as each letter lands (needs a first click or key press on the page).' } }, parts: [
+      part('text', 'Text', 'text-center text-[9cqw] leading-[0.98]'),
+      part('hint', 'Scroll hint', 'text-muted-foreground text-xs leading-tight tracking-[0.22em] uppercase'),
+      part('soundButton', 'Sound button', 'text-muted-foreground hover:text-foreground hover:bg-foreground/10', 'button')
+    ] },
   MercuryDial: {
     layout: 'inline',
     props: {
@@ -616,7 +674,10 @@ export default {
         { label: F.text('Label'), icon: F.icon() },
         { title: 'label', default: [['Heading', 'ti-text'], ['Image', 'ti-image'], ['Gallery', 'ti-gallery'], ['Quote', 'ti-quote-left'], ['Divider', 'ti-line-dashed']].map(([label, i]) => ({ label, icon: { library: 'themify', icon: i } })) }
       )
-    }
+    },
+    parts: [
+      part('item', 'Menu item', 'text-foreground/85 hover:text-foreground hover:bg-foreground/5 focus-visible:outline-foreground flex w-full')
+    ]
   },
   MoltenRingCarousel: {
     layout: 'fill',
@@ -625,7 +686,13 @@ export default {
         { image: F.image(), title: F.text('Title'), meta: F.text('Meta') },
         { title: 'title', default: ['Orbit', 'Vessel', 'Spectrum', 'Garden', 'Mirage', 'Current', 'Vapor', 'Canopy'].map((title, i) => ({ image: { url: IMG(i + 130), external: true }, title, meta: `No. ${i + 1}` })) }
       )
-    }
+    },
+    parts: [
+      part('brand', 'Brand', 'absolute top-[6%] left-[5%] text-sm'),
+      part('index', 'Index', 'text-muted-foreground text-xs tabular-nums'),
+      part('title', 'Title', 'mt-1 text-xl leading-none font-medium'),
+      part('meta', 'Meta', 'text-muted-foreground pointer-events-none absolute top-1/2 right-[5%]')
+    ]
   },
   SpineAccordion: {
     layout: 'fill',
@@ -635,7 +702,11 @@ export default {
         { title: F.text('Title'), image: F.image(), meta: F.text('Meta') },
         { title: 'title', default: ['Atlas', 'Bloom', 'Cinder', 'Delta', 'Echo', 'Fable', 'Grove', 'Harbor', 'Iris'].map((title, i) => ({ title, image: { url: IMG(i + 140), external: true }, meta: `0${i + 1}` })) }
       )
-    }
+    },
+    parts: [
+      part('title', 'Title', 'truncate text-base font-medium tracking-tight'),
+      part('meta', 'Meta', 'shrink-0 text-xs tabular-nums transition-opacity')
+    ]
   },
   SuperHoverList: {
     layout: 'block',
@@ -653,16 +724,29 @@ export default {
           ].map(([title, subtitle, meta], i) => ({ title, subtitle, meta, image: { url: IMG(i + 150), external: true } }))
         }
       )
-    }
+    },
+    parts: [
+      part('list', 'List', 'mx-auto grid w-full max-w-5xl'),
+      part('number', 'Number', '"tabular-nums opacity-60"'),
+      part('title', 'Title', '"min-w-0 truncate"'),
+      part('subtitle', 'Subtitle', 'min-w-0 truncate opacity-70'),
+      part('meta', 'Meta', 'text-right tabular-nums opacity-60')
+    ]
   },
   ThemeToggle: {
     layout: 'inline',
     props: {
       children: false,
       gifUrl: { kind: 'text', label: 'Mask GIF URL', description: 'For the GIF variant. Leave empty to use a circle.' }
-    }
+    },
+    parts: [
+      part('button', 'Button', 'border-border bg-foreground text-background', 'button')
+    ]
   },
-  UsernameReel: { layout: 'block' },
+  UsernameReel: { layout: 'block', parts: [
+      part('text', 'Text', 'flex items-center text-4xl font-medium'),
+      part('prefix', 'Prefix', 'text-muted-foreground shrink-0 whitespace-nowrap')
+    ] },
   WorksWheel: {
     layout: 'fill',
     props: {
@@ -670,6 +754,12 @@ export default {
         { title: F.text('Title'), image: F.image(), href: F.link() },
         { title: 'title', default: ['Lumen', 'Parallel', 'Fieldnotes', 'Monolith', 'Kinfolk', 'Overcast', 'Tidal', 'Arcadia'].map((title, i) => ({ title, image: { url: IMG(i + 160), external: true } })) }
       )
-    }
+    },
+    parts: [
+      part('label', 'Center label', 'absolute inset-0 grid place-items-center tracking-tight'),
+      part('title', 'Active title', 'absolute top-1/2 left-[8%] -translate-y-1/2'),
+      part('list', 'Title list', 'text-muted-foreground absolute top-[7.5%] right-[2.5%]'),
+      part('badge', 'Link badge', 'bg-background/80 text-foreground pointer-events-none absolute right-3 bottom-3', 'surface')
+    ]
   }
 };

@@ -19,7 +19,9 @@ function sanitize_title( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', 
 function get_term() { return null; }
 function is_wp_error() { return false; }
 require dirname( __DIR__ ) . '/includes/class-props.php';
+require dirname( __DIR__ ) . '/includes/class-markup.php';
 
+use BricksReactBits\Markup;
 use BricksReactBits\Props;
 
 $fails = 0;
@@ -145,6 +147,15 @@ same( 'own content replaces the demo', [ [ 'title' => 'Mine' ] ], Props::build( 
 
 $empty = Props::build( $config, [] );
 same( 'empty settings: only booleans and fallbacks', [ 'loop', 'paused', 'model' ], array_keys( $empty ) );
+
+$cui = [ 'library' => 'crafterui' ];
+same(
+	'CrafterUI palette colors become CSS variables on the mount',
+	'--background:#102030;--muted-foreground:var(--bricks-color-abc);',
+	Markup::mount_style( $cui, [ 'rbbPalette_background' => [ 'hex' => '#102030' ], 'rbbPalette_muted_foreground' => [ 'id' => 'abc' ], 'rbbPalette_border' => '' ] )
+);
+same( 'palette color that could break out of the style attribute is dropped', '', Markup::mount_style( $cui, [ 'rbbPalette_background' => 'red;x:y' ] ) );
+same( 'React Bits elements get no palette', '', Markup::mount_style( [], [ 'rbbPalette_background' => '#fff' ] ) );
 
 echo $fails ? "\n$fails failing\n" : "\nAll good\n";
 exit( $fails ? 1 : 0 );

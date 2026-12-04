@@ -93,4 +93,29 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'palette' => [
+		'foreground',
+	],
+	'parts' => [
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'digits',
+			'label' => 'Digits',
+			'type' => 'text',
+		],
+		[
+			'key' => 'playButton',
+			'label' => 'Play button',
+			'type' => 'button',
+		],
+		[
+			'key' => 'resetButton',
+			'label' => 'Reset button',
+			'type' => 'button',
+		],
+	],
 ];
