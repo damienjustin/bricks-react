@@ -337,4 +337,36 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'label',
+			'label' => 'Tab label',
+			'type' => 'text',
+			'selector' => '.folder-tab-text',
+		],
+		[
+			'key' => 'doc',
+			'label' => 'Documents',
+			'type' => 'surface',
+			'selector' => '.folder-doc',
+		],
+		[
+			'key' => 'docTitle',
+			'label' => 'Document titles',
+			'type' => 'text',
+			'selector' => '.folder-doc-title',
+		],
+		[
+			'key' => 'docText',
+			'label' => 'Document texts',
+			'type' => 'text',
+			'selector' => '.folder-doc-text',
+		],
+		[
+			'key' => 'photo',
+			'label' => 'Photos',
+			'type' => 'box',
+			'selector' => '.folder-photo',
+		],
+	],
 ];

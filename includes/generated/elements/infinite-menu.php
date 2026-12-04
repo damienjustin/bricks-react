@@ -226,6 +226,21 @@ return [
 			'type' => 'color',
 			'inline' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Infinite menu',
+		],
+		'actionLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Button aria label',
+			'description' => 'Read before the item title, e.g. "Open Studio".',
+			'type' => 'text',
+			'default' => 'Open',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -327,6 +342,38 @@ return [
 		],
 		'backgroundColor' => [
 			'kind' => 'color',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+		'actionLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'info',
+			'label' => 'Info block',
+			'type' => 'surface',
+			'selector' => '.infinite-menu__info',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '.infinite-menu__title',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Description',
+			'type' => 'text',
+			'selector' => '.infinite-menu__description',
+		],
+		[
+			'key' => 'action',
+			'label' => 'Button',
+			'type' => 'button',
+			'selector' => '.infinite-menu__action',
 		],
 	],
 ];

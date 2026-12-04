@@ -315,4 +315,18 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'surface',
+			'label' => 'Surface',
+			'type' => 'box',
+			'selector' => '.glass-surface',
+		],
+		[
+			'key' => 'content',
+			'label' => 'Content area',
+			'type' => 'surface',
+			'selector' => '.glass-surface__content',
+		],
+	],
 ];

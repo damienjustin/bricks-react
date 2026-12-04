@@ -197,6 +197,16 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'Its items replace the items below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -257,6 +267,35 @@ return [
 		],
 		'hoverEffect' => [
 			'kind' => 'bool',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.gooey-nav',
+		],
+		[
+			'key' => 'link',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.gooey-nav__link',
+		],
+		[
+			'key' => 'activeLink',
+			'label' => 'Current link text',
+			'type' => 'text',
+			'selector' => '.gooey-nav__list--active .gooey-nav__link',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.gooey-nav__icon',
 		],
 	],
 ];

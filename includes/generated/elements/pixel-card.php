@@ -301,4 +301,12 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'box',
+			'selector' => '.pixel-card',
+		],
+	],
 ];

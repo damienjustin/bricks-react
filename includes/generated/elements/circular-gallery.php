@@ -229,6 +229,20 @@ return [
 			'step' => 0.1,
 			'inline' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Image gallery',
+		],
+		'closeLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Close button aria label',
+			'type' => 'text',
+			'default' => 'Close',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -307,6 +321,26 @@ return [
 		],
 		'dpr' => [
 			'kind' => 'number',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+		'closeLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'caption',
+			'label' => 'Opened image description',
+			'type' => 'text',
+			'selector' => '.circular-gallery-caption-text',
+		],
+		[
+			'key' => 'close',
+			'label' => 'Close button',
+			'type' => 'button',
+			'selector' => '.circular-gallery-close',
 		],
 	],
 ];

@@ -235,4 +235,18 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'tile',
+			'label' => 'Images',
+			'type' => 'box',
+			'selector' => '.item__image',
+		],
+		[
+			'key' => 'scrim',
+			'label' => 'Backdrop of the opened image',
+			'type' => 'surface',
+			'selector' => '.viewer .scrim',
+		],
+	],
 ];

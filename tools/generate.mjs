@@ -296,7 +296,7 @@ function hxSpec(p) {
 /* ───────────── controls ───────────── */
 
 function fieldControl(key, f) {
-  const c = { label: f.label || title(key) };
+  const c = { label: f.label || title(key), ...(f.description ? { description: f.description } : {}) };
   switch (f.type) {
     case 'image':
       return { ...c, type: 'image' };

@@ -294,10 +294,27 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Navigation aria label',
 			'description' => 'Accessible name of the navigation.',
 			'type' => 'text',
 			'default' => 'Menu',
+		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'Its items replace the items below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
+		'menuImages' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Images (for a WordPress menu)',
+			'description' => 'One per link, in order, shown in the marquee when the links come from a WordPress menu.',
+			'type' => 'image-gallery',
 		],
 	],
 	'props' => [
@@ -423,6 +440,74 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+		'menuImages' => [
+			'kind' => 'images',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'item',
+			'label' => 'Rows',
+			'type' => 'surface',
+			'selector' => '.flowing-menu__item',
+		],
+		[
+			'key' => 'link',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.flowing-menu__link',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Labels',
+			'type' => 'text',
+			'selector' => '.flowing-menu__label-text',
+		],
+		[
+			'key' => 'index',
+			'label' => 'Numbers',
+			'type' => 'text',
+			'selector' => '.flowing-menu__index',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta texts',
+			'type' => 'text',
+			'selector' => '.flowing-menu__meta',
+		],
+		[
+			'key' => 'arrow',
+			'label' => 'Arrows',
+			'type' => 'text',
+			'selector' => '.flowing-menu__arrow',
+		],
+		[
+			'key' => 'divider',
+			'label' => 'Dividers',
+			'type' => 'surface',
+			'selector' => '.flowing-menu__divider',
+		],
+		[
+			'key' => 'band',
+			'label' => 'Marquee band',
+			'type' => 'surface',
+			'selector' => '.flowing-menu__band',
+		],
+		[
+			'key' => 'marquee',
+			'label' => 'Marquee text',
+			'type' => 'text',
+			'selector' => '.flowing-menu__part-text',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Marquee images',
+			'type' => 'box',
+			'selector' => '.flowing-menu__image',
 		],
 	],
 ];

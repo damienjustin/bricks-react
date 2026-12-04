@@ -195,11 +195,23 @@ return [
 					'label' => 'Description',
 					'type' => 'text',
 				],
+				'icon' => [
+					'label' => 'Icon (replaces the number)',
+					'type' => 'icon',
+				],
 				'content' => [
 					'label' => 'Content',
 					'type' => 'editor',
 				],
 			],
+		],
+		'stepLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Step aria label',
+			'description' => 'Read before the step number.',
+			'type' => 'text',
+			'default' => 'Step',
 		],
 	],
 	'props' => [
@@ -263,10 +275,66 @@ return [
 				'description' => [
 					'type' => 'text',
 				],
+				'icon' => [
+					'type' => 'icon',
+				],
 				'content' => [
 					'type' => 'editor',
 				],
 			],
+		],
+		'stepLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'frame',
+			'label' => 'Frame',
+			'type' => 'surface',
+			'selector' => '.stepper',
+		],
+		[
+			'key' => 'badge',
+			'label' => 'Step badges',
+			'type' => 'button',
+			'selector' => '.stepper__badge',
+		],
+		[
+			'key' => 'activeBadge',
+			'label' => 'Current step badge',
+			'type' => 'button',
+			'selector' => '.stepper__badge[data-status=\'active\']',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Step titles',
+			'type' => 'text',
+			'selector' => '.stepper__title',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Step descriptions',
+			'type' => 'text',
+			'selector' => '.stepper__description',
+		],
+		[
+			'key' => 'body',
+			'label' => 'Content area',
+			'type' => 'surface',
+			'selector' => '.stepper__body',
+		],
+		[
+			'key' => 'back',
+			'label' => 'Back button',
+			'type' => 'box',
+			'selector' => '.stepper__button--back',
+		],
+		[
+			'key' => 'next',
+			'label' => 'Next button',
+			'type' => 'box',
+			'selector' => '.stepper__button--next',
 		],
 	],
 ];

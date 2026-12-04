@@ -35,11 +35,20 @@ return [
 				],
 				'color' => [
 					'label' => 'Color',
+					'description' => 'Any CSS color, or one of the glass gradients: blue, purple, red, indigo, orange, green, teal, pink, graphite, silver.',
 					'type' => 'color',
 				],
 				'href' => [
 					'label' => 'Link',
 					'type' => 'link',
+				],
+				'target' => [
+					'label' => 'Link target',
+					'type' => 'select',
+					'options' => [
+						'' => '—',
+						'_blank' => 'Blank',
+					],
 				],
 			],
 			'default' => [
@@ -343,6 +352,9 @@ return [
 				'href' => [
 					'type' => 'link',
 				],
+				'target' => [
+					'type' => 'select',
+				],
 			],
 			'demo' => [
 				[
@@ -472,6 +484,20 @@ return [
 		],
 		'theme' => [
 			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'glyph',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.glass-icon-glyph',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Labels',
+			'type' => 'box',
+			'selector' => '.glass-icon-label',
 		],
 	],
 ];

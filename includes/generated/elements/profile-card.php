@@ -205,6 +205,20 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'contactIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Contact button icon',
+			'description' => 'Empty: an envelope.',
+			'type' => 'icon',
+		],
+		'handlePrefix' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Handle prefix',
+			'type' => 'text',
+			'default' => '@',
+		],
 	],
 	'props' => [
 		'avatarUrl' => [
@@ -270,6 +284,68 @@ return [
 		],
 		'intro' => [
 			'kind' => 'bool',
+		],
+		'contactIcon' => [
+			'kind' => 'icon',
+		],
+		'handlePrefix' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+			'selector' => '.profile-card__body',
+		],
+		[
+			'key' => 'photo',
+			'label' => 'Photo',
+			'type' => 'box',
+			'selector' => '.profile-card__photo',
+		],
+		[
+			'key' => 'name',
+			'label' => 'Name',
+			'type' => 'text',
+			'selector' => '.profile-card__name',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '.profile-card__title',
+		],
+		[
+			'key' => 'footer',
+			'label' => 'Footer',
+			'type' => 'surface',
+			'selector' => '.profile-card__footer',
+		],
+		[
+			'key' => 'avatar',
+			'label' => 'Small avatar',
+			'type' => 'button',
+			'selector' => '.profile-card__avatar',
+		],
+		[
+			'key' => 'handle',
+			'label' => 'Handle',
+			'type' => 'text',
+			'selector' => '.profile-card__handle',
+		],
+		[
+			'key' => 'status',
+			'label' => 'Status',
+			'type' => 'text',
+			'selector' => '.profile-card__status',
+		],
+		[
+			'key' => 'contact',
+			'label' => 'Contact button',
+			'type' => 'box',
+			'selector' => '.profile-card__contact',
 		],
 	],
 ];

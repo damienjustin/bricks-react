@@ -45,6 +45,14 @@ return [
 					'label' => 'Icon',
 					'type' => 'icon',
 				],
+				'link' => [
+					'label' => 'Link (opened when chosen)',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
 			],
 		],
 		'initialSelectedIndex' => [
@@ -232,6 +240,12 @@ return [
 				'icon' => [
 					'type' => 'icon',
 				],
+				'link' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
 			],
 		],
 		'initialSelectedIndex' => [
@@ -284,6 +298,50 @@ return [
 		],
 		'maxHeight' => [
 			'kind' => 'smart',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'list',
+			'label' => 'List frame',
+			'type' => 'surface',
+			'selector' => '.animated-list',
+		],
+		[
+			'key' => 'item',
+			'label' => 'Items',
+			'type' => 'box',
+			'selector' => '.animated-list__item',
+		],
+		[
+			'key' => 'selected',
+			'label' => 'Selected item',
+			'type' => 'box',
+			'selector' => '.animated-list__item[data-selected]',
+		],
+		[
+			'key' => 'lead',
+			'label' => 'Icons and images',
+			'type' => 'button',
+			'selector' => '.animated-list__lead',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.animated-list__title',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Descriptions',
+			'type' => 'text',
+			'selector' => '.animated-list__description',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta texts',
+			'type' => 'text',
+			'selector' => '.animated-list__meta',
 		],
 	],
 ];

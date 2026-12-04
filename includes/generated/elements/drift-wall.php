@@ -30,12 +30,16 @@ return [
 					'type' => 'image',
 				],
 				'title' => [
-					'label' => 'Title',
+					'label' => 'Title (alt text)',
 					'type' => 'text',
 				],
 				'href' => [
 					'label' => 'Link',
 					'type' => 'link',
+				],
+				'sameTab' => [
+					'label' => 'Open the link in the same tab',
+					'type' => 'checkbox',
 				],
 			],
 		],
@@ -239,6 +243,13 @@ return [
 				'hex' => '#060010',
 			],
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Drifting wall of tiles',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -252,6 +263,9 @@ return [
 				],
 				'href' => [
 					'type' => 'link',
+				],
+				'sameTab' => [
+					'type' => 'checkbox',
 				],
 			],
 		],
@@ -314,6 +328,17 @@ return [
 		],
 		'overlayColor' => [
 			'kind' => 'color',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'tile',
+			'label' => 'Tiles',
+			'type' => 'box',
+			'selector' => '.drift-wall__inner',
 		],
 	],
 ];

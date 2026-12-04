@@ -227,4 +227,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'face',
+			'label' => 'Card faces',
+			'type' => 'surface',
+			'selector' => '.holo-card__face',
+		],
+	],
 ];

@@ -37,6 +37,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
 				'alt' => [
 					'label' => 'Alt text',
 					'type' => 'text',
@@ -218,6 +222,13 @@ return [
 			'inline' => true,
 			'default' => 'horizontal',
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Image accordion gallery',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -231,6 +242,9 @@ return [
 				],
 				'link' => [
 					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 				'alt' => [
 					'type' => 'text',
@@ -287,6 +301,47 @@ return [
 		],
 		'orientation' => [
 			'kind' => 'select',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'panel',
+			'label' => 'Panels',
+			'type' => 'surface',
+			'selector' => '.ag-panel',
+		],
+		[
+			'key' => 'activePanel',
+			'label' => 'Open panel',
+			'type' => 'surface',
+			'selector' => '.ag-panel--active',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Panel shade',
+			'type' => 'surface',
+			'selector' => '.ag-panel__overlay',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Caption',
+			'type' => 'box',
+			'selector' => '.ag-panel__label',
+		],
+		[
+			'key' => 'bar',
+			'label' => 'Caption bar',
+			'type' => 'surface',
+			'selector' => '.ag-panel__bar',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Caption text',
+			'type' => 'text',
+			'selector' => '.ag-panel__text',
 		],
 	],
 ];

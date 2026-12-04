@@ -249,7 +249,12 @@ abstract class Element extends \Bricks\Element {
 			', ',
 			array_map(
 				function ( $one ) use ( $inside, $state ) {
-					return $inside . ' ' . trim( $one ) . $state;
+					$one = trim( $one );
+					// A state goes before a trailing ::before / ::after.
+					if ( $state && preg_match( '/^(.*?)(::?(?:before|after))$/', $one, $m ) ) {
+						return $inside . ' ' . $m[1] . $state . $m[2];
+					}
+					return $inside . ' ' . $one . $state;
 				},
 				$list
 			)

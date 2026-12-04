@@ -201,6 +201,13 @@ return [
 			'inline' => true,
 			'default' => 0.5,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Option wheel',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -256,6 +263,23 @@ return [
 		],
 		'soundVolume' => [
 			'kind' => 'number',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'option',
+			'label' => 'Options',
+			'type' => 'text',
+			'selector' => '.option-wheel__item',
+		],
+		[
+			'key' => 'selected',
+			'label' => 'Selected option',
+			'type' => 'text',
+			'selector' => '.option-wheel__item--selected',
 		],
 	],
 ];

@@ -218,6 +218,35 @@ return [
 			'inline' => true,
 			'default' => 'dark',
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Carousel',
+		],
+		'prevLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Previous button aria label',
+			'type' => 'text',
+			'default' => 'Previous slide',
+		],
+		'nextLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Next button aria label',
+			'type' => 'text',
+			'default' => 'Next slide',
+		],
+		'slideLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Indicator aria label',
+			'description' => 'Read before the slide number.',
+			'type' => 'text',
+			'default' => 'Go to slide',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -290,6 +319,68 @@ return [
 		],
 		'theme' => [
 			'kind' => 'select',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+		'prevLabel' => [
+			'kind' => 'text',
+		],
+		'nextLabel' => [
+			'kind' => 'text',
+		],
+		'slideLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Slides',
+			'type' => 'surface',
+			'selector' => '.carousel-card',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.carousel-icon',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.carousel-title',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Descriptions',
+			'type' => 'text',
+			'selector' => '.carousel-description',
+		],
+		[
+			'key' => 'arrow',
+			'label' => 'Arrows',
+			'type' => 'button',
+			'selector' => '.carousel-arrow',
+		],
+		[
+			'key' => 'dot',
+			'label' => 'Dots',
+			'type' => 'button',
+			'selector' => '.carousel-dot-mark',
+		],
+		[
+			'key' => 'bar',
+			'label' => 'Progress bars',
+			'type' => 'surface',
+			'selector' => '.carousel-bar-track',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+			'selector' => '.carousel-counter',
 		],
 	],
 ];

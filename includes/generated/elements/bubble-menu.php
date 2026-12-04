@@ -26,7 +26,7 @@ return [
 		'menuAriaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Menu aria label',
+			'label' => 'Menu button aria label',
 			'description' => 'Accessible aria-label for the toggle button.',
 			'type' => 'text',
 			'default' => 'Toggle menu',
@@ -77,6 +77,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
 				'ariaLabel' => [
 					'label' => 'Aria label',
 					'type' => 'text',
@@ -124,6 +128,37 @@ return [
 			'inline' => true,
 			'default' => 0.12,
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'Its items replace the items below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
+		'logoLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo link',
+			'description' => 'Empty: the logo is not a link.',
+			'type' => 'link',
+		],
+		'logoAlt' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo alt text',
+			'type' => 'text',
+			'default' => 'Logo',
+		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Navigation aria label',
+			'type' => 'text',
+			'default' => 'Main navigation',
+		],
 	],
 	'props' => [
 		'logo' => [
@@ -151,6 +186,9 @@ return [
 				'href' => [
 					'type' => 'link',
 				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
 				'ariaLabel' => [
 					'type' => 'text',
 				],
@@ -175,6 +213,62 @@ return [
 		],
 		'staggerDelay' => [
 			'kind' => 'number',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+		'logoLink' => [
+			'kind' => 'link',
+		],
+		'logoAlt' => [
+			'kind' => 'text',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'logo',
+			'label' => 'Logo bubble',
+			'type' => 'box',
+			'selector' => '.logo-bubble',
+		],
+		[
+			'key' => 'logoImage',
+			'label' => 'Logo image',
+			'type' => 'box',
+			'selector' => '.bubble-logo',
+		],
+		[
+			'key' => 'toggle',
+			'label' => 'Menu button',
+			'type' => 'button',
+			'selector' => '.toggle-bubble',
+		],
+		[
+			'key' => 'lines',
+			'label' => 'Menu button lines',
+			'type' => 'surface',
+			'selector' => '.menu-line',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Open menu backdrop',
+			'type' => 'surface',
+			'selector' => '.bubble-menu-items',
+		],
+		[
+			'key' => 'pill',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.pill-link',
+		],
+		[
+			'key' => 'pillLabel',
+			'label' => 'Link labels',
+			'type' => 'text',
+			'selector' => '.pill-label',
 		],
 	],
 ];

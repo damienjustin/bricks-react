@@ -221,6 +221,35 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Depth carousel',
+		],
+		'prevLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Previous button aria label',
+			'type' => 'text',
+			'default' => 'Previous slide',
+		],
+		'nextLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Next button aria label',
+			'type' => 'text',
+			'default' => 'Next slide',
+		],
+		'slideLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Dot aria label',
+			'description' => 'Read before the slide number.',
+			'type' => 'text',
+			'default' => 'Go to slide',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -290,6 +319,44 @@ return [
 		],
 		'showIndicators' => [
 			'kind' => 'bool',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+		'prevLabel' => [
+			'kind' => 'text',
+		],
+		'nextLabel' => [
+			'kind' => 'text',
+		],
+		'slideLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.depth-carousel__card',
+		],
+		[
+			'key' => 'arrow',
+			'label' => 'Arrows',
+			'type' => 'button',
+			'selector' => '.depth-carousel__arrow',
+		],
+		[
+			'key' => 'dots',
+			'label' => 'Dots bar',
+			'type' => 'surface',
+			'selector' => '.depth-carousel__dots',
+		],
+		[
+			'key' => 'dot',
+			'label' => 'Dots',
+			'type' => 'button',
+			'selector' => '.depth-carousel__dot',
 		],
 	],
 ];

@@ -41,6 +41,10 @@ return [
 					'label' => 'Alt text',
 					'type' => 'text',
 				],
+				'link' => [
+					'label' => 'Link (opened from the front card)',
+					'type' => 'link',
+				],
 			],
 		],
 		'width' => [
@@ -232,6 +236,13 @@ return [
 			'inline' => true,
 			'default' => 'dark',
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Card stack',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -248,6 +259,9 @@ return [
 				],
 				'alt' => [
 					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
 				],
 			],
 		],
@@ -307,6 +321,41 @@ return [
 		],
 		'theme' => [
 			'kind' => 'select',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.card-swap-item',
+		],
+		[
+			'key' => 'head',
+			'label' => 'Card headers',
+			'type' => 'surface',
+			'selector' => '.card-swap-head',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.card-swap-icon',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.card-swap-title',
+		],
+		[
+			'key' => 'media',
+			'label' => 'Images',
+			'type' => 'box',
+			'selector' => '.card-swap-media',
 		],
 	],
 ];

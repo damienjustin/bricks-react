@@ -220,4 +220,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.scroll-stack-card',
+		],
+	],
 ];

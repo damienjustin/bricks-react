@@ -53,7 +53,7 @@ return [
 		'logoAlt' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Logo alt',
+			'label' => 'Logo alt text',
 			'description' => 'Accessible label for the logo link.',
 			'type' => 'text',
 			'default' => 'Logo',
@@ -255,10 +255,55 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Navigation aria label',
 			'description' => 'Accessible name of the nav landmark.',
 			'type' => 'text',
 			'default' => 'Main',
+		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'Its items replace the items below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
+		'ctaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Button text',
+			'description' => 'Button after the links. Empty: no button.',
+			'type' => 'text',
+		],
+		'ctaLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Button link',
+			'type' => 'link',
+		],
+		'ctaNewTab' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Open the button link in a new tab',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'openMenuLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu button aria label (closed)',
+			'description' => 'Small screens: the links fold into a menu button.',
+			'type' => 'text',
+			'default' => 'Open menu',
+		],
+		'closeMenuLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu button aria label (open)',
+			'type' => 'text',
+			'default' => 'Close menu',
 		],
 	],
 	'props' => [
@@ -341,6 +386,86 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+		'ctaLabel' => [
+			'kind' => 'text',
+		],
+		'ctaLink' => [
+			'kind' => 'link',
+		],
+		'ctaNewTab' => [
+			'kind' => 'bool',
+		],
+		'openMenuLabel' => [
+			'kind' => 'text',
+		],
+		'closeMenuLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'button',
+			'selector' => '.pill-nav__logo',
+		],
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.pill-nav__bar',
+		],
+		[
+			'key' => 'item',
+			'label' => 'Links',
+			'type' => 'box',
+			'selector' => '.pill-nav__item',
+		],
+		[
+			'key' => 'activeItem',
+			'label' => 'Current link',
+			'type' => 'box',
+			'selector' => '.pill-nav__item[aria-current]',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Hover highlight',
+			'type' => 'surface',
+			'selector' => '.pill-nav__fill, .pill-nav__glide',
+		],
+		[
+			'key' => 'dot',
+			'label' => 'Current link dot',
+			'type' => 'button',
+			'selector' => '.pill-nav__dot',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.pill-nav__cta',
+		],
+		[
+			'key' => 'toggle',
+			'label' => 'Menu button',
+			'type' => 'button',
+			'selector' => '.pill-nav__toggle',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Small-screen menu',
+			'type' => 'surface',
+			'selector' => '.pill-nav__panel',
+		],
+		[
+			'key' => 'row',
+			'label' => 'Small-screen links',
+			'type' => 'box',
+			'selector' => '.pill-nav__row',
 		],
 	],
 ];

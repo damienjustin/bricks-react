@@ -25,8 +25,16 @@ return [
 			'titleProperty' => 'text',
 			'fields' => [
 				'text' => [
-					'label' => 'Text',
+					'label' => 'Label',
 					'type' => 'text',
+				],
+				'link' => [
+					'label' => 'Link',
+					'type' => 'link',
+				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
 				],
 			],
 		],
@@ -193,10 +201,31 @@ return [
 			'step' => 0.1,
 			'inline' => true,
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'Its items replace the items below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
 	],
 	'props' => [
 		'items' => [
-			'kind' => 'strings',
+			'kind' => 'items',
+			'fields' => [
+				'text' => [
+					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
+			],
 		],
 		'accentColor' => [
 			'kind' => 'color',
@@ -245,6 +274,35 @@ return [
 		],
 		'defaultActive' => [
 			'kind' => 'number',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'label',
+			'label' => 'Items',
+			'type' => 'box',
+			'selector' => '.line-sidebar__label',
+		],
+		[
+			'key' => 'activeLabel',
+			'label' => 'Current item',
+			'type' => 'box',
+			'selector' => '.line-sidebar__item[aria-current] .line-sidebar__label',
+		],
+		[
+			'key' => 'index',
+			'label' => 'Numbers',
+			'type' => 'text',
+			'selector' => '.line-sidebar__index',
+		],
+		[
+			'key' => 'marker',
+			'label' => 'Markers',
+			'type' => 'surface',
+			'selector' => '.line-sidebar__marker',
 		],
 	],
 ];

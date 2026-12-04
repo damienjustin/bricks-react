@@ -192,6 +192,35 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Image morph slider',
+		],
+		'prevLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Previous button aria label',
+			'type' => 'text',
+			'default' => 'Previous slide',
+		],
+		'nextLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Next button aria label',
+			'type' => 'text',
+			'default' => 'Next slide',
+		],
+		'slideLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Dot aria label',
+			'description' => 'Read before the slide number.',
+			'type' => 'text',
+			'default' => 'Go to slide',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -252,6 +281,50 @@ return [
 		],
 		'showIndicators' => [
 			'kind' => 'bool',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+		'prevLabel' => [
+			'kind' => 'text',
+		],
+		'nextLabel' => [
+			'kind' => 'text',
+		],
+		'slideLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'caption',
+			'label' => 'Caption',
+			'type' => 'box',
+			'selector' => '.morph-slider-caption',
+		],
+		[
+			'key' => 'captionText',
+			'label' => 'Caption text',
+			'type' => 'text',
+			'selector' => '.morph-slider-caption-text',
+		],
+		[
+			'key' => 'controls',
+			'label' => 'Buttons bar',
+			'type' => 'surface',
+			'selector' => '.morph-slider-controls',
+		],
+		[
+			'key' => 'button',
+			'label' => 'Buttons',
+			'type' => 'button',
+			'selector' => '.morph-slider-btn',
+		],
+		[
+			'key' => 'dot',
+			'label' => 'Dots',
+			'type' => 'button',
+			'selector' => '.morph-slider-dot',
 		],
 	],
 ];

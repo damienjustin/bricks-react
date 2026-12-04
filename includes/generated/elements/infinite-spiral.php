@@ -41,6 +41,14 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'target' => [
+					'label' => 'Link target',
+					'type' => 'select',
+					'options' => [
+						'' => '—',
+						'_blank' => 'Blank',
+					],
+				],
 			],
 			'default' => [
 				[
@@ -302,6 +310,13 @@ return [
 			'inline' => true,
 			'default' => 1,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Infinite spiral gallery',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -318,6 +333,9 @@ return [
 				],
 				'href' => [
 					'type' => 'link',
+				],
+				'target' => [
+					'type' => 'select',
 				],
 			],
 			'demo' => [
@@ -440,6 +458,17 @@ return [
 		],
 		'grayscale' => [
 			'kind' => 'number',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'box',
+			'selector' => '.infinite-spiral__item',
 		],
 	],
 ];

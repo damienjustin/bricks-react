@@ -371,4 +371,24 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'image',
+			'label' => 'Image',
+			'type' => 'box',
+			'selector' => '.tilted-card__img',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Overlay',
+			'type' => 'surface',
+			'selector' => '.tilted-card__overlay',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Tooltip',
+			'type' => 'box',
+			'selector' => '.tilted-card__caption',
+		],
+	],
 ];

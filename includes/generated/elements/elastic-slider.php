@@ -323,6 +323,20 @@ return [
 			'type' => 'text',
 			'default' => 'Slider',
 		],
+		'valuePrefix' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text before the value',
+			'description' => 'E.g. "$".',
+			'type' => 'text',
+		],
+		'valueSuffix' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text after the value',
+			'description' => 'E.g. "%".',
+			'type' => 'text',
+		],
 	],
 	'props' => [
 		'value' => [
@@ -417,6 +431,50 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'valuePrefix' => [
+			'kind' => 'text',
+		],
+		'valueSuffix' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'track',
+			'label' => 'Track',
+			'type' => 'surface',
+			'selector' => '.elastic-slider__track',
+		],
+		[
+			'key' => 'range',
+			'label' => 'Filled range',
+			'type' => 'surface',
+			'selector' => '.elastic-slider__range',
+		],
+		[
+			'key' => 'thumb',
+			'label' => 'Thumb',
+			'type' => 'button',
+			'selector' => '.elastic-slider__thumb',
+		],
+		[
+			'key' => 'value',
+			'label' => 'Value',
+			'type' => 'text',
+			'selector' => '.elastic-slider__value, .elastic-slider__bubble-text',
+		],
+		[
+			'key' => 'bubble',
+			'label' => 'Value bubble',
+			'type' => 'box',
+			'selector' => '.elastic-slider__bubble',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.elastic-slider__icon',
 		],
 	],
 ];

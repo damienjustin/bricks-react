@@ -36,6 +36,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
 				'active' => [
 					'label' => 'Active',
 					'type' => 'checkbox',
@@ -47,6 +51,11 @@ return [
 				'separator' => [
 					'label' => 'Separator before',
 					'type' => 'checkbox',
+				],
+				'menu' => [
+					'label' => 'Menu (one per line: Label | URL)',
+					'description' => 'Opens on press and hold, or right click.',
+					'type' => 'textarea',
 				],
 			],
 			'default' => [
@@ -288,6 +297,9 @@ return [
 				'href' => [
 					'type' => 'link',
 				],
+				'newTab' => [
+					'type' => 'checkbox',
+				],
 				'active' => [
 					'type' => 'checkbox',
 				],
@@ -296,6 +308,9 @@ return [
 				],
 				'separator' => [
 					'type' => 'checkbox',
+				],
+				'menu' => [
+					'type' => 'linklist',
 				],
 			],
 			'demo' => [
@@ -391,6 +406,50 @@ return [
 		],
 		'accentColor' => [
 			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'bar',
+			'label' => 'Bar',
+			'type' => 'surface',
+			'selector' => '.dock::before',
+		],
+		[
+			'key' => 'tile',
+			'label' => 'Icon tiles',
+			'type' => 'surface',
+			'selector' => '.dock-tile',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.dock-face',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Labels',
+			'type' => 'box',
+			'selector' => '.dock-label',
+		],
+		[
+			'key' => 'badge',
+			'label' => 'Badges',
+			'type' => 'box',
+			'selector' => '.dock-badge',
+		],
+		[
+			'key' => 'dot',
+			'label' => 'Active dots',
+			'type' => 'button',
+			'selector' => '.dock-dot',
+		],
+		[
+			'key' => 'separator',
+			'label' => 'Separators',
+			'type' => 'surface',
+			'selector' => '.dock-separator',
 		],
 	],
 ];

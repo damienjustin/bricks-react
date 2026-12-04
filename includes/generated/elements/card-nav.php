@@ -56,7 +56,7 @@ return [
 		'logoAlt' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Logo alt',
+			'label' => 'Logo alt text',
 			'description' => 'Accessible label for the logo link.',
 			'type' => 'text',
 			'default' => 'Logo',
@@ -222,10 +222,34 @@ return [
 		'ariaLabel' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Aria label',
+			'label' => 'Navigation aria label',
 			'description' => 'Accessible name of the nav landmark.',
 			'type' => 'text',
 			'default' => 'Main',
+		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'One card per top-level item, its sub-items as the card links. Replaces the cards below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
+		'openLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Menu button text',
+			'type' => 'text',
+			'default' => 'Menu',
+		],
+		'closeLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Close button text',
+			'type' => 'text',
+			'default' => 'Close',
 		],
 	],
 	'props' => [
@@ -306,6 +330,89 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+		'openLabel' => [
+			'kind' => 'text',
+		],
+		'closeLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'panel',
+			'label' => 'Panel',
+			'type' => 'surface',
+			'selector' => '.card-nav__panel',
+		],
+		[
+			'key' => 'bar',
+			'label' => 'Top bar',
+			'type' => 'surface',
+			'selector' => '.card-nav__bar',
+		],
+		[
+			'key' => 'menuButton',
+			'label' => 'Menu button',
+			'type' => 'box',
+			'selector' => '.card-nav__menu',
+		],
+		[
+			'key' => 'menuText',
+			'label' => 'Menu button text',
+			'type' => 'text',
+			'selector' => '.card-nav__menu-label',
+		],
+		[
+			'key' => 'burger',
+			'label' => 'Burger lines',
+			'type' => 'surface',
+			'selector' => '.card-nav__line',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+			'selector' => '.card-nav__logo',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'CTA button',
+			'type' => 'box',
+			'selector' => '.card-nav__cta',
+		],
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.card-nav__card',
+		],
+		[
+			'key' => 'cardLabel',
+			'label' => 'Card titles',
+			'type' => 'text',
+			'selector' => '.card-nav__label',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Card descriptions',
+			'type' => 'text',
+			'selector' => '.card-nav__description',
+		],
+		[
+			'key' => 'link',
+			'label' => 'Card links',
+			'type' => 'box',
+			'selector' => '.card-nav__link',
+		],
+		[
+			'key' => 'arrow',
+			'label' => 'Link arrows',
+			'type' => 'button',
+			'selector' => '.card-nav__arrow',
 		],
 	],
 ];

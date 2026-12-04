@@ -1815,6 +1815,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
+		'action' => 'onContactClick',
 		'theme' => 'dark',
 		'keywords' => [
 			'react bits',
@@ -1948,6 +1949,7 @@ return [
 		'icon' => 'ti-layout-grid2',
 		'layout' => 'block',
 		'nestable' => false,
+		'action' => 'onClick',
 		'theme' => 'light',
 		'keywords' => [
 			'react bits',

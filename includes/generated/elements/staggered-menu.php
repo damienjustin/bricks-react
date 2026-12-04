@@ -83,6 +83,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'newTab' => [
+					'label' => 'Open in new tab',
+					'type' => 'checkbox',
+				],
 			],
 			'default' => [
 				[
@@ -239,6 +243,92 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'menu' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'WordPress menu',
+			'description' => 'Its items replace the items below.',
+			'type' => 'select',
+			'options' => [],
+			'rbbMenus' => true,
+			'placeholder' => '—',
+		],
+		'logoAlt' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo alt text',
+			'type' => 'text',
+			'default' => 'Logo',
+		],
+		'logoLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Logo link',
+			'description' => 'Empty: the logo is not a link.',
+			'type' => 'link',
+		],
+		'ctaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Button text',
+			'description' => 'Button under the items. Empty: no button.',
+			'type' => 'text',
+		],
+		'ctaLink' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Button link',
+			'type' => 'link',
+		],
+		'ctaNewTab' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Open the button link in a new tab',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'openLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Menu button text',
+			'type' => 'text',
+			'default' => 'Menu',
+		],
+		'closeLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Close button text',
+			'type' => 'text',
+			'default' => 'Close',
+		],
+		'openAriaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu button aria label (closed)',
+			'type' => 'text',
+			'default' => 'Open menu',
+		],
+		'closeAriaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Menu button aria label (open)',
+			'type' => 'text',
+			'default' => 'Close menu',
+		],
+		'socialsTitle' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Social links title',
+			'type' => 'text',
+			'default' => 'Socials',
+		],
+		'emptyLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text without items',
+			'type' => 'text',
+			'default' => 'No items',
+		],
 	],
 	'props' => [
 		'position' => [
@@ -258,6 +348,9 @@ return [
 				],
 				'link' => [
 					'type' => 'link',
+				],
+				'newTab' => [
+					'type' => 'checkbox',
 				],
 			],
 			'demo' => [
@@ -356,6 +449,122 @@ return [
 		],
 		'closeOnClickAway' => [
 			'kind' => 'bool',
+		],
+		'menu' => [
+			'kind' => 'menu',
+		],
+		'logoAlt' => [
+			'kind' => 'text',
+		],
+		'logoLink' => [
+			'kind' => 'link',
+		],
+		'ctaLabel' => [
+			'kind' => 'text',
+		],
+		'ctaLink' => [
+			'kind' => 'link',
+		],
+		'ctaNewTab' => [
+			'kind' => 'bool',
+		],
+		'openLabel' => [
+			'kind' => 'text',
+		],
+		'closeLabel' => [
+			'kind' => 'text',
+		],
+		'openAriaLabel' => [
+			'kind' => 'text',
+		],
+		'closeAriaLabel' => [
+			'kind' => 'text',
+		],
+		'socialsTitle' => [
+			'kind' => 'text',
+		],
+		'emptyLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'header',
+			'label' => 'Header',
+			'type' => 'surface',
+			'selector' => '.staggered-menu-header',
+		],
+		[
+			'key' => 'logo',
+			'label' => 'Logo',
+			'type' => 'box',
+			'selector' => '.sm-logo-img',
+		],
+		[
+			'key' => 'toggle',
+			'label' => 'Menu button',
+			'type' => 'box',
+			'selector' => '.sm-toggle',
+		],
+		[
+			'key' => 'toggleText',
+			'label' => 'Menu button text',
+			'type' => 'text',
+			'selector' => '.sm-toggle-textWrap',
+		],
+		[
+			'key' => 'toggleIcon',
+			'label' => 'Menu button icon',
+			'type' => 'button',
+			'selector' => '.sm-icon',
+		],
+		[
+			'key' => 'layers',
+			'label' => 'Opening layers',
+			'type' => 'surface',
+			'selector' => '.sm-prelayer',
+		],
+		[
+			'key' => 'panel',
+			'label' => 'Panel',
+			'type' => 'surface',
+			'selector' => '.staggered-menu-panel',
+		],
+		[
+			'key' => 'item',
+			'label' => 'Items',
+			'type' => 'box',
+			'selector' => '.sm-panel-item',
+		],
+		[
+			'key' => 'itemLabel',
+			'label' => 'Item labels',
+			'type' => 'text',
+			'selector' => '.sm-panel-itemLabel',
+		],
+		[
+			'key' => 'number',
+			'label' => 'Item numbers',
+			'type' => 'text',
+			'selector' => '.sm-panel-list[data-numbering] .sm-panel-item::after',
+		],
+		[
+			'key' => 'cta',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.sm-cta',
+		],
+		[
+			'key' => 'socialsTitle',
+			'label' => 'Social links title',
+			'type' => 'text',
+			'selector' => '.sm-socials-title',
+		],
+		[
+			'key' => 'socialLink',
+			'label' => 'Social links',
+			'type' => 'box',
+			'selector' => '.sm-socials-link',
 		],
 	],
 ];

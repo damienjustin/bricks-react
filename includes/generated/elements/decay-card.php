@@ -253,4 +253,18 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'box',
+			'selector' => '.decay-card',
+		],
+		[
+			'key' => 'content',
+			'label' => 'Content area',
+			'type' => 'surface',
+			'selector' => '.decay-card__content',
+		],
+	],
 ];

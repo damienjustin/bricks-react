@@ -256,4 +256,18 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'digits',
+			'label' => 'Digits',
+			'type' => 'text',
+			'selector' => '.counter__digit, .counter__symbol',
+		],
+		[
+			'key' => 'affix',
+			'label' => 'Prefix and suffix',
+			'type' => 'text',
+			'selector' => '.counter__affix',
+		],
+	],
 ];

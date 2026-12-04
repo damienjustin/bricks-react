@@ -41,6 +41,10 @@ return [
 					'label' => 'Alt text',
 					'type' => 'text',
 				],
+				'link' => [
+					'label' => 'Link (opened from the centred card)',
+					'type' => 'link',
+				],
 			],
 		],
 		'preset' => [
@@ -292,6 +296,13 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Image carousel',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -308,6 +319,9 @@ return [
 				],
 				'alt' => [
 					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
 				],
 			],
 		],
@@ -382,6 +396,41 @@ return [
 		],
 		'captions' => [
 			'kind' => 'bool',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.circular-carousel__frame',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Caption',
+			'type' => 'box',
+			'selector' => '.circular-carousel__caption',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '.circular-carousel__title',
+		],
+		[
+			'key' => 'subtitle',
+			'label' => 'Subtitle',
+			'type' => 'text',
+			'selector' => '.circular-carousel__subtitle',
+		],
+		[
+			'key' => 'count',
+			'label' => 'Counter',
+			'type' => 'text',
+			'selector' => '.circular-carousel__count',
 		],
 	],
 ];

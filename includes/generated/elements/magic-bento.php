@@ -45,6 +45,10 @@ return [
 					'label' => 'Image',
 					'type' => 'image',
 				],
+				'alt' => [
+					'label' => 'Image alt text',
+					'type' => 'text',
+				],
 				'visual' => [
 					'label' => 'Visual',
 					'type' => 'select',
@@ -58,9 +62,21 @@ return [
 						'security' => 'Security',
 					],
 				],
+				'content' => [
+					'label' => 'Custom content (replaces label, visual and texts)',
+					'type' => 'editor',
+				],
 				'href' => [
 					'label' => 'Link',
 					'type' => 'link',
+				],
+				'target' => [
+					'label' => 'Link target',
+					'type' => 'select',
+					'options' => [
+						'' => '—',
+						'_blank' => 'Blank',
+					],
 				],
 				'colSpan' => [
 					'label' => 'Column span',
@@ -252,11 +268,20 @@ return [
 				'image' => [
 					'type' => 'image',
 				],
+				'alt' => [
+					'type' => 'text',
+				],
 				'visual' => [
 					'type' => 'select',
 				],
+				'content' => [
+					'type' => 'editor',
+				],
 				'href' => [
 					'type' => 'link',
+				],
+				'target' => [
+					'type' => 'select',
 				],
 				'colSpan' => [
 					'type' => 'number',
@@ -316,6 +341,56 @@ return [
 		],
 		'disableAnimations' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.magic-bento__card',
+		],
+		[
+			'key' => 'header',
+			'label' => 'Card headers',
+			'type' => 'surface',
+			'selector' => '.magic-bento__header',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icons',
+			'type' => 'text',
+			'selector' => '.magic-bento__icon',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Labels',
+			'type' => 'box',
+			'selector' => '.magic-bento__label',
+		],
+		[
+			'key' => 'visual',
+			'label' => 'Visuals',
+			'type' => 'surface',
+			'selector' => '.magic-bento__visual',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.magic-bento__title',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Descriptions',
+			'type' => 'text',
+			'selector' => '.magic-bento__description',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'box',
+			'selector' => '.magic-bento__image',
 		],
 	],
 ];

@@ -197,6 +197,20 @@ return [
 				],
 			],
 		],
+		'links' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Card links',
+			'description' => 'One URL per card, in the order of the images. A card with a link opens it when clicked.',
+			'type' => 'repeater',
+			'titleProperty' => 'text',
+			'fields' => [
+				'text' => [
+					'label' => 'Text',
+					'type' => 'text',
+				],
+			],
+		],
 	],
 	'props' => [
 		'images' => [
@@ -271,6 +285,17 @@ return [
 		],
 		'transformStyles' => [
 			'kind' => 'strings',
+		],
+		'links' => [
+			'kind' => 'strings',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'box',
+			'selector' => '.bounce-cards__card',
 		],
 	],
 ];

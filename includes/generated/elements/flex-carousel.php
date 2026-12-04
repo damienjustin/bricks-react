@@ -41,6 +41,10 @@ return [
 					'label' => 'Alt text',
 					'type' => 'text',
 				],
+				'link' => [
+					'label' => 'Link (opened from the centred card)',
+					'type' => 'link',
+				],
 			],
 		],
 		'preset' => [
@@ -267,6 +271,13 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Image carousel',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -283,6 +294,9 @@ return [
 				],
 				'alt' => [
 					'type' => 'text',
+				],
+				'link' => [
+					'type' => 'link',
 				],
 			],
 		],
@@ -351,6 +365,35 @@ return [
 		],
 		'captureWheel' => [
 			'kind' => 'bool',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'caption',
+			'label' => 'Caption',
+			'type' => 'box',
+			'selector' => '.flex-carousel__caption',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '.flex-carousel__title',
+		],
+		[
+			'key' => 'subtitle',
+			'label' => 'Subtitle',
+			'type' => 'text',
+			'selector' => '.flex-carousel__subtitle',
+		],
+		[
+			'key' => 'count',
+			'label' => 'Counter',
+			'type' => 'text',
+			'selector' => '.flex-carousel__count',
 		],
 	],
 ];

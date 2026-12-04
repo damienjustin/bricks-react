@@ -219,6 +219,13 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Aria label',
+			'type' => 'text',
+			'default' => 'Card stack',
+		],
 	],
 	'props' => [
 		'cards' => [
@@ -268,6 +275,17 @@ return [
 		],
 		'pauseOnHover' => [
 			'kind' => 'bool',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.stack-card',
 		],
 	],
 ];

@@ -262,6 +262,20 @@ return [
 			'inline' => true,
 			'default' => 24,
 		],
+		'badgeIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Badge icon',
+			'description' => 'Empty: a check mark.',
+			'type' => 'icon',
+		],
+		'tileIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Corner icon',
+			'description' => 'Empty: a fingerprint.',
+			'type' => 'icon',
+		],
 	],
 	'props' => [
 		'name' => [
@@ -341,6 +355,56 @@ return [
 		],
 		'radius' => [
 			'kind' => 'number',
+		],
+		'badgeIcon' => [
+			'kind' => 'icon',
+		],
+		'tileIcon' => [
+			'kind' => 'icon',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'badge',
+			'label' => 'Badge',
+			'type' => 'box',
+			'selector' => '.reflective-card__badge',
+		],
+		[
+			'key' => 'status',
+			'label' => 'Status',
+			'type' => 'box',
+			'selector' => '.reflective-card__status',
+		],
+		[
+			'key' => 'name',
+			'label' => 'Name',
+			'type' => 'text',
+			'selector' => '.reflective-card__name',
+		],
+		[
+			'key' => 'role',
+			'label' => 'Role',
+			'type' => 'text',
+			'selector' => '.reflective-card__role',
+		],
+		[
+			'key' => 'idLabel',
+			'label' => 'ID label',
+			'type' => 'text',
+			'selector' => '.reflective-card__label',
+		],
+		[
+			'key' => 'idValue',
+			'label' => 'ID value',
+			'type' => 'text',
+			'selector' => '.reflective-card__value',
+		],
+		[
+			'key' => 'tile',
+			'label' => 'Corner icon',
+			'type' => 'button',
+			'selector' => '.reflective-card__tile',
 		],
 	],
 ];

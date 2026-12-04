@@ -298,4 +298,18 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
+			'selector' => '.specular-button',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+			'selector' => '.specular-button__label',
+		],
+	],
 ];

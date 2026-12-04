@@ -40,6 +40,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'sameTab' => [
+					'label' => 'Open the link in the same tab',
+					'type' => 'checkbox',
+				],
 				'accent' => [
 					'label' => 'Accent',
 					'type' => 'color',
@@ -242,6 +246,9 @@ return [
 				'url' => [
 					'type' => 'link',
 				],
+				'sameTab' => [
+					'type' => 'checkbox',
+				],
 				'accent' => [
 					'type' => 'color',
 				],
@@ -303,6 +310,38 @@ return [
 		],
 		'theme' => [
 			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.chroma-card',
+		],
+		[
+			'key' => 'media',
+			'label' => 'Images',
+			'type' => 'box',
+			'selector' => '.chroma-media',
+		],
+		[
+			'key' => 'info',
+			'label' => 'Info block',
+			'type' => 'surface',
+			'selector' => '.chroma-info',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.chroma-title',
+		],
+		[
+			'key' => 'subtitle',
+			'label' => 'Subtitles',
+			'type' => 'text',
+			'selector' => '.chroma-subtitle',
 		],
 	],
 ];

@@ -45,6 +45,10 @@ return [
 					'label' => 'Link',
 					'type' => 'link',
 				],
+				'sameTab' => [
+					'label' => 'Open the link in the same tab',
+					'type' => 'checkbox',
+				],
 				'height' => [
 					'label' => 'Height',
 					'type' => 'number',
@@ -309,6 +313,34 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'openLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Lightbox link text',
+			'type' => 'text',
+			'default' => 'Open',
+		],
+		'closeLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Lightbox close aria label',
+			'type' => 'text',
+			'default' => 'Close',
+		],
+		'prevLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Lightbox previous aria label',
+			'type' => 'text',
+			'default' => 'Previous',
+		],
+		'nextLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Lightbox next aria label',
+			'type' => 'text',
+			'default' => 'Next',
+		],
 	],
 	'props' => [
 		'items' => [
@@ -328,6 +360,9 @@ return [
 				],
 				'url' => [
 					'type' => 'link',
+				],
+				'sameTab' => [
+					'type' => 'checkbox',
 				],
 				'height' => [
 					'type' => 'number',
@@ -468,6 +503,44 @@ return [
 		],
 		'draggable' => [
 			'kind' => 'bool',
+		],
+		'openLabel' => [
+			'kind' => 'text',
+		],
+		'closeLabel' => [
+			'kind' => 'text',
+		],
+		'prevLabel' => [
+			'kind' => 'text',
+		],
+		'nextLabel' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Cards',
+			'type' => 'surface',
+			'selector' => '.masonry__card',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Captions',
+			'type' => 'surface',
+			'selector' => '.masonry__caption',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Titles',
+			'type' => 'text',
+			'selector' => '.masonry__title',
+		],
+		[
+			'key' => 'text',
+			'label' => 'Descriptions',
+			'type' => 'text',
+			'selector' => '.masonry__text',
 		],
 	],
 ];

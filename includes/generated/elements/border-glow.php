@@ -157,4 +157,18 @@ return [
 			'kind' => 'colors',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'box',
+			'selector' => '.border-glow-card',
+		],
+		[
+			'key' => 'inner',
+			'label' => 'Content area',
+			'type' => 'surface',
+			'selector' => '.border-glow-inner',
+		],
+	],
 ];

@@ -192,4 +192,12 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'box',
+			'selector' => '.spotlight-card',
+		],
+	],
 ];
