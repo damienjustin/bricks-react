@@ -16,6 +16,9 @@ return [
 		'hx_month_change' => 'Month change',
 		'hx_date_hover' => 'Date hover',
 		'hx_calendar' => 'Calendar',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'theme' => [
@@ -314,6 +317,168 @@ return [
 			'type' => 'checkbox',
 			'inline' => true,
 		],
+		'placeholder' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Placeholder',
+			'description' => 'Shown before a date is picked (single date).',
+			'type' => 'text',
+			'default' => 'Pick a date',
+		],
+		'rangePlaceholder' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Range placeholder',
+			'description' => 'Shown before a range is picked.',
+			'type' => 'text',
+			'default' => 'Pick a date range',
+		],
+		'language' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Language',
+			'description' => 'Month and day names, in the calendar and the picked date.',
+			'type' => 'select',
+			'options' => [
+				'en' => 'English',
+				'fr' => 'Français',
+				'de' => 'Deutsch',
+				'es' => 'Español',
+				'it' => 'Italiano',
+				'nl' => 'Nederlands',
+				'pt' => 'Português',
+			],
+			'inline' => true,
+			'default' => 'en',
+		],
+		'primaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'primaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'foregroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'popoverColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Popup color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'popoverForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Popup text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'accentColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Accent color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'accentForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on accent color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'secondaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Secondary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'secondaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on secondary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'borderColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Border color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'inputColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Input color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'ringColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Focus ring color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'destructiveColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Error color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -390,6 +555,85 @@ return [
 		],
 		'highlightToday' => [
 			'kind' => 'bool',
+		],
+		'placeholder' => [
+			'kind' => 'text',
+		],
+		'rangePlaceholder' => [
+			'kind' => 'text',
+		],
+		'language' => [
+			'kind' => 'select',
+		],
+		'primaryColor' => [
+			'kind' => 'color',
+		],
+		'primaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'foregroundColor' => [
+			'kind' => 'color',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'popoverColor' => [
+			'kind' => 'color',
+		],
+		'popoverForegroundColor' => [
+			'kind' => 'color',
+		],
+		'accentColor' => [
+			'kind' => 'color',
+		],
+		'accentForegroundColor' => [
+			'kind' => 'color',
+		],
+		'secondaryColor' => [
+			'kind' => 'color',
+		],
+		'secondaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'mutedColor' => [
+			'kind' => 'color',
+		],
+		'mutedForegroundColor' => [
+			'kind' => 'color',
+		],
+		'borderColor' => [
+			'kind' => 'color',
+		],
+		'inputColor' => [
+			'kind' => 'color',
+		],
+		'ringColor' => [
+			'kind' => 'color',
+		],
+		'destructiveColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'stage',
+			'label' => 'Stage',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'trigger',
+			'label' => 'Trigger',
+			'type' => 'box',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'text',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Date text',
+			'type' => 'text',
 		],
 	],
 ];

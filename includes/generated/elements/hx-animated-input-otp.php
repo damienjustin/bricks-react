@@ -15,6 +15,9 @@ return [
 		'hx_typing' => 'Typing',
 		'hx_result' => 'Result',
 		'hx_style' => 'Style',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'theme' => [
@@ -162,6 +165,266 @@ return [
 			'inline' => true,
 			'default' => 'md',
 		],
+		'code' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Right code',
+			'description' => 'The code that verifies. Its length sets the number of boxes, and its characters must fit Allowed characters. Empty: the demo code (427193 with numbers only).',
+			'type' => 'text',
+		],
+		'groupSize' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Boxes per group',
+			'description' => 'A dash between groups. 0: one group.',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 0,
+			'max' => 12,
+			'inline' => true,
+			'default' => 3,
+		],
+		'showMessage' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show message',
+			'description' => 'The line under the boxes: prompt, then success, error or blocked character.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'promptText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Prompt',
+			'type' => 'text',
+			'default' => 'Enter the code we emailed you.',
+		],
+		'successText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Success message',
+			'type' => 'text',
+			'default' => 'Verified. Your delivery is confirmed.',
+		],
+		'errorText' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Error message',
+			'type' => 'textarea',
+			'default' => 'That code isn\'t right. Check the email and try again.',
+		],
+		'showPasteButton' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show “paste the code” button',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'pasteLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Paste button label',
+			'type' => 'text',
+			'default' => 'Paste the right code',
+		],
+		'showClearButton' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show clear button',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'clearLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Clear button label',
+			'type' => 'text',
+			'default' => 'Clear',
+		],
+		'showTip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show tip',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'tip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Tip',
+			'description' => '{code} stands for the right code. Empty: the demo tip.',
+			'type' => 'text',
+		],
+		'ariaLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Field name (screen readers)',
+			'type' => 'text',
+			'default' => 'Verification code',
+		],
+		'rejectText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Blocked character',
+			'description' => '{char} stands for the character.',
+			'type' => 'text',
+			'default' => '"{char}" isn\'t allowed here.',
+		],
+		'pastedRejectText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Blocked character (pasted)',
+			'type' => 'textarea',
+			'default' => 'The pasted code has "{char}", which isn\'t allowed here.',
+		],
+		'spaceText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Blocked space',
+			'type' => 'text',
+			'default' => 'Spaces aren\'t allowed.',
+		],
+		'pastedSpaceText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Blocked space (pasted)',
+			'type' => 'textarea',
+			'default' => 'The pasted code has a space in it. Spaces aren\'t allowed.',
+		],
+		'numbersRule' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Rule: numbers',
+			'type' => 'text',
+			'default' => 'Use numbers only (0–9).',
+		],
+		'lettersRule' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Rule: letters',
+			'type' => 'text',
+			'default' => 'Use letters only (A–Z).',
+		],
+		'symbolsRule' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Rule: special characters',
+			'type' => 'textarea',
+			'default' => 'Use special characters only, like ! @ # $.',
+		],
+		'mixedRule' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Rule: mixed',
+			'type' => 'textarea',
+			'default' => 'Use letters, numbers or special characters.',
+		],
+		'primaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'primaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'foregroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'secondaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Secondary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'secondaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on secondary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'borderColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Border color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'inputColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Input color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'ringColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Focus ring color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'destructiveColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Error color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'successColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Success color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -196,6 +459,165 @@ return [
 		],
 		'rounded' => [
 			'kind' => 'select',
+		],
+		'code' => [
+			'kind' => 'text',
+		],
+		'groupSize' => [
+			'kind' => 'number',
+		],
+		'showMessage' => [
+			'kind' => 'bool',
+		],
+		'promptText' => [
+			'kind' => 'text',
+		],
+		'successText' => [
+			'kind' => 'text',
+		],
+		'errorText' => [
+			'kind' => 'text',
+		],
+		'showPasteButton' => [
+			'kind' => 'bool',
+		],
+		'pasteLabel' => [
+			'kind' => 'text',
+		],
+		'showClearButton' => [
+			'kind' => 'bool',
+		],
+		'clearLabel' => [
+			'kind' => 'text',
+		],
+		'showTip' => [
+			'kind' => 'bool',
+		],
+		'tip' => [
+			'kind' => 'text',
+		],
+		'ariaLabel' => [
+			'kind' => 'text',
+		],
+		'rejectText' => [
+			'kind' => 'text',
+		],
+		'pastedRejectText' => [
+			'kind' => 'text',
+		],
+		'spaceText' => [
+			'kind' => 'text',
+		],
+		'pastedSpaceText' => [
+			'kind' => 'text',
+		],
+		'numbersRule' => [
+			'kind' => 'text',
+		],
+		'lettersRule' => [
+			'kind' => 'text',
+		],
+		'symbolsRule' => [
+			'kind' => 'text',
+		],
+		'mixedRule' => [
+			'kind' => 'text',
+		],
+		'primaryColor' => [
+			'kind' => 'color',
+		],
+		'primaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'foregroundColor' => [
+			'kind' => 'color',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'secondaryColor' => [
+			'kind' => 'color',
+		],
+		'secondaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'mutedColor' => [
+			'kind' => 'color',
+		],
+		'mutedForegroundColor' => [
+			'kind' => 'color',
+		],
+		'borderColor' => [
+			'kind' => 'color',
+		],
+		'inputColor' => [
+			'kind' => 'color',
+		],
+		'ringColor' => [
+			'kind' => 'color',
+		],
+		'destructiveColor' => [
+			'kind' => 'color',
+		],
+		'successColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'stage',
+			'label' => 'Stage',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'slot',
+			'label' => 'Box',
+			'type' => 'box',
+		],
+		[
+			'key' => 'char',
+			'label' => 'Character',
+			'type' => 'text',
+		],
+		[
+			'key' => 'ring',
+			'label' => 'Active ring',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'caret',
+			'label' => 'Caret',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'separator',
+			'label' => 'Separator',
+			'type' => 'text',
+		],
+		[
+			'key' => 'tick',
+			'label' => 'Success tick',
+			'type' => 'text',
+		],
+		[
+			'key' => 'message',
+			'label' => 'Message',
+			'type' => 'text',
+		],
+		[
+			'key' => 'pasteButton',
+			'label' => 'Paste button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'clearButton',
+			'label' => 'Clear button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Tip',
+			'type' => 'text',
 		],
 	],
 ];

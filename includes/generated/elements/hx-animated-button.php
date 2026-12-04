@@ -16,6 +16,9 @@ return [
 		'hx_icon' => 'Icon',
 		'hx_style' => 'Style',
 		'hx_motion' => 'Motion',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'theme' => [
@@ -209,6 +212,179 @@ return [
 			'inline' => true,
 			'default' => 0.02,
 		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Label',
+			'type' => 'text',
+			'default' => 'Hover me',
+		],
+		'loadingText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Loading text',
+			'description' => 'Shown while loading, with Show loading state on.',
+			'type' => 'text',
+			'default' => 'Loading',
+		],
+		'successText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Success text',
+			'description' => 'Shown once done, with Show loading state on.',
+			'type' => 'text',
+			'default' => 'Success',
+		],
+		'customIcon' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Custom icon',
+			'description' => 'Replaces the icon chosen above (not with None).',
+			'type' => 'icon',
+		],
+		'showTip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show tip',
+			'description' => 'The line of help under the button (hidden on tablets and phones). Off: like the other demo tips.',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'tip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Tip',
+			'description' => 'Empty: the demo tip for the chosen hover effect.',
+			'type' => 'text',
+		],
+		'primaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'primaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'foregroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'borderColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Border color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'ringColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Focus ring color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'destructiveColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Error color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'destructiveForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on error color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'successColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Success color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'successForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on success color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'warningColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Warning color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'warningForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on warning color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'infoColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Info color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'infoForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on info color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -255,6 +431,104 @@ return [
 		],
 		'stagger' => [
 			'kind' => 'number',
+		],
+		'label' => [
+			'kind' => 'text',
+		],
+		'loadingText' => [
+			'kind' => 'text',
+		],
+		'successText' => [
+			'kind' => 'text',
+		],
+		'customIcon' => [
+			'kind' => 'icon',
+		],
+		'showTip' => [
+			'kind' => 'bool',
+		],
+		'tip' => [
+			'kind' => 'text',
+		],
+		'primaryColor' => [
+			'kind' => 'color',
+		],
+		'primaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'foregroundColor' => [
+			'kind' => 'color',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'mutedColor' => [
+			'kind' => 'color',
+		],
+		'mutedForegroundColor' => [
+			'kind' => 'color',
+		],
+		'borderColor' => [
+			'kind' => 'color',
+		],
+		'ringColor' => [
+			'kind' => 'color',
+		],
+		'destructiveColor' => [
+			'kind' => 'color',
+		],
+		'destructiveForegroundColor' => [
+			'kind' => 'color',
+		],
+		'successColor' => [
+			'kind' => 'color',
+		],
+		'successForegroundColor' => [
+			'kind' => 'color',
+		],
+		'warningColor' => [
+			'kind' => 'color',
+		],
+		'warningForegroundColor' => [
+			'kind' => 'color',
+		],
+		'infoColor' => [
+			'kind' => 'color',
+		],
+		'infoForegroundColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'stage',
+			'label' => 'Stage',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'text',
+		],
+		[
+			'key' => 'dot',
+			'label' => 'Hover fill',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Tip',
+			'type' => 'text',
 		],
 	],
 ];

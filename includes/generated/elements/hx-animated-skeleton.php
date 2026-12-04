@@ -14,6 +14,9 @@ return [
 		'hx_skeleton_appearance' => 'Skeleton appearance',
 		'hx_content_transition' => 'Content transition',
 		'hx_loading_preview' => 'Loading preview',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'theme' => [
@@ -154,6 +157,221 @@ return [
 			'inline' => true,
 			'default' => 3,
 		],
+		'image' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Cover image',
+			'description' => 'Empty: the demo gradient.',
+			'type' => 'image',
+		],
+		'imageAlt' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Cover alt text',
+			'type' => 'text',
+		],
+		'avatar' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Avatar',
+			'description' => 'Empty: the initials.',
+			'type' => 'image',
+		],
+		'initials' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Initials',
+			'type' => 'text',
+			'default' => 'LK',
+		],
+		'name' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Name',
+			'type' => 'text',
+			'default' => 'Little Kiln Roasters',
+		],
+		'meta' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Meta',
+			'type' => 'text',
+			'default' => 'Posted 2 hours ago',
+		],
+		'body' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text',
+			'description' => 'Empty: the demo text.',
+			'type' => 'textarea',
+		],
+		'lines' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Placeholder lines',
+			'description' => 'Grey lines standing in for the text while loading.',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 1,
+			'max' => 12,
+			'inline' => true,
+			'default' => 3,
+		],
+		'showStatus' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show status',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'loadingText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Loading text',
+			'type' => 'text',
+			'default' => 'Loading…',
+		],
+		'loadedText' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Loaded text',
+			'type' => 'text',
+			'default' => 'Loaded',
+		],
+		'showReplay' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show replay button',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'replayLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Replay label',
+			'type' => 'text',
+			'default' => 'Replay',
+		],
+		'showTip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show tip',
+			'type' => 'checkbox',
+			'inline' => true,
+		],
+		'tip' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Tip',
+			'type' => 'textarea',
+			'default' => 'Tip: the placeholders leave before the content arrives, so the card never shows both.',
+		],
+		'primaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'primaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on primary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'foregroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'backgroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Background color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'secondaryColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Secondary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'secondaryForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on secondary color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedForegroundColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'borderColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Border color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'inputColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Input color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'ringColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Focus ring color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'warningColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Warning color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'destructiveColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Error color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
 	],
 	'props' => [
 		'theme' => [
@@ -185,6 +403,142 @@ return [
 		],
 		'loadTime' => [
 			'kind' => 'number',
+		],
+		'image' => [
+			'kind' => 'image',
+		],
+		'imageAlt' => [
+			'kind' => 'text',
+		],
+		'avatar' => [
+			'kind' => 'image',
+		],
+		'initials' => [
+			'kind' => 'text',
+		],
+		'name' => [
+			'kind' => 'text',
+		],
+		'meta' => [
+			'kind' => 'text',
+		],
+		'body' => [
+			'kind' => 'textarea',
+		],
+		'lines' => [
+			'kind' => 'number',
+		],
+		'showStatus' => [
+			'kind' => 'bool',
+		],
+		'loadingText' => [
+			'kind' => 'text',
+		],
+		'loadedText' => [
+			'kind' => 'text',
+		],
+		'showReplay' => [
+			'kind' => 'bool',
+		],
+		'replayLabel' => [
+			'kind' => 'text',
+		],
+		'showTip' => [
+			'kind' => 'bool',
+		],
+		'tip' => [
+			'kind' => 'text',
+		],
+		'primaryColor' => [
+			'kind' => 'color',
+		],
+		'primaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'foregroundColor' => [
+			'kind' => 'color',
+		],
+		'backgroundColor' => [
+			'kind' => 'color',
+		],
+		'secondaryColor' => [
+			'kind' => 'color',
+		],
+		'secondaryForegroundColor' => [
+			'kind' => 'color',
+		],
+		'mutedColor' => [
+			'kind' => 'color',
+		],
+		'mutedForegroundColor' => [
+			'kind' => 'color',
+		],
+		'borderColor' => [
+			'kind' => 'color',
+		],
+		'inputColor' => [
+			'kind' => 'color',
+		],
+		'ringColor' => [
+			'kind' => 'color',
+		],
+		'warningColor' => [
+			'kind' => 'color',
+		],
+		'destructiveColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'card',
+			'label' => 'Card',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'status',
+			'label' => 'Status',
+			'type' => 'text',
+		],
+		[
+			'key' => 'replay',
+			'label' => 'Replay button',
+			'type' => 'box',
+		],
+		[
+			'key' => 'bars',
+			'label' => 'Placeholders',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'cover',
+			'label' => 'Cover',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'avatar',
+			'label' => 'Avatar',
+			'type' => 'box',
+		],
+		[
+			'key' => 'name',
+			'label' => 'Name',
+			'type' => 'text',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta',
+			'type' => 'text',
+		],
+		[
+			'key' => 'body',
+			'label' => 'Text',
+			'type' => 'text',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Tip',
+			'type' => 'text',
 		],
 	],
 ];

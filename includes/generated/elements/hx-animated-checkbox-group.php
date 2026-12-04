@@ -17,6 +17,8 @@ return [
 		'hx_label' => 'Label',
 		'hx_multiple' => 'Multiple select',
 		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'theme' => [
@@ -270,11 +272,182 @@ return [
 					'label' => 'Accent',
 					'type' => 'color',
 				],
+				'checked' => [
+					'label' => 'Ticked when the page loads',
+					'type' => 'checkbox',
+				],
 				'disabled' => [
 					'label' => 'Disabled',
 					'type' => 'checkbox',
 				],
 			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Mushrooms',
+					'description' => 'Roasted chestnut mushrooms.',
+					'accent' => [
+						'hex' => '#f59e0b',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Olives',
+					'description' => 'Kalamata, pitted.',
+					'accent' => [
+						'hex' => '#22c55e',
+					],
+					'checked' => true,
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Peppers',
+					'description' => 'Sweet red and yellow.',
+					'accent' => [
+						'hex' => '#ef4444',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Onions',
+					'description' => 'Slow-cooked until sweet.',
+					'accent' => [
+						'hex' => '#8b5cf6',
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Basil',
+					'description' => 'Added fresh after baking.',
+					'accent' => [
+						'hex' => '#14b8a6',
+					],
+				],
+				[
+					'id' => 'rbb5',
+					'label' => 'Chilli',
+					'description' => 'Fresh, thinly sliced.',
+					'accent' => [
+						'hex' => '#3b82f6',
+					],
+				],
+			],
+		],
+		'selectAllLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Select all label',
+			'type' => 'text',
+			'default' => 'Select all',
+		],
+		'deselectAllLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Deselect all label',
+			'type' => 'text',
+			'default' => 'Deselect all',
+		],
+		'selectedLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Counter label',
+			'description' => 'After the count: “2 selected”.',
+			'type' => 'text',
+			'default' => 'selected',
+		],
+		'ofLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Counter “of”',
+			'description' => 'Between the count and At most: “2 of 3”.',
+			'type' => 'text',
+			'default' => 'of',
+		],
+		'minOneMessage' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Message: at least one',
+			'type' => 'text',
+			'default' => 'Choose at least one.',
+		],
+		'minMessage' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Message: at least',
+			'description' => '{min} stands for At least.',
+			'type' => 'text',
+			'default' => 'Choose at least {min}.',
+		],
+		'maxMessage' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Message: at most',
+			'description' => '{max} stands for At most.',
+			'type' => 'text',
+			'default' => 'You can choose up to {max}.',
+		],
+		'groupLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Group name (screen readers)',
+			'type' => 'text',
+			'default' => 'Options',
+		],
+		'accentColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Accent color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'onAccentColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Text on accent color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'textColor' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedTextColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted text color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'borderColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Border color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'mutedColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Muted color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
+		],
+		'errorColor' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Error color',
+			'description' => 'Overrides the theme. Empty: the theme colour.',
+			'type' => 'color',
+			'inline' => true,
 		],
 	],
 	'props' => [
@@ -352,11 +525,177 @@ return [
 				'accent' => [
 					'type' => 'color',
 				],
+				'checked' => [
+					'type' => 'checkbox',
+				],
 				'disabled' => [
 					'type' => 'checkbox',
 				],
 			],
 			'autoId' => 'value',
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'label' => 'Mushrooms',
+					'description' => 'Roasted chestnut mushrooms.',
+					'accent' => [
+						'hex' => '#f59e0b',
+					],
+				],
+				[
+					'id' => 'rbb1',
+					'label' => 'Olives',
+					'description' => 'Kalamata, pitted.',
+					'accent' => [
+						'hex' => '#22c55e',
+					],
+					'checked' => true,
+				],
+				[
+					'id' => 'rbb2',
+					'label' => 'Peppers',
+					'description' => 'Sweet red and yellow.',
+					'accent' => [
+						'hex' => '#ef4444',
+					],
+				],
+				[
+					'id' => 'rbb3',
+					'label' => 'Onions',
+					'description' => 'Slow-cooked until sweet.',
+					'accent' => [
+						'hex' => '#8b5cf6',
+					],
+				],
+				[
+					'id' => 'rbb4',
+					'label' => 'Basil',
+					'description' => 'Added fresh after baking.',
+					'accent' => [
+						'hex' => '#14b8a6',
+					],
+				],
+				[
+					'id' => 'rbb5',
+					'label' => 'Chilli',
+					'description' => 'Fresh, thinly sliced.',
+					'accent' => [
+						'hex' => '#3b82f6',
+					],
+				],
+			],
+		],
+		'selectAllLabel' => [
+			'kind' => 'text',
+		],
+		'deselectAllLabel' => [
+			'kind' => 'text',
+		],
+		'selectedLabel' => [
+			'kind' => 'text',
+		],
+		'ofLabel' => [
+			'kind' => 'text',
+		],
+		'minOneMessage' => [
+			'kind' => 'text',
+		],
+		'minMessage' => [
+			'kind' => 'text',
+		],
+		'maxMessage' => [
+			'kind' => 'text',
+		],
+		'groupLabel' => [
+			'kind' => 'text',
+		],
+		'accentColor' => [
+			'kind' => 'color',
+		],
+		'onAccentColor' => [
+			'kind' => 'color',
+		],
+		'textColor' => [
+			'kind' => 'color',
+		],
+		'mutedTextColor' => [
+			'kind' => 'color',
+		],
+		'borderColor' => [
+			'kind' => 'color',
+		],
+		'mutedColor' => [
+			'kind' => 'color',
+		],
+		'errorColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'toolbar',
+			'label' => 'Toolbar',
+			'type' => 'text',
+		],
+		[
+			'key' => 'selectAll',
+			'label' => 'Select all',
+			'type' => 'box',
+		],
+		[
+			'key' => 'deselectAll',
+			'label' => 'Deselect all',
+			'type' => 'box',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+		],
+		[
+			'key' => 'list',
+			'label' => 'List',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'option',
+			'label' => 'Option',
+			'type' => 'box',
+		],
+		[
+			'key' => 'cardFill',
+			'label' => 'Ticked fill',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'box',
+			'label' => 'Checkbox',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'mark',
+			'label' => 'Tick',
+			'type' => 'text',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'strike',
+			'label' => 'Strike line',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Description',
+			'type' => 'text',
+		],
+		[
+			'key' => 'message',
+			'label' => 'Message',
+			'type' => 'text',
 		],
 	],
 ];

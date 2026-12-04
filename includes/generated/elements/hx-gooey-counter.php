@@ -13,6 +13,9 @@ return [
 		'hx_controls' => 'Controls',
 		'hx_motion' => 'Motion',
 		'hx_style' => 'Style',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
+		'rbbSettings' => 'Settings',
 	],
 	'controls' => [
 		'maxValue' => [
@@ -85,6 +88,54 @@ return [
 				'hex' => '#d1d1d1',
 			],
 		],
+		'title' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Title',
+			'type' => 'text',
+			'default' => 'Gooey Counter',
+		],
+		'description' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Description',
+			'description' => '{max} stands for the last number.',
+			'type' => 'textarea',
+			'default' => 'Gooey Counter is a morphing counter which counts from 0 to {max}',
+		],
+		'showHeader' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show title and description',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'buttonLabel' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Button label',
+			'type' => 'text',
+			'default' => 'Reset',
+		],
+		'showButton' => [
+			'tab' => 'content',
+			'group' => 'rbbSettings',
+			'label' => 'Show button',
+			'type' => 'checkbox',
+			'inline' => true,
+			'default' => true,
+		],
+		'gridColor' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Grid color',
+			'type' => 'color',
+			'inline' => true,
+			'default' => [
+				'rgb' => 'rgba(255,255,255,0.55)',
+			],
+		],
 	],
 	'props' => [
 		'maxValue' => [
@@ -104,6 +155,46 @@ return [
 		],
 		'backgroundColor' => [
 			'kind' => 'color',
+		],
+		'title' => [
+			'kind' => 'text',
+		],
+		'description' => [
+			'kind' => 'text',
+		],
+		'showHeader' => [
+			'kind' => 'bool',
+		],
+		'buttonLabel' => [
+			'kind' => 'text',
+		],
+		'showButton' => [
+			'kind' => 'bool',
+		],
+		'gridColor' => [
+			'kind' => 'color',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'header',
+			'label' => 'Header',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'description',
+			'label' => 'Description',
+			'type' => 'text',
+		],
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'box',
 		],
 	],
 ];

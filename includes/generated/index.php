@@ -4312,6 +4312,7 @@ return [
 		'icon' => 'ti-shine',
 		'layout' => 'block',
 		'nestable' => false,
+		'action' => 'onClick',
 		'theme' => 'dark',
 		'library' => 'hyperiux',
 		'keywords' => [
@@ -4435,6 +4436,7 @@ return [
 		'icon' => 'ti-shine',
 		'layout' => 'block',
 		'nestable' => false,
+		'action' => 'onSuccess',
 		'theme' => 'light',
 		'library' => 'hyperiux',
 		'keywords' => [
@@ -4539,7 +4541,8 @@ return [
 		'category' => 'rbb-hyperiux',
 		'icon' => 'ti-shine',
 		'layout' => 'block',
-		'nestable' => false,
+		'nestable' => true,
+		'slots' => 'wrap',
 		'theme' => 'light',
 		'library' => 'hyperiux',
 		'keywords' => [

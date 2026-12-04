@@ -14,6 +14,8 @@ return [
 		'hx_item' => 'Item',
 		'hx_motion' => 'Motion',
 		'hx_icon' => 'Icon',
+		'rbbContent' => 'Content',
+		'rbbAppearance' => 'Appearance',
 	],
 	'controls' => [
 		'allowMultiple' => [
@@ -149,6 +151,67 @@ return [
 			'inline' => true,
 			'default' => 'rotate',
 		],
+		'items' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Questions',
+			'type' => 'repeater',
+			'titleProperty' => 'question',
+			'fields' => [
+				'question' => [
+					'label' => 'Question',
+					'type' => 'text',
+				],
+				'answer' => [
+					'label' => 'Answer',
+					'type' => 'editor',
+				],
+				'open' => [
+					'label' => 'Open when the page loads',
+					'type' => 'checkbox',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'question' => 'What makes this FAQ package more reusable?',
+					'answer' => 'You are no longer locked into a plain data object. You can pass rich JSX, custom markup, inline links, badges, icons, or even other components inside the title and content.',
+					'open' => true,
+				],
+				[
+					'id' => 'rbb1',
+					'question' => 'Can I put custom content inside the answer?',
+					'answer' => '<p>Yes. This content area accepts full React nodes, not just text.</p><ul><li>Paragraphs</li><li>Lists</li><li>Buttons</li><li>Inline links</li></ul>',
+				],
+				[
+					'id' => 'rbb2',
+					'question' => 'Can it open on hover?',
+					'answer' => 'Yes. Turn on openOnHover and each answer opens while a mouse rests on its question, then closes when the pointer leaves. Touch screens still open answers with a tap.',
+				],
+			],
+		],
+		'iconSize' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Icon size',
+			'type' => 'number',
+			'step' => 1,
+			'min' => 8,
+			'max' => 64,
+			'inline' => true,
+			'default' => 16,
+		],
+		'iconStrokeWidth' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Icon stroke width',
+			'type' => 'number',
+			'step' => 0.25,
+			'min' => 0.5,
+			'max' => 4,
+			'inline' => true,
+			'default' => 2,
+		],
 	],
 	'props' => [
 		'allowMultiple' => [
@@ -186,6 +249,76 @@ return [
 		],
 		'iconMode' => [
 			'kind' => 'select',
+		],
+		'items' => [
+			'kind' => 'items',
+			'fields' => [
+				'question' => [
+					'type' => 'text',
+				],
+				'answer' => [
+					'type' => 'editor',
+				],
+				'open' => [
+					'type' => 'checkbox',
+				],
+			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'question' => 'What makes this FAQ package more reusable?',
+					'answer' => 'You are no longer locked into a plain data object. You can pass rich JSX, custom markup, inline links, badges, icons, or even other components inside the title and content.',
+					'open' => true,
+				],
+				[
+					'id' => 'rbb1',
+					'question' => 'Can I put custom content inside the answer?',
+					'answer' => '<p>Yes. This content area accepts full React nodes, not just text.</p><ul><li>Paragraphs</li><li>Lists</li><li>Buttons</li><li>Inline links</li></ul>',
+				],
+				[
+					'id' => 'rbb2',
+					'question' => 'Can it open on hover?',
+					'answer' => 'Yes. Turn on openOnHover and each answer opens while a mouse rests on its question, then closes when the pointer leaves. Touch screens still open answers with a tap.',
+				],
+			],
+		],
+		'iconSize' => [
+			'kind' => 'number',
+		],
+		'iconStrokeWidth' => [
+			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'list',
+			'label' => 'List',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'item',
+			'label' => 'Item',
+			'type' => 'box',
+		],
+		[
+			'key' => 'fill',
+			'label' => 'Open fill',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'question',
+			'label' => 'Question',
+			'type' => 'text',
+		],
+		[
+			'key' => 'icon',
+			'label' => 'Icon',
+			'type' => 'box',
+		],
+		[
+			'key' => 'answer',
+			'label' => 'Answer',
+			'type' => 'text',
 		],
 	],
 ];

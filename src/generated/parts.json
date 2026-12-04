@@ -631,6 +631,396 @@
    "match": "text-[10px] select-none font-normal"
   }
  ],
+ "vendor/hyperiux/effects/components/animated-button/index.tsx": [
+  {
+   "key": "stage",
+   "match": "flex min-h-64 items-center justify-center px-8 py-8"
+  },
+  {
+   "key": "button",
+   "match": "data-slot=\"animated-button\""
+  },
+  {
+   "key": "label",
+   "match": "relative z-10 inline-flex w-fit items-center gap-1.5"
+  },
+  {
+   "key": "icon",
+   "match": "data-hx-part=\"icon\""
+  },
+  {
+   "key": "dot",
+   "match": "aspect-square w-[220%] rounded-full"
+  },
+  {
+   "key": "tip",
+   "match": "className=\"hx-tip"
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-checkbox-group/index.tsx": [
+  {
+   "key": "toolbar",
+   "match": "flex flex-wrap items-center justify-between gap-3 text-sm"
+  },
+  {
+   "key": "selectAll",
+   "match": "onClick={tickAll}"
+  },
+  {
+   "key": "deselectAll",
+   "match": "onClick={clearAll}"
+  },
+  {
+   "key": "counter",
+   "match": "text-(--checkbox-muted-text) tabular-nums"
+  },
+  {
+   "key": "list",
+   "match": "role=\"group\""
+  },
+  {
+   "key": "option",
+   "match": "as=\"label\""
+  },
+  {
+   "key": "cardFill",
+   "match": "\"pointer-events-none absolute inset-0\","
+  },
+  {
+   "key": "box",
+   "match": "ref={visual}"
+  },
+  {
+   "key": "mark",
+   "match": "strokeWidth={3}"
+  },
+  {
+   "key": "label",
+   "match": "\"col-start-1 row-start-1 transition-[color,font-weight]"
+  },
+  {
+   "key": "strike",
+   "match": "\"pointer-events-none absolute inset-x-0 top-1/2 h-0.5"
+  },
+  {
+   "key": "description",
+   "match": "className={cx(\"text-sm\", onAccent"
+  },
+  {
+   "key": "message",
+   "match": "role=\"alert\""
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-date-picker/index.tsx": [
+  {
+   "key": "stage",
+   "match": "mt-6 flex min-h-48 items-center justify-center"
+  },
+  {
+   "key": "trigger",
+   "match": "data-empty={!anchorDate}"
+  },
+  {
+   "key": "icon",
+   "match": "ref={icon} size=\"1.25em\""
+  },
+  {
+   "key": "label",
+   "match": "ref={labelBox}"
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-faq/index.tsx": [
+  {
+   "key": "list",
+   "match": "mx-auto max-w-4xl space-y-4 bg-black"
+  },
+  {
+   "key": "item",
+   "match": "cursor-pointer ${wrapperClassName}"
+  },
+  {
+   "key": "fill",
+   "match": "pointer-events-none absolute inset-0 -z-10 rounded-[inherit]"
+  },
+  {
+   "key": "question",
+   "match": "flex w-full items-center justify-between gap-6"
+  },
+  {
+   "key": "icon",
+   "match": "shrink-0 ${iconClassName}"
+  },
+  {
+   "key": "answer",
+   "match": "className={className}>"
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-input-otp/index.tsx": [
+  {
+   "key": "stage",
+   "match": "flex min-h-72 max-sm:min-h-56 flex-col"
+  },
+  {
+   "key": "slot",
+   "match": "data-slot=\"input-otp-slot\""
+  },
+  {
+   "key": "char",
+   "match": "\"col-start-1 row-start-1 block\""
+  },
+  {
+   "key": "ring",
+   "match": "layoutId={options.ringId}"
+  },
+  {
+   "key": "caret",
+   "match": "h-[45%] w-px animate-[hx-caret-blink"
+  },
+  {
+   "key": "separator",
+   "match": "data-slot=\"input-otp-separator\""
+  },
+  {
+   "key": "tick",
+   "match": "aria-label=\"Code accepted\""
+  },
+  {
+   "key": "message",
+   "match": "aria-live=\"assertive\""
+  },
+  {
+   "key": "pasteButton",
+   "match": "onClick={() => change(CODE)}"
+  },
+  {
+   "key": "clearButton",
+   "match": "onClick={() => change(\"\")}"
+  },
+  {
+   "key": "tip",
+   "match": "className=\"hx-tip"
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-radio-group/index.tsx": [
+  {
+   "key": "list",
+   "match": "data-slot=\"radio-group\""
+  },
+  {
+   "key": "option",
+   "match": "data-slot=\"radio-item\""
+  },
+  {
+   "key": "control",
+   "match": "ref={visual}"
+  },
+  {
+   "key": "label",
+   "match": "\"w-fit leading-none transition-colors duration-300\","
+  },
+  {
+   "key": "description",
+   "match": "\"text-sm transition-colors duration-300\","
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-skeleton/index.tsx": [
+  {
+   "key": "card",
+   "match": "flex min-h-96 flex-col gap-4 rounded-lg border px-6 py-6"
+  },
+  {
+   "key": "status",
+   "match": "relative inline-grid overflow-hidden text-sm text-(--hx-muted-foreground)"
+  },
+  {
+   "key": "replay",
+   "match": "onClick={replay}"
+  },
+  {
+   "key": "bars",
+   "match": "data-slot=\"skeleton\""
+  },
+  {
+   "key": "cover",
+   "match": "h-36 w-full overflow-hidden bg-linear-to-br"
+  },
+  {
+   "key": "avatar",
+   "match": "flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full"
+  },
+  {
+   "key": "name",
+   "match": "className=\"text-sm font-medium\">{name}"
+  },
+  {
+   "key": "meta",
+   "match": "className=\"text-xs text-(--hx-muted-foreground)\">{meta}"
+  },
+  {
+   "key": "body",
+   "match": "text-sm leading-relaxed"
+  },
+  {
+   "key": "tip",
+   "match": "className=\"hx-tip"
+  }
+ ],
+ "vendor/hyperiux/effects/components/animated-switch/index.tsx": [
+  {
+   "key": "stage",
+   "match": "flex min-h-64 max-md:min-h-72 items-center justify-center px-4 py-8"
+  },
+  {
+   "key": "track",
+   "match": "\"relative inline-flex shrink-0 cursor-pointer items-center outline-none select-none\","
+  },
+  {
+   "key": "off",
+   "match": "TRACK_ROUNDED[rounded], OFF[variant]"
+  },
+  {
+   "key": "on",
+   "match": "style={{ opacity: fillOpacity }}"
+  },
+  {
+   "key": "thumb",
+   "match": "\"pointer-events-none z-10 block\","
+  },
+  {
+   "key": "onMark",
+   "match": "style={{ left: spec.gap, width: travel, opacity: fillOpacity }}"
+  },
+  {
+   "key": "offMark",
+   "match": "style={{ right: spec.gap, width: travel, opacity: offOpacity }}"
+  },
+  {
+   "key": "tip",
+   "match": "className=\"hx-tip"
+  }
+ ],
+ "vendor/hyperiux/effects/components/border-beam/index.tsx": [
+  {
+   "key": "card",
+   "match": "relative flex h-full min-h-0 overflow-hidden rounded-[10px]"
+  },
+  {
+   "key": "eyebrow",
+   "match": "font-bold uppercase tracking-[0.12em] text-[#66D933]"
+  },
+  {
+   "key": "title",
+   "match": "mt-4 text-[4.5vw] max-w-[60%]"
+  },
+  {
+   "key": "description",
+   "match": "mt-4 max-w-[50%] text-base"
+  },
+  {
+   "key": "image",
+   "match": "absolute bottom-0 right-[-20%] h-[30vw]"
+  },
+  {
+   "key": "button",
+   "match": "absolute bottom-8 left-9 z-10 flex min-w-[158px]"
+  },
+  {
+   "key": "buttonLabel",
+   "match": "block text-[0.75vw] uppercase"
+  },
+  {
+   "key": "buttonValue",
+   "match": "block text-[1.5vw] leading-tight"
+  },
+  {
+   "key": "buttonIcon",
+   "match": "ml-5 flex h-10 w-10 items-center justify-center rounded-[10px]"
+  }
+ ],
+ "vendor/hyperiux/effects/components/gooey-counter/index.tsx": [
+  {
+   "key": "header",
+   "match": "w-full h-fit gap-[0.5vw]  text-black relative z-4"
+  },
+  {
+   "key": "title",
+   "match": "text-[4vw] max-md:text-[9vw] max-lg:text-[7vw]"
+  },
+  {
+   "key": "description",
+   "match": "text-sm max-lg:text-lg max-md:text-sm"
+  },
+  {
+   "key": "button",
+   "match": "absolute bottom-8 cursor-pointer left-1/2"
+  }
+ ],
+ "vendor/hyperiux/effects/components/hover-stack/index.tsx": [
+  {
+   "key": "section",
+   "match": "w-full h-fit bg-[#fff9ec]"
+  },
+  {
+   "key": "header",
+   "match": "flex flex-col w-full justify-center items-center gap-[1vw]"
+  },
+  {
+   "key": "title",
+   "match": "text-[5.5vw] max-md:text-[9vw] max-lg:text-[7vw]"
+  },
+  {
+   "key": "subtitle",
+   "match": "text-[1.2vw] max-lg:hidden"
+  }
+ ],
+ "vendor/hyperiux/effects/components/interactive-list-preview/index.tsx": [
+  {
+   "key": "section",
+   "match": "flex items-center flex-col gap-20"
+  },
+  {
+   "key": "title",
+   "match": "font-mono text-[3vw] max-lg:text-center"
+  },
+  {
+   "key": "subtitle",
+   "match": "data-hx-part=\"subtitle\""
+  },
+  {
+   "key": "list",
+   "match": "relative min-h-[50vh] w-full overflow-hidden bg-neutral-900"
+  },
+  {
+   "key": "mobileList",
+   "match": "hidden w-full bg-neutral-900 font-mono"
+  },
+  {
+   "key": "highlight",
+   "match": "ref={highlightRef}"
+  },
+  {
+   "key": "image",
+   "match": "ref={(element) => setImageRef(index, element)}"
+  }
+ ],
+ "vendor/hyperiux/effects/components/timeline/index.tsx": [
+  {
+   "key": "section",
+   "match": "id=\"journey\""
+  },
+  {
+   "key": "image",
+   "match": "relative h-full w-[30vw] overflow-hidden rounded-[1vw]"
+  },
+  {
+   "key": "title",
+   "match": "w-[65%]  text-[3vw]"
+  },
+  {
+   "key": "period",
+   "match": "text-[1.65vw] leading-none"
+  }
+ ],
  "vendor/hyperiux/effects/cursor/liquid-glass-cursor/index.tsx": [
   {
    "key": "lens",
