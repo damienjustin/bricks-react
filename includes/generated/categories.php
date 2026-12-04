@@ -14,4 +14,5 @@ return [
 	'rbb-components' => 'React Bits · Components',
 	'rbb-backgrounds' => 'React Bits · Backgrounds',
 	'rbb-micro' => 'React Bits · Micro',
+	'rbb-crafterui' => 'CrafterUI',
 ];

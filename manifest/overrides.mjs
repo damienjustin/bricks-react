@@ -527,5 +527,149 @@ export default {
     slots: { mode: 'wrap', single: true },
     children: [{ name: 'button', settings: { text: 'Hover me' } }],
     props: { content: { kind: 'text', default: 'Tooltip content' }, shortcut: { kind: 'text' }, children: false, WarmTooltipGroup: false }
+  },
+  /* ───────────────────────── CrafterUI ───────────────────────── */
+  // Item lists use the same demo photos as React Bits; controlled props
+  // (index, open, state) are left to the component's own default* props.
+  ArrowTooltip: {
+    layout: 'inline',
+    adapter: true,
+    props: {
+      text: { kind: 'text', label: 'Trigger text', default: 'Hover me' },
+      content: { kind: 'textarea', label: 'Tooltip', default: 'A tooltip with an outlined arrow' },
+      side: { kind: 'select', options: ['top', 'right', 'bottom', 'left'], default: 'top' },
+      sideOffset: { kind: 'number', label: 'Distance', default: 6 },
+      delayDuration: { kind: 'number', label: 'Delay (ms)', default: 0 }
+    }
+  },
+  CorridorCarousel: {
+    layout: 'fill',
+    props: {
+      walls: false,
+      items: items(
+        { image: F.image(), title: F.text('Title'), meta: F.text('Meta') },
+        { title: 'title', default: ['Prismatic', 'Ember', 'Portal', 'Ribbon', 'Celestial', 'Uplight', 'Marble', 'Launch'].map((title, i) => ({ image: { url: IMG(i + 90), external: true }, title, meta: String(34 + i * 7).padStart(4, '0') })) }
+      )
+    }
+  },
+  CountdownTimer: { layout: 'fill' },
+  DitherHelixCarousel: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { image: F.image(), title: F.text('Title') },
+        { title: 'title', default: ['Field', 'Signal', 'Drift', 'Bloom', 'Tide', 'Ember', 'Halo', 'North'].map((title, i) => ({ image: { url: IMG(i + 100), external: true }, title })) }
+      )
+    }
+  },
+  DynamicIsland: { layout: 'inline', props: { state: false } },
+  GlassLensCarousel: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { image: F.image(), title: F.text('Title'), caption: F.text('Caption') },
+        { title: 'title', default: ['Morning light', 'Salt flats', 'Night drive', 'Glasshouse', 'Low tide', 'Old town'].map((title, i) => ({ image: { url: IMG(i + 110), external: true }, title, caption: 'Drag or click to explore' })) }
+      )
+    }
+  },
+  HandwrittenResponse: {
+    layout: 'block',
+    props: { children: { kind: 'textarea', label: 'Text', default: 'Thanks for reaching out. I read every message myself and will get back to you soon.' } }
+  },
+  HeroCarousel: {
+    layout: 'fill',
+    props: {
+      index: false,
+      brand: { kind: 'text', label: 'Brand' },
+      items: items(
+        { title: F.text('Title'), image: F.image(), credit: F.text('Credit'), meta: { type: 'lines', label: 'Details (one per line)' }, accent: F.color('Accent') },
+        {
+          title: 'title',
+          default: ['Alpine', 'Coastline', 'Desert', 'Harbor', 'Meadow', 'Summit'].map((title, i) => ({
+            title,
+            image: { url: IMG(i + 120), external: true },
+            credit: 'Photo series',
+            meta: `0${i + 1}\nCollection 2026`
+          }))
+        }
+      )
+    }
+  },
+  LetterReveal: { layout: 'block', props: { sound: { kind: 'bool', label: 'Sound', description: 'A soft click as each letter lands (needs a first click or key press on the page).' } } },
+  MercuryDial: {
+    layout: 'inline',
+    props: {
+      open: false,
+      icon: icon('Button icon'),
+      items: items(
+        { label: F.text('Label'), icon: F.icon() },
+        { title: 'label', default: [['Text', 'ti-text'], ['Image', 'ti-image'], ['Video', 'ti-video-camera'], ['Link', 'ti-link'], ['Code', 'ti-console']].map(([label, i]) => ({ label, icon: { library: 'themify', icon: i } })) }
+      )
+    }
+  },
+  MercuryMenu: {
+    layout: 'inline',
+    props: {
+      open: false,
+      icon: icon('Button icon'),
+      items: items(
+        { label: F.text('Label'), icon: F.icon() },
+        { title: 'label', default: [['Heading', 'ti-text'], ['Image', 'ti-image'], ['Gallery', 'ti-gallery'], ['Quote', 'ti-quote-left'], ['Divider', 'ti-line-dashed']].map(([label, i]) => ({ label, icon: { library: 'themify', icon: i } })) }
+      )
+    }
+  },
+  MoltenRingCarousel: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { image: F.image(), title: F.text('Title'), meta: F.text('Meta') },
+        { title: 'title', default: ['Orbit', 'Vessel', 'Spectrum', 'Garden', 'Mirage', 'Current', 'Vapor', 'Canopy'].map((title, i) => ({ image: { url: IMG(i + 130), external: true }, title, meta: `No. ${i + 1}` })) }
+      )
+    }
+  },
+  SpineAccordion: {
+    layout: 'fill',
+    props: {
+      index: false,
+      items: items(
+        { title: F.text('Title'), image: F.image(), meta: F.text('Meta') },
+        { title: 'title', default: ['Atlas', 'Bloom', 'Cinder', 'Delta', 'Echo', 'Fable', 'Grove', 'Harbor', 'Iris'].map((title, i) => ({ title, image: { url: IMG(i + 140), external: true }, meta: `0${i + 1}` })) }
+      )
+    }
+  },
+  SuperHoverList: {
+    layout: 'block',
+    props: {
+      items: items(
+        { title: F.text('Title'), subtitle: F.text('Subtitle'), meta: F.text('Meta'), image: F.image() },
+        {
+          title: 'title',
+          default: [
+            ['Northern Lights', 'Aurora Field', '3:42'],
+            ['Glass Cities', 'Paper Planes', '4:05'],
+            ['Low Tide', 'Coastline', '2:58'],
+            ['Slow Motion', 'Neon Garden', '3:21'],
+            ['Afterglow', 'Night Drive', '4:47']
+          ].map(([title, subtitle, meta], i) => ({ title, subtitle, meta, image: { url: IMG(i + 150), external: true } }))
+        }
+      )
+    }
+  },
+  ThemeToggle: {
+    layout: 'inline',
+    props: {
+      children: false,
+      gifUrl: { kind: 'text', label: 'Mask GIF URL', description: 'For the GIF variant. Leave empty to use a circle.' }
+    }
+  },
+  UsernameReel: { layout: 'block' },
+  WorksWheel: {
+    layout: 'fill',
+    props: {
+      items: items(
+        { title: F.text('Title'), image: F.image(), href: F.link() },
+        { title: 'title', default: ['Lumen', 'Parallel', 'Fieldnotes', 'Monolith', 'Kinfolk', 'Overcast', 'Tidal', 'Arcadia'].map((title, i) => ({ title, image: { url: IMG(i + 160), external: true } })) }
+      )
+    }
   }
 };

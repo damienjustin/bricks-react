@@ -41,7 +41,8 @@ const core = files(new Set([...coreDeps, ...runtimeDeps].filter(k => k !== entry
 const registry = fs.readFileSync(path.join(ROOT, 'src/generated/registry.ts'), 'utf8');
 const elements = {};
 for (const [, slug, spec] of registry.matchAll(/^\s*'([a-z0-9-]+)': \{ load: \(\) => import\('([^']+)'\)/gm)) {
-  const src = spec.startsWith('@rb/') ? `vendor/react-bits/src/${spec.slice(4)}` : `src/${spec.replace(/^\.\.\//, '')}`;
+  // Paths in registry.ts are relative to src/generated/.
+  const src = spec.startsWith('@rb/') ? `vendor/react-bits/src/${spec.slice(4)}` : path.posix.join('src/generated', spec);
   const key = Object.keys(manifest).find(k => k.replace(/\.(tsx?|jsx?)$/, '') === src);
   if (!key) throw new Error(`No chunk for ${slug} (${src})`);
   const deps = [...closure(key)].filter(k => !base.has(k));

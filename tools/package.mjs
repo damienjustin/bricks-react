@@ -30,7 +30,8 @@ const FILES = [
   'assets/admin',
   'assets/previews',
   'languages',
-  ['vendor/react-bits/LICENSE.md', 'licenses/react-bits-LICENSE.md']
+  ['vendor/react-bits/LICENSE.md', 'licenses/react-bits-LICENSE.md'],
+  ['vendor/crafterui/LICENSE', 'licenses/crafterui-LICENSE.md']
 ];
 
 fs.rmSync(BUILD, { recursive: true, force: true });

@@ -8,7 +8,7 @@
  * backdrop wins (light text on a light page…), manifest/themes.json records
  * it and `npm run generate` uses it for the dashboard's live preview too.
  *
- * Usage: npm run previews [-- slug-filter]
+ * Usage: npm run previews [-- slug,other-slug]
  * Needs PHP, Python 3 with Pillow, and Playwright's Chromium. Works offline:
  * remote images are replaced by local stand-ins (tools/fixture-photos.py).
  */
@@ -32,7 +32,7 @@ if (!fs.existsSync(PHOTOS)) execFileSync('python3', [path.join(ROOT, 'tools/fixt
 execFileSync('php', [path.join(ROOT, 'tests/render-pages.php'), '--capture'], { stdio: 'inherit' });
 
 const photos = fs.readdirSync(PHOTOS).filter(f => f.endsWith('.jpg')).sort();
-const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/pages/index.json'), 'utf8')).filter(p => !filter || p.slug.includes(filter));
+const pages = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/pages/index.json'), 'utf8')).filter(p => !filter || filter.split(',').some(f => p.slug.includes(f)));
 
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.glb': 'model/gltf-binary', '.jpg': 'image/jpeg', '.png': 'image/png', '.svg': 'image/svg+xml' };
 const server = http.createServer((req, res) => {
@@ -86,7 +86,8 @@ async function shoot(p) {
       await page.waitForTimeout(16);
     }
     await page.screenshot({ path: path.join(tmp, `${p.slug}.motion.png`) });
-    if (FLIPPABLE.includes(p.layout)) {
+    // CrafterUI elements switch palette with their Color scheme, not the page backdrop.
+    if (FLIPPABLE.includes(p.layout) && p.library !== 'crafterui') {
       await page.mouse.move(-10, -10);
       await page.evaluate(dark => {
         document.documentElement.className = 'rbb-preview rbb-preview--' + (dark ? 'dark' : 'light');

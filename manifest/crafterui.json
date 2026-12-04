@@ -1,0 +1,1176 @@
+[
+ {
+  "name": "ArrowTooltip",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "arrow-tooltip",
+  "export": "ArrowTooltip",
+  "props": []
+ },
+ {
+  "name": "CorridorCarousel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "corridor-carousel",
+  "export": "CorridorCarousel",
+  "props": [
+   {
+    "name": "items",
+    "type": "CorridorCarouselItem[]",
+    "description": "Pictures, in the order they are hung. The run repeats down the corridor and around all four walls. A dozen or so is what a corridor holds; a longer run is trimmed to what its depth leaves room for.",
+    "srcType": "CorridorCarouselItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "walls",
+    "type": "readonly CorridorWall[]",
+    "description": "Which planes are papered.",
+    "srcType": "readonly CorridorWall[]",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "flow",
+    "type": "\"out\" | \"in\"",
+    "default": "out",
+    "description": "`out` brings the run toward you out of the vanishing point.",
+    "srcType": "\"out\" | \"in\"",
+    "options": [
+     "out",
+     "in"
+    ],
+    "closed": true,
+    "demo": "out"
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "default": 0.2,
+    "description": "Drift, in corridor widths per second.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.46
+   },
+   {
+    "name": "tile",
+    "type": "number",
+    "default": 0.46,
+    "description": "Depth of one frame, in corridor widths.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "depth",
+    "type": "number",
+    "default": 3.2,
+    "description": "How far down the corridor is dressed, in corridor widths.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 3.4
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "default": 0.02,
+    "description": "Seam between neighbouring frames, in corridor widths.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "lens",
+    "type": "number",
+    "default": 0.82,
+    "description": "Camera distance, in corridor widths. Smaller is a wider lens.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "sway",
+    "type": "number",
+    "default": 0.4,
+    "description": "How far the vanishing point follows the pointer, 0 to 1.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "scrub",
+    "type": "boolean",
+    "default": true,
+    "description": "Wheel, drag and arrow keys drive the corridor.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "labels",
+    "type": "boolean",
+    "default": true,
+    "description": "Print each picture's title and meta on its frame.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "CountdownTimer",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "countdown-timer",
+  "export": "CountdownTimer",
+  "props": [
+   {
+    "name": "duration",
+    "type": "number",
+    "default": 33,
+    "description": "Starting time in seconds.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 33
+   },
+   {
+    "name": "autoStart",
+    "type": "boolean",
+    "default": true,
+    "description": "Begin counting down immediately on mount.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false,
+    "demo": true
+   },
+   {
+    "name": "loop",
+    "type": "boolean",
+    "default": false,
+    "description": "Restart automatically when the timer reaches zero.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false,
+    "demo": true
+   },
+   {
+    "name": "showControls",
+    "type": "boolean",
+    "default": true,
+    "description": "Render the play/pause and reset controls.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "description": "Small uppercase caption shown above the numerals with a connector line.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "Countdown with Number Flow"
+   },
+   {
+    "name": "accentColor",
+    "type": "string",
+    "default": "#ff3828",
+    "description": "Accent color used for the primary play/pause control.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "#ff3828"
+   }
+  ]
+ },
+ {
+  "name": "DitherHelixCarousel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "dither-helix-carousel",
+  "export": "DitherHelixCarousel",
+  "props": [
+   {
+    "name": "items",
+    "type": "DitherHelixItem[]",
+    "description": "",
+    "srcType": "DitherHelixItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "brand",
+    "type": "string",
+    "description": "Wordmark in the top-left. Omit to drop it.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "crafterui"
+   },
+   {
+    "name": "accent",
+    "type": "string",
+    "description": "The lit tone the grain resolves to. Defaults to the theme's foreground.",
+    "srcType": "string",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "cell",
+    "type": "number",
+    "default": 7.5,
+    "description": "Grain lattice pitch, measured in device pixels. Larger prints coarser.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 7.5
+   },
+   {
+    "name": "focusBand",
+    "type": "number",
+    "default": 0.25,
+    "description": "How much of the frame's height stays sharp before the dissolve starts, 0-1.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.28
+   },
+   {
+    "name": "twist",
+    "type": "number",
+    "default": 0.8,
+    "description": "Turn of the helix between one card and the next, in radians.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.8
+   },
+   {
+    "name": "rise",
+    "type": "number",
+    "default": 0.79,
+    "description": "Rise of the helix between one card and the next, in card heights.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.79
+   },
+   {
+    "name": "cardRatio",
+    "type": "number",
+    "default": 2,
+    "description": "Card width / height. Art is cover-fitted into it, so match your own.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.56
+   },
+   {
+    "name": "entry",
+    "type": "boolean",
+    "default": true,
+    "description": "Play the arrival - cards materialize out of the grain.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "DynamicIsland",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "dynamic-island",
+  "export": "DynamicIsland",
+  "props": [
+   {
+    "name": "state",
+    "type": "IslandState",
+    "description": "Drive the state from outside (controlled). Leave undefined to let the island own its state and start from `defaultState`.",
+    "srcType": "IslandState",
+    "options": [
+     "idle",
+     "ring",
+     "silent",
+     "timer"
+    ],
+    "closed": true
+   },
+   {
+    "name": "defaultState",
+    "type": "IslandState",
+    "default": "silent",
+    "description": "State to start in when uncontrolled.",
+    "srcType": "IslandState",
+    "options": [
+     "idle",
+     "ring",
+     "silent",
+     "timer"
+    ],
+    "closed": true
+   },
+   {
+    "name": "timerSeconds",
+    "type": "number",
+    "default": 30,
+    "description": "Total seconds the timer state counts down from.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 30
+   }
+  ]
+ },
+ {
+  "name": "GlassLensCarousel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "glass-lens-carousel",
+  "export": "GlassLensCarousel",
+  "props": [
+   {
+    "name": "items",
+    "type": "GlassLensItem[]",
+    "description": "",
+    "srcType": "GlassLensItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "brand",
+    "type": "string",
+    "description": "Wordmark in the top-left. Omit to drop it.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "crafterui"
+   },
+   {
+    "name": "panelHeight",
+    "type": "number",
+    "default": 0.62,
+    "description": "Panel height, as a fraction of the stage.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.58
+   },
+   {
+    "name": "gap",
+    "type": "number",
+    "default": 12,
+    "description": "Space between panels, in px.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 14
+   },
+   {
+    "name": "radius",
+    "type": "number",
+    "default": 6,
+    "description": "Panel corner radius, in px.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 8
+   },
+   {
+    "name": "tint",
+    "type": "string",
+    "default": "#009dff",
+    "description": "The lens ring and aura colour.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "#009dff"
+   },
+   {
+    "name": "focusable",
+    "type": "boolean",
+    "default": true,
+    "description": "Click a panel to centre and enlarge it.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "closeLabel",
+    "type": "string",
+    "default": "Close",
+    "description": "Label on the focused panel's dismiss control.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "Close"
+   }
+  ]
+ },
+ {
+  "name": "HandwrittenResponse",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "handwritten-response",
+  "export": "HandwrittenResponse",
+  "props": [
+   {
+    "name": "children",
+    "type": "string",
+    "description": "The answer. Understands ==mark==, ((circle)) and ~~strike~~.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "default": 0.18,
+    "description": "Seconds the pen takes to write an average (five-letter) word.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "instant",
+    "type": "boolean",
+    "default": false,
+    "description": "Skip the writing and show everything at once.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "HeroCarousel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "hero-carousel",
+  "export": "HeroCarousel",
+  "props": [
+   {
+    "name": "items",
+    "type": "HeroCarouselItem[]",
+    "description": "Slides, in strip order.",
+    "srcType": "HeroCarouselItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "number",
+    "description": "Focused slide when controlled. Leave unset for internal state.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "defaultIndex",
+    "type": "number",
+    "default": 0,
+    "description": "Focused slide on mount when uncontrolled.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 4
+   },
+   {
+    "name": "brand",
+    "type": "React.ReactNode",
+    "description": "Wordmark in the middle of the top bar.",
+    "srcType": "React.ReactNode",
+    "options": [],
+    "closed": false,
+    "demo": "MONTRA"
+   },
+   {
+    "name": "autoplay",
+    "type": "boolean",
+    "default": false,
+    "description": "Advance on a timer. Pauses on hover, drag and focus.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "autoplayDelay",
+    "type": "number",
+    "default": 4000,
+    "description": "Milliseconds between autoplay steps.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "LetterReveal",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "letter-reveal",
+  "export": "LetterReveal",
+  "props": [
+   {
+    "name": "lines",
+    "type": "string[]",
+    "description": "Lines of the headline. Each fills across the same stretch of scroll.",
+    "srcType": "string[]",
+    "options": [],
+    "closed": false,
+    "required": true,
+    "demo": [
+     "Craft is in the detail.",
+     "Scroll to hear it land."
+    ]
+   },
+   {
+    "name": "as",
+    "type": "\"h1\" | \"h2\" | \"h3\" | \"p\" | \"div\"",
+    "default": "h2",
+    "description": "Element to render the headline as.",
+    "srcType": "\"h1\" | \"h2\" | \"h3\" | \"p\" | \"div\"",
+    "options": [
+     "h1",
+     "h2",
+     "h3",
+     "p",
+     "div"
+    ],
+    "closed": true
+   },
+   {
+    "name": "space",
+    "type": "\"grow\" | \"reserve\"",
+    "default": "grow",
+    "description": "Whether a letter waits its turn taking no space, or holds its place and fades.",
+    "srcType": "\"grow\" | \"reserve\"",
+    "options": [
+     "grow",
+     "reserve"
+    ],
+    "closed": true
+   },
+   {
+    "name": "order",
+    "type": "LetterRevealOrder",
+    "default": "forward",
+    "description": "Which end letters arrive from.",
+    "srcType": "LetterRevealOrder",
+    "options": [
+     "forward",
+     "backward",
+     "center",
+     "random"
+    ],
+    "closed": true
+   },
+   {
+    "name": "finish",
+    "type": "number",
+    "default": 0.8,
+    "description": "How far through the scroll the last letter lands.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "snap",
+    "type": "number",
+    "default": 0,
+    "description": "Fraction of a letter's slice spent arriving. 0 is a hard step, 1 a crossfade.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "jitter",
+    "type": "number",
+    "default": 0,
+    "description": "How ragged the arriving edge is, as a fraction of the scroll. 0 keeps strict order.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "track",
+    "type": "number",
+    "default": 300,
+    "description": "Height of the scroll track, in multiples of the panel.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "sound",
+    "type": "boolean | LetterRevealSound",
+    "default": true,
+    "description": "Tick config, or false for a silent component with no toggle.",
+    "srcType": "boolean | LetterRevealSound",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "label",
+    "type": "string | null",
+    "default": "Scroll",
+    "description": "Caption pinned under the type; pass `null` to hide it.",
+    "srcType": "string | null",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "MercuryDial",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "mercury-dial",
+  "export": "MercuryDial",
+  "props": [
+   {
+    "name": "items",
+    "type": "MercuryDialItem[]",
+    "description": "Drops, fanned left to right across the arc.",
+    "srcType": "MercuryDialItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "open",
+    "type": "boolean",
+    "description": "Open state when controlled. Leave unset for internal state.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "defaultOpen",
+    "type": "boolean",
+    "default": false,
+    "description": "Open on mount when uncontrolled.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "icon",
+    "type": "React.ReactNode",
+    "description": "Glyph on the trigger. Throws 135° into a cross as the dial opens.",
+    "srcType": "React.ReactNode",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "description": "Rendered width of the trigger, px. Everything scales off it.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 96
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "default": "Actions",
+    "description": "Names the menu for a screen reader.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "Insert"
+   }
+  ]
+ },
+ {
+  "name": "MercuryMenu",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "mercury-menu",
+  "export": "MercuryMenu",
+  "props": [
+   {
+    "name": "items",
+    "type": "MercuryMenuItem[]",
+    "description": "Rows, top to bottom.",
+    "srcType": "MercuryMenuItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "open",
+    "type": "boolean",
+    "description": "Open state when controlled. Leave unset for internal state.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "defaultOpen",
+    "type": "boolean",
+    "default": false,
+    "description": "Open on mount when uncontrolled.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "icon",
+    "type": "React.ReactNode",
+    "description": "Glyph on the trigger. Throws 135° into a cross as the menu opens.",
+    "srcType": "React.ReactNode",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "panelWidth",
+    "type": "number",
+    "default": 156,
+    "description": "Panel width in 32px-trigger units - the squircle needs a fixed one.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 168
+   },
+   {
+    "name": "size",
+    "type": "number",
+    "description": "Rendered width of the trigger, px. Everything scales off it.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 80
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "default": "Menu",
+    "description": "Names the menu for a screen reader.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "Insert block"
+   }
+  ]
+ },
+ {
+  "name": "MoltenRingCarousel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "molten-ring-carousel",
+  "export": "MoltenRingCarousel",
+  "props": [
+   {
+    "name": "items",
+    "type": "MoltenRingItem[]",
+    "description": "",
+    "srcType": "MoltenRingItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "brand",
+    "type": "string",
+    "description": "Wordmark in the top-left. Omit to drop it.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "crafterui"
+   },
+   {
+    "name": "arc",
+    "type": "number",
+    "default": 1,
+    "description": "Ring radius, in stage widths. Larger flattens the arc.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 1.05
+   },
+   {
+    "name": "cardSize",
+    "type": "number",
+    "default": 0.265,
+    "description": "Card long edge, as a fraction of the stage width.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.18
+   },
+   {
+    "name": "cardRatio",
+    "type": "number",
+    "default": 1.5,
+    "description": "Card long edge / short edge. Art is cover-fitted into it.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.56
+   },
+   {
+    "name": "fuse",
+    "type": "number",
+    "description": "Fusion radius between neighbours, in card long-edges.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.09
+   },
+   {
+    "name": "threads",
+    "type": "boolean",
+    "default": true,
+    "description": "String threads between cards as they pull apart.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "glass",
+    "type": "boolean",
+    "default": true,
+    "description": "Optical band that bends the image at the upper and lower borders.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "SpineAccordion",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "spine-accordion",
+  "export": "SpineAccordion",
+  "props": [
+   {
+    "name": "items",
+    "type": "SpineAccordionItem[]",
+    "description": "Pieces, in shelf order.",
+    "srcType": "SpineAccordionItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "index",
+    "type": "number",
+    "description": "Open panel when controlled. Leave unset for internal state.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "defaultIndex",
+    "type": "number",
+    "default": 0,
+    "description": "Open panel on mount when uncontrolled.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 7
+   },
+   {
+    "name": "spine",
+    "type": "string",
+    "default": "4rem",
+    "description": "Thickness of a closed spine - its width in a row, its height in a stack. Any CSS length; also sets the gutter the open panel's art is inset by.",
+    "srcType": "string",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "SuperHoverList",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "super-hover-list",
+  "export": "SuperHoverList",
+  "props": [
+   {
+    "name": "items",
+    "type": "SuperHoverListItem[]",
+    "description": "Rows to render in the index.",
+    "srcType": "SuperHoverListItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "mode",
+    "type": "\"super\" | \"native\"",
+    "default": "super",
+    "description": "`super` keeps the active row in sync while scrolling under a still cursor; `native` uses the browser's `:hover` (only updates when the pointer moves).",
+    "srcType": "\"super\" | \"native\"",
+    "options": [
+     "super",
+     "native"
+    ],
+    "closed": true
+   },
+   {
+    "name": "autoplay",
+    "type": "boolean",
+    "default": false,
+    "description": "Auto-scroll the list and walk the active row down it (great for previews and showcasing the effect without a pointer). Pauses while hovered.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false,
+    "demo": true
+   },
+   {
+    "name": "speed",
+    "type": "number",
+    "default": 0.35,
+    "description": "Auto-scroll speed in pixels per frame when `autoplay` is on.",
+    "srcType": "number",
+    "options": [],
+    "closed": false,
+    "demo": 0.3
+   },
+   {
+    "name": "artworkSize",
+    "type": "number",
+    "default": 112,
+    "description": "Edge length of the revealed artwork in pixels.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "ThemeToggle",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "theme-toggle",
+  "export": "AnimatedThemeToggler",
+  "props": [
+   {
+    "name": "variant",
+    "type": "ThemeToggleVariant",
+    "default": "circle",
+    "description": "Shape of the theme reveal animation.",
+    "srcType": "ThemeToggleVariant",
+    "options": [
+     "circle",
+     "circle-blur",
+     "rectangle",
+     "polygon",
+     "gif"
+    ],
+    "closed": true
+   },
+   {
+    "name": "start",
+    "type": "ThemeToggleDirection",
+    "default": "center",
+    "description": "Where the reveal originates. \"center\" expands from the button.",
+    "srcType": "ThemeToggleDirection",
+    "options": [
+     "center",
+     "top-down",
+     "bottom-up",
+     "left-right",
+     "right-left"
+    ],
+    "closed": true
+   },
+   {
+    "name": "blur",
+    "type": "boolean",
+    "default": false,
+    "description": "Add a soft fading blur to the incoming theme for a dreamy bloom.",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "duration",
+    "type": "number",
+    "default": 700,
+    "description": "Reveal duration in milliseconds.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "easing",
+    "type": "string",
+    "default": "ease-in-out",
+    "description": "CSS easing function for the reveal.",
+    "srcType": "string",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "gifUrl",
+    "type": "string",
+    "description": "Mask GIF url for the \"gif\" variant; falls back to a circle when omitted.",
+    "srcType": "string",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "children",
+    "type": "React.ReactNode",
+    "description": "Custom icon. Defaults to a contrast glyph that flips with the theme.",
+    "srcType": "React.ReactNode",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "UsernameReel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "username-reel",
+  "export": "UsernameReel",
+  "props": [
+   {
+    "name": "names",
+    "type": "string[]",
+    "description": "Names that scroll past in the reel.",
+    "srcType": "string[]",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "finalName",
+    "type": "string",
+    "default": "username",
+    "description": "The handle the reel lands on.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "username"
+   },
+   {
+    "name": "prefix",
+    "type": "string",
+    "default": "bento.me/",
+    "description": "Static prefix shown before the reel, e.g. a domain.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "bento.me/"
+   },
+   {
+    "name": "rows",
+    "type": "number",
+    "default": 7,
+    "description": "Visible rows in the reel viewport (odd numbers center cleanly).",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "cycles",
+    "type": "number",
+    "default": 3,
+    "description": "How many times `names` repeats before the final handle (more = longer scroll).",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "spinDuration",
+    "type": "number",
+    "default": 4.5,
+    "description": "Scroll duration in seconds before it settles.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "highlightColor",
+    "type": "string",
+    "default": "#6366f1",
+    "description": "Color the final handle pulses to as it lands (any CSS color).",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "#6366f1"
+   },
+   {
+    "name": "placeholderColor",
+    "type": "string",
+    "default": "var(--muted-foreground)",
+    "description": "Color of the names while scrolling.",
+    "srcType": "string",
+    "options": [],
+    "closed": false
+   },
+   {
+    "name": "loop",
+    "type": "boolean",
+    "default": false,
+    "description": "Replay the whole scroll on a loop (great for previews).",
+    "srcType": "boolean",
+    "options": [],
+    "closed": false,
+    "demo": true
+   },
+   {
+    "name": "loopDelay",
+    "type": "number",
+    "default": 2000,
+    "description": "Pause in ms on the final handle before replaying when `loop`.",
+    "srcType": "number",
+    "options": [],
+    "closed": false
+   }
+  ]
+ },
+ {
+  "name": "WorksWheel",
+  "category": "CrafterUI",
+  "library": "crafterui",
+  "module": "works-wheel",
+  "export": "WorksWheel",
+  "props": [
+   {
+    "name": "items",
+    "type": "WorksWheelItem[]",
+    "description": "",
+    "srcType": "WorksWheelItem[]",
+    "options": [],
+    "closed": false,
+    "required": true
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "default": "Works '26",
+    "description": "Sits in the middle of the ring.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "Works '26"
+   },
+   {
+    "name": "action",
+    "type": "string",
+    "default": "View",
+    "description": "Label on the card's hover affordance. Omit to drop it.",
+    "srcType": "string",
+    "options": [],
+    "closed": false,
+    "demo": "View"
+   }
+  ]
+ }
+]

@@ -2,7 +2,7 @@
 
 Un plugin [Bloomin](https://bloomin.agency).
 
-Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
+Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** et **les 17 composants [CrafterUI](https://www.crafterui.com/components)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
 
 | Catégorie Bricks | Éléments | Exemples |
 | --- | --- | --- |
@@ -11,6 +11,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 | React Bits · Components | 48 | Dock, Carousel, Masonry, Magic Bento, Stack, Card Swap, Circular Gallery… |
 | React Bits · Backgrounds | 68 | Aurora, Silk, Galaxy, Hyperspeed, Particles, Liquid Ether, Beams… |
 | React Bits · Micro | 35 | Hold Button, Squish Switch, Jelly Radio, Peek Rating, Swipe Toast… |
+| CrafterUI | 17 | Corridor Carousel, Hero Carousel, Works Wheel, Mercury Menu, Dynamic Island, Theme Toggle… |
 
 ## Ce que fait le plugin
 
@@ -20,9 +21,10 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - le CSS (2 Ko) est intégré à la page avec le premier élément : aucune requête bloquante, aucun décalage de mise en page ;
   - le chargeur et React sont préchargés en parallèle (`modulepreload`), ainsi que le code des éléments qui démarrent tout de suite (curseurs, calques) ;
   - **hors de l'écran, les animations WebGL arrêtent de dessiner** : le GPU et la batterie se reposent, l'animation reprend en revenant ;
-  - les polices de React Bits (Roboto Flex, Figtree) sont livrées avec le plugin : aucune requête vers Google Fonts (RGPD, bloqueurs de pub) ;
+  - les polices de React Bits et CrafterUI (Roboto Flex, Figtree, Caveat) sont livrées avec le plugin : aucune requête vers Google Fonts (RGPD, bloqueurs de pub) ;
+  - CrafterUI est écrit en Tailwind : ses classes sont compilées une fois dans une feuille partagée (9 Ko gzip), entièrement préfixée par `.rbb-cui`, chargée seulement avec un élément CrafterUI. Elle ne touche ni au thème, ni à Bricks, ni au reste de la page ;
   - côté PHP, seul un index léger (64 Ko) est lu à chaque requête ; les réglages d'un élément ne sont chargés que s'il est utilisé ; les éléments désactivés ne sont pas enregistrés du tout.
-- **Tableau de bord** (menu *React Bits*). Les 223 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
+- **Tableau de bord** (menu *React Bits*). Les 240 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
 - **Couleurs globales Bricks** (`var(--…)`), `hsl()`, `oklch()`… sont converties pour les composants WebGL qui n'acceptent que l'hexadécimal.
@@ -30,6 +32,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 - **Éléments imbriquables.** Les fonds (Aurora, Silk…) acceptent des éléments Bricks par-dessus. Les wrappers (Magnet, Star Border, Fade Content, Spotlight Card…) enveloppent n'importe quel élément Bricks. Stack, Scroll Stack, Flip Card et Pixel Transition prennent leurs cartes et faces dans les enfants Bricks.
 - **SEO.** Le texte des animations de texte est rendu côté serveur (balise HTML au choix), puis remplacé par l'animation. Le contenu imbriqué reste le HTML de Bricks.
 - **Accessibilité.** Une option respecte « réduire les animations » (contenu statique pour ces visiteurs).
+- **CrafterUI, clair ou sombre.** Chaque élément CrafterUI a un réglage *Apparence → Palette* (clair ou sombre). L'élément Theme Toggle bascule toute la page : il pose la classe `dark` sur `<html>`, que les éléments CrafterUI suivent, garde le choix du visiteur et le rétablit avant l'affichage.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation
@@ -83,7 +86,7 @@ npm run build
 | `npm run previews` | Refait les miniatures du tableau de bord (`assets/previews/`) dans Chromium |
 | `npm run i18n` | Extrait les textes (`languages/*.pot`) et compile les traductions `.po` en `.mo` |
 | `npm run release -- minor` | Fixe la prochaine version (minor, major ou x.y.z) et recompile |
-| `php tests/render-pages.php && node tests/check-pages.mjs` | Rend les 223 éléments et les vérifie dans Chromium (captures dans `tests/shots/`) |
+| `php tests/render-pages.php && node tests/check-pages.mjs` | Rend les 240 éléments et les vérifie dans Chromium (captures dans `tests/shots/`) |
 
 ### Architecture
 
@@ -107,11 +110,14 @@ languages/                    Traductions (français inclus)
 src/
   runtime.ts                  Chargeur : détecte les éléments, lazy loading, builder
   core.tsx                    Monte React, slots Bricks, couleurs, liens
-  adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper…)
+  adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper, Arrow Tooltip…)
+  crafterui/                  Tailwind de CrafterUI (thème, variantes) et remplacement de next-themes
 manifest/
   components.json             Props extraits de React Bits (nom, type, défaut, description)
+  crafterui.json              Props extraits de CrafterUI (JSDoc des interfaces)
   overrides.mjs               Ajustements manuels (répéteurs, imbrication, mise en page)
 vendor/react-bits/            Sources TypeScript de React Bits
+vendor/crafterui/             Sources de CrafterUI (registry/crafterui, lib/utils)
 tools/                        Extraction, génération, packaging, version
 ```
 
@@ -131,6 +137,24 @@ npm run extract -- /tmp/react-bits && npm run build
 
 Les nouveaux composants et props apparaissent automatiquement. Les cas particuliers (répéteurs, imbrication) se règlent dans `manifest/overrides.mjs`.
 
+### Mettre à jour CrafterUI
+
+```bash
+git clone --depth 1 https://github.com/SriSomanaath/crafterui.git /tmp/crafterui
+```
+
+```bash
+rm -rf vendor/crafterui/registry/crafterui && mkdir -p vendor/crafterui/registry && cp -r /tmp/crafterui/registry/crafterui vendor/crafterui/registry/
+```
+
+```bash
+git -C /tmp/crafterui rev-parse HEAD > vendor/crafterui/REVISION && npm run extract:crafterui && npm run build
+```
+
+Les listes d'images et de titres des carrousels se règlent dans `manifest/overrides.mjs`. Un nouveau composant qui charge une police Google doit l'avoir dans `src/lib/fonts.ts`, sinon le build s'arrête.
+
 ## Licence
 
 Les composants appartiennent à React Bits (David Haz), sous licence **MIT + Commons Clause** (`vendor/react-bits/LICENSE.md`) : vous pouvez les utiliser dans des sites et produits, y compris commerciaux, mais **pas vendre ni redistribuer les composants eux-mêmes**, même regroupés ou portés sous une autre forme. Gardez donc ce dépôt et le zip privés, réservés à vos propres sites et à ceux de vos clients, sans vendre le plugin.
+
+Les composants CrafterUI sont sous licence **MIT** (`vendor/crafterui/LICENSE`, copiée dans le zip). Les polices Roboto Flex, Figtree et Caveat sont sous licence SIL Open Font License (`assets/licenses`).

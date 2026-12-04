@@ -143,6 +143,10 @@ final class Preview {
 		$rbb      = Manifest::get( $slug );
 		$settings = self::settings( $slug, $overrides );
 		$theme    = in_array( $theme, [ 'dark', 'light' ], true ) ? $theme : self::theme( $slug, $overrides ? $settings : null );
+		// CrafterUI elements follow the backdrop with their own palette.
+		if ( Markup::is_crafterui( $rbb ) && ! isset( $overrides['rbbScheme'] ) ) {
+			$settings['rbbScheme'] = $theme;
+		}
 		$layout   = Markup::layout( $rbb );
 		$css      = is_readable( RBB_DIR . 'assets/dist/rbb.css' ) ? 'assets/dist/rbb.css' : 'assets/css/rbb.css';
 		$config   = [

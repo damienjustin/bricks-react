@@ -7,11 +7,11 @@ Requires PHP: 7.4
 Stable tag: 1.0.0
 License: Private use — see LICENSE
 
-All React Bits components as native, drag-and-drop Bricks Builder elements.
+All React Bits and CrafterUI components as native, drag-and-drop Bricks Builder elements.
 
 == Description ==
 
-223 React Bits components (text animations, animations, components, backgrounds, micro interactions) in five "React Bits" element categories of the Bricks builder. Every prop is a Bricks control; the Bricks style tab works as usual. React and all libraries are bundled and loaded only on pages, and only for the components, that use them.
+223 React Bits components (text animations, animations, components, backgrounds, micro interactions) in five "React Bits" element categories of the Bricks builder, plus 17 CrafterUI components (carousels, menus, text effects, theme toggle) in a "CrafterUI" category, each with a light or dark color scheme. Every prop is a Bricks control; the Bricks style tab works as usual. React and all libraries are bundled and loaded only on pages, and only for the components, that use them.
 
 Turn each element on or off, with a live preview, in the React Bits menu. Updates come from the GitHub releases of damienjustin/bricks-react.
 

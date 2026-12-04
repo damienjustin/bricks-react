@@ -14,14 +14,19 @@ import overrides from '../manifest/overrides.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES_FILE = path.join(ROOT, 'manifest/themes.json');
 const MEASURED_THEMES = fs.existsSync(THEMES_FILE) ? JSON.parse(fs.readFileSync(THEMES_FILE, 'utf8')) : {};
-const components = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/components.json'), 'utf8'));
+const components = [
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/components.json'), 'utf8')),
+  // CrafterUI (vendor/crafterui), extracted by tools/extract-crafterui.mjs.
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/crafterui.json'), 'utf8'))
+];
 
 const CATEGORY = {
   TextAnimations: { key: 'rbb-text', label: 'React Bits · Text', icon: 'ti-text', layout: 'text' },
   Animations: { key: 'rbb-animations', label: 'React Bits · Animations', icon: 'ti-bolt', layout: 'fill' },
   Components: { key: 'rbb-components', label: 'React Bits · Components', icon: 'ti-layout-grid2', layout: 'block' },
   Backgrounds: { key: 'rbb-backgrounds', label: 'React Bits · Backgrounds', icon: 'ti-paint-roller', layout: 'background' },
-  Micro: { key: 'rbb-micro', label: 'React Bits · Micro', icon: 'ti-hand-point-up', layout: 'inline' }
+  Micro: { key: 'rbb-micro', label: 'React Bits · Micro', icon: 'ti-hand-point-up', layout: 'inline' },
+  CrafterUI: { key: 'rbb-crafterui', label: 'CrafterUI', icon: 'ti-star', layout: 'block' }
 };
 
 const GROUPS = {
@@ -227,6 +232,7 @@ function fieldControl(key, f) {
       return { ...c, type: 'select', options: Object.fromEntries(f.options.map(o => [o, o === '' ? '—' : title(o)])) };
     case 'textarea':
     case 'linklist':
+    case 'lines':
       return { ...c, type: 'textarea' };
     case 'editor':
       return { ...c, type: 'editor' };
@@ -345,6 +351,7 @@ const php = {};
 const registry = [];
 const skipped = [];
 const adaptersDir = path.join(ROOT, 'src/adapters');
+const crafterui = [];
 
 for (const c of components) {
   const o = overrides[c.name] || {};
@@ -402,8 +409,10 @@ for (const c of components) {
     props[name] = map;
   }
 
-  const adapter = o.adapter && fs.existsSync(path.join(adaptersDir, `${c.name}.tsx`));
-  if (o.adapter && !adapter) throw new Error(`Missing adapter src/adapters/${c.name}.tsx`);
+  const adapterFile = c.library === 'crafterui' ? `crafterui/${c.name}` : c.name;
+  const adapter = o.adapter && fs.existsSync(path.join(adaptersDir, `${adapterFile}.tsx`));
+  if (o.adapter && !adapter) throw new Error(`Missing adapter src/adapters/${adapterFile}.tsx`);
+  if (c.library === 'crafterui') crafterui.push({ c, adapter: adapter ? adapterFile : null });
 
   const groups = Object.fromEntries(Object.entries(GROUPS).filter(([k]) => used.has(k)));
   php[slug] = {
@@ -420,11 +429,15 @@ for (const c of components) {
     // manifest/themes.json holds what `npm run previews` measured (light text on light, etc.).
     theme:
       MEASURED_THEMES[slug] ||
+      (c.library === 'crafterui' ? 'light' : null) ||
       (['background', 'cursor', 'fill'].includes(layout) ||
       JSON.stringify(Object.fromEntries(Object.entries(controls).filter(([, c]) => 'default' in c).map(([k, c]) => [k, c.default]))).includes('"dark"')
         ? 'dark'
         : 'light'),
-    keywords: ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
+    ...(c.library ? { library: c.library } : {}),
+    keywords: c.library
+      ? [c.library, 'react', ...labelOf(c.name).toLowerCase().split(' ')]
+      : ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
     groups,
     controls,
     props
@@ -433,7 +446,7 @@ for (const c of components) {
   registry.push({
     slug,
     name: c.name,
-    importPath: adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
+    importPath: c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
     meta: {
       layout,
       ...(colorPaths.length ? { colors: colorPaths } : {}),
@@ -515,6 +528,21 @@ ${registry
 `;
 fs.mkdirSync(path.join(ROOT, 'src/generated'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'src/generated/registry.ts'), ts);
+
+// One entry module per CrafterUI component: the component plus the scoped
+// Tailwind stylesheet they share (loaded once, only on pages that use one).
+const cuiDir = path.join(ROOT, 'src/generated/crafterui');
+fs.rmSync(cuiDir, { recursive: true, force: true });
+fs.mkdirSync(cuiDir, { recursive: true });
+for (const { c, adapter } of crafterui) {
+  fs.writeFileSync(
+    path.join(cuiDir, `${c.module}.ts`),
+    `/* GENERATED FILE — do not edit by hand (run \`npm run generate\`). */
+import '../crafterui.css';
+${adapter ? `export { default } from '../../adapters/${adapter}';` : `export { ${c.export} as default } from '@cui/ui/${c.module}';`}
+`
+  );
+}
 
 const controlCount = Object.values(php).reduce((n, e) => n + Object.keys(e.controls).length, 0);
 console.log(`Generated ${registry.length} elements, ${controlCount} controls.`);

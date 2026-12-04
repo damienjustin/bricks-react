@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       React Bits for Bricks
  * Plugin URI:        https://bloomin.agency
- * Description:       Every React Bits component as a native, drag-and-drop Bricks Builder element, with a dashboard to turn each one on or off. Self-contained: React and all libraries are bundled and loaded only where used. By Bloomin.
+ * Description:       Every React Bits and CrafterUI component as a native, drag-and-drop Bricks Builder element, with a dashboard to turn each one on or off. Self-contained: React and all libraries are bundled and loaded only where used. By Bloomin.
  * Version:           1.0.0
  * Requires at least: 6.3
  * Requires PHP:      7.4

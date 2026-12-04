@@ -236,6 +236,7 @@ final class Admin {
 			'rbb-components'  => __( 'Components', 'bricks-react-bits' ),
 			'rbb-backgrounds' => __( 'Backgrounds', 'bricks-react-bits' ),
 			'rbb-micro'       => __( 'Micro interactions', 'bricks-react-bits' ),
+			'rbb-crafterui'   => 'CrafterUI',
 		];
 		return isset( $labels[ $key ] ) ? $labels[ $key ] : $fallback;
 	}

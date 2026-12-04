@@ -1,5 +1,5 @@
 /**
- * Fonts that React Bits loads from Google Fonts, shipped with the plugin
+ * Fonts that React Bits and CrafterUI load from Google Fonts, shipped with the plugin
  * instead: no request to Google (privacy, ad blockers, offline intranets).
  * Vite copies the woff2 files to assets/dist and resolves their URLs from
  * this module's own URL, so they work under any install path.
@@ -11,6 +11,8 @@ import robotoFlexLatin from '../fonts/roboto-flex-latin.woff2?url';
 import robotoFlexLatinExt from '../fonts/roboto-flex-latin-ext.woff2?url';
 import figtreeLatin from '../fonts/figtree-latin.woff2?url';
 import figtreeLatinExt from '../fonts/figtree-latin-ext.woff2?url';
+import caveatLatin from '../fonts/caveat-latin.woff2?url';
+import caveatLatinExt from '../fonts/caveat-latin-ext.woff2?url';
 
 const LATIN =
   'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD';
@@ -29,6 +31,12 @@ const FONTS: Record<string, Face> = {
     family: 'Figtree',
     descriptors: 'font-style:normal;font-weight:300 900;',
     files: [[figtreeLatinExt, LATIN_EXT], [figtreeLatin, LATIN]]
+  },
+  // CrafterUI Handwritten Response.
+  caveat: {
+    family: 'Caveat',
+    descriptors: 'font-style:normal;font-weight:500;',
+    files: [[caveatLatinExt, LATIN_EXT], [caveatLatin, LATIN]]
   }
 };
 
