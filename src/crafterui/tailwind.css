@@ -95,15 +95,6 @@
   --ring: oklch(0.556 0 0);
 }
 
-/* Inline font sizes and colours of the parts Bricks styles, moved to variables
-   by the crafterui-parts plugin (vite.config.ts): a Bricks setting on the part
-   is more specific and wins, otherwise the component's own value applies. */
-[data-rbb-fs] {
-  font-size: var(--rbb-fs);
-}
-[data-rbb-c] {
-  color: var(--rbb-c);
-}
 
 @layer base {
   * {

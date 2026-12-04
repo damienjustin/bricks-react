@@ -168,58 +168,92 @@ abstract class Element extends \Bricks\Element {
 	private function part_controls( array $rbb ) {
 		foreach ( self::parts( $rbb ) as $part ) {
 			$group = 'rbbPart_' . $part['key'];
-			$sel   = self::inside( $rbb ) . ' [data-rbb-part=' . $part['key'] . ']';
 			$type  = isset( $part['type'] ) ? $part['type'] : 'text';
 			$key   = 'rbbPart_' . $part['key'] . '_';
+			$sel   = self::part_selector( $rbb, $part );
+			$hover = self::part_selector( $rbb, $part, ':hover' );
+			$add   = function ( $name, $label, $control_type, $props, $selector, $extra = [] ) use ( $group, $key ) {
+				$this->controls[ $key . $name ] = array_merge(
+					[
+						'tab'   => 'content',
+						'group' => $group,
+						'label' => $label,
+						'type'  => $control_type,
+						'css'   => array_map(
+							function ( $property ) use ( $selector ) {
+								return [ 'property' => $property, 'selector' => $selector, 'important' => true ];
+							},
+							(array) $props
+						),
+					],
+					$extra
+				);
+			};
 
 			if ( 'surface' !== $type ) {
-				$this->controls[ $key . 'font' ] = [
-					'tab'   => 'content',
-					'group' => $group,
-					'label' => esc_html__( 'Typography', 'bricks-react-bits' ),
-					'type'  => 'typography',
-					'css'   => [ [ 'property' => 'font', 'selector' => $sel ] ],
-				];
+				$add( 'font', esc_html__( 'Typography', 'bricks-react-bits' ), 'typography', 'font', $sel );
+				$add( 'hoverColor', esc_html__( 'Text color on hover', 'bricks-react-bits' ), 'color', 'color', $hover );
 			}
-			if ( 'text' === $type ) {
-				continue;
+			if ( 'text' !== $type ) {
+				$add( 'bg', esc_html__( 'Background color', 'bricks-react-bits' ), 'color', 'background-color', $sel );
+				$add( 'gradient', esc_html__( 'Gradient', 'bricks-react-bits' ), 'gradient', 'background-image', $sel );
+				if ( 'surface' !== $type ) {
+					$add( 'hoverBg', esc_html__( 'Background color on hover', 'bricks-react-bits' ), 'color', 'background-color', $hover );
+				}
+				$add( 'border', esc_html__( 'Border', 'bricks-react-bits' ), 'border', 'border', $sel );
+				$add( 'shadow', esc_html__( 'Box shadow', 'bricks-react-bits' ), 'box-shadow', 'box-shadow', $sel );
+				$add( 'padding', esc_html__( 'Padding', 'bricks-react-bits' ), 'dimensions', 'padding', $sel );
 			}
-			$this->controls[ $key . 'bg' ] = [
-				'tab'   => 'content',
-				'group' => $group,
-				'label' => esc_html__( 'Background color', 'bricks-react-bits' ),
-				'type'  => 'color',
-				'css'   => [ [ 'property' => 'background-color', 'selector' => $sel ] ],
-			];
-			$this->controls[ $key . 'border' ] = [
-				'tab'   => 'content',
-				'group' => $group,
-				'label' => esc_html__( 'Border', 'bricks-react-bits' ),
-				'type'  => 'border',
-				'css'   => [ [ 'property' => 'border', 'selector' => $sel ] ],
-			];
 			if ( 'button' === $type ) {
-				$this->controls[ $key . 'size' ] = [
-					'tab'   => 'content',
-					'group' => $group,
-					'label' => esc_html__( 'Size', 'bricks-react-bits' ),
-					'type'  => 'number',
-					'units' => true,
-					'css'   => [
-						[ 'property' => 'width', 'selector' => $sel ],
-						[ 'property' => 'height', 'selector' => $sel ],
-					],
-					'description' => esc_html__( 'Width and height of round buttons. Text buttons keep their own width: use Padding.', 'bricks-react-bits' ),
-				];
+				$add(
+					'size',
+					esc_html__( 'Size', 'bricks-react-bits' ),
+					'number',
+					[ 'width', 'height' ],
+					$sel,
+					[
+						'units'       => true,
+						'description' => esc_html__( 'Width and height of round buttons. Text buttons keep their own width: use Padding.', 'bricks-react-bits' ),
+					]
+				);
 			}
-			$this->controls[ $key . 'padding' ] = [
-				'tab'   => 'content',
-				'group' => $group,
-				'label' => esc_html__( 'Padding', 'bricks-react-bits' ),
-				'type'  => 'dimensions',
-				'css'   => [ [ 'property' => 'padding', 'selector' => $sel ] ],
-			];
+			if ( 'box' === $type ) {
+				$add(
+					'width',
+					esc_html__( 'Width', 'bricks-react-bits' ),
+					'number',
+					'width',
+					$sel,
+					[ 'units' => true ]
+				);
+				$add(
+					'height',
+					esc_html__( 'Height', 'bricks-react-bits' ),
+					'number',
+					'height',
+					$sel,
+					[ 'units' => true ]
+				);
+			}
+			$add( 'margin', esc_html__( 'Margin', 'bricks-react-bits' ), 'dimensions', 'margin', $sel );
+			$add( 'opacity', esc_html__( 'Opacity', 'bricks-react-bits' ), 'number', 'opacity', $sel, [ 'min' => 0, 'max' => 1, 'step' => 0.05 ] );
+			$add( 'transform', esc_html__( 'Transform', 'bricks-react-bits' ), 'transform', 'transform', $sel );
 		}
+	}
+
+	/** CSS selector of a part: its `selector` inside the element, or the tag the build gave it. */
+	private static function part_selector( array $rbb, array $part, $state = '' ) {
+		$inside = self::inside( $rbb );
+		$list   = ! empty( $part['selector'] ) ? explode( ',', $part['selector'] ) : [ '[data-rbb-part=' . $part['key'] . ']' ];
+		return implode(
+			', ',
+			array_map(
+				function ( $one ) use ( $inside, $state ) {
+					return $inside . ' ' . trim( $one ) . $state;
+				},
+				$list
+			)
+		);
 	}
 
 	public function set_controls() {

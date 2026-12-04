@@ -33,6 +33,24 @@ const components = [
 ];
 Object.assign(overrides, bloomin.overrides, woo.overrides);
 
+/*
+ * manifest/extra/*.mjs: more settings per component, merged over the ones
+ * above (props and groups key by key, parts appended, anything else replaced).
+ */
+const EXTRA_DIR = path.join(ROOT, 'manifest/extra');
+for (const file of fs.existsSync(EXTRA_DIR) ? fs.readdirSync(EXTRA_DIR).filter(f => f.endsWith('.mjs')).sort() : []) {
+  const extra = (await import(path.join(EXTRA_DIR, file))).default;
+  for (const [name, o] of Object.entries(extra)) {
+    const base = overrides[name] || {};
+    overrides[name] = {
+      ...base,
+      ...o,
+      ...(o.props || base.props ? { props: { ...(base.props || {}), ...(o.props || {}) } } : {}),
+      ...(o.parts || base.parts ? { parts: [...(base.parts || []), ...(o.parts || [])] } : {})
+    };
+  }
+}
+
 const CATEGORY = {
   TextAnimations: { key: 'rbb-text', label: 'React Bits · Text', icon: 'ti-text', layout: 'text' },
   Animations: { key: 'rbb-animations', label: 'React Bits · Animations', icon: 'ti-bolt', layout: 'fill' },
@@ -429,7 +447,7 @@ const skipped = [];
 const adaptersDir = path.join(ROOT, 'src/adapters');
 const crafterui = [];
 const hyperiux = [];
-const crafteruiParts = {};
+const partsByFile = {};
 
 /* CrafterUI palette tokens a component paints with, in the order of the controls. */
 const PALETTE = ['background', 'foreground', 'muted-foreground', 'muted', 'border', 'primary', 'primary-foreground'];
@@ -439,6 +457,35 @@ const PALETTE = ['background', 'foreground', 'muted-foreground', 'muted', 'borde
  * (bg-muted, text-foreground/80, var(--color-border)…) and its parts, each
  * matched once in the source and tagged at build time (vite.config.ts).
  */
+/** Source files of a React Bits or Hyperiux component (and its adapter). */
+function sourcesOf(c, adapterFile) {
+  const walk = dir => fs.readdirSync(dir, { withFileTypes: true }).flatMap(e => (e.isDirectory() ? walk(path.join(dir, e.name)) : /\.(t|j)sx?$/.test(e.name) ? [path.join(dir, e.name)] : []));
+  const dir = c.library === 'hyperiux'
+    ? path.join(ROOT, 'vendor/hyperiux/effects', c.module)
+    : path.join(ROOT, 'vendor/react-bits/src', c.category, c.name);
+  const files = [...(adapterFile ? [path.join(adaptersDir, `${adapterFile}.tsx`)] : []), ...(fs.existsSync(dir) ? walk(dir) : [])];
+  return files.map(f => [path.relative(ROOT, f).split(path.sep).join('/'), fs.readFileSync(f, 'utf8')]);
+}
+
+/**
+ * Parts of a React Bits or Hyperiux component styled from Bricks: `match`, a
+ * piece of the opening tag found exactly once in its sources (tagged
+ * data-rbb-part at build time), or `selector`, CSS inside the element.
+ */
+function partsOf(c, o, adapterFile) {
+  if (!o.parts) return {};
+  let sources;
+  const parts = o.parts.map(({ key, label, match, type, selector }) => {
+    if (selector || !match) return { key, label, type: type || 'text', ...(selector ? { selector } : {}) };
+    sources ||= sourcesOf(c, adapterFile);
+    const found = sources.filter(([, src]) => src.split(match).length === 2);
+    if (found.length !== 1) throw new Error(`${c.name}: part "${key}" must match exactly once in one file (${match})`);
+    (partsByFile[found[0][0]] ||= []).push({ key, match });
+    return { key, label, type: type || 'text' };
+  });
+  return { parts };
+}
+
 function crafteruiStyle(c, o, adapterFile) {
   const files = [
     ...(adapterFile ? [`src/adapters/${adapterFile}.tsx`] : []),
@@ -449,10 +496,11 @@ function crafteruiStyle(c, o, adapterFile) {
   const palette = PALETTE.filter(t =>
     new RegExp(`(?:[\\w-]-|var\\(--)${t}(?![\\w-])`).test(all)
   );
-  const parts = (o.parts || []).map(({ key, label, match, type }) => {
+  const parts = (o.parts || []).map(({ key, label, match, type, selector }) => {
+    if (selector) return { key, label, type: type || 'text', selector };
     const found = sources.filter(([, src]) => src.split(match).length === 2);
     if (found.length !== 1) throw new Error(`${c.name}: part "${key}" must match exactly once (${match})`);
-    (crafteruiParts[found[0][0]] ||= []).push({ key, match });
+    (partsByFile[found[0][0]] ||= []).push({ key, match });
     return { key, label, type };
   });
   return { palette, ...(parts.length ? { parts } : {}) };
@@ -537,9 +585,11 @@ for (const c of components) {
   // Bloomin elements tag their parts themselves (data-rbb-part): no source matching.
   const style = c.library === 'crafterui'
     ? crafteruiStyle(c, o, adapter ? adapterFile : null)
-    : o.parts
-    ? { parts: o.parts.map(({ key, label, type }) => ({ key, label, type: type || 'text' })) }
-    : {};
+    : c.library === 'bloomin'
+    ? o.parts
+      ? { parts: o.parts.map(({ key, label, type, selector }) => ({ key, label, type: type || 'text', ...(selector ? { selector } : {}) })) }
+      : {}
+    : partsOf(c, o, adapter ? adapterFile : null);
   php[slug] = {
     component: c.name,
     label: c.label || labelOf(c.name),
@@ -701,7 +751,7 @@ ${setup}export { default } from '@hx/${c.module}/index';
 }
 
 // Which element of the CrafterUI sources each part tags (read by vite.config.ts).
-fs.writeFileSync(path.join(ROOT, 'src/generated/crafterui-parts.json'), JSON.stringify(crafteruiParts, null, 1) + '\n');
+fs.writeFileSync(path.join(ROOT, 'src/generated/parts.json'), JSON.stringify(partsByFile, null, 1) + '\n');
 
 const controlCount = Object.values(php).reduce((n, e) => n + Object.keys(e.controls).length, 0);
 console.log(`Generated ${registry.length} elements, ${controlCount} controls.`);

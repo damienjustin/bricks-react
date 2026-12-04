@@ -51,14 +51,14 @@ function localFonts(): Plugin {
 }
 
 /**
- * Tags the parts of CrafterUI components that the Bricks Style tab styles
- * (`parts` in manifest/overrides.mjs) with data-rbb-part="…". Each part is the
- * element whose className holds its `match` string, found exactly once, or the
- * build fails. Inline font sizes and colours of a part move to CSS variables
+ * Tags the parts of components that Bricks styles (`parts` in the manifests,
+ * listed per file by tools/generate.mjs) with data-rbb-part="…". Each part is
+ * the JSX element whose opening tag holds its `match` string, found exactly
+ * once, or the build fails. Inline font sizes and colours of a part move to CSS variables
  * (rules in src/crafterui/tailwind.css) so Bricks settings can override them.
  */
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
-const PARTS = path.join(ROOT, 'src/generated/crafterui-parts.json');
+const PARTS = path.join(ROOT, 'src/generated/parts.json');
 
 /** Index just past the expression starting at `from`, stopping at a top-level `stop` character. */
 function scan(code: string, from: number, stop: string): number {
@@ -99,10 +99,10 @@ function moveInlineStyle(tag: string): { tag: string; attrs: string } {
   return { tag: tag.slice(0, open + 1) + obj + tag.slice(close), attrs };
 }
 
-function crafteruiParts(): Plugin {
+function rbbParts(): Plugin {
   let parts: Record<string, { key: string; match: string }[]> = {};
   return {
-    name: 'crafterui-parts',
+    name: 'rbb-parts',
     enforce: 'pre',
     buildStart() {
       parts = fs.existsSync(PARTS) ? JSON.parse(fs.readFileSync(PARTS, 'utf8')) : {};
@@ -116,8 +116,14 @@ function crafteruiParts(): Plugin {
       for (const { key, match } of list) {
         const at = out.indexOf(match);
         if (at < 0 || out.indexOf(match, at + 1) >= 0) this.error(`Part "${key}" of ${file}: "${match}" must occur exactly once`);
-        const cls = out.lastIndexOf('className=', at);
-        if (cls < 0 || /<|\/>/.test(out.slice(cls, at))) this.error(`Part "${key}" of ${file}: no className before "${match}"`);
+        // The opening tag around the match: from its className, else from the tag name.
+        let cls = out.lastIndexOf('className=', at);
+        if (cls < 0 || /<|\/>/.test(out.slice(cls, at))) {
+          const open = out.lastIndexOf('<', at);
+          const name = open < 0 ? null : /^<([A-Za-z][\w.]*)\s/.exec(out.slice(open, at + 1));
+          if (!name || scan(out, open + 1, '>') < at) this.error(`Part "${key}" of ${file}: "${match}" is not inside an opening tag`);
+          cls = open + name![0].length;
+        }
         const end = scan(out, cls, '>');
         const moved = moveInlineStyle(out.slice(cls, end));
         px ||= moved.tag.includes('__rbbPx(');
@@ -136,7 +142,7 @@ function crafteruiParts(): Plugin {
  */
 export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: [localFonts(), crafteruiParts(), react()],
+  plugins: [localFonts(), rbbParts(), react()],
   resolve: {
     alias: [
       { find: '@rb', replacement: fileURLToPath(new URL('./vendor/react-bits/src', import.meta.url)) },
