@@ -23,7 +23,6 @@ return [
 			'react',
 			'ascii',
 			'text',
-			'text',
 		],
 	],
 	'blur-text' => [
@@ -39,7 +38,6 @@ return [
 			'react',
 			'blur',
 			'text',
-			'text',
 		],
 	],
 	'circular-text' => [
@@ -54,7 +52,6 @@ return [
 			'react bits',
 			'react',
 			'circular',
-			'text',
 			'text',
 		],
 	],
@@ -103,7 +100,6 @@ return [
 			'react',
 			'decrypted',
 			'text',
-			'text',
 		],
 	],
 	'depth-text' => [
@@ -118,7 +114,6 @@ return [
 			'react bits',
 			'react',
 			'depth',
-			'text',
 			'text',
 		],
 	],
@@ -135,7 +130,6 @@ return [
 			'react',
 			'echo',
 			'text',
-			'text',
 		],
 	],
 	'falling-text' => [
@@ -151,7 +145,6 @@ return [
 			'react',
 			'falling',
 			'text',
-			'text',
 		],
 	],
 	'fold-text' => [
@@ -166,7 +159,6 @@ return [
 			'react bits',
 			'react',
 			'fold',
-			'text',
 			'text',
 		],
 	],
@@ -184,7 +176,6 @@ return [
 			'react',
 			'fuzzy',
 			'text',
-			'text',
 		],
 	],
 	'glitch-text' => [
@@ -200,7 +191,6 @@ return [
 			'react',
 			'glitch',
 			'text',
-			'text',
 		],
 	],
 	'gradient-text' => [
@@ -215,7 +205,6 @@ return [
 			'react bits',
 			'react',
 			'gradient',
-			'text',
 			'text',
 		],
 	],
@@ -248,7 +237,6 @@ return [
 			'react',
 			'particle',
 			'text',
-			'text',
 		],
 	],
 	'rotating-text' => [
@@ -264,7 +252,6 @@ return [
 			'react',
 			'rotating',
 			'text',
-			'text',
 		],
 	],
 	'scrambled-text' => [
@@ -279,7 +266,6 @@ return [
 			'react bits',
 			'react',
 			'scrambled',
-			'text',
 			'text',
 		],
 	],
@@ -344,7 +330,6 @@ return [
 			'react',
 			'shiny',
 			'text',
-			'text',
 		],
 	],
 	'shuffle' => [
@@ -376,7 +361,6 @@ return [
 			'split',
 			'flap',
 			'text',
-			'text',
 		],
 	],
 	'split-text' => [
@@ -392,7 +376,6 @@ return [
 			'react',
 			'split',
 			'text',
-			'text',
 		],
 	],
 	'stroke-text' => [
@@ -407,7 +390,6 @@ return [
 			'react bits',
 			'react',
 			'stroke',
-			'text',
 			'text',
 		],
 	],
@@ -425,7 +407,6 @@ return [
 			'react',
 			'tech',
 			'text',
-			'text',
 		],
 	],
 	'text-cursor' => [
@@ -442,7 +423,6 @@ return [
 			'react',
 			'text',
 			'cursor',
-			'text',
 		],
 	],
 	'text-loop' => [
@@ -459,7 +439,6 @@ return [
 			'react',
 			'text',
 			'loop',
-			'text',
 		],
 	],
 	'text-pressure' => [
@@ -475,7 +454,6 @@ return [
 			'react',
 			'text',
 			'pressure',
-			'text',
 		],
 	],
 	'text-type' => [
@@ -491,7 +469,6 @@ return [
 			'react',
 			'text',
 			'type',
-			'text',
 		],
 	],
 	'true-focus' => [
@@ -539,7 +516,6 @@ return [
 			'react bits',
 			'react',
 			'warp',
-			'text',
 			'text',
 		],
 	],
@@ -4711,7 +4687,6 @@ return [
 			'liquid',
 			'glass',
 			'cursor',
-			'cursor',
 		],
 	],
 	'hx-phantom-image-trail' => [
@@ -4841,7 +4816,6 @@ return [
 			'immersive',
 			'full',
 			'screen',
-			'navigation',
 			'navigation',
 		],
 	],
@@ -5028,7 +5002,6 @@ return [
 			'react',
 			'chromatic',
 			'text',
-			'text',
 		],
 	],
 	'hx-depth-flip-text' => [
@@ -5047,7 +5020,6 @@ return [
 			'depth',
 			'flip',
 			'text',
-			'text',
 		],
 	],
 	'hx-drop-text' => [
@@ -5064,7 +5036,6 @@ return [
 			'hyperiux',
 			'react',
 			'drop',
-			'text',
 			'text',
 		],
 	],
@@ -5083,7 +5054,6 @@ return [
 			'react',
 			'flickering',
 			'text',
-			'text',
 		],
 	],
 	'hx-focus-text' => [
@@ -5101,7 +5071,6 @@ return [
 			'react',
 			'focus',
 			'text',
-			'text',
 		],
 	],
 	'hx-glowing-text' => [
@@ -5118,7 +5087,6 @@ return [
 			'hyperiux',
 			'react',
 			'glowing',
-			'text',
 			'text',
 		],
 	],
@@ -5156,7 +5124,6 @@ return [
 			'pixel',
 			'text',
 			'fill',
-			'text',
 		],
 	],
 	'hx-rectangular-text-reveal' => [
@@ -5174,7 +5141,6 @@ return [
 			'rectangular',
 			'text',
 			'reveal',
-			'text',
 		],
 	],
 	'hx-rolling-text' => [
@@ -5192,7 +5158,6 @@ return [
 			'react',
 			'rolling',
 			'text',
-			'text',
 		],
 	],
 	'hx-typing-text' => [
@@ -5209,7 +5174,6 @@ return [
 			'hyperiux',
 			'react',
 			'typing',
-			'text',
 			'text',
 		],
 	],
@@ -5320,6 +5284,44 @@ return [
 			'milky',
 			'way',
 			'webgl',
+		],
+	],
+	'sticker-click' => [
+		'component' => 'StickerClick',
+		'label' => 'Sticker Click',
+		'category' => 'rbb-bloomin',
+		'icon' => 'ti-heart',
+		'layout' => 'block',
+		'nestable' => true,
+		'slots' => 'wrap',
+		'theme' => 'light',
+		'library' => 'bloomin',
+		'keywords' => [
+			'bloomin',
+			'react',
+			'sticker',
+			'click',
+			'stamp',
+		],
+	],
+	'navigation-bar' => [
+		'component' => 'NavigationBar',
+		'label' => 'Navigation Bar',
+		'category' => 'rbb-bloomin',
+		'icon' => 'ti-heart',
+		'layout' => 'block',
+		'nestable' => false,
+		'theme' => 'dark',
+		'library' => 'bloomin',
+		'eager' => true,
+		'keywords' => [
+			'bloomin',
+			'react',
+			'navigation',
+			'bar',
+			'menu',
+			'navbar',
+			'header',
 		],
 	],
 ];

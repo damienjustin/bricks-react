@@ -316,5 +316,7 @@ export const registry: Registry = {
   'hx-chess-grid-transition': { load: () => import('./hyperiux/chess-grid-transition'), meta: {"layout":"cursor","colors":["color"],"eager":true} },
   'hx-fractal-glass': { load: () => import('./hyperiux/fractal-glass'), meta: {"layout":"fill"} },
   'hx-interactive-blur-reveal': { load: () => import('./hyperiux/interactive-blur-reveal'), meta: {"layout":"fill"} },
-  'hx-milky-way': { load: () => import('./hyperiux/milky-way'), meta: {"layout":"block","colors":["coreColor","accentColor","outerColor","backgroundColor"]} }
+  'hx-milky-way': { load: () => import('./hyperiux/milky-way'), meta: {"layout":"block","colors":["coreColor","accentColor","outerColor","backgroundColor"]} },
+  'sticker-click': { load: () => import('../bloomin/StickerClick'), meta: {"layout":"block","colors":["outlineColor"],"slots":{"mode":"wrap"}} },
+  'navigation-bar': { load: () => import('../bloomin/NavigationBar'), meta: {"layout":"block","colors":["background","color","accent","accentText","panelBackground","panelColor"],"eager":true} }
 };

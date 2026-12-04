@@ -2,7 +2,7 @@
 
 Un plugin [Bloomin](https://bloomin.agency).
 
-Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** **les 17 composants [CrafterUI](https://www.crafterui.com/components)** et **les 75 effets gratuits du [Hyperiux Vault](https://vault.hyperiux.com/effects?tier=free)** en éléments **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
+Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactbits.dev)** **les 17 composants [CrafterUI](https://www.crafterui.com/components)** et **les 75 effets gratuits du [Hyperiux Vault](https://vault.hyperiux.com/effects?tier=free)** en éléments, plus des éléments Bloomin maison, **Bricks Builder** natifs : glisser-déposer depuis le panneau d'éléments, réglages dans le panneau Bricks, tableau de bord pour activer chaque élément avec un aperçu en direct, mises à jour automatiques depuis GitHub.
 
 | Catégorie Bricks | Éléments | Exemples |
 | --- | --- | --- |
@@ -12,6 +12,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 | React Bits · Backgrounds | 68 | Aurora, Silk, Galaxy, Hyperspeed, Particles, Liquid Ether, Beams… |
 | React Bits · Micro | 35 | Hold Button, Squish Switch, Jelly Radio, Peek Rating, Swipe Toast… |
 | CrafterUI | 17 | Corridor Carousel, Hero Carousel, Works Wheel, Mercury Menu, Dynamic Island, Theme Toggle… |
+| Bloomin | 2 | Navigation Bar, Sticker Click |
 | Hyperiux | 75 | Arc Light, Opal Flow, Shiny Button, Ellipse Carousel, Flickering Text, Block Transition, Fractal Glass… |
 
 ## Ce que fait le plugin
@@ -26,7 +27,7 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
   - CrafterUI est écrit en Tailwind : ses classes sont compilées une fois dans une feuille partagée (9 Ko gzip), entièrement préfixée par `.rbb-cui`, chargée seulement avec un élément CrafterUI. Elle ne touche ni au thème, ni à Bricks, ni au reste de la page ;
   - Hyperiux aussi est en Tailwind, préfixé par `.rbb-hx` : une petite base partagée, puis une feuille par effet, chargée seulement avec cet effet ;
   - côté PHP, seul un index léger (64 Ko) est lu à chaque requête ; les réglages d'un élément ne sont chargés que s'il est utilisé ; les éléments désactivés ne sont pas enregistrés du tout.
-- **Tableau de bord** (menu *React Bits*). Les 315 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
+- **Tableau de bord** (menu *React Bits*). Les 317 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
 - **Le texte des composants se règle dans l'onglet Contenu.** La *Typographie* native de Bricks s'applique à la boîte de l'élément, que les styles internes du composant recouvrent. Chaque élément qui affiche du texte HTML a donc, dans l'onglet Contenu comme les éléments natifs de Bricks, un groupe *Style du texte* (police, taille, graisse, couleur, interlignage…) qui atteint tout son texte, par-dessus ses propres styles. Les textes dessinés dans un canvas ou en WebGL se règlent avec les réglages du composant (*Font family*, *Font size*, *Color*…), dans l'onglet Contenu.
@@ -39,6 +40,9 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 - **CrafterUI, clair ou sombre.** L'élément Theme Toggle bascule toute la page : il pose la classe `dark` sur `<html>`, que les éléments CrafterUI suivent, garde le choix du visiteur et le rétablit avant l'affichage.
 - **Hyperiux, taille réglable.** Les effets Hyperiux sont dessinés pour remplir l'écran. Ceux qui en dépendent ont un réglage *Hauteur* (onglet Contenu, groupe *Taille*) : n'importe quelle hauteur CSS (`600px`, `80vh`, `auto`…) remplace la hauteur de l'écran, et la largeur suit celle de l'élément. Les effets qui se dessinent par-dessus toute la fenêtre restent dans leur élément. Les réglages reprennent les groupes du « remixer » de Hyperiux (couleurs, mouvement, bordure…), avec leurs bornes et leurs options.
 - **Transitions de page Hyperiux.** Block Transition et Chess Grid Transition se placent une fois, dans le template d'en-tête ou de pied de page : elles couvrent la page au clic sur un lien interne, puis révèlent la suivante. Un lien avec `data-no-transition` ou la classe `rbb-no-transition` y échappe.
+- **Éléments Bloomin.** Écrits pour ce plugin, sans code tiers :
+  - *Navigation Bar* : logo, liens (un menu WordPress ou un répéteur) et bouton d'action. Fixée en haut, elle s'efface quand on descend et revient dès qu'on remonte. Sous le point de bascule (900 px par défaut), les liens passent dans un menu plein écran qui se déroule, liens qui montent un par un, Échap pour fermer. La page courante est soulignée. Dans le builder, elle reste dans le flux de la page pour être éditable ;
+  - *Sticker Click* : chaque clic dans la zone (ou sur toute la page) colle un autocollant à l'endroit du clic, légèrement tourné, avec un bord découpé et une ombre. Huit autocollants sont fournis, ou prenez vos propres PNG, WebP ou SVG transparents. Le nombre maximum, la durée de vie, la taille et la rotation se règlent. L'élément enveloppe les éléments Bricks que vous y déposez.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation
@@ -125,10 +129,12 @@ src/
   core.tsx                    Monte React, slots Bricks, couleurs, liens
   adapters/                   Adaptateurs des composants qui en ont besoin (Dock, Stepper, Arrow Tooltip…)
   crafterui/                  Tailwind de CrafterUI (thème, variantes) et remplacement de next-themes
+  bloomin/                    Éléments Bloomin (Navigation Bar, Sticker Click)
   hyperiux/                   Tailwind de Hyperiux et remplacements de next/font, next-transition-router, lenis/react
 manifest/
   components.json             Props extraits de React Bits (nom, type, défaut, description)
   crafterui.json              Props extraits de CrafterUI (JSDoc des interfaces)
+  bloomin.mjs                 Réglages des éléments Bloomin (déclarés à la main)
   hyperiux.json               Props extraits de Hyperiux (registry.json de chaque effet, types TypeScript)
   hyperiux-overrides.mjs      Ajustements des effets Hyperiux (hauteur, listes d'images, props masqués)
   textless.json               Éléments sans texte HTML (mesuré par tests/check-styles.mjs --save)

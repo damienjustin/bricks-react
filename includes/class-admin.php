@@ -238,6 +238,7 @@ final class Admin {
 			'rbb-micro'       => __( 'Micro interactions', 'bricks-react-bits' ),
 			'rbb-crafterui'   => 'CrafterUI',
 			'rbb-hyperiux'    => 'Hyperiux',
+			'rbb-bloomin'     => 'Bloomin',
 		];
 		return isset( $labels[ $key ] ) ? $labels[ $key ] : $fallback;
 	}

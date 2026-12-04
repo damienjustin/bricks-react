@@ -18,6 +18,15 @@ function sanitize_key( $s ) { return preg_replace( '/[^a-z0-9_\-]/', '', strtolo
 function sanitize_title( $s ) { return trim( preg_replace( '/[^a-z0-9]+/', '-', strtolower( $s ) ), '-' ); }
 function get_term() { return null; }
 function is_wp_error() { return false; }
+function wp_get_nav_menu_items( $id ) {
+	if ( 7 !== $id ) {
+		return false;
+	}
+	$item = function ( $title, $url, $parent = 0, $target = '' ) {
+		return (object) [ 'title' => $title, 'url' => $url, 'menu_item_parent' => $parent, 'target' => $target ];
+	};
+	return [ $item( '<b>Work</b>', 'https://site.test/work/' ), $item( 'Sub', 'https://site.test/sub/', 11 ), $item( 'Shop', 'https://shop.test/', 0, '_blank' ) ];
+}
 require dirname( __DIR__ ) . '/includes/class-props.php';
 require dirname( __DIR__ ) . '/includes/class-markup.php';
 require dirname( __DIR__ ) . '/includes/class-updater.php';
@@ -159,6 +168,14 @@ same(
 );
 same( 'palette color that could break out of the style attribute is dropped', '', Markup::mount_style( $cui, [ 'rbbPalette_background' => 'red;x:y' ] ) );
 same( 'React Bits elements get no palette', '', Markup::mount_style( [], [ 'rbbPalette_background' => '#fff' ] ) );
+
+$menu = [ 'props' => [ 'menu' => [ 'kind' => 'menu' ] ] ];
+same(
+	'WordPress menu: top-level items as links',
+	[ 'menu' => [ [ 'label' => 'Work', 'link' => 'https://site.test/work/', 'newTab' => false ], [ 'label' => 'Shop', 'link' => 'https://shop.test/', 'newTab' => true ] ] ],
+	Props::build( $menu, [ 'menu' => '7' ] )
+);
+same( 'unknown or empty menu: the links repeater is used', [], Props::build( $menu, [ 'menu' => '99' ] ) );
 
 $zip = function ( $tag, array $extra = [] ) {
 	return $extra + [ 'tag_name' => $tag, 'assets' => [ [ 'name' => 'bricks-react-bits.zip', 'url' => "api/$tag", 'browser_download_url' => "dl/$tag" ] ] ];

@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import overrides from '../manifest/overrides.mjs';
+import * as bloomin from '../manifest/bloomin.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES_FILE = path.join(ROOT, 'manifest/themes.json');
@@ -23,8 +24,11 @@ const components = [
   // CrafterUI (vendor/crafterui), extracted by tools/extract-crafterui.mjs.
   ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/crafterui.json'), 'utf8')),
   // Hyperiux Vault free effects (vendor/hyperiux), extracted by tools/extract-hyperiux.mjs.
-  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/hyperiux.json'), 'utf8'))
+  ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/hyperiux.json'), 'utf8')),
+  // Bloomin's own elements (src/bloomin), declared in manifest/bloomin.mjs.
+  ...bloomin.components
 ];
+Object.assign(overrides, bloomin.overrides);
 
 const CATEGORY = {
   TextAnimations: { key: 'rbb-text', label: 'React Bits · Text', icon: 'ti-text', layout: 'text' },
@@ -33,7 +37,8 @@ const CATEGORY = {
   Backgrounds: { key: 'rbb-backgrounds', label: 'React Bits · Backgrounds', icon: 'ti-paint-roller', layout: 'background' },
   Micro: { key: 'rbb-micro', label: 'React Bits · Micro', icon: 'ti-hand-point-up', layout: 'inline' },
   CrafterUI: { key: 'rbb-crafterui', label: 'CrafterUI', icon: 'ti-star', layout: 'block' },
-  Hyperiux: { key: 'rbb-hyperiux', label: 'Hyperiux', icon: 'ti-shine', layout: 'block' }
+  Hyperiux: { key: 'rbb-hyperiux', label: 'Hyperiux', icon: 'ti-shine', layout: 'block' },
+  Bloomin: { key: 'rbb-bloomin', label: 'Bloomin', icon: 'ti-heart', layout: 'block' }
 };
 
 /* Hyperiux sorts its effects in categories of its own: how each one sits in a Bricks page. */
@@ -374,6 +379,10 @@ function buildControl(name, spec, p, group) {
     case 'icon':
       out[name] = { ...base, type: 'icon' };
       break;
+    case 'menu':
+      // Options (the site's menus) are filled in by Element::set_controls.
+      out[name] = { ...base, type: 'select', options: [], rbbMenus: true, placeholder: '—' };
+      break;
     case 'smart':
       out[name] = {
         ...base,
@@ -465,7 +474,7 @@ for (const c of components) {
     const p = documented.get(name);
     const ov = o.props?.[name];
     if (ov === false) continue;
-    let spec = hx && p ? hxSpec(p) : guess(p || { name, type: '' });
+    let spec = p?.spec ? { ...p.spec } : hx && p ? hxSpec(p) : guess(p || { name, type: '' });
     if (spec && hx && p?.label && !spec.label) spec.label = p.label;
     if (ov) spec = { ...(spec || {}), ...ov, default: ov.default !== undefined ? ov.default : ov.kind && spec?.kind !== ov.kind ? undefined : spec?.default };
     if (!spec || !spec.kind) {
@@ -475,7 +484,7 @@ for (const c of components) {
     if (name === 'children' && o.slots) continue;
     // Hyperiux props keep the groups of their playground (Colour, Cursor…).
     const hxGroup = hx && p?.hx?.group;
-    const group = hxGroup ? `hx_${hxGroup.replace(/\W+/g, '_')}` : groupOf(name, spec.kind);
+    const group = hxGroup ? `hx_${hxGroup.replace(/\W+/g, '_')}` : p?.group || groupOf(name, spec.kind);
     if (hxGroup) hxGroups[group] = p.hx.groupTitle;
     used.add(group);
     Object.assign(controls, buildControl(name, spec, p, group));
@@ -542,12 +551,13 @@ for (const c of components) {
         : 'light'),
     ...(c.library ? { library: c.library } : {}),
     ...(height ? { height } : {}),
+    ...(o.eager ? { eager: true } : {}),
     ...(o.textStyle === false || (TEXTLESS.has(slug) && o.textStyle !== true) ? { text: false } : {}),
-    keywords: hx
+    keywords: [...new Set(hx
       ? ['hyperiux', 'react', ...c.label.toLowerCase().split(' '), c.group]
       : c.library
-      ? [c.library, 'react', ...labelOf(c.name).toLowerCase().split(' ')]
-      : ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
+      ? [c.library, 'react', ...labelOf(c.name).toLowerCase().split(' '), ...(c.keywords || [])]
+      : ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()])],
     groups,
     controls,
     props,
@@ -557,7 +567,7 @@ for (const c of components) {
   registry.push({
     slug,
     name: c.name,
-    importPath: hx ? `./hyperiux/${c.module.split('/')[1]}` : c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
+    importPath: hx ? `./hyperiux/${c.module.split('/')[1]}` : c.library === 'bloomin' ? `../bloomin/${c.name}` : c.library === 'crafterui' ? `./crafterui/${c.module}` : adapter ? `../adapters/${c.name}` : `@rb/${c.category}/${c.name}/${c.name}`,
     meta: {
       layout,
       ...(colorPaths.length ? { colors: colorPaths } : {}),
@@ -565,7 +575,7 @@ for (const c of components) {
       ...(o.slots ? { slots: o.slots } : {}),
       ...(o.action ? { action: o.action } : {}),
       ...(o.fixed ? { fixed: o.fixed } : {}),
-      ...(['cursor', 'overlay'].includes(layout) ? { eager: true } : {})
+      ...(['cursor', 'overlay'].includes(layout) || o.eager ? { eager: true } : {})
     }
   });
 }

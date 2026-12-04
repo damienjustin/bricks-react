@@ -4,7 +4,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 'runtime' => 'runtime.js',
-'core' => ['chunks/core-CSz1_wZc.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
+'core' => ['chunks/core-Csxpx8bY.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
 'elements' => [
 	'ascii-text' => [
 	'js' => ['chunks/ASCIIText-sriPMvw0.js'],
@@ -355,7 +355,7 @@ return [
 	'css' => ['chunks/DepthCarousel-BR_AV3PG.css']
 ],
 	'dock' => [
-	'js' => ['chunks/Dock-D7GQpqIg.js'],
+	'js' => ['chunks/Dock-BGGE9SzO.js'],
 	'css' => ['chunks/Dock-B1iIgtxZ.css']
 ],
 	'dome-gallery' => [
@@ -1265,6 +1265,14 @@ return [
 	'hx-milky-way' => [
 	'js' => ['chunks/milky-way-C2uhgJoF.js', 'chunks/r3f-DIY3qSmT.js', 'chunks/three-BzcCX9L2.js', 'chunks/postprocessing-CDGqX-ie.js', 'chunks/gsap-dUFMZmcB.js', 'chunks/sparkles-CwQP0hhI.js', 'chunks/createLucideIcon-CH-Wu1m4.js'],
 	'css' => ['chunks/milky-way-CANHQrnu.css', 'chunks/hyperiux-BzJM-soU.css']
+],
+	'sticker-click' => [
+	'js' => ['chunks/StickerClick-DiaoDm_F.js'],
+	'css' => ['chunks/StickerClick-DFjlFkzs.css']
+],
+	'navigation-bar' => [
+	'js' => ['chunks/NavigationBar-ChQQfIsE.js'],
+	'css' => ['chunks/NavigationBar-sYhe2IKg.css']
 ]
 ]
 ];

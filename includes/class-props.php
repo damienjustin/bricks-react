@@ -144,6 +144,9 @@ final class Props {
 			case 'icon':
 				return self::icon( $raw );
 
+			case 'menu':
+				return self::menu( $raw );
+
 			case 'items':
 				return self::items( $raw, $map, $element );
 		}
@@ -323,6 +326,33 @@ final class Props {
 		$out['url']    = $url ? esc_url_raw( $url ) : '';
 		$out['newTab'] = ! empty( $raw['newTab'] );
 		return $out;
+	}
+
+	/**
+	 * Selected WordPress menu → its top-level items, in the shape of a links
+	 * repeater: [ { label, link, newTab } ].
+	 */
+	public static function menu( $raw ) {
+		$id = is_array( $raw ) ? reset( $raw ) : $raw;
+		if ( ! $id || ! is_numeric( $id ) || ! function_exists( 'wp_get_nav_menu_items' ) ) {
+			return null;
+		}
+		$items = wp_get_nav_menu_items( (int) $id );
+		if ( ! $items ) {
+			return null;
+		}
+		$out = [];
+		foreach ( $items as $item ) {
+			if ( (int) $item->menu_item_parent ) {
+				continue;
+			}
+			$out[] = [
+				'label'  => wp_strip_all_tags( $item->title ),
+				'link'   => esc_url_raw( $item->url ),
+				'newTab' => '_blank' === $item->target,
+			];
+		}
+		return $out ? $out : null;
 	}
 
 	/** Bricks icon control value → HTML markup. */

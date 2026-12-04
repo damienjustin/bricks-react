@@ -236,6 +236,10 @@ abstract class Element extends \Bricks\Element {
 		}
 
 		foreach ( (array) $rbb['controls'] as $key => $control ) {
+			if ( ! empty( $control['rbbMenus'] ) ) {
+				unset( $control['rbbMenus'] );
+				$control['options'] = self::menus();
+			}
 			$this->controls[ $key ] = $control;
 		}
 
@@ -311,7 +315,7 @@ abstract class Element extends \Bricks\Element {
 				'lazy'  => esc_html__( 'When near the viewport', 'bricks-react-bits' ),
 				'eager' => esc_html__( 'Immediately', 'bricks-react-bits' ),
 			],
-			'placeholder' => in_array( $layout, [ 'cursor', 'overlay' ], true ) ? esc_html__( 'Immediately', 'bricks-react-bits' ) : esc_html__( 'When near the viewport', 'bricks-react-bits' ),
+			'placeholder' => ! empty( $this->rbb()['eager'] ) || in_array( $layout, [ 'cursor', 'overlay' ], true ) ? esc_html__( 'Immediately', 'bricks-react-bits' ) : esc_html__( 'When near the viewport', 'bricks-react-bits' ),
 			'description' => esc_html__( 'Lazy loading keeps pages fast: the component code is downloaded only when it is about to be seen.', 'bricks-react-bits' ),
 		];
 		$this->controls['rbbMotion'] = [
@@ -321,6 +325,15 @@ abstract class Element extends \Bricks\Element {
 			'type'        => 'checkbox',
 			'description' => esc_html__( 'Only used when “Respect reduced motion” is enabled in Settings › React Bits.', 'bricks-react-bits' ),
 		];
+	}
+
+	/** The site's navigation menus, for the "WordPress menu" controls. */
+	private static function menus() {
+		$out = [];
+		foreach ( (array) wp_get_nav_menus() as $menu ) {
+			$out[ (string) $menu->term_id ] = $menu->name;
+		}
+		return $out;
 	}
 
 	public function get_nestable_children() {

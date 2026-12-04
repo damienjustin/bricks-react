@@ -1269,3 +1269,11 @@ final class Hx_Interactive_Blur_Reveal extends \BricksReactBits\Element {
 final class Hx_Milky_Way extends \BricksReactBits\Element {
 	public $name = 'rbb-hx-milky-way';
 }
+
+final class Sticker_Click extends \BricksReactBits\Element {
+	public $name = 'rbb-sticker-click';
+}
+
+final class Navigation_Bar extends \BricksReactBits\Element {
+	public $name = 'rbb-navigation-bar';
+}

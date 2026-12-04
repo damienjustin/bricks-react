@@ -113,7 +113,7 @@ final class Markup {
 		if ( ! empty( $settings['rbbLoad'] ) ) {
 			return 'eager' === $settings['rbbLoad'];
 		}
-		return in_array( self::layout( $rbb ), self::BOXLESS, true );
+		return ! empty( $rbb['eager'] ) || in_array( self::layout( $rbb ), self::BOXLESS, true );
 	}
 
 	/**

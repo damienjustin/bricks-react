@@ -16,4 +16,5 @@ return [
 	'rbb-micro' => 'React Bits · Micro',
 	'rbb-crafterui' => 'CrafterUI',
 	'rbb-hyperiux' => 'Hyperiux',
+	'rbb-bloomin' => 'Bloomin',
 ];
