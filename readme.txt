@@ -4,7 +4,7 @@ Tags: bricks, react, animation, webgl, background
 Requires at least: 6.3
 Tested up to: 6.9
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: Private use — see LICENSE
 
 All React Bits and CrafterUI components as native, drag-and-drop Bricks Builder elements.

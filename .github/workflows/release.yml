@@ -1,7 +1,8 @@
 # Every push to main publishes a release with the installable plugin zip.
-# The version is automatic: the one in bricks-react-bits.php if it is higher
-# than the latest release (npm run release -- minor/major), otherwise the
-# latest release + 1 patch. Every site running the plugin then gets the update
+# Every release has a new version: the one in bricks-react-bits.php if it is
+# higher than the latest release (npm run release -- patch/minor/major),
+# otherwise the latest release + 1 patch. The published version is then
+# committed back to main, so the repository always carries it. Every site running the plugin then gets the update
 # (installed automatically when "Install automatically" is on).
 # Pushes that only touch docs or tests do not publish anything.
 #
@@ -87,6 +88,17 @@ jobs:
         if: steps.token.outputs.ok == 'true'
         run: npm run zip
 
+      - name: Check version
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          grep -qE "^\s*\*\s*Version:\s*$V$" bricks-react-bits.php
+          grep -q "define( 'RBB_VERSION', '$V' );" bricks-react-bits.php
+          grep -qE "^Stable tag:\s*$V$" readme.txt
+          if gh release view "v$V" > /dev/null 2>&1; then echo "::error::v$V is already released"; exit 1; fi
+        env:
+          GH_TOKEN: ${{ github.token }}
+
       - name: Publish release
         if: steps.token.outputs.ok == 'true'
         run: |
@@ -96,3 +108,13 @@ jobs:
             --notes "$NOTES"
         env:
           GH_TOKEN: ${{ github.token }}
+
+      - name: Commit the version to main
+        if: steps.token.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add bricks-react-bits.php readme.txt package.json package-lock.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Version ${{ steps.version.outputs.version }}"
+          git push origin HEAD:main || echo "::warning::v${{ steps.version.outputs.version }} is published, but main moved meanwhile: run npm run release -- ${{ steps.version.outputs.version }} --no-build and push."

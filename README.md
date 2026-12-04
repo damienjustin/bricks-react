@@ -58,13 +58,19 @@ Sans ce secret, l'Action ne publie rien (pour ne jamais diffuser un zip incapabl
 
 ## Mises à jour sur tous les sites
 
-**Chaque push sur `main` publie une nouvelle version**, sans rien faire d'autre : la GitHub Action recompile le plugin, numérote la version (dernière release + 1, par exemple `1.0.4` → `1.0.5`) et publie le zip. Les sites la voient dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits) et, avec **Installer automatiquement** (activé par défaut), l'installent tout seuls.
-
-Les push qui ne touchent que la documentation (`*.md`) ou les tests ne publient rien. Pour un saut de version mineure ou majeure :
+**Chaque mise à jour a son propre numéro de version.** On le monte avant de pousser, dans tous les fichiers à la fois (en-tête du plugin, `RBB_VERSION`, `readme.txt`, `package.json`) :
 
 ```bash
-npm run release -- minor
+npm run release -- patch
 ```
+
+`patch` pour une correction (`1.1.0` → `1.1.1`), `minor` pour une nouveauté (`1.1.0` → `1.2.0`), `major` pour un changement qui casse quelque chose (`2.0.0`).
+
+**Chaque push sur `main` publie cette version** : la GitHub Action recompile le plugin et publie le zip. Si le numéro n'a pas été monté, elle le fait elle-même (dernière release + 1 patch) et réenregistre le numéro publié sur `main`, pour que le dépôt affiche toujours la version en ligne. Elle refuse de republier un numéro déjà sorti.
+
+Les sites voient la nouvelle version dans *Tableau de bord → Mises à jour* (vérification deux fois par jour, ou bouton *Vérifier maintenant* dans Réglages → React Bits) et, avec **Installer automatiquement** (activé par défaut), l'installent tout seuls.
+
+Les push qui ne touchent que la documentation (`*.md`) ou les tests ne publient rien.
 
 ## Développement
 
