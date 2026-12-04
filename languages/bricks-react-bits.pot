@@ -563,26 +563,30 @@ msgstr ""
 msgid "Components by React Bits (reactbits.dev), MIT + Commons Clause: use them in your websites and products, do not resell or redistribute the components themselves."
 msgstr ""
 
-#: includes/class-updater.php:62
+#: includes/class-updater.php:63
 msgid "no release found, or the repository is private and no token is set"
 msgstr ""
 
-#: includes/class-updater.php:63
+#: includes/class-updater.php:64
 msgid "no release found, or the token cannot read this repository"
 msgstr ""
 
-#: includes/class-updater.php:66
+#: includes/class-updater.php:67
 msgid "GitHub answered HTTP %d"
 msgstr ""
 
-#: includes/class-updater.php:137
+#: includes/class-updater.php:77
+msgid "no release with a version number and the plugin zip yet"
+msgstr ""
+
+#: includes/class-updater.php:167
 msgid "See the GitHub releases."
 msgstr ""
 
-#: includes/class-updater.php:150
+#: includes/class-updater.php:180
 msgid "All React Bits components as native Bricks Builder elements."
 msgstr ""
 
-#: includes/class-updater.php:186
+#: includes/class-updater.php:216
 msgid "Could not prepare the update folder."
 msgstr ""

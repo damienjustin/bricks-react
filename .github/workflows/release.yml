@@ -55,7 +55,8 @@ jobs:
         id: version
         run: |
           HEADER=$(grep -m1 -E '^\s*\*\s*Version:' bricks-react-bits.php | sed -E 's/.*Version:\s*//' | tr -d '[:space:]')
-          LATEST=$(gh release list --limit 100 --json tagName --jq '.[].tagName' | sed 's/^v//' | sort -V | tail -1)
+          # Only version tags count: a release made by hand with another tag is ignored.
+          LATEST=$(gh release list --limit 100 --json tagName --jq '.[].tagName' | sed 's/^v//' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1 || true)
           if [ -z "$LATEST" ] || [ "$(printf '%s\n%s\n' "$LATEST" "$HEADER" | sort -V | tail -1)" = "$HEADER" ] && [ "$HEADER" != "$LATEST" ]; then
             VERSION=$HEADER
           else
@@ -105,7 +106,8 @@ jobs:
           NOTES=$(git log -1 --pretty=%B)
           gh release create "v${{ steps.version.outputs.version }}" build/bricks-react-bits.zip \
             --title "v${{ steps.version.outputs.version }}" \
-            --notes "$NOTES"
+            --notes "$NOTES" \
+            --latest
         env:
           GH_TOKEN: ${{ github.token }}
 

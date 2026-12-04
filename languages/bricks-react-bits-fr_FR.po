@@ -445,3 +445,6 @@ msgstr "Largeur et hauteur des boutons ronds. Les boutons avec du texte gardent 
 
 msgid "Padding"
 msgstr "Marge intérieure"
+
+msgid "no release with a version number and the plugin zip yet"
+msgstr "pas encore de release avec un numéro de version et le zip du plugin"

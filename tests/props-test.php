@@ -20,9 +20,12 @@ function get_term() { return null; }
 function is_wp_error() { return false; }
 require dirname( __DIR__ ) . '/includes/class-props.php';
 require dirname( __DIR__ ) . '/includes/class-markup.php';
+require dirname( __DIR__ ) . '/includes/class-updater.php';
+define( 'RBB_GITHUB_REPO', 'owner/repo' );
 
 use BricksReactBits\Markup;
 use BricksReactBits\Props;
+use BricksReactBits\Updater;
 
 $fails = 0;
 function same( $label, $expected, $actual ) {
@@ -156,6 +159,21 @@ same(
 );
 same( 'palette color that could break out of the style attribute is dropped', '', Markup::mount_style( $cui, [ 'rbbPalette_background' => 'red;x:y' ] ) );
 same( 'React Bits elements get no palette', '', Markup::mount_style( [], [ 'rbbPalette_background' => '#fff' ] ) );
+
+$zip = function ( $tag, array $extra = [] ) {
+	return $extra + [ 'tag_name' => $tag, 'assets' => [ [ 'name' => 'bricks-react-bits.zip', 'url' => "api/$tag", 'browser_download_url' => "dl/$tag" ] ] ];
+};
+$releases = [
+	[ 'tag_name' => 'release', 'name' => '1.2', 'assets' => [] ],
+	$zip( 'v1.3.0', [ 'draft' => true ] ),
+	$zip( 'v1.2.1' ),
+	$zip( 'v1.10.0', [ 'prerelease' => true ] ),
+	[ 'tag_name' => 'v1.2.5', 'assets' => [] ],
+	$zip( '1.2.0' ),
+];
+same( 'updates come from the highest version tag with the zip', [ '1.2.1', 'dl/v1.2.1' ], array_values( array_intersect_key( Updater::pick( $releases, false ), [ 'version' => 1, 'package' => 1 ] ) ) );
+same( 'private repository: zip through the API URL', 'api/v1.2.1', Updater::pick( $releases, true )['package'] );
+same( 'a release made by hand alone gives no update', null, Updater::pick( [ $releases[0] ], false ) );
 
 echo $fails ? "\n$fails failing\n" : "\nAll good\n";
 exit( $fails ? 1 : 0 );

@@ -48,7 +48,8 @@ final class Updater {
 			return null;
 		}
 
-		$response = wp_remote_get( 'https://api.github.com/repos/' . RBB_GITHUB_REPO . '/releases/latest', [
+		// Not /releases/latest: a release made by hand (any tag, no zip) would hide the real ones.
+		$response = wp_remote_get( 'https://api.github.com/repos/' . RBB_GITHUB_REPO . '/releases?per_page=30', [
 			'timeout' => 10,
 			'headers' => self::headers( 'application/vnd.github+json' ),
 		] );
@@ -71,24 +72,53 @@ final class Updater {
 			return new \WP_Error( 'rbb_github', $error );
 		}
 
-		$data    = json_decode( wp_remote_retrieve_body( $response ), true );
-		$package = '';
-		foreach ( (array) ( isset( $data['assets'] ) ? $data['assets'] : [] ) as $asset ) {
-			if ( isset( $asset['name'] ) && self::ASSET === $asset['name'] ) {
-				// Private repositories only serve assets through the API URL.
-				$package = '' !== Settings::token() ? $asset['url'] : $asset['browser_download_url'];
-			}
+		$release = self::pick( json_decode( wp_remote_retrieve_body( $response ), true ), '' !== Settings::token() );
+		if ( ! $release ) {
+			$error = __( 'no release with a version number and the plugin zip yet', 'bricks-react-bits' );
+			set_site_transient( self::TRANSIENT, [ 'error' => $error ], 15 * MINUTE_IN_SECONDS );
+			return new \WP_Error( 'rbb_github', $error );
 		}
-
-		$release = [
-			'version' => ltrim( (string) ( isset( $data['tag_name'] ) ? $data['tag_name'] : '' ), 'vV' ),
-			'package' => $package,
-			'url'     => isset( $data['html_url'] ) ? $data['html_url'] : 'https://github.com/' . RBB_GITHUB_REPO,
-			'notes'   => isset( $data['body'] ) ? (string) $data['body'] : '',
-			'date'    => isset( $data['published_at'] ) ? $data['published_at'] : '',
-		];
 		set_site_transient( self::TRANSIENT, $release, 6 * HOUR_IN_SECONDS );
 		return $release;
+	}
+
+	/**
+	 * Highest published release whose tag is a version (1.2.0 or v1.2.0) and
+	 * that carries the plugin zip; drafts, pre-releases and others are skipped.
+	 *
+	 * @param mixed $list    Decoded GitHub /releases answer.
+	 * @param bool  $api_url Use the API URL of the zip (private repositories).
+	 * @return array|null { version, package, url, notes, date }
+	 */
+	public static function pick( $list, $api_url ) {
+		$best = null;
+		foreach ( is_array( $list ) ? $list : [] as $data ) {
+			if ( ! is_array( $data ) || ! empty( $data['draft'] ) || ! empty( $data['prerelease'] ) ) {
+				continue;
+			}
+			$version = ltrim( (string) ( isset( $data['tag_name'] ) ? $data['tag_name'] : '' ), 'vV' );
+			if ( ! preg_match( '/^\d+\.\d+\.\d+$/', $version ) || ( $best && version_compare( $version, $best['version'], '<=' ) ) ) {
+				continue;
+			}
+			$package = '';
+			foreach ( (array) ( isset( $data['assets'] ) ? $data['assets'] : [] ) as $asset ) {
+				if ( isset( $asset['name'] ) && self::ASSET === $asset['name'] ) {
+					// Private repositories only serve assets through the API URL.
+					$package = $api_url ? $asset['url'] : $asset['browser_download_url'];
+				}
+			}
+			if ( '' === $package ) {
+				continue;
+			}
+			$best = [
+				'version' => $version,
+				'package' => $package,
+				'url'     => isset( $data['html_url'] ) ? $data['html_url'] : 'https://github.com/' . RBB_GITHUB_REPO,
+				'notes'   => isset( $data['body'] ) ? (string) $data['body'] : '',
+				'date'    => isset( $data['published_at'] ) ? $data['published_at'] : '',
+			];
+		}
+		return $best;
 	}
 
 	public static function flush() {
