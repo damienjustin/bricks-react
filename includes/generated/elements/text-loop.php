@@ -335,4 +335,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.text-loop-text',
+		],
+	],
 ];

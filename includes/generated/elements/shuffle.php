@@ -67,7 +67,7 @@ return [
 		'maxDelay' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Max delay',
+			'label' => 'Random delay (max)',
 			'description' => 'Longest random delay (s) before a letter starts, when animationMode is "random".',
 			'type' => 'number',
 			'step' => 0.1,
@@ -347,6 +347,14 @@ return [
 		],
 		'hoverRadius' => [
 			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'char',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.shuffle-char',
 		],
 	],
 ];

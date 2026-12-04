@@ -145,7 +145,7 @@ return [
 		'startWhen' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Start when',
+			'label' => 'Allowed to start',
 			'description' => 'A boolean to control whether the animation should start when the component is in view. It basically works like an if statement, if this is true, the count will start.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -219,6 +219,20 @@ return [
 		],
 		'suffix' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'prefix',
+			'label' => 'Prefix',
+			'type' => 'text',
+			'selector' => '.count-up__prefix',
+		],
+		[
+			'key' => 'suffix',
+			'label' => 'Suffix',
+			'type' => 'text',
+			'selector' => '.count-up__suffix',
 		],
 	],
 ];

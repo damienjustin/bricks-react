@@ -240,4 +240,24 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.glitch__text',
+		],
+		[
+			'key' => 'char',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.glitch__char',
+		],
+		[
+			'key' => 'slice',
+			'label' => 'Glitch copies',
+			'type' => 'text',
+			'selector' => '.glitch__slice',
+		],
+	],
 ];

@@ -20,11 +20,11 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src',
+			'label' => 'Image',
 			'description' => 'Image URL the ripples distort. Cover fitted to the container.',
 			'type' => 'image',
 			'default' => [
-				'url' => 'https://images.unsplash.com/...',
+				'url' => 'https://images.unsplash.com/photo-1782977389500-dd7adad33ebe?q=80&w=3416&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
 				'external' => true,
 			],
 		],

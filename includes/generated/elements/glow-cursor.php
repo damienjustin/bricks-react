@@ -248,4 +248,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'content',
+			'label' => 'Content area',
+			'type' => 'box',
+			'selector' => '.glow-cursor__content',
+		],
+	],
 ];

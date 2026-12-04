@@ -38,7 +38,7 @@ return [
 		'fps' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Fps',
+			'label' => 'Frames per second',
 			'description' => 'How many times per second the grain changes. 0 keeps it still, like a paper texture.',
 			'type' => 'number',
 			'step' => 1,
@@ -131,7 +131,7 @@ return [
 		'zIndex' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Z index',
+			'label' => 'Stacking order (z-index)',
 			'description' => 'Stacking order of the overlay.',
 			'type' => 'number',
 			'step' => 1,

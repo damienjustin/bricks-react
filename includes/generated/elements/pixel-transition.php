@@ -158,8 +158,8 @@ return [
 		'fps' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Fps',
-			'description' => 'Caps how often the pixels redraw for a choppy retro feel. 0 redraws every frame.',
+			'label' => 'Frames per second',
+			'description' => 'Steps per second of the pixel animation. 0 keeps it smooth.',
 			'type' => 'number',
 			'step' => 1,
 			'inline' => true,
@@ -251,6 +251,20 @@ return [
 		],
 		'aspectRatio' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'first',
+			'label' => 'First content',
+			'type' => 'surface',
+			'selector' => '.pixelated-image-card__default',
+		],
+		[
+			'key' => 'second',
+			'label' => 'Second content',
+			'type' => 'surface',
+			'selector' => '.pixelated-image-card__active',
 		],
 	],
 ];

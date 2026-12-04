@@ -304,4 +304,18 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'front',
+			'label' => 'Front text',
+			'type' => 'text',
+			'selector' => '.echo-text__echo--front',
+		],
+		[
+			'key' => 'echo',
+			'label' => 'Echoes',
+			'type' => 'text',
+			'selector' => '.echo-text__echo:not(.echo-text__echo--front)',
+		],
+	],
 ];

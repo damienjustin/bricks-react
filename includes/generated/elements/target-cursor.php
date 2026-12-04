@@ -10,6 +10,7 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 	'groups' => [
+		'rbbContent' => 'Content',
 		'rbbAppearance' => 'Appearance',
 		'rbbAnimation' => 'Animation',
 		'rbbInteraction' => 'Interaction',
@@ -188,6 +189,13 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'label' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Default label',
+			'description' => 'Shown next to the cursor on targets that have no data-cursor-label attribute. Needs Show label.',
+			'type' => 'text',
+		],
 	],
 	'props' => [
 		'targetSelector' => [
@@ -237,6 +245,9 @@ return [
 		],
 		'clickEffect' => [
 			'kind' => 'bool',
+		],
+		'label' => [
+			'kind' => 'text',
 		],
 	],
 ];

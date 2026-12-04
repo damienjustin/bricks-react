@@ -283,6 +283,42 @@ return [
 			'inline' => true,
 			'default' => 1,
 		],
+		'labelBaseline' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Baseline label',
+			'description' => 'Labels of the metric lines, shown with Labels on.',
+			'type' => 'text',
+			'default' => 'baseline',
+		],
+		'labelXHeight' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'x-height label',
+			'type' => 'text',
+			'default' => 'x-height',
+		],
+		'labelCapHeight' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Cap height label',
+			'type' => 'text',
+			'default' => 'cap height',
+		],
+		'labelAscender' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Ascender label',
+			'type' => 'text',
+			'default' => 'ascender',
+		],
+		'labelDescender' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Descender label',
+			'type' => 'text',
+			'default' => 'descender',
+		],
 	],
 	'props' => [
 		'text' => [
@@ -362,6 +398,21 @@ return [
 		],
 		'speed' => [
 			'kind' => 'number',
+		],
+		'labelBaseline' => [
+			'kind' => 'text',
+		],
+		'labelXHeight' => [
+			'kind' => 'text',
+		],
+		'labelCapHeight' => [
+			'kind' => 'text',
+		],
+		'labelAscender' => [
+			'kind' => 'text',
+		],
+		'labelDescender' => [
+			'kind' => 'text',
 		],
 	],
 ];

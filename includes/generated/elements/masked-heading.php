@@ -28,9 +28,21 @@ return [
 		'tag' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Tag',
+			'label' => 'HTML tag',
 			'description' => 'Element the heading renders as, so it can carry the right semantics.',
-			'type' => 'text',
+			'type' => 'select',
+			'options' => [
+				'h1' => 'H1',
+				'h2' => 'H2',
+				'h3' => 'H3',
+				'h4' => 'H4',
+				'h5' => 'H5',
+				'h6' => 'H6',
+				'p' => 'P',
+				'div' => 'Div',
+				'span' => 'Span',
+			],
+			'inline' => true,
 			'default' => 'h2',
 		],
 		'mediaType' => [
@@ -49,9 +61,16 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Image or video',
-			'description' => 'Image or video URL.',
+			'label' => 'Image or video (image)',
+			'description' => 'Media seen through the letters.',
 			'type' => 'image',
+		],
+		'src__url' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Image or video (video or external URL)',
+			'description' => 'Takes precedence over the image when filled. Supports dynamic data.',
+			'type' => 'text',
 		],
 		'poster' => [
 			'tab' => 'content',
@@ -291,14 +310,13 @@ return [
 			'kind' => 'text',
 		],
 		'tag' => [
-			'kind' => 'text',
+			'kind' => 'select',
 		],
 		'mediaType' => [
 			'kind' => 'select',
 		],
 		'src' => [
-			'kind' => 'image',
-			'fallback' => 'https://picsum.photos/seed/rbb80/800/800',
+			'kind' => 'media',
 		],
 		'poster' => [
 			'kind' => 'image',

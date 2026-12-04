@@ -164,7 +164,7 @@ return [
 		'variableSpeed__min' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Variable speed Min',
+			'label' => 'Random typing delay min (ms)',
 			'type' => 'number',
 			'step' => 0.1,
 			'inline' => true,
@@ -172,7 +172,7 @@ return [
 		'variableSpeed__max' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Variable speed Max',
+			'label' => 'Random typing delay max (ms)',
 			'type' => 'number',
 			'step' => 0.1,
 			'inline' => true,
@@ -363,6 +363,32 @@ return [
 		],
 		'reverseMode' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'prefix',
+			'label' => 'Prefix',
+			'type' => 'text',
+			'selector' => '.text-type__prefix',
+		],
+		[
+			'key' => 'char',
+			'label' => 'Typed text',
+			'type' => 'text',
+			'selector' => '.text-type__char',
+		],
+		[
+			'key' => 'selected',
+			'label' => 'Selected letters',
+			'type' => 'box',
+			'selector' => '.text-type__char--selected',
+		],
+		[
+			'key' => 'cursor',
+			'label' => 'Cursor',
+			'type' => 'box',
+			'selector' => '.text-type__cursor',
 		],
 	],
 ];

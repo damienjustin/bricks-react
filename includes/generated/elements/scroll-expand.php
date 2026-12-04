@@ -32,14 +32,14 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src (image)',
+			'label' => 'Media (image)',
 			'description' => 'Image or video URL shown inside the frame.',
 			'type' => 'image',
 		],
 		'src__url' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src (video or external URL)',
+			'label' => 'Media (video or external URL)',
 			'description' => 'Takes precedence over the image when filled. Supports dynamic data.',
 			'type' => 'text',
 		],
@@ -66,7 +66,7 @@ return [
 		'alt' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Alt',
+			'label' => 'Alt text',
 			'description' => 'Alt text for the image.',
 			'type' => 'text',
 		],
@@ -193,6 +193,26 @@ return [
 			'inline' => true,
 			'default' => true,
 		],
+		'titleTag' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Title tag',
+			'description' => 'Element the title renders as, for SEO and document outline.',
+			'type' => 'select',
+			'options' => [
+				'div' => 'Div',
+				'h1' => 'H1',
+				'h2' => 'H2',
+				'h3' => 'H3',
+				'h4' => 'H4',
+				'h5' => 'H5',
+				'h6' => 'H6',
+				'p' => 'P',
+				'span' => 'Span',
+			],
+			'inline' => true,
+			'default' => 'div',
+		],
 	],
 	'props' => [
 		'src' => [
@@ -245,6 +265,35 @@ return [
 		],
 		'enabled' => [
 			'kind' => 'bool',
+		],
+		'titleTag' => [
+			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+			'selector' => '.scroll-expand__title',
+		],
+		[
+			'key' => 'hint',
+			'label' => 'Scroll hint',
+			'type' => 'box',
+			'selector' => '.scroll-expand__hint',
+		],
+		[
+			'key' => 'overlay',
+			'label' => 'Content overlay',
+			'type' => 'surface',
+			'selector' => '.scroll-expand__overlay',
+		],
+		[
+			'key' => 'scrim',
+			'label' => 'Scrim',
+			'type' => 'surface',
+			'selector' => '.scroll-expand__scrim',
 		],
 	],
 ];

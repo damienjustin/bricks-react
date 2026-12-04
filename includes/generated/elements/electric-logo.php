@@ -20,7 +20,7 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src',
+			'label' => 'Logo (SVG or PNG)',
 			'description' => 'Any image URL. SVGs and transparent PNGs are traced by their alpha, opaque images by keying out their backdrop colour.',
 			'type' => 'image',
 		],

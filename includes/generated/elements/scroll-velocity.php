@@ -147,10 +147,12 @@ return [
 		'numCopies' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Num copies',
+			'label' => 'Copies per row',
 			'description' => 'Number of copies of the text rendered for a continuous scrolling effect.',
 			'type' => 'number',
 			'step' => 1,
+			'min' => 1,
+			'max' => 20,
 			'inline' => true,
 			'default' => 6,
 		],
@@ -158,7 +160,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Separator',
-			'description' => 'Shown between the repeated copies, like a dot or a slash. Empty leaves just a space.',
+			'description' => 'Text placed between the copies of each row, such as ✦ or •.',
 			'type' => 'text',
 		],
 		'fadeEdges' => [
@@ -226,6 +228,19 @@ return [
 		],
 		'pauseOnHover' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'row',
+			'label' => 'Rows',
+			'type' => 'surface',
+			'selector' => '.scroller',
+		],
+		[
+			'key' => 'separator',
+			'label' => 'Separator',
+			'type' => 'text',
 		],
 	],
 ];

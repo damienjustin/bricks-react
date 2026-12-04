@@ -307,4 +307,18 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'tile',
+			'label' => 'Tiles',
+			'type' => 'surface',
+			'selector' => '.split-flap-text__tile',
+		],
+		[
+			'key' => 'char',
+			'label' => 'Characters',
+			'type' => 'text',
+			'selector' => '.split-flap-text__char',
+		],
+	],
 ];

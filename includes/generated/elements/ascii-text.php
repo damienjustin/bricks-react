@@ -28,7 +28,7 @@ return [
 		'asciiFontSize' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Ascii font size',
+			'label' => 'Character cell size',
 			'description' => 'Height of each character cell in pixels. Smaller cells give finer detail.',
 			'type' => 'number',
 			'step' => 0.1,

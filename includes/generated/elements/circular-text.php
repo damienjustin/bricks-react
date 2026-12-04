@@ -185,6 +185,13 @@ return [
 			'type' => 'color',
 			'inline' => true,
 		],
+		'children' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Center content',
+			'description' => 'Text or HTML shown in the middle of the circle. Leave empty for none.',
+			'type' => 'textarea',
+		],
 	],
 	'props' => [
 		'text' => [
@@ -237,6 +244,29 @@ return [
 		],
 		'ringColor' => [
 			'kind' => 'color',
+		],
+		'children' => [
+			'kind' => 'html',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'letter',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.circular-text__letter > span',
+		],
+		[
+			'key' => 'center',
+			'label' => 'Center content',
+			'type' => 'box',
+			'selector' => '.circular-text__center',
+		],
+		[
+			'key' => 'ring',
+			'label' => 'Ring',
+			'type' => 'surface',
+			'selector' => '.circular-text__line',
 		],
 	],
 ];

@@ -20,11 +20,11 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src',
+			'label' => 'Image',
 			'description' => 'Image to print. Transparent or plain backgrounds are left unprinted. Must be served with CORS headers.',
 			'type' => 'image',
 			'default' => [
-				'url' => 'https://images.unsplash.com/...',
+				'url' => 'https://images.unsplash.com/photo-1693250707557-a846a014b321?q=80&w=1400&auto=format&fit=crop',
 				'external' => true,
 			],
 		],

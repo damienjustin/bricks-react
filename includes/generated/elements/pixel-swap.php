@@ -266,4 +266,18 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'first',
+			'label' => 'First content',
+			'type' => 'surface',
+			'selector' => '.pixel-swap__layer:nth-child(1)',
+		],
+		[
+			'key' => 'second',
+			'label' => 'Second content',
+			'type' => 'surface',
+			'selector' => '.pixel-swap__layer:nth-child(2)',
+		],
+	],
 ];

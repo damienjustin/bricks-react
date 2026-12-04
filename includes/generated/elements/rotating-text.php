@@ -183,12 +183,12 @@ return [
 		'animatePresenceMode' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Animate presence mode',
+			'label' => 'Swap mode',
 			'description' => '\'wait\' lets the old text leave before the new one enters, \'sync\' runs both at once.',
 			'type' => 'select',
 			'options' => [
-				'sync' => 'Sync',
-				'wait' => 'Wait',
+				'wait' => 'One after the other',
+				'sync' => 'At the same time',
 			],
 			'inline' => true,
 			'default' => 'wait',
@@ -196,7 +196,7 @@ return [
 		'animatePresenceInitial' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Animate presence initial',
+			'label' => 'Animate the first text',
 			'description' => 'Animates the first text in on mount.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -247,6 +247,26 @@ return [
 		],
 		'animatePresenceInitial' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'box',
+			'label' => 'Highlight block',
+			'type' => 'box',
+			'selector' => '.text-rotate-highlight',
+		],
+		[
+			'key' => 'letter',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.text-rotate-element',
+		],
+		[
+			'key' => 'word',
+			'label' => 'Words',
+			'type' => 'text',
+			'selector' => '.text-rotate-word',
 		],
 	],
 ];

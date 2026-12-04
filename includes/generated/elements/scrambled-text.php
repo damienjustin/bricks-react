@@ -181,4 +181,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'char',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.scrambled-text p div',
+		],
+	],
 ];

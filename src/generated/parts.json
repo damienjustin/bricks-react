@@ -1,4 +1,32 @@
 {
+ "vendor/react-bits/src/TextAnimations/BlurText/BlurText.tsx": [
+  {
+   "key": "word",
+   "match": "style={wordStyle(w)}"
+  }
+ ],
+ "vendor/react-bits/src/TextAnimations/DecryptedText/DecryptedText.tsx": [
+  {
+   "key": "letter",
+   "match": "className={revealed ? className : encryptedClassName}"
+  },
+  {
+   "key": "glyph",
+   "match": "style={glyphStyle(index)}"
+  }
+ ],
+ "vendor/react-bits/src/TextAnimations/ScrollVelocity/ScrollVelocity.tsx": [
+  {
+   "key": "separator",
+   "match": "style={gap > 0 ? { margin: `0 ${gap / 2}px` } : undefined}"
+  }
+ ],
+ "vendor/react-bits/src/TextAnimations/TextPressure/TextPressure.tsx": [
+  {
+   "key": "title",
+   "match": "className={`text-pressure-title"
+  }
+ ],
  "src/adapters/crafterui/ArrowTooltip.tsx": [
   {
    "key": "trigger",

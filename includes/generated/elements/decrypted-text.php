@@ -42,7 +42,7 @@ return [
 		'scrambleColor' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
-			'label' => 'Scramble color',
+			'label' => 'Scrambled letters color',
 			'description' => 'Color of letters while they are scrambled. Each letter eases back to the text color as it decodes. Leave empty to keep the text color.',
 			'type' => 'color',
 			'inline' => true,
@@ -94,7 +94,7 @@ return [
 		'useOriginalCharsOnly' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Use original chars only',
+			'label' => 'Scramble with the text’s own letters',
 			'description' => 'Scrambles using only the letters already in the text.',
 			'type' => 'checkbox',
 			'inline' => true,
@@ -206,6 +206,18 @@ return [
 		],
 		'loopDelay' => [
 			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'letter',
+			'label' => 'Letters',
+			'type' => 'text',
+		],
+		[
+			'key' => 'glyph',
+			'label' => 'Scrambled letters',
+			'type' => 'text',
 		],
 	],
 ];

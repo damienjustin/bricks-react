@@ -21,7 +21,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Logos',
-			'description' => 'Logos to show. Each item is either { node } for any React node, like an icon, or { src, alt } for an image. Both accept an optional title, href and hoverColor, the brand color a logo takes on when hovered.',
+			'description' => 'Each logo is an image, an icon or a text wordmark. Title shows as a label or caption (see Labels) and names the link.',
 			'type' => 'repeater',
 			'titleProperty' => 'title',
 			'fields' => [
@@ -52,6 +52,38 @@ return [
 				'hoverColor' => [
 					'label' => 'Hover color',
 					'type' => 'color',
+				],
+			],
+			'default' => [
+				[
+					'id' => 'rbb0',
+					'text' => 'React',
+					'title' => 'React',
+				],
+				[
+					'id' => 'rbb1',
+					'text' => 'Next.js',
+					'title' => 'Next.js',
+				],
+				[
+					'id' => 'rbb2',
+					'text' => 'TypeScript',
+					'title' => 'TypeScript',
+				],
+				[
+					'id' => 'rbb3',
+					'text' => 'Tailwind',
+					'title' => 'Tailwind',
+				],
+				[
+					'id' => 'rbb4',
+					'text' => 'Bricks',
+					'title' => 'Bricks',
+				],
+				[
+					'id' => 'rbb5',
+					'text' => 'WordPress',
+					'title' => 'WordPress',
 				],
 			],
 		],
@@ -203,7 +235,7 @@ return [
 		'tiltX' => [
 			'tab' => 'content',
 			'group' => 'rbbInteraction',
-			'label' => 'Tilt x',
+			'label' => 'Tilt back / forward',
 			'description' => 'Tilts the loop back or forward in 3D, in degrees.',
 			'type' => 'number',
 			'step' => 0.1,
@@ -213,7 +245,7 @@ return [
 		'tiltY' => [
 			'tab' => 'content',
 			'group' => 'rbbInteraction',
-			'label' => 'Tilt y',
+			'label' => 'Turn sideways',
 			'description' => 'Turns the loop to the side in 3D, in degrees.',
 			'type' => 'number',
 			'step' => 0.1,
@@ -316,6 +348,38 @@ return [
 					'type' => 'color',
 				],
 			],
+			'demo' => [
+				[
+					'id' => 'rbb0',
+					'text' => 'React',
+					'title' => 'React',
+				],
+				[
+					'id' => 'rbb1',
+					'text' => 'Next.js',
+					'title' => 'Next.js',
+				],
+				[
+					'id' => 'rbb2',
+					'text' => 'TypeScript',
+					'title' => 'TypeScript',
+				],
+				[
+					'id' => 'rbb3',
+					'text' => 'Tailwind',
+					'title' => 'Tailwind',
+				],
+				[
+					'id' => 'rbb4',
+					'text' => 'Bricks',
+					'title' => 'Bricks',
+				],
+				[
+					'id' => 'rbb5',
+					'text' => 'WordPress',
+					'title' => 'WordPress',
+				],
+			],
 		],
 		'speed' => [
 			'kind' => 'number',
@@ -385,6 +449,38 @@ return [
 		],
 		'ariaLabel' => [
 			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'item',
+			'label' => 'Logos',
+			'type' => 'box',
+			'selector' => '.logoloop__item',
+		],
+		[
+			'key' => 'image',
+			'label' => 'Logo images',
+			'type' => 'surface',
+			'selector' => '.logoloop__node img',
+		],
+		[
+			'key' => 'wordmark',
+			'label' => 'Text logos',
+			'type' => 'text',
+			'selector' => '.rbb-wordmark',
+		],
+		[
+			'key' => 'label',
+			'label' => 'Labels',
+			'type' => 'text',
+			'selector' => '.logoloop__label',
+		],
+		[
+			'key' => 'tip',
+			'label' => 'Captions',
+			'type' => 'box',
+			'selector' => '.logoloop__tip',
 		],
 	],
 ];

@@ -49,14 +49,6 @@ return [
 				],
 			],
 		],
-		'highlightClass' => [
-			'tab' => 'content',
-			'group' => 'rbbSettings',
-			'label' => 'Highlight class',
-			'description' => 'Extra class added to highlighted words.',
-			'type' => 'text',
-			'default' => 'highlighted',
-		],
 		'trigger' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
@@ -165,7 +157,7 @@ return [
 		'mouseConstraintStiffness' => [
 			'tab' => 'content',
 			'group' => 'rbbInteraction',
-			'label' => 'Mouse constraint stiffness',
+			'label' => 'Drag stiffness',
 			'description' => 'How tightly a dragged piece follows the pointer, from 0 to 1.',
 			'type' => 'number',
 			'step' => 0.1,
@@ -251,9 +243,6 @@ return [
 		'highlightWords' => [
 			'kind' => 'strings',
 		],
-		'highlightClass' => [
-			'kind' => 'text',
-		],
 		'trigger' => [
 			'kind' => 'select',
 		],
@@ -304,6 +293,20 @@ return [
 		],
 		'wireframes' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'piece',
+			'label' => 'Words / tiles',
+			'type' => 'box',
+			'selector' => '.falling-text__piece',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Highlighted words',
+			'type' => 'box',
+			'selector' => '.falling-text__piece[data-highlight]',
 		],
 	],
 ];

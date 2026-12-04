@@ -285,4 +285,12 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'piece',
+			'label' => 'Letters / words',
+			'type' => 'text',
+			'selector' => '.fold-text-piece',
+		],
+	],
 ];

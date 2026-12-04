@@ -4,7 +4,7 @@ import type { Registry } from '../types';
 export const registry: Registry = {
   'ascii-text': { load: () => import('@rb/TextAnimations/ASCIIText/ASCIIText'), meta: {"layout":"fill","colors":["colors.*","textColor"]} },
   'blur-text': { load: () => import('@rb/TextAnimations/BlurText/BlurText'), meta: {"layout":"text","colors":["color","fromColor"]} },
-  'circular-text': { load: () => import('@rb/TextAnimations/CircularText/CircularText'), meta: {"layout":"text","colors":["color","ringColor"]} },
+  'circular-text': { load: () => import('@rb/TextAnimations/CircularText/CircularText'), meta: {"layout":"text","colors":["color","ringColor"],"nodes":["children"]} },
   'count-up': { load: () => import('@rb/TextAnimations/CountUp/CountUp'), meta: {"layout":"text"} },
   'curved-loop': { load: () => import('@rb/TextAnimations/CurvedLoop/CurvedLoop'), meta: {"layout":"block","colors":["color","separatorColor"]} },
   'decrypted-text': { load: () => import('@rb/TextAnimations/DecryptedText/DecryptedText'), meta: {"layout":"text","colors":["scrambleColor"]} },

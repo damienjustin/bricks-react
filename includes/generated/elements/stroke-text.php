@@ -307,4 +307,12 @@ return [
 			'kind' => 'color',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.stroke-text__svg text',
+		],
+	],
 ];

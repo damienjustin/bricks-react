@@ -135,7 +135,7 @@ return [
 		'fps' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Fps',
+			'label' => 'Frames per second',
 			'description' => 'Frame rate cap. Lower values look choppier and use less CPU.',
 			'type' => 'number',
 			'step' => 1,

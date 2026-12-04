@@ -35,7 +35,7 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src',
+			'label' => 'Shape image (SVG or PNG)',
 			'description' => 'URL of an SVG or transparent PNG to use as the shape instead. Its silhouette is traced, so outline, echoes and blur all work on it.',
 			'type' => 'image',
 		],
@@ -248,6 +248,14 @@ return [
 		],
 		'idle' => [
 			'kind' => 'bool',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'content',
+			'label' => 'Content area',
+			'type' => 'box',
+			'selector' => '.shape-blur__content',
 		],
 	],
 ];

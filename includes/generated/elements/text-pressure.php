@@ -199,6 +199,26 @@ return [
 			'inline' => true,
 			'default' => 24,
 		],
+		'tag' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'HTML tag',
+			'description' => 'Element the title renders as, for SEO and document outline.',
+			'type' => 'select',
+			'options' => [
+				'h1' => 'H1',
+				'h2' => 'H2',
+				'h3' => 'H3',
+				'h4' => 'H4',
+				'h5' => 'H5',
+				'h6' => 'H6',
+				'p' => 'P',
+				'div' => 'Div',
+				'span' => 'Span',
+			],
+			'inline' => true,
+			'default' => 'h1',
+		],
 	],
 	'props' => [
 		'text' => [
@@ -260,6 +280,22 @@ return [
 		],
 		'minFontSize' => [
 			'kind' => 'number',
+		],
+		'tag' => [
+			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'char',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.text-pressure-title > span',
 		],
 	],
 ];

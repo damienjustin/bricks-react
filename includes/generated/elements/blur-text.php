@@ -160,7 +160,7 @@ return [
 		'color' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
-			'label' => 'Color',
+			'label' => 'Text color',
 			'description' => 'Color of the text. Follows the surrounding text color by default.',
 			'type' => 'color',
 			'inline' => true,
@@ -171,8 +171,8 @@ return [
 		'fromColor' => [
 			'tab' => 'content',
 			'group' => 'rbbAppearance',
-			'label' => 'From color',
-			'description' => 'Color each word or letter starts in before it settles on the text color. Leave it out to keep one color.',
+			'label' => 'Start color',
+			'description' => 'Color each word or letter starts from before it settles to the text color.',
 			'type' => 'color',
 			'inline' => true,
 		],
@@ -201,6 +201,39 @@ return [
 			'description' => 'Root margin for the intersection observer.',
 			'type' => 'text',
 			'default' => '0px',
+		],
+		'tag' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'HTML tag',
+			'description' => 'Element the text renders as, for SEO and document outline.',
+			'type' => 'select',
+			'options' => [
+				'p' => 'P',
+				'div' => 'Div',
+				'span' => 'Span',
+				'h1' => 'H1',
+				'h2' => 'H2',
+				'h3' => 'H3',
+				'h4' => 'H4',
+				'h5' => 'H5',
+				'h6' => 'H6',
+			],
+			'inline' => true,
+			'default' => 'p',
+		],
+		'align' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Alignment',
+			'description' => 'Alignment of the words. They sit in a flexible row, which the text alignment of Typography does not move.',
+			'type' => 'select',
+			'options' => [
+				'left' => 'Left',
+				'center' => 'Center',
+				'right' => 'Right',
+			],
+			'inline' => true,
 		],
 	],
 	'props' => [
@@ -254,6 +287,25 @@ return [
 		],
 		'rootMargin' => [
 			'kind' => 'text',
+		],
+		'tag' => [
+			'kind' => 'select',
+		],
+		'align' => [
+			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'word',
+			'label' => 'Words',
+			'type' => 'text',
+		],
+		[
+			'key' => 'piece',
+			'label' => 'Animated pieces',
+			'type' => 'text',
+			'selector' => '[data-blur-piece]',
 		],
 	],
 ];

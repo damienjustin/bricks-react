@@ -105,7 +105,7 @@ return [
 		'spring__stiffness' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Spring Stiffness',
+			'label' => 'Spring stiffness',
 			'type' => 'number',
 			'step' => 1,
 			'default' => 170,
@@ -114,7 +114,7 @@ return [
 		'spring__damping' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Spring Damping',
+			'label' => 'Spring damping',
 			'type' => 'number',
 			'step' => 1,
 			'default' => 16,
@@ -123,7 +123,7 @@ return [
 		'spring__mass' => [
 			'tab' => 'content',
 			'group' => 'rbbAnimation',
-			'label' => 'Spring Mass',
+			'label' => 'Spring mass',
 			'type' => 'number',
 			'step' => 0.1,
 			'default' => 1,

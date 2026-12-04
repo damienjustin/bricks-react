@@ -244,4 +244,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'glow',
+			'label' => 'Glow',
+			'type' => 'text',
+			'selector' => '.shiny-text__glow',
+		],
+	],
 ];

@@ -4,14 +4,14 @@ defined( 'ABSPATH' ) || exit;
 
 return [
 'runtime' => 'runtime.js',
-'core' => ['chunks/core-CPUN3vPD.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
+'core' => ['chunks/core-BrFXSjTy.js', 'chunks/react-CUuyZoC8.js', 'chunks/helpers-CUz_VXi_.js'],
 'elements' => [
 	'ascii-text' => [
 	'js' => ['chunks/ASCIIText-sriPMvw0.js'],
 	'css' => []
 ],
 	'blur-text' => [
-	'js' => ['chunks/BlurText-q-6m2lnG.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/BlurText-BTUK-xh0.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => []
 ],
 	'circular-text' => [
@@ -19,7 +19,7 @@ return [
 	'css' => ['chunks/CircularText-CnZqLXCl.css']
 ],
 	'count-up' => [
-	'js' => ['chunks/CountUp--QWy9Aiy.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/CountUp-C7jHIyCV.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => []
 ],
 	'curved-loop' => [
@@ -27,7 +27,7 @@ return [
 	'css' => ['chunks/CurvedLoop-DjJaVOQ9.css']
 ],
 	'decrypted-text' => [
-	'js' => ['chunks/DecryptedText-D88D1tf8.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/DecryptedText-D8AE0owR.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => []
 ],
 	'depth-text' => [
@@ -75,15 +75,15 @@ return [
 	'css' => ['chunks/ScrambledText-BQz86dPA.css']
 ],
 	'scroll-float' => [
-	'js' => ['chunks/ScrollFloat-DLkxkcia.js', 'chunks/gsap-dUFMZmcB.js', 'chunks/gsap-scrolltrigger-Kxs70kvg.js', 'chunks/gsap-observer-2bllSsOF.js'],
+	'js' => ['chunks/ScrollFloat-DtQKO8Q5.js', 'chunks/gsap-dUFMZmcB.js', 'chunks/gsap-scrolltrigger-Kxs70kvg.js', 'chunks/gsap-observer-2bllSsOF.js'],
 	'css' => ['chunks/ScrollFloat-Ba45Pz3_.css']
 ],
 	'scroll-reveal' => [
-	'js' => ['chunks/ScrollReveal-DE5x_K97.js', 'chunks/gsap-dUFMZmcB.js', 'chunks/gsap-scrolltrigger-Kxs70kvg.js', 'chunks/gsap-observer-2bllSsOF.js'],
+	'js' => ['chunks/ScrollReveal-CUroahA4.js', 'chunks/gsap-dUFMZmcB.js', 'chunks/gsap-scrolltrigger-Kxs70kvg.js', 'chunks/gsap-observer-2bllSsOF.js'],
 	'css' => ['chunks/ScrollReveal-Diz7WzjD.css']
 ],
 	'scroll-velocity' => [
-	'js' => ['chunks/ScrollVelocity-ByuggN4f.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/ScrollVelocity-B_VyZ8mL.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => ['chunks/ScrollVelocity-CTbetbJ-.css']
 ],
 	'shiny-text' => [
@@ -107,7 +107,7 @@ return [
 	'css' => ['chunks/StrokeText-Bjrf-D69.css']
 ],
 	'tech-text' => [
-	'js' => ['chunks/TechText-BzqECb2b.js'],
+	'js' => ['chunks/TechText-BCTE0-N4.js'],
 	'css' => ['chunks/TechText-VhytHXpt.css']
 ],
 	'text-cursor' => [
@@ -119,7 +119,7 @@ return [
 	'css' => ['chunks/TextLoop-BGQ3R7xd.css']
 ],
 	'text-pressure' => [
-	'js' => ['chunks/TextPressure-BJwR005v.js', 'chunks/fonts-BHsFqJRP.js'],
+	'js' => ['chunks/TextPressure-EwiSPOxd.js', 'chunks/fonts-BHsFqJRP.js'],
 	'css' => []
 ],
 	'text-type' => [
@@ -127,7 +127,7 @@ return [
 	'css' => ['chunks/TextType-DKg0PYu_.css']
 ],
 	'true-focus' => [
-	'js' => ['chunks/TrueFocus-DcQIKvcG.js', 'chunks/motion-v7UBHy0n.js'],
+	'js' => ['chunks/TrueFocus-CHE8Dak0.js', 'chunks/motion-v7UBHy0n.js'],
 	'css' => ['chunks/TrueFocus-jgGIbI7T.css']
 ],
 	'variable-proximity' => [
@@ -263,7 +263,7 @@ return [
 	'css' => ['chunks/RippleDistortion-D1-LmwcF.css']
 ],
 	'scroll-expand' => [
-	'js' => ['chunks/ScrollExpand-CddufS9o.js'],
+	'js' => ['chunks/ScrollExpand-DZuyptiF.js'],
 	'css' => ['chunks/ScrollExpand-BywbpVBf.css']
 ],
 	'shape-blur' => [
@@ -291,7 +291,7 @@ return [
 	'css' => ['chunks/SwarmCursor-fyjYw2KE.css']
 ],
 	'target-cursor' => [
-	'js' => ['chunks/TargetCursor-CWGPraUI.js'],
+	'js' => ['chunks/TargetCursor-BaZ_CoBr.js'],
 	'css' => ['chunks/TargetCursor-CXC7yQaT.css']
 ],
 	'accordion-gallery' => [
@@ -355,7 +355,7 @@ return [
 	'css' => ['chunks/DepthCarousel-BR_AV3PG.css']
 ],
 	'dock' => [
-	'js' => ['chunks/Dock-Bzd4sU_U.js'],
+	'js' => ['chunks/Dock-Cboeb7vz.js'],
 	'css' => ['chunks/Dock-B1iIgtxZ.css']
 ],
 	'dome-gallery' => [

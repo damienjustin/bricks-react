@@ -229,10 +229,12 @@ return [
 		'dpr' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Dpr',
-			'description' => 'Maximum device pixel ratio, capped at 2.',
+			'label' => 'Pixel ratio',
+			'description' => 'Resolution of the canvas. Leave empty to follow the screen (capped for speed).',
 			'type' => 'number',
-			'step' => 0.1,
+			'step' => 0.25,
+			'min' => 0.5,
+			'max' => 3,
 			'inline' => true,
 		],
 	],
@@ -296,6 +298,14 @@ return [
 		],
 		'dpr' => [
 			'kind' => 'number',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'content',
+			'label' => 'Content area',
+			'type' => 'box',
+			'selector' => '.swarm-cursor-content',
 		],
 	],
 ];

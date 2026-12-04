@@ -202,4 +202,18 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'content',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.gradient-text__content',
+		],
+		[
+			'key' => 'frame',
+			'label' => 'Frame',
+			'type' => 'surface',
+			'selector' => '.gradient-text__inner',
+		],
+	],
 ];

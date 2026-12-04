@@ -164,4 +164,12 @@ return [
 			'kind' => 'smart',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'letter',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.variable-proximity [data-word] > span',
+		],
+	],
 ];

@@ -249,4 +249,12 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'surface',
+			'selector' => '.content__img',
+		],
+	],
 ];

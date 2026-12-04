@@ -34,7 +34,7 @@ return [
 		'as' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'As',
+			'label' => 'HTML tag',
 			'description' => 'Element or component to render, for example a, div or a router Link.',
 			'type' => 'select',
 			'options' => [
@@ -211,6 +211,13 @@ return [
 			'type' => 'color',
 			'inline' => true,
 		],
+		'href' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'Link',
+			'description' => 'Used when HTML tag is "a": the whole button becomes this link.',
+			'type' => 'link',
+		],
 	],
 	'props' => [
 		'as' => [
@@ -263,6 +270,9 @@ return [
 		],
 		'borderColor' => [
 			'kind' => 'color',
+		],
+		'href' => [
+			'kind' => 'link',
 		],
 	],
 ];

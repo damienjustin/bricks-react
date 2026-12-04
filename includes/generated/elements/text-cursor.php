@@ -248,4 +248,12 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'item',
+			'label' => 'Trail texts',
+			'type' => 'text',
+			'selector' => '.text-cursor__item',
+		],
+	],
 ];

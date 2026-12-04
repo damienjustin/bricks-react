@@ -27,8 +27,8 @@ return [
 		'separator' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Separator',
-			'description' => 'String used to split the sentence into words.',
+			'label' => 'Word separator',
+			'description' => 'Splits the sentence into the pieces that take focus in turn. A space by default.',
 			'type' => 'text',
 			'default' => ' ',
 		],
@@ -184,6 +184,27 @@ return [
 			'inline' => true,
 			'default' => 3,
 		],
+		'align' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Alignment',
+			'description' => 'Alignment of the words. Centered by default.',
+			'type' => 'select',
+			'options' => [
+				'left' => 'Left',
+				'center' => 'Center',
+				'right' => 'Right',
+			],
+			'inline' => true,
+		],
+		'gap' => [
+			'tab' => 'content',
+			'group' => 'rbbAppearance',
+			'label' => 'Space between words',
+			'description' => 'Any CSS length; a number is in pixels.',
+			'placeholder' => '1em',
+			'type' => 'text',
+		],
 	],
 	'props' => [
 		'sentence' => [
@@ -233,6 +254,44 @@ return [
 		],
 		'borderWidth' => [
 			'kind' => 'number',
+		],
+		'align' => [
+			'kind' => 'select',
+		],
+		'gap' => [
+			'kind' => 'text',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'word',
+			'label' => 'Words',
+			'type' => 'text',
+			'selector' => '.focus-word',
+		],
+		[
+			'key' => 'active',
+			'label' => 'Focused word',
+			'type' => 'text',
+			'selector' => '.focus-word.active',
+		],
+		[
+			'key' => 'corner',
+			'label' => 'Brackets',
+			'type' => 'surface',
+			'selector' => '.focus-frame .corner',
+		],
+		[
+			'key' => 'box',
+			'label' => 'Box / underline',
+			'type' => 'surface',
+			'selector' => '.focus-box, .focus-underline',
+		],
+		[
+			'key' => 'highlight',
+			'label' => 'Highlight',
+			'type' => 'surface',
+			'selector' => '.focus-highlight',
 		],
 	],
 ];

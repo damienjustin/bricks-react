@@ -176,7 +176,7 @@ return [
 		'zIndex' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Z index',
+			'label' => 'Stacking order (z-index)',
 			'description' => 'Stacking order of the overlay.',
 			'type' => 'number',
 			'step' => 1,

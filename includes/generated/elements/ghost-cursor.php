@@ -246,7 +246,7 @@ return [
 		'zIndex' => [
 			'tab' => 'content',
 			'group' => 'rbbSettings',
-			'label' => 'Z index',
+			'label' => 'Stacking order (z-index)',
 			'description' => 'Stacking order of the effect over your content.',
 			'type' => 'number',
 			'step' => 1,

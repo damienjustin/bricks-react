@@ -20,11 +20,11 @@ return [
 		'src' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Src',
+			'label' => 'Image',
 			'description' => 'Image to veil. Must be served with CORS headers.',
 			'type' => 'image',
 			'default' => [
-				'url' => 'https://images.unsplash.com/...',
+				'url' => 'https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop',
 				'external' => true,
 			],
 		],

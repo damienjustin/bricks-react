@@ -251,4 +251,18 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'face',
+			'label' => 'Front face',
+			'type' => 'text',
+			'selector' => '.depth-text__face',
+		],
+		[
+			'key' => 'layer',
+			'label' => 'Depth layers',
+			'type' => 'text',
+			'selector' => '.depth-text__layer',
+		],
+	],
 ];

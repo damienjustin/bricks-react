@@ -281,4 +281,24 @@ return [
 			'kind' => 'select',
 		],
 	],
+	'parts' => [
+		[
+			'key' => 'char',
+			'label' => 'Letters',
+			'type' => 'text',
+			'selector' => '.split-char',
+		],
+		[
+			'key' => 'word',
+			'label' => 'Words',
+			'type' => 'text',
+			'selector' => '.split-word',
+		],
+		[
+			'key' => 'line',
+			'label' => 'Lines',
+			'type' => 'text',
+			'selector' => '.split-line',
+		],
+	],
 ];

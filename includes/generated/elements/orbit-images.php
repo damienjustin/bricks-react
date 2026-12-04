@@ -27,8 +27,8 @@ return [
 		'altPrefix' => [
 			'tab' => 'content',
 			'group' => 'rbbContent',
-			'label' => 'Alt prefix',
-			'description' => 'Prefix for the alt text of images given as plain URLs.',
+			'label' => 'Alt text prefix',
+			'description' => 'Alt text of the images, followed by their number.',
 			'type' => 'text',
 			'default' => 'Orbiting image',
 		],
@@ -323,7 +323,7 @@ return [
 			'tab' => 'content',
 			'group' => 'rbbContent',
 			'label' => 'Center content',
-			'description' => 'Content in the middle of the orbit. With depth, images pass behind and in front of it.',
+			'description' => 'Text or HTML shown in the middle of the orbit.',
 			'type' => 'textarea',
 		],
 		'width' => [
@@ -466,6 +466,20 @@ return [
 		],
 		'height' => [
 			'kind' => 'smart',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'image',
+			'label' => 'Images',
+			'type' => 'surface',
+			'selector' => '.orbit-image',
+		],
+		[
+			'key' => 'center',
+			'label' => 'Center content',
+			'type' => 'box',
+			'selector' => '.orbit-center-content',
 		],
 	],
 ];

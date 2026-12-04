@@ -172,6 +172,26 @@ return [
 			'type' => 'text',
 			'default' => 'bottom bottom',
 		],
+		'tag' => [
+			'tab' => 'content',
+			'group' => 'rbbContent',
+			'label' => 'HTML tag',
+			'description' => 'Element the text renders as, for SEO and document outline.',
+			'type' => 'select',
+			'options' => [
+				'h1' => 'H1',
+				'h2' => 'H2',
+				'h3' => 'H3',
+				'h4' => 'H4',
+				'h5' => 'H5',
+				'h6' => 'H6',
+				'p' => 'P',
+				'div' => 'Div',
+				'span' => 'Span',
+			],
+			'inline' => true,
+			'default' => 'h2',
+		],
 	],
 	'props' => [
 		'children' => [
@@ -218,6 +238,23 @@ return [
 		],
 		'wordAnimationEnd' => [
 			'kind' => 'text',
+		],
+		'tag' => [
+			'kind' => 'select',
+		],
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+			'selector' => '.scroll-reveal-text',
+		],
+		[
+			'key' => 'piece',
+			'label' => 'Words / letters',
+			'type' => 'text',
+			'selector' => '.scroll-reveal-piece',
 		],
 	],
 ];
