@@ -79,4 +79,17 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'border',
+	],
+	'parts' => [
+		[
+			'key' => 'trigger',
+			'label' => 'Trigger text',
+			'type' => 'text',
+		],
+	],
 ];

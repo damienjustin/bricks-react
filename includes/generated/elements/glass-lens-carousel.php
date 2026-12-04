@@ -252,4 +252,38 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'muted',
+		'border',
+	],
+	'parts' => [
+		[
+			'key' => 'brand',
+			'label' => 'Brand',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'caption',
+			'label' => 'Caption',
+			'type' => 'text',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+		],
+		[
+			'key' => 'closeButton',
+			'label' => 'Close button',
+			'type' => 'button',
+		],
+	],
 ];

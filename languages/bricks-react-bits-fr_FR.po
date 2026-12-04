@@ -392,5 +392,56 @@ msgstr "Apparence"
 msgid "Color scheme"
 msgstr "Palette"
 
-msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well."
-msgstr "Palette du composant. Une classe dark sur la page (élément Theme Toggle) le passe aussi en sombre."
+msgid "Component text"
+msgstr "Texte du composant"
+
+msgid "Applies to all the text of the component, over its own styles."
+msgstr "S’applique à tout le texte du composant, par-dessus ses propres styles."
+
+msgid "Component colors"
+msgstr "Couleurs du composant"
+
+msgid "Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it."
+msgstr "Palette du composant. Une classe dark sur la page (élément Theme Toggle) le passe aussi en sombre. Les couleurs réglées ci-dessous la remplacent."
+
+msgid "Background"
+msgstr "Arrière-plan"
+
+msgid "Painted over the Background settings of this tab."
+msgstr "Peint par-dessus les réglages Arrière-plan de cet onglet."
+
+msgid "Secondary text"
+msgstr "Texte secondaire"
+
+msgid "Surfaces"
+msgstr "Surfaces"
+
+msgid "Behind images while they load, and secondary surfaces."
+msgstr "Derrière les images pendant leur chargement, et surfaces secondaires."
+
+msgid "Borders"
+msgstr "Bordures"
+
+msgid "Accent"
+msgstr "Accent"
+
+msgid "Text on accent"
+msgstr "Texte sur l’accent"
+
+msgid "Typography"
+msgstr "Typographie"
+
+msgid "Background color"
+msgstr "Couleur d’arrière-plan"
+
+msgid "Border"
+msgstr "Bordure"
+
+msgid "Size"
+msgstr "Taille"
+
+msgid "Width and height of round buttons. Text buttons keep their own width: use Padding."
+msgstr "Largeur et hauteur des boutons ronds. Les boutons avec du texte gardent leur largeur : utilise la marge intérieure."
+
+msgid "Padding"
+msgstr "Marge intérieure"

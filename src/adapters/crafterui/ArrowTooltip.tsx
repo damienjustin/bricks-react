@@ -2,7 +2,8 @@
  * CrafterUI Arrow Tooltip as one element: a trigger text and its tooltip.
  *
  * The panel is portalled to <body>; it goes into a `.rbb-cui` container there
- * so the scoped CrafterUI styles (and the element's colour scheme) apply.
+ * so the scoped CrafterUI styles (and the element's colour scheme and
+ * palette colours) apply.
  * Panel markup and classes from vendor/crafterui/.../arrow-tooltip.tsx.
  */
 import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
@@ -50,6 +51,9 @@ export default function ArrowTooltip({ text = 'Hover me', content = 'Tooltip', s
   useEffect(() => {
     const el = document.createElement('div');
     el.className = 'rbb-cui rbb-cui-portal' + (ref.current?.closest('.dark') ? ' dark' : '');
+    // Palette colours set on the element (CSS variables on its mount).
+    const style = ref.current?.closest('.rbb-mount')?.getAttribute('style');
+    if (style) el.setAttribute('style', style);
     document.body.appendChild(el);
     setContainer(el);
     return () => el.remove();

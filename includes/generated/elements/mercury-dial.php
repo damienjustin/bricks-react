@@ -175,4 +175,10 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted',
+		'border',
+	],
 ];

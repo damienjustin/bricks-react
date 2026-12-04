@@ -219,4 +219,35 @@ return [
 			'kind' => 'number',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+	],
+	'parts' => [
+		[
+			'key' => 'list',
+			'label' => 'List',
+			'type' => 'text',
+		],
+		[
+			'key' => 'number',
+			'label' => 'Number',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'subtitle',
+			'label' => 'Subtitle',
+			'type' => 'text',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta',
+			'type' => 'text',
+		],
+	],
 ];

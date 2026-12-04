@@ -275,4 +275,27 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'muted',
+	],
+	'parts' => [
+		[
+			'key' => 'brand',
+			'label' => 'Brand',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+		],
+	],
 ];

@@ -14,6 +14,10 @@ import overrides from '../manifest/overrides.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEMES_FILE = path.join(ROOT, 'manifest/themes.json');
 const MEASURED_THEMES = fs.existsSync(THEMES_FILE) ? JSON.parse(fs.readFileSync(THEMES_FILE, 'utf8')) : {};
+// Elements that render no HTML text (canvas, WebGL, images), measured by
+// tests/check-styles.mjs --save: no "Component text" style group for them.
+const TEXTLESS_FILE = path.join(ROOT, 'manifest/textless.json');
+const TEXTLESS = new Set(fs.existsSync(TEXTLESS_FILE) ? JSON.parse(fs.readFileSync(TEXTLESS_FILE, 'utf8')) : []);
 const components = [
   ...JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest/components.json'), 'utf8')),
   // CrafterUI (vendor/crafterui), extracted by tools/extract-crafterui.mjs.
@@ -352,6 +356,34 @@ const registry = [];
 const skipped = [];
 const adaptersDir = path.join(ROOT, 'src/adapters');
 const crafterui = [];
+const crafteruiParts = {};
+
+/* CrafterUI palette tokens a component paints with, in the order of the controls. */
+const PALETTE = ['background', 'foreground', 'muted-foreground', 'muted', 'border', 'primary', 'primary-foreground'];
+
+/**
+ * Style controls of a CrafterUI element: the palette colours its source uses
+ * (bg-muted, text-foreground/80, var(--color-border)…) and its parts, each
+ * matched once in the source and tagged at build time (vite.config.ts).
+ */
+function crafteruiStyle(c, o, adapterFile) {
+  const files = [
+    ...(adapterFile ? [`src/adapters/${adapterFile}.tsx`] : []),
+    `vendor/crafterui/registry/crafterui/ui/${c.module}.tsx`
+  ];
+  const sources = files.map(f => [f, fs.readFileSync(path.join(ROOT, f), 'utf8')]);
+  const all = sources.map(([, src]) => src).join('\n');
+  const palette = PALETTE.filter(t =>
+    new RegExp(`(?:[\\w-]-|var\\(--)${t}(?![\\w-])`).test(all)
+  );
+  const parts = (o.parts || []).map(({ key, label, match, type }) => {
+    const found = sources.filter(([, src]) => src.split(match).length === 2);
+    if (found.length !== 1) throw new Error(`${c.name}: part "${key}" must match exactly once (${match})`);
+    (crafteruiParts[found[0][0]] ||= []).push({ key, match });
+    return { key, label, type };
+  });
+  return { palette, ...(parts.length ? { parts } : {}) };
+}
 
 for (const c of components) {
   const o = overrides[c.name] || {};
@@ -415,6 +447,7 @@ for (const c of components) {
   if (c.library === 'crafterui') crafterui.push({ c, adapter: adapter ? adapterFile : null });
 
   const groups = Object.fromEntries(Object.entries(GROUPS).filter(([k]) => used.has(k)));
+  const style = c.library === 'crafterui' ? crafteruiStyle(c, o, adapter ? adapterFile : null) : {};
   php[slug] = {
     component: c.name,
     label: labelOf(c.name),
@@ -435,12 +468,14 @@ for (const c of components) {
         ? 'dark'
         : 'light'),
     ...(c.library ? { library: c.library } : {}),
+    ...(o.textStyle === false || (TEXTLESS.has(slug) && o.textStyle !== true) ? { text: false } : {}),
     keywords: c.library
       ? [c.library, 'react', ...labelOf(c.name).toLowerCase().split(' ')]
       : ['react bits', 'react', ...labelOf(c.name).toLowerCase().split(' '), cat.label.split('· ')[1].toLowerCase()],
     groups,
     controls,
-    props
+    props,
+    ...style
   };
 
   registry.push({
@@ -489,7 +524,7 @@ defined( 'ABSPATH' ) || exit;
 // Light index, loaded on every request (registration, dashboard), and one
 // file per element with its controls and prop mapping, loaded only when that
 // element is used or edited.
-const DETAIL = ['groups', 'controls', 'props', 'children'];
+const DETAIL = ['groups', 'controls', 'props', 'children', 'palette', 'parts'];
 const genDir = path.join(ROOT, 'includes/generated');
 fs.rmSync(path.join(genDir, 'elements'), { recursive: true, force: true });
 fs.rmSync(path.join(genDir, 'manifest.php'), { force: true });
@@ -543,6 +578,9 @@ ${adapter ? `export { default } from '../../adapters/${adapter}';` : `export { $
 `
   );
 }
+
+// Which element of the CrafterUI sources each part tags (read by vite.config.ts).
+fs.writeFileSync(path.join(ROOT, 'src/generated/crafterui-parts.json'), JSON.stringify(crafteruiParts, null, 1) + '\n');
 
 const controlCount = Object.values(php).reduce((n, e) => n + Object.keys(e.controls).length, 0);
 console.log(`Generated ${registry.length} elements, ${controlCount} controls.`);

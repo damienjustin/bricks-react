@@ -59,8 +59,13 @@ foreach ( Manifest::all() as $slug => $meta ) {
 		'layout'   => $meta['layout'],
 		'category' => $meta['category'],
 		'library'  => isset( $meta['library'] ) ? $meta['library'] : 'react-bits',
+		'text'     => ! ( isset( $meta['text'] ) && false === $meta['text'] ),
 		'theme'    => Preview::theme( $slug, $overrides ? Preview::settings( $slug, $overrides ) : null ),
 	];
+	$full = Manifest::get( $slug );
+	if ( ! empty( $full['parts'] ) ) {
+		$index[ count( $index ) - 1 ]['parts'] = array_map( function ( $p ) { return [ 'key' => $p['key'], 'type' => $p['type'] ]; }, $full['parts'] );
+	}
 }
 file_put_contents( "$out/index.json", json_encode( $index, JSON_PRETTY_PRINT ) );
 echo count( $index ) . " pages written to tests/pages/\n";

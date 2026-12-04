@@ -205,4 +205,32 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'muted',
+	],
+	'parts' => [
+		[
+			'key' => 'label',
+			'label' => 'Center label',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Active title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'list',
+			'label' => 'Title list',
+			'type' => 'text',
+		],
+		[
+			'key' => 'badge',
+			'label' => 'Link badge',
+			'type' => 'surface',
+		],
+	],
 ];

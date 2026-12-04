@@ -53,4 +53,14 @@ return [
 			'kind' => 'bool',
 		],
 	],
+	'palette' => [
+		'foreground',
+	],
+	'parts' => [
+		[
+			'key' => 'text',
+			'label' => 'Text',
+			'type' => 'text',
+		],
+	],
 ];

@@ -27,12 +27,14 @@ Plugin WordPress qui transforme **les 223 composants [React Bits](https://reactb
 - **Tableau de bord** (menu *React Bits*). Les 240 éléments avec leur miniature, recherche, filtres par catégorie, interrupteur par élément et actions groupées. Un clic ouvre l'aperçu en direct (fond clair ou sombre). Le plugin repère où chaque élément est utilisé (pages, templates, éléments globaux) et demande confirmation avant d'en désactiver un qui sert. Désactiver ce qui ne sert pas allège le panneau de Bricks.
 - **Tous les props dans le panneau Bricks.** Chaque prop documenté de React Bits devient un contrôle Bricks (texte, nombre, couleur, sélecteur, case à cocher, image, galerie, lien, icône, répéteur), rangé dans les groupes *Contenu*, *Apparence*, *Animation*, *Interaction* et *Réglages*, avec la description officielle du prop. Les valeurs par défaut sont celles des démos de reactbits.dev.
 - **L'onglet Style de Bricks fonctionne** (dimensions, marges, typographie, fond, bordures, responsive…) : les styles du plugin ont une spécificité nulle, donc vos réglages passent toujours devant.
+- **Le texte des composants se règle dans l'onglet Style.** La *Typographie* native de Bricks s'applique à la boîte de l'élément, que les styles internes du composant recouvrent. Chaque élément qui affiche du texte HTML a donc un groupe *Texte du composant* (police, taille, graisse, couleur, interlignage…) qui atteint tout son texte, par-dessus ses propres styles. Les textes dessinés dans un canvas ou en WebGL se règlent avec les réglages du composant (*Font family*, *Font size*, *Color*…), dans l'onglet Contenu.
 - **Couleurs globales Bricks** (`var(--…)`), `hsl()`, `oklch()`… sont converties pour les composants WebGL qui n'acceptent que l'hexadécimal.
 - **Données dynamiques Bricks** (`{post_title}`, ACF, Meta Box…) dans les textes, images et liens.
 - **Éléments imbriquables.** Les fonds (Aurora, Silk…) acceptent des éléments Bricks par-dessus. Les wrappers (Magnet, Star Border, Fade Content, Spotlight Card…) enveloppent n'importe quel élément Bricks. Stack, Scroll Stack, Flip Card et Pixel Transition prennent leurs cartes et faces dans les enfants Bricks.
 - **SEO.** Le texte des animations de texte est rendu côté serveur (balise HTML au choix), puis remplacé par l'animation. Le contenu imbriqué reste le HTML de Bricks.
 - **Accessibilité.** Une option respecte « réduire les animations » (contenu statique pour ces visiteurs).
-- **CrafterUI, clair ou sombre.** Chaque élément CrafterUI a un réglage *Apparence → Palette* (clair ou sombre). L'élément Theme Toggle bascule toute la page : il pose la classe `dark` sur `<html>`, que les éléments CrafterUI suivent, garde le choix du visiteur et le rétablit avant l'affichage.
+- **CrafterUI, réglable pièce par pièce.** Dans l'onglet Style, *Couleurs du composant* règle sa palette (clair ou sombre, puis arrière-plan, texte, texte secondaire, surfaces, bordures : seulement celles que le composant utilise). Chaque partie visible a ensuite son propre groupe (titre, légende, compteur, bouton de fermeture…) avec typographie et, pour les boutons et surfaces, couleur d'arrière-plan, bordure, marge intérieure et taille.
+- **CrafterUI, clair ou sombre.** L'élément Theme Toggle bascule toute la page : il pose la classe `dark` sur `<html>`, que les éléments CrafterUI suivent, garde le choix du visiteur et le rétablit avant l'affichage.
 - **Boutons d'action.** Hold Button, Slide Commit, Fuse Button, etc. ont un réglage *Lien* ouvert quand l'interaction est terminée.
 
 ## Installation
@@ -93,6 +95,7 @@ npm run build
 | `npm run i18n` | Extrait les textes (`languages/*.pot`) et compile les traductions `.po` en `.mo` |
 | `npm run release -- minor` | Fixe la prochaine version (minor, major ou x.y.z) et recompile |
 | `php tests/render-pages.php && node tests/check-pages.mjs` | Rend les 240 éléments et les vérifie dans Chromium (captures dans `tests/shots/`) |
+| `node tests/check-styles.mjs` | Vérifie que *Texte du composant* et les parties CrafterUI atteignent bien chaque texte (après `render-pages.php`). Avec `--save`, met à jour `manifest/textless.json` |
 
 ### Architecture
 
@@ -121,6 +124,7 @@ src/
 manifest/
   components.json             Props extraits de React Bits (nom, type, défaut, description)
   crafterui.json              Props extraits de CrafterUI (JSDoc des interfaces)
+  textless.json               Éléments sans texte HTML (mesuré par tests/check-styles.mjs --save)
   overrides.mjs               Ajustements manuels (répéteurs, imbrication, mise en page)
 vendor/react-bits/            Sources TypeScript de React Bits
 vendor/crafterui/             Sources de CrafterUI (registry/crafterui, lib/utils)
@@ -157,7 +161,7 @@ rm -rf vendor/crafterui/registry/crafterui && mkdir -p vendor/crafterui/registry
 git -C /tmp/crafterui rev-parse HEAD > vendor/crafterui/REVISION && npm run extract:crafterui && npm run build
 ```
 
-Les listes d'images et de titres des carrousels se règlent dans `manifest/overrides.mjs`. Un nouveau composant qui charge une police Google doit l'avoir dans `src/lib/fonts.ts`, sinon le build s'arrête.
+Les listes d'images et de titres des carrousels, et les parties réglables dans l'onglet Style (`parts`), se règlent dans `manifest/overrides.mjs`. Une partie est repérée par un morceau unique de ses classes dans la source : si une mise à jour de CrafterUI le change, le build s'arrête et indique la partie à corriger. Un nouveau composant qui charge une police Google doit l'avoir dans `src/lib/fonts.ts`, sinon le build s'arrête.
 
 ## Licence
 

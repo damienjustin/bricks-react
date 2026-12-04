@@ -2,6 +2,7 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import fs from 'node:fs';
 import type { Plugin } from 'vite';
 
 const FONTS = fileURLToPath(new URL('./src/fonts', import.meta.url));
@@ -50,13 +51,92 @@ function localFonts(): Plugin {
 }
 
 /**
+ * Tags the parts of CrafterUI components that the Bricks Style tab styles
+ * (`parts` in manifest/overrides.mjs) with data-rbb-part="…". Each part is the
+ * element whose className holds its `match` string, found exactly once, or the
+ * build fails. Inline font sizes and colours of a part move to CSS variables
+ * (rules in src/crafterui/tailwind.css) so Bricks settings can override them.
+ */
+const ROOT = fileURLToPath(new URL('.', import.meta.url));
+const PARTS = path.join(ROOT, 'src/generated/crafterui-parts.json');
+
+/** Index just past the expression starting at `from`, stopping at a top-level `stop` character. */
+function scan(code: string, from: number, stop: string): number {
+  let depth = 0;
+  for (let i = from; i < code.length; i++) {
+    const ch = code[i];
+    if (ch === '"' || ch === "'" || ch === '`') {
+      i = code.indexOf(ch, i + 1);
+      if (i < 0) return code.length;
+      continue;
+    }
+    if ('({['.includes(ch)) depth++;
+    else if (depth === 0 && stop.includes(ch)) return i;
+    else if (')}]'.includes(ch)) depth--;
+  }
+  return code.length;
+}
+
+/** Moves `fontSize` and `color` of an inline style object to --rbb-fs / --rbb-c. */
+function moveInlineStyle(tag: string): { tag: string; attrs: string } {
+  const at = tag.indexOf('style={{');
+  if (at < 0) return { tag, attrs: '' };
+  const open = at + 'style={'.length;
+  const close = scan(tag, open + 1, '}');
+  let obj = tag.slice(open + 1, close);
+  let attrs = '';
+  const swap = (prop: string, cssVar: string, wrap: (v: string) => string, attr: string) => {
+    const m = new RegExp(`(^|[\\s,])${prop}\\s*:`).exec(obj);
+    if (!m) return;
+    const start = m.index + m[1].length;
+    const valueStart = start + m[0].length - m[1].length;
+    const valueEnd = scan(obj, valueStart, ',}');
+    obj = obj.slice(0, start) + `"${cssVar}": ${wrap(obj.slice(valueStart, valueEnd).trim())}` + obj.slice(valueEnd);
+    attrs += ` ${attr}`;
+  };
+  swap('fontSize', '--rbb-fs', v => `__rbbPx(${v})`, 'data-rbb-fs');
+  swap('color', '--rbb-c', v => v, 'data-rbb-c');
+  return { tag: tag.slice(0, open + 1) + obj + tag.slice(close), attrs };
+}
+
+function crafteruiParts(): Plugin {
+  let parts: Record<string, { key: string; match: string }[]> = {};
+  return {
+    name: 'crafterui-parts',
+    enforce: 'pre',
+    buildStart() {
+      parts = fs.existsSync(PARTS) ? JSON.parse(fs.readFileSync(PARTS, 'utf8')) : {};
+    },
+    transform(code, id) {
+      const file = path.relative(ROOT, id.split('?')[0]).split(path.sep).join('/');
+      const list = parts[file];
+      if (!list) return null;
+      let out = code;
+      let px = false;
+      for (const { key, match } of list) {
+        const at = out.indexOf(match);
+        if (at < 0 || out.indexOf(match, at + 1) >= 0) this.error(`Part "${key}" of ${file}: "${match}" must occur exactly once`);
+        const cls = out.lastIndexOf('className=', at);
+        if (cls < 0 || /<|\/>/.test(out.slice(cls, at))) this.error(`Part "${key}" of ${file}: no className before "${match}"`);
+        const end = scan(out, cls, '>');
+        const moved = moveInlineStyle(out.slice(cls, end));
+        px ||= moved.tag.includes('__rbbPx(');
+        out = out.slice(0, cls) + `data-rbb-part="${key}"${moved.attrs} ` + moved.tag + out.slice(end);
+      }
+      if (px) out += `\nconst __rbbPx = (v: unknown) => (typeof v === 'number' ? v + 'px' : v);\n`;
+      return { code: out, map: null };
+    }
+  };
+}
+
+/**
  * Builds assets/dist/: a tiny runtime.js entry plus one lazy chunk per component.
  * `base: './'` makes every chunk and stylesheet resolve relative to runtime.js,
  * so the plugin works under any WordPress install path or CDN.
  */
 export default defineConfig(({ mode }) => ({
   base: './',
-  plugins: [localFonts(), react()],
+  plugins: [localFonts(), crafteruiParts(), react()],
   resolve: {
     alias: [
       { find: '@rb', replacement: fileURLToPath(new URL('./vendor/react-bits/src', import.meta.url)) },

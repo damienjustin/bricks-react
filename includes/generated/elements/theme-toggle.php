@@ -101,4 +101,16 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'border',
+	],
+	'parts' => [
+		[
+			'key' => 'button',
+			'label' => 'Button',
+			'type' => 'button',
+		],
+	],
 ];

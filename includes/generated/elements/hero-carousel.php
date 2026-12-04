@@ -251,4 +251,37 @@ Collection 2026',
 			'kind' => 'number',
 		],
 	],
+	'palette' => [],
+	'parts' => [
+		[
+			'key' => 'backdrop',
+			'label' => 'Backdrop',
+			'type' => 'surface',
+		],
+		[
+			'key' => 'brand',
+			'label' => 'Brand',
+			'type' => 'text',
+		],
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'credit',
+			'label' => 'Credit',
+			'type' => 'text',
+		],
+		[
+			'key' => 'details',
+			'label' => 'Details',
+			'type' => 'text',
+		],
+		[
+			'key' => 'counter',
+			'label' => 'Counter',
+			'type' => 'text',
+		],
+	],
 ];

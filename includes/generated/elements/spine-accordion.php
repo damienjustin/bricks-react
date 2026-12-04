@@ -243,4 +243,23 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted-foreground',
+		'muted',
+		'border',
+	],
+	'parts' => [
+		[
+			'key' => 'title',
+			'label' => 'Title',
+			'type' => 'text',
+		],
+		[
+			'key' => 'meta',
+			'label' => 'Meta',
+			'type' => 'text',
+		],
+	],
 ];

@@ -73,16 +73,131 @@ abstract class Element extends \Bricks\Element {
 				'tab'   => 'content',
 			];
 		}
-		if ( Markup::is_crafterui( $rbb ) && ! isset( $this->control_groups['rbbAppearance'] ) ) {
-			$this->control_groups['rbbAppearance'] = [
-				'title' => esc_html__( 'Appearance', 'bricks-react-bits' ),
-				'tab'   => 'content',
+		if ( self::has_text( $rbb ) ) {
+			$this->control_groups['rbbText'] = [
+				'title' => esc_html__( 'Component text', 'bricks-react-bits' ),
+				'tab'   => 'style',
 			];
+		}
+		if ( Markup::is_crafterui( $rbb ) ) {
+			// Style tab: the component's palette, then one group per part.
+			$this->control_groups['rbbColors'] = [
+				'title' => esc_html__( 'Component colors', 'bricks-react-bits' ),
+				'tab'   => 'style',
+			];
+			foreach ( self::parts( $rbb ) as $part ) {
+				$this->control_groups[ 'rbbPart_' . $part['key'] ] = [
+					'title' => esc_html( $part['label'] ),
+					'tab'   => 'style',
+				];
+			}
 		}
 		$this->control_groups['rbbLoading'] = [
 			'title' => esc_html__( 'Loading & behaviour', 'bricks-react-bits' ),
 			'tab'   => 'content',
 		];
+	}
+
+	/**
+	 * Selector of everything the component renders, for style controls. The
+	 * class is doubled to outrank the components' own stylesheets (CrafterUI's
+	 * are scoped as `.rbb-cui .class`) whatever root selector Bricks writes.
+	 */
+	const INSIDE = '.rbb-mount.rbb-mount';
+
+	/** Elements whose text CSS can reach (not drawn in a canvas, see manifest/textless.json). */
+	private static function has_text( array $rbb ) {
+		return 'cursor' !== Markup::layout( $rbb ) && ! ( isset( $rbb['text'] ) && false === $rbb['text'] );
+	}
+
+	/** Parts of a CrafterUI component styled from the Style tab (manifest `parts`). */
+	private static function parts( array $rbb ) {
+		return isset( $rbb['parts'] ) ? (array) $rbb['parts'] : [];
+	}
+
+	/**
+	 * CrafterUI: palette colours (CSS variables on the mount, see Markup) and,
+	 * for each part, Bricks' own typography, background, border, spacing and
+	 * size controls aimed at the element the build tagged data-rbb-part.
+	 */
+	private function crafterui_controls( array $rbb ) {
+		$labels = [
+			'background'         => [ esc_html__( 'Background', 'bricks-react-bits' ), esc_html__( 'Painted over the Background settings of this tab.', 'bricks-react-bits' ) ],
+			'foreground'         => [ esc_html__( 'Text', 'bricks-react-bits' ), '' ],
+			'muted-foreground'   => [ esc_html__( 'Secondary text', 'bricks-react-bits' ), '' ],
+			'muted'              => [ esc_html__( 'Surfaces', 'bricks-react-bits' ), esc_html__( 'Behind images while they load, and secondary surfaces.', 'bricks-react-bits' ) ],
+			'border'             => [ esc_html__( 'Borders', 'bricks-react-bits' ), '' ],
+			'primary'            => [ esc_html__( 'Accent', 'bricks-react-bits' ), '' ],
+			'primary-foreground' => [ esc_html__( 'Text on accent', 'bricks-react-bits' ), '' ],
+		];
+		$palette = isset( $rbb['palette'] ) ? (array) $rbb['palette'] : [];
+		foreach ( $palette as $token ) {
+			if ( ! isset( $labels[ $token ] ) ) {
+				continue;
+			}
+			$this->controls[ Markup::palette_key( $token ) ] = [
+				'tab'         => 'style',
+				'group'       => 'rbbColors',
+				'label'       => $labels[ $token ][0],
+				'type'        => 'color',
+				'description' => $labels[ $token ][1],
+			];
+		}
+
+		foreach ( self::parts( $rbb ) as $part ) {
+			$group = 'rbbPart_' . $part['key'];
+			$sel   = self::INSIDE . ' [data-rbb-part=' . $part['key'] . ']';
+			$type  = isset( $part['type'] ) ? $part['type'] : 'text';
+			$key   = 'rbbPart_' . $part['key'] . '_';
+
+			if ( 'surface' !== $type ) {
+				$this->controls[ $key . 'font' ] = [
+					'tab'   => 'style',
+					'group' => $group,
+					'label' => esc_html__( 'Typography', 'bricks-react-bits' ),
+					'type'  => 'typography',
+					'css'   => [ [ 'property' => 'font', 'selector' => $sel ] ],
+				];
+			}
+			if ( 'text' === $type ) {
+				continue;
+			}
+			$this->controls[ $key . 'bg' ] = [
+				'tab'   => 'style',
+				'group' => $group,
+				'label' => esc_html__( 'Background color', 'bricks-react-bits' ),
+				'type'  => 'color',
+				'css'   => [ [ 'property' => 'background-color', 'selector' => $sel ] ],
+			];
+			$this->controls[ $key . 'border' ] = [
+				'tab'   => 'style',
+				'group' => $group,
+				'label' => esc_html__( 'Border', 'bricks-react-bits' ),
+				'type'  => 'border',
+				'css'   => [ [ 'property' => 'border', 'selector' => $sel ] ],
+			];
+			if ( 'button' === $type ) {
+				$this->controls[ $key . 'size' ] = [
+					'tab'   => 'style',
+					'group' => $group,
+					'label' => esc_html__( 'Size', 'bricks-react-bits' ),
+					'type'  => 'number',
+					'units' => true,
+					'css'   => [
+						[ 'property' => 'width', 'selector' => $sel ],
+						[ 'property' => 'height', 'selector' => $sel ],
+					],
+					'description' => esc_html__( 'Width and height of round buttons. Text buttons keep their own width: use Padding.', 'bricks-react-bits' ),
+				];
+			}
+			$this->controls[ $key . 'padding' ] = [
+				'tab'   => 'style',
+				'group' => $group,
+				'label' => esc_html__( 'Padding', 'bricks-react-bits' ),
+				'type'  => 'dimensions',
+				'css'   => [ [ 'property' => 'padding', 'selector' => $sel ] ],
+			];
+		}
 	}
 
 	public function set_controls() {
@@ -137,8 +252,8 @@ abstract class Element extends \Bricks\Element {
 
 		if ( Markup::is_crafterui( $rbb ) ) {
 			$this->controls['rbbScheme'] = [
-				'tab'         => 'content',
-				'group'       => 'rbbAppearance',
+				'tab'         => 'style',
+				'group'       => 'rbbColors',
 				'label'       => esc_html__( 'Color scheme', 'bricks-react-bits' ),
 				'type'        => 'select',
 				'inline'      => true,
@@ -147,7 +262,21 @@ abstract class Element extends \Bricks\Element {
 					'dark'  => esc_html__( 'Dark', 'bricks-react-bits' ),
 				],
 				'placeholder' => esc_html__( 'Light', 'bricks-react-bits' ),
-				'description' => esc_html__( 'Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well.', 'bricks-react-bits' ),
+				'description' => esc_html__( 'Palette of the component. A dark class on the page (Theme Toggle element) switches it to dark as well. The colors set below replace it.', 'bricks-react-bits' ),
+			];
+			$this->crafterui_controls( $rbb );
+		}
+
+		if ( self::has_text( $rbb ) ) {
+			// Bricks' own Typography styles the element box, which the
+			// component's stylesheet overrides; this one reaches its text.
+			$this->controls['rbbTextFont'] = [
+				'tab'         => 'style',
+				'group'       => 'rbbText',
+				'label'       => esc_html__( 'Typography', 'bricks-react-bits' ),
+				'type'        => 'typography',
+				'css'         => [ [ 'property' => 'font', 'selector' => self::INSIDE . ' *' ] ],
+				'description' => esc_html__( 'Applies to all the text of the component, over its own styles.', 'bricks-react-bits' ),
 			];
 		}
 

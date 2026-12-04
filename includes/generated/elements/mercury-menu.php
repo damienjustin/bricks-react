@@ -188,4 +188,17 @@ return [
 			'kind' => 'text',
 		],
 	],
+	'palette' => [
+		'background',
+		'foreground',
+		'muted',
+		'border',
+	],
+	'parts' => [
+		[
+			'key' => 'item',
+			'label' => 'Menu item',
+			'type' => 'text',
+		],
+	],
 ];

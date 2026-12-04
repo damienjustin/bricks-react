@@ -40,6 +40,35 @@ final class Markup {
 		return $classes;
 	}
 
+	/** CrafterUI palette tokens a Bricks setting can override, as CSS variables. */
+	const PALETTE = [ 'background', 'foreground', 'muted-foreground', 'muted', 'border', 'primary', 'primary-foreground' ];
+
+	public static function palette_key( $token ) {
+		return 'rbbPalette_' . str_replace( '-', '_', $token );
+	}
+
+	/**
+	 * Inline style of a CrafterUI mount: the palette colours set on the element
+	 * (`--background: …`), ahead of the light and dark palettes.
+	 */
+	public static function mount_style( array $rbb, array $settings ) {
+		if ( ! self::is_crafterui( $rbb ) ) {
+			return '';
+		}
+		$style = '';
+		foreach ( self::PALETTE as $token ) {
+			$key = self::palette_key( $token );
+			if ( empty( $settings[ $key ] ) ) {
+				continue;
+			}
+			$color = Props::color( $settings[ $key ] );
+			if ( is_string( $color ) && '' !== $color && ! preg_match( '/[;{}<>"]/', $color ) ) {
+				$style .= '--' . $token . ':' . $color . ';';
+			}
+		}
+		return $style;
+	}
+
 	public static function is_crafterui( array $rbb ) {
 		return isset( $rbb['library'] ) && 'crafterui' === $rbb['library'];
 	}
@@ -90,7 +119,8 @@ final class Markup {
 			// Restores the visitor's choice as early as possible (the toggle sits high on the page).
 			$html .= '<script>try{var t=localStorage.getItem("rbb-theme");if(t){document.documentElement.classList.toggle("dark",t==="dark");document.documentElement.style.colorScheme=t}}catch(e){}</script>';
 		}
-		$html .= '<' . $mount_tag . ' class="' . esc_attr( self::mount_classes( $rbb, $settings ) ) . '"' . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
+		$style = self::mount_style( $rbb, $settings );
+		$html .= '<' . $mount_tag . ' class="' . esc_attr( self::mount_classes( $rbb, $settings ) ) . '"' . ( $style ? ' style="' . esc_attr( $style ) . '"' : '' ) . $aria . '>' . self::fallback( $layout, $props, $tag ) . '</' . $mount_tag . '>';
 		if ( null !== $children ) {
 			$html .= '<div class="' . ( 'background' === $layout ? 'rbb-content' : 'rbb-children' ) . '">' . $children . '</div>';
 		}
