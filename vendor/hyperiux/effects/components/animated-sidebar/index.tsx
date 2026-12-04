@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: teams, navigation items (icons, links, badges, sub-items, page texts), breadcrumb, search and start page texts are props; popups open inside the component.
 "use client";
 
 import * as React from "react";
@@ -407,6 +408,9 @@ function themeProps(theme: AnimatedSidebarTheme = "default", mode: AnimatedSideb
 
 const ThemeContext = React.createContext(themeProps());
 
+// Popups open in this element of the component rather than at the end of the page.
+const PortalContainerContext = React.createContext<React.RefObject<HTMLDivElement | null> | undefined>(undefined);
+
 // Keyframes and classes the component needs; no global CSS required
 const COMPONENT_CSS = "@keyframes hx-skeleton-sweep{from{background-position:0 0}to{background-position:60vw 0}}\n@keyframes hx-skeleton-sweep-wide{from{background-position:0 0}to{background-position:100vw 0}}\n.hx-skeleton-sweep{--skeleton-highlight:color-mix(in oklch,var(--hx-background) 85%,transparent);background-image:linear-gradient(100deg,transparent 25%,var(--skeleton-highlight) 50%,transparent 75%);background-size:60vw 100%;background-repeat:repeat-x;background-attachment:fixed;animation:hx-skeleton-sweep var(--skeleton-duration,1.6s) linear var(--skeleton-delay,0s) infinite}\n[data-theme=dark] .hx-skeleton-sweep{--skeleton-highlight:color-mix(in oklch,var(--hx-foreground) 9%,transparent)}\n.hx-skeleton-sweep[data-animation=wave]{background-image:linear-gradient(100deg,transparent 10%,var(--skeleton-highlight) 50%,transparent 90%);background-size:100vw 100%;animation-name:hx-skeleton-sweep-wide}\n@media (prefers-reduced-motion:reduce){.hx-skeleton-sweep{animation:none;background-image:none}}";
 
@@ -658,8 +662,9 @@ function TooltipContent({
   > & {
     positionerClassName?: string
   }) {
+  const portalContainer = React.useContext(PortalContainerContext)
   return (
-    <TooltipPrimitive.Portal><ThemeScope>
+    <TooltipPrimitive.Portal container={portalContainer}><ThemeScope>
       <TooltipPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
@@ -708,8 +713,9 @@ function PopoverContent({
   > & {
     positionerClassName?: string
   }) {
+  const portalContainer = React.useContext(PortalContainerContext)
   return (
-    <PopoverPrimitive.Portal><ThemeScope>
+    <PopoverPrimitive.Portal container={portalContainer}><ThemeScope>
       <PopoverPrimitive.Positioner
         align={align}
         alignOffset={alignOffset}
@@ -3504,8 +3510,9 @@ function useInbox() {
 
 const ActivePageContext = React.createContext<{
   page: string
-  unread: number
   scaleContent: boolean
+  pages: Record<string, string>
+  home: { title?: string; description?: string; labelButton?: string; showButton: boolean }
 } | null>(null)
 
 function useActivePage() {
@@ -3517,6 +3524,32 @@ function useActivePage() {
 type IconHandle = { startAnimation: () => void; stopAnimation: () => void }
 type AnimatedIcon = React.ComponentType<{ size?: number | string; ref?: React.Ref<IconHandle> }>
 
+const SIDEBAR_ICONS: Record<string, AnimatedIcon> = {
+  house: HouseIcon,
+  inbox: InboxIcon,
+  calendar: CalendarIcon,
+  folder: FolderIcon,
+  settings: SettingsIcon,
+  coffee: CoffeeIcon,
+  droplets: DropletsIcon,
+  utensils: UtensilsIcon,
+  search: SearchIcon,
+}
+
+/** An icon from the settings, in place of an animated one (it does not animate). */
+const NodeIcon = forwardRef<IconHandle, { node: React.ReactNode; size?: number | string }>(function NodeIcon(
+  { node, size },
+  ref
+) {
+  useImperativeHandle(ref, () => ({ startAnimation() {}, stopAnimation() {} }), [])
+  const box = { width: size, height: size }
+  return (
+    <span data-icon className="flex shrink-0 items-center justify-center [&_svg]:size-full" style={box}>
+      {node}
+    </span>
+  )
+})
+
 function useIconTrigger() {
   const icon = React.useRef<IconHandle>(null)
   const play = () => icon.current?.startAnimation()
@@ -3526,19 +3559,20 @@ function useIconTrigger() {
 
 function NavButton({
   icon: Icon,
+  iconNode,
   children,
   ...props
-}: React.ComponentProps<typeof SidebarMenuButton> & { icon: AnimatedIcon }) {
+}: React.ComponentProps<typeof SidebarMenuButton> & { icon: AnimatedIcon; iconNode?: React.ReactNode }) {
   const { icon, handlers } = useIconTrigger()
   return (
     <SidebarMenuButton {...handlers} {...props}>
-      <Icon ref={icon} size={ICON_SIZE} />
+      {iconNode ? <NodeIcon ref={icon} node={iconNode} size={ICON_SIZE} /> : <Icon ref={icon} size={ICON_SIZE} />}
       {children}
     </SidebarMenuButton>
   )
 }
 
-const teams: { name: string; plan: string; icon: AnimatedIcon }[] = [
+const teams: { name: string; plan: string; icon: AnimatedIcon; iconNode?: React.ReactNode; link?: string; newTab?: boolean }[] = [
   { name: "Bean & Co.", plan: "Roastery", icon: CoffeeIcon },
   { name: "Leaf House", plan: "Tea room", icon: DropletsIcon },
   { name: "Crumb", plan: "Bakery", icon: UtensilsIcon },
@@ -3548,6 +3582,7 @@ type Team = (typeof teams)[number]
 
 function TeamLogo({ team, iconRef }: { team: Team; iconRef?: React.Ref<IconHandle> }) {
   const Icon = team.icon
+  if (team.iconNode) return <NodeIcon ref={iconRef} node={team.iconNode} size={ICON_SIZE} />
   return <Icon ref={iconRef} size={ICON_SIZE} />
 }
 
@@ -3626,8 +3661,17 @@ const noFill =
 const mutedFill =
   "hover:bg-(--hx-sidebar-accent) active:bg-(--hx-sidebar-accent) active:text-(--hx-sidebar-foreground) data-open:bg-(--hx-sidebar-accent) data-open:hover:bg-(--hx-sidebar-accent) data-open:hover:text-(--hx-sidebar-foreground)"
 
-function TeamHeader({ switcher }: { switcher: boolean }) {
-  const [team, setTeam] = React.useState<Team>(teams[0])
+function TeamHeader({
+  switcher,
+  teams: list = teams,
+  labelTeams = "Teams",
+}: {
+  switcher: boolean
+  teams?: Team[]
+  labelTeams?: string
+}) {
+  const [chosen, setTeam] = React.useState<Team>(list[0])
+  const team = list.find((t) => t.name === chosen.name) ?? list[0]
   const [open, setOpen] = React.useState(false)
   const { icon, handlers } = useIconTrigger()
   const {
@@ -3671,18 +3715,19 @@ function TeamHeader({ switcher }: { switcher: boolean }) {
         positionerClassName="z-70"
         className="w-(--anchor-width) min-w-56 gap-1 p-1.5 duration-200"
       >
-        <span className="px-2 py-1 text-xs text-(--hx-muted-foreground)">Teams</span>
+        {labelTeams && <span data-teams-heading className="px-2 py-1 text-xs text-(--hx-muted-foreground)">{labelTeams}</span>}
         <div ref={glideList} className="relative isolate flex flex-col gap-1" {...glideHandlers}>
           <SidebarGlideHighlight box={glideBox} className="bg-(--hx-muted)" />
-          {teams.map((t, i) => (
+          {list.map((t, i) => (
             <TeamOption
-              key={t.name}
+              key={i}
               team={t}
               index={i}
               selected={t.name === team.name}
               onSelect={() => {
                 setTeam(t)
                 setOpen(false)
+                openLink(t.link, t.newTab)
               }}
             />
           ))}
@@ -3692,7 +3737,7 @@ function TeamHeader({ switcher }: { switcher: boolean }) {
   )
 }
 
-function HeaderSearch() {
+function HeaderSearch({ label = "Search", placeholder = "Search…" }: { label?: string; placeholder?: string }) {
   const [openWidth, setOpenWidth] = React.useState(0)
   const open = openWidth > 0
   const [query, setQuery] = React.useState("")
@@ -3717,7 +3762,7 @@ function HeaderSearch() {
     >
       <button
         type="button"
-        aria-label="Search"
+        aria-label={label}
         aria-expanded={open}
         onMouseEnter={() => icon.current?.startAnimation()}
         onMouseLeave={() => icon.current?.stopAnimation()}
@@ -3743,18 +3788,18 @@ function HeaderSearch() {
         onBlur={() => query === "" && setOpenWidth(0)}
         tabIndex={open ? 0 : -1}
         aria-hidden={!open}
-        placeholder="Search…"
+        placeholder={placeholder}
         className="h-full min-w-0 flex-1 bg-transparent px-1 text-sm outline-none placeholder:text-(--hx-muted-foreground)"
       />
     </motion.div>
   )
 }
 
-function Breadcrumb({ page }: { page: string }) {
+function Breadcrumb({ page, root = "Components", rootLink = "#" }: { page: string; root?: string; rootLink?: string }) {
   return (
     <nav aria-label="Breadcrumb" className="flex min-w-0 items-center gap-1.5 text-sm">
-      <a href="#" className="text-(--hx-muted-foreground) hover:text-(--hx-foreground)">
-        Components
+      <a href={rootLink} className="text-(--hx-muted-foreground) hover:text-(--hx-foreground)">
+        {root}
       </a>
       <span className="text-(--hx-muted-foreground)">/</span>
       <span className="relative inline-flex overflow-hidden">
@@ -3775,15 +3820,115 @@ function Breadcrumb({ page }: { page: string }) {
   )
 }
 
-const nav = [
-  { title: "Home", icon: HouseIcon },
-  { title: "Inbox", icon: InboxIcon },
-  { title: "Calendar", icon: CalendarIcon },
+/**
+ * One navigation item. Consecutive items of the same group sit together;
+ * footer items sit at the bottom. Sub-items: one per line, "Label | URL | Page text".
+ */
+export interface SidebarRow {
+  group?: string
+  title?: string
+  /** Built-in animated icon (see SIDEBAR_ICONS). */
+  iconName?: string
+  /** Any icon: replaces iconName. */
+  icon?: React.ReactNode
+  link?: string
+  newTab?: boolean
+  badge?: number | string
+  /** Page text shown when the item is chosen (empty: the start page). */
+  text?: string
+  subItems?: string[] | string
+  /** Sub-items unfolded at start. */
+  open?: boolean
+  footer?: boolean
+}
+
+/** Team of the switcher as Bricks sends it. */
+export interface SidebarTeamSetting {
+  name?: string
+  plan?: string
+  iconName?: string
+  icon?: React.ReactNode
+  link?: string
+  newTab?: boolean
+}
+
+export interface SidebarContent {
+  items?: SidebarRow[]
+  teams?: SidebarTeamSetting[]
+  labelTeams?: string
+  labelRoot?: string
+  linkRoot?: string
+  labelSearch?: string
+  placeholderSearch?: string
+  title?: string
+  description?: string
+  labelButton?: string
+  /** Pieces left out: "button" (start page button), "search". */
+  contentHidden?: string[]
+}
+
+const DEFAULT_ROWS: SidebarRow[] = [
+  { group: "Platform", title: "Home", iconName: "house" },
+  { group: "Platform", title: "Inbox", iconName: "inbox", badge: 4, text: "Messages from customers." },
+  { group: "Platform", title: "Calendar", iconName: "calendar", text: "This week's roasts." },
+  {
+    group: "Projects",
+    title: "Projects",
+    iconName: "folder",
+    open: true,
+    subItems: [
+      "Saturday roast | | Tasting event for the new Ethiopian beans.",
+      "Oat milk supplier | | Finding a supplier that can deliver twice a week.",
+      "New cups | | Recyclable takeaway cups with the new logo.",
+    ],
+  },
+  { title: "Settings", iconName: "settings", footer: true, text: "Shop details and preferences." },
 ]
 
-const projects = ["Saturday roast", "Oat milk supplier", "New cups"]
+type SubItem = { label: string; link?: string; text?: string }
 
-function SidebarShell({ children, ...props }: { children: React.ReactNode } & Partial<ControlValues>) {
+function subItemsOf(row: SidebarRow): SubItem[] {
+  const lines = Array.isArray(row.subItems) ? row.subItems : (row.subItems ?? "").split("\n")
+  return lines
+    .map((line) => {
+      const [label = "", link = "", text = ""] = line.split("|").map((part) => part.trim())
+      return { label, link: link || undefined, text: text || undefined }
+    })
+    .filter((sub) => sub.label)
+}
+
+function openLink(href?: string, newTab?: boolean) {
+  if (!href || href === "#") return
+  if (newTab) window.open(href, "_blank", "noopener")
+  else window.location.assign(href)
+}
+
+/** The link leads to the page being viewed. */
+function isCurrent(href?: string) {
+  if (!href || href.startsWith("#") || typeof window === "undefined") return false
+  try {
+    const url = new URL(href, window.location.href)
+    return url.origin === window.location.origin && url.pathname === window.location.pathname
+  } catch {
+    return false
+  }
+}
+
+function SidebarShell({
+  children,
+  items,
+  teams: teamsProp,
+  labelTeams,
+  labelRoot,
+  linkRoot,
+  labelSearch,
+  placeholderSearch,
+  title,
+  description,
+  labelButton,
+  contentHidden = [],
+  ...props
+}: { children: React.ReactNode } & Partial<ControlValues> & SidebarContent) {
   const panel = useDemoControls(props)
   const {
     showTeamSwitcher,
@@ -3795,20 +3940,132 @@ function SidebarShell({ children, ...props }: { children: React.ReactNode } & Pa
     ...options
   } =
     panel.values
-  const [active, setActive] = React.useState("Home")
-  const [unread, setUnread] = React.useState(4)
-  const [projectsOpen, setProjectsOpen] = React.useState(true)
-  const inbox = React.useMemo(() => ({ receive: () => setUnread((n) => n + 1) }), [])
+  const rows = React.useMemo(() => (items?.length ? items : DEFAULT_ROWS).filter((row) => row.title), [items])
+  const teamList = React.useMemo<Team[] | undefined>(() => {
+    const list = (teamsProp ?? []).filter((team) => team.name)
+    return list.length
+      ? list.map((team) => ({
+          name: team.name as string,
+          plan: team.plan ?? "",
+          icon: SIDEBAR_ICONS[team.iconName ?? ""] ?? CoffeeIcon,
+          iconNode: team.icon,
+          link: team.link,
+          newTab: team.newTab,
+        }))
+      : undefined
+  }, [teamsProp])
+  const pages = React.useMemo(() => {
+    const out: Record<string, string> = {}
+    for (const row of rows) {
+      if (row.text) out[row.title as string] = row.text
+      for (const sub of subItemsOf(row)) if (sub.text) out[sub.label] = sub.text
+    }
+    return out
+  }, [rows])
+  const [active, setActive] = React.useState(() => {
+    for (const row of rows) {
+      if (isCurrent(row.link)) return row.title as string
+      const sub = subItemsOf(row).find((s) => isCurrent(s.link))
+      if (sub) return sub.label
+    }
+    return rows[0]?.title ?? ""
+  })
+  // Badges by item; choosing an item clears its badge, the start page button adds to the first one.
+  const [badges, setBadges] = React.useState<Record<string, number | string>>(() =>
+    Object.fromEntries(rows.filter((row) => row.badge !== undefined && row.badge !== "").map((row) => [row.title, row.badge as number | string]))
+  )
+  const [subsOpen, setSubsOpen] = React.useState<Record<string, boolean>>(() =>
+    Object.fromEntries(rows.map((row) => [row.title, !!row.open]))
+  )
+  const firstBadge = rows.find((row) => row.badge !== undefined && row.badge !== "")?.title
+  const inbox = React.useMemo(
+    () => ({
+      receive: () => {
+        if (firstBadge) setBadges((was) => ({ ...was, [firstBadge]: (Number(was[firstBadge]) || 0) + 1 }))
+      },
+    }),
+    [firstBadge]
+  )
 
-  const go = (page: string) => {
+  const go = (page: string, link?: string, newTab?: boolean) => {
     setActive(page)
     // Opening the inbox reads everything.
-    if (page === "Inbox") setUnread(0)
+    if (page in badges) setBadges((was) => ({ ...was, [page]: 0 }))
+    openLink(link, newTab)
   }
+
+  const iconOf = (row: SidebarRow) => SIDEBAR_ICONS[row.iconName ?? ""] ?? HouseIcon
+
+  const renderItem = (row: SidebarRow, index: number) => {
+    const itemTitle = row.title as string
+    const subs = subItemsOf(row)
+    if (subs.length) {
+      const open = !!subsOpen[itemTitle]
+      return (
+        <SidebarMenuItem key={index}>
+          <NavButton
+            icon={iconOf(row)}
+            iconNode={row.icon}
+            tooltip={itemTitle}
+            aria-expanded={open}
+            onClick={() => setSubsOpen((was) => ({ ...was, [itemTitle]: !was[itemTitle] }))}
+          >
+            <span className="flex-1">{itemTitle}</span>
+            <MorphChevron open={open} className="size-3.5!" />
+          </NavButton>
+          <SidebarMenuSub open={open}>
+            {subs.map((sub, subIndex) => (
+              <SidebarMenuSubItem key={subIndex}>
+                <SidebarMenuSubButton
+                  isActive={active === sub.label}
+                  onClick={() => go(sub.label, sub.link, row.newTab)}
+                >
+                  <span>{sub.label}</span>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            ))}
+          </SidebarMenuSub>
+        </SidebarMenuItem>
+      )
+    }
+    const badge = badges[itemTitle]
+    return (
+      <SidebarMenuItem key={index}>
+        <NavButton
+          icon={iconOf(row)}
+          iconNode={row.icon}
+          isActive={active === itemTitle}
+          tooltip={itemTitle}
+          onClick={() => go(itemTitle, row.link, row.newTab)}
+        >
+          <span>{itemTitle}</span>
+        </NavButton>
+        {itemTitle in badges && (
+          <AnimatePresence>
+            {(typeof badge === "number" ? badge > 0 : !!badge) && (
+              <SidebarMenuBadge key="badge">{typeof badge === "string" && /^\d+$/.test(badge) ? Number(badge) : badge}</SidebarMenuBadge>
+            )}
+          </AnimatePresence>
+        )}
+      </SidebarMenuItem>
+    )
+  }
+
+  // Consecutive items of the same group.
+  const groups: { label: string; rows: { row: SidebarRow; index: number }[] }[] = []
+  rows.forEach((row, index) => {
+    if (row.footer) return
+    const label = row.group ?? ""
+    const last = groups[groups.length - 1]
+    if (last && last.label === label) last.rows.push({ row, index })
+    else groups.push({ label, rows: [{ row, index }] })
+  })
+  const footer = rows.map((row, index) => ({ row, index })).filter(({ row }) => row.footer)
+  const home = { title, description, labelButton, showButton: !contentHidden.includes("button") }
 
   return (
     <InboxContext.Provider value={inbox}>
-      <ActivePageContext.Provider value={{ page: active, unread, scaleContent }}>
+      <ActivePageContext.Provider value={{ page: active, scaleContent, pages, home }}>
         <TooltipProvider>
           <SidebarProvider
             className="h-full min-h-0"
@@ -3821,83 +4078,26 @@ function SidebarShell({ children, ...props }: { children: React.ReactNode } & Pa
               <SidebarHeader>
                 <SidebarMenu>
                   <SidebarMenuItem>
-                    <TeamHeader switcher={showTeamSwitcher} />
+                    <TeamHeader switcher={showTeamSwitcher} teams={teamList} labelTeams={labelTeams} />
                   </SidebarMenuItem>
                 </SidebarMenu>
               </SidebarHeader>
 
               <SidebarContent>
-                <SidebarGroup label="Platform">
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      {nav.map((item) => (
-                        <SidebarMenuItem key={item.title}>
-                          <NavButton
-                            icon={item.icon}
-                            isActive={active === item.title}
-                            tooltip={item.title}
-                            onClick={() => go(item.title)}
-                          >
-                            <span>{item.title}</span>
-                          </NavButton>
-                          {item.title === "Inbox" && (
-                            <AnimatePresence>
-                              {unread > 0 && (
-                                <SidebarMenuBadge key="badge">{unread}</SidebarMenuBadge>
-                              )}
-                            </AnimatePresence>
-                          )}
-                        </SidebarMenuItem>
-                      ))}
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
-
-                <SidebarGroup label="Projects">
-                  <SidebarGroupContent>
-                    <SidebarMenu>
-                      <SidebarMenuItem>
-                        <NavButton
-                          icon={FolderIcon}
-                          tooltip="Projects"
-                          aria-expanded={projectsOpen}
-                          onClick={() => setProjectsOpen((o) => !o)}
-                        >
-                          <span className="flex-1">Projects</span>
-                          <MorphChevron open={projectsOpen} className="size-3.5!" />
-                        </NavButton>
-                        <SidebarMenuSub open={projectsOpen}>
-                          {projects.map((project) => (
-                            <SidebarMenuSubItem key={project}>
-                              <SidebarMenuSubButton
-                                isActive={active === project}
-                                onClick={() => go(project)}
-                              >
-                                <span>{project}</span>
-                              </SidebarMenuSubButton>
-                            </SidebarMenuSubItem>
-                          ))}
-                        </SidebarMenuSub>
-                      </SidebarMenuItem>
-                    </SidebarMenu>
-                  </SidebarGroupContent>
-                </SidebarGroup>
+                {groups.map((group) => (
+                  <SidebarGroup key={group.rows[0].index} label={group.label || undefined}>
+                    <SidebarGroupContent>
+                      <SidebarMenu>{group.rows.map(({ row, index }) => renderItem(row, index))}</SidebarMenu>
+                    </SidebarGroupContent>
+                  </SidebarGroup>
+                ))}
               </SidebarContent>
 
-              <SidebarFooter>
-                <SidebarMenu>
-                  <SidebarMenuItem>
-                    <NavButton
-                      icon={SettingsIcon}
-                      isActive={active === "Settings"}
-                      tooltip="Settings"
-                      onClick={() => go("Settings")}
-                    >
-                      <span>Settings</span>
-                    </NavButton>
-                  </SidebarMenuItem>
-                </SidebarMenu>
-              </SidebarFooter>
+              {footer.length > 0 && (
+                <SidebarFooter>
+                  <SidebarMenu>{footer.map(({ row, index }) => renderItem(row, index))}</SidebarMenu>
+                </SidebarFooter>
+              )}
               <SidebarRail />
             </Sidebar>
 
@@ -3906,9 +4106,9 @@ function SidebarShell({ children, ...props }: { children: React.ReactNode } & Pa
                 <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center justify-between gap-2 border-b bg-(--hx-background)/80 px-3 backdrop-blur">
                   <div className="flex min-w-0 items-center gap-2">
                     <SidebarTrigger />
-                    <Breadcrumb page={active} />
+                    <Breadcrumb page={active} root={labelRoot} rootLink={linkRoot} />
                   </div>
-                  <HeaderSearch />
+                  {!contentHidden.includes("search") && <HeaderSearch label={labelSearch} placeholder={placeholderSearch} />}
                 </header>
               ) : (
                 <div className="sticky top-0 z-10 h-0">
@@ -3929,15 +4129,6 @@ function SidebarShell({ children, ...props }: { children: React.ReactNode } & Pa
 
 // ---- demo: page-content.tsx ----
 
-const pages: Record<string, string> = {
-  Inbox: "Messages from customers.",
-  Calendar: "This week's roasts.",
-  Settings: "Shop details and preferences.",
-  "Saturday roast": "Tasting event for the new Ethiopian beans.",
-  "Oat milk supplier": "Finding a supplier that can deliver twice a week.",
-  "New cups": "Recyclable takeaway cups with the new logo.",
-}
-
 function Heading({ title, children }: { title: string; children?: React.ReactNode }) {
   return (
     <div className="flex w-full max-w-xl flex-col gap-1">
@@ -3948,17 +4139,22 @@ function Heading({ title, children }: { title: string; children?: React.ReactNod
 }
 
 function Page({ page }: { page: string }) {
+  const { pages, home } = useActivePage()
   if (page in pages) return <Heading title={page}>{pages[page]}</Heading>
 
   // Home keeps the button that drives the sidebar's unread badge demo.
   return (
     <div className="flex flex-col items-start gap-3">
-      <Heading title="Sidebar">
-        A collapsible side navigation.{" "}
-        <span className="max-lg:hidden">Press ⌘B (Ctrl+B) or the button in the header to collapse it to icons.</span>
-        <span className="lg:hidden">Tap the button in the header to slide it in, or swipe in from the left edge.</span>
+      <Heading title={home.title || "Sidebar"}>
+        {home.description || (
+          <>
+            A collapsible side navigation.{" "}
+            <span className="max-lg:hidden">Press ⌘B (Ctrl+B) or the button in the header to collapse it to icons.</span>
+            <span className="lg:hidden">Tap the button in the header to slide it in, or swipe in from the left edge.</span>
+          </>
+        )}
       </Heading>
-      <ReceiveMessage />
+      {home.showButton && <ReceiveMessage label={home.labelButton} />}
     </div>
   )
 }
@@ -3988,17 +4184,17 @@ function PageContent() {
 
 // ---- demo: receive-message.tsx ----
 
-function ReceiveMessage() {
+function ReceiveMessage({ label = "Receive a message" }: { label?: string }) {
   const { receive } = useInbox()
   return (
-    <Button variant="outline" size="sm" onClick={receive}>
+    <Button data-start-button variant="outline" size="sm" onClick={receive}>
       <MailPlusIcon />
-      Receive a message
+      {label}
     </Button>
   )
 }
 
-function SidebarDemo(props: Partial<ControlValues>) {
+function SidebarDemo(props: Partial<ControlValues> & SidebarContent) {
   return (
     <SidebarShell {...props}>
       <PageContent />
@@ -4025,7 +4221,7 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedSidebarProps extends Partial<ControlValues> {
+export interface AnimatedSidebarProps extends Partial<ControlValues>, SidebarContent {
   theme?: AnimatedSidebarTheme;
   mode?: AnimatedSidebarMode;
   className?: string;
@@ -4033,14 +4229,18 @@ export interface AnimatedSidebarProps extends Partial<ControlValues> {
 
 export default function AnimatedSidebar({ theme = "vscode", mode = "dark", className, ...props }: AnimatedSidebarProps) {
   const themed = themeProps(theme, mode);
+  const portal = React.useRef<HTMLDivElement | null>(null);
   return (
     <ThemeContext.Provider value={themed}>
-      <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
-        <style>{COMPONENT_CSS}</style>
-        <ReducedMotionConfig>
-          <SidebarDemo {...props} />
-        </ReducedMotionConfig>
-      </div>
+      <PortalContainerContext.Provider value={portal}>
+        <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
+          <style>{COMPONENT_CSS}</style>
+          <ReducedMotionConfig>
+            <SidebarDemo {...props} />
+          </ReducedMotionConfig>
+          <div ref={portal} className="contents" />
+        </div>
+      </PortalContainerContext.Provider>
     </ThemeContext.Provider>
   );
 }

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: trigger, texts, image and buttons are props; the dialog opens inside the component (its styles reach it).
 "use client";
 
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
@@ -252,6 +253,15 @@ function themeProps(theme: AnimatedDialogTheme = "default", mode: AnimatedDialog
 }
 
 const ThemeContext = React.createContext(themeProps());
+
+// Popups open in this element of the component rather than at the end of the page.
+const PortalContainerContext = React.createContext<React.RefObject<HTMLDivElement | null> | undefined>(undefined);
+
+function go(href?: string, newTab?: boolean) {
+  if (!href) return;
+  if (newTab) window.open(href, "_blank", "noopener");
+  else window.location.assign(href);
+}
 
 function ThemeScope({ children }: { children?: React.ReactNode }) {
   const themed = React.useContext(ThemeContext);
@@ -690,9 +700,11 @@ function DialogContent({
   className,
   children,
   showCloseButton = true,
+  labelClose = "Close",
   ...props
 }: DialogPrimitive.Popup.Props & {
   showCloseButton?: boolean
+  labelClose?: string
 }) {
   const { open, origin, motion: options } = useDialog()
   const popup = React.useRef<HTMLDivElement | null>(null)
@@ -736,6 +748,7 @@ function DialogContent({
   }, [open, fadeOut])
   const exitDelay = fadeOut && !reduceMotion ? CONTENT_OUT : 0
 
+  const portalContainer = React.useContext(PortalContainerContext)
   const shake = () => {
     const node = popup.current
     if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
@@ -745,7 +758,7 @@ function DialogContent({
   return (
     <AnimatePresence>
       {open && (
-        <DialogPortal keepMounted><ThemeScope>
+        <DialogPortal keepMounted container={portalContainer}><ThemeScope>
           <DialogOverlay
             onPointerDown={!options.dismissible && options.shakeOnBlock ? shake : undefined}
           />
@@ -796,7 +809,7 @@ function DialogContent({
                 }
               >
                 <XIcon />
-                <span className="sr-only">Close</span>
+                <span className="sr-only">{labelClose}</span>
               </DialogPrimitive.Close>
             )}
           </DialogPrimitive.Popup>
@@ -943,9 +956,41 @@ const controls = {
   },
 }
 
-function DialogDemo(props: Partial<ControlValues>) {
+export type DialogButtonItem = { label?: string; link?: string; newTab?: boolean }
+
+export type DialogContentProps = {
+  labelTrigger?: string
+  title?: string
+  description?: React.ReactNode
+  image?: string
+  imageAlt?: string
+  buttons?: DialogButtonItem[]
+  labelClose?: string
+  textTip?: string
+  /** Pieces left out: "title", "text", "close" (the cross), "tip". */
+  contentHidden?: string[]
+}
+
+const DEFAULT_BUTTONS: DialogButtonItem[] = [{ label: "Keep it" }, { label: "Pause" }]
+
+function DialogDemo({
+  labelTrigger = "Pause subscription",
+  title = "Pause your subscription?",
+  description = "We'll skip your next two boxes. You can resume any time before Thursday noon and your next delivery goes out as usual.",
+  image,
+  imageAlt = "",
+  buttons,
+  labelClose = "Close",
+  contentHidden = [],
+  textTip = 'Tip: turn off "Click outside closes", then click the backdrop.',
+  ...props
+}: Partial<ControlValues> & DialogContentProps) {
   const panel = useDemoControls(props)
   const { values } = panel
+  const footer = buttons?.length ? buttons : DEFAULT_BUTTONS
+  const shown = (key: string) => !contentHidden.includes(key)
+  const heading = shown("title") ? title : ""
+  const text = shown("text") ? description : ""
 
   return (
     <div className="flex flex-col gap-3">
@@ -956,25 +1001,38 @@ function DialogDemo(props: Partial<ControlValues>) {
           exitAnimation={values.exitAnimation as DialogExit}
           rounded={values.rounded as DialogRounded}
         >
-          <DialogTrigger className="h-auto px-5 py-2.5 text-lg" render={<Button variant="outline" />}>Pause subscription</DialogTrigger>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Pause your subscription?</DialogTitle>
-              <DialogDescription>
-                We&apos;ll skip your next two boxes. You can resume any time before Thursday noon
-                and your next delivery goes out as usual.
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <DialogClose render={<DialogButton />}>Keep it</DialogClose>
-              <DialogClose render={<DialogButton />}>Pause</DialogClose>
-            </DialogFooter>
+          <DialogTrigger className="h-auto px-5 py-2.5 text-lg" render={<Button variant="outline" />}>{labelTrigger}</DialogTrigger>
+          <DialogContent showCloseButton={shown("close")} labelClose={labelClose}>
+            {image && <img src={image} alt={imageAlt} data-dialog-image className="w-full rounded-[inherit] object-cover" />}
+            {(heading || text) && (
+              <DialogHeader>
+                {heading && <DialogTitle>{heading}</DialogTitle>}
+                {text && <DialogDescription>{text}</DialogDescription>}
+              </DialogHeader>
+            )}
+            {footer.some((button) => button.label) && (
+              <DialogFooter>
+                {footer.map((button, index) =>
+                  button.label ? (
+                    <DialogClose
+                      key={index}
+                      onClick={() => go(button.link, button.newTab)}
+                      render={<DialogButton data-dialog-button />}
+                    >
+                      {button.label}
+                    </DialogClose>
+                  ) : null
+                )}
+              </DialogFooter>
+            )}
           </DialogContent>
         </Dialog>
       </div>
-      <p className="text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
-        Tip: turn off &quot;Click outside closes&quot;, then click the backdrop.
-      </p>
+      {textTip && shown("tip") && (
+        <p className="text-center text-sm text-(--hx-muted-foreground) max-lg:hidden">
+          {textTip}
+        </p>
+      )}
 
     </div>
   )
@@ -999,7 +1057,7 @@ function useDemoControls(props: Partial<ControlValues>) {
   return { values, set };
 }
 
-export interface AnimatedDialogProps extends Partial<ControlValues> {
+export interface AnimatedDialogProps extends Partial<ControlValues>, DialogContentProps {
   theme?: AnimatedDialogTheme;
   mode?: AnimatedDialogMode;
   className?: string;
@@ -1007,13 +1065,17 @@ export interface AnimatedDialogProps extends Partial<ControlValues> {
 
 export default function AnimatedDialog({ theme = "valorant", mode = "dark", className, ...props }: AnimatedDialogProps) {
   const themed = themeProps(theme, mode);
+  const portal = React.useRef<HTMLDivElement | null>(null);
   return (
     <ThemeContext.Provider value={themed}>
-      <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
-        <ReducedMotionConfig>
-          <DialogDemo {...props} />
-        </ReducedMotionConfig>
-      </div>
+      <PortalContainerContext.Provider value={portal}>
+        <div {...themed} className={cn("w-full text-(--hx-foreground) [:where(&,&_*)]:border-(--hx-border) [:where(&,&_*)]:outline-(--hx-ring)/50", className)}>
+          <ReducedMotionConfig>
+            <DialogDemo {...props} />
+          </ReducedMotionConfig>
+          <div ref={portal} className="contents" />
+        </div>
+      </PortalContainerContext.Provider>
     </ThemeContext.Provider>
   );
 }

@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: menu items, panels (links, cards, columns, images), logo, button and labels are props; items without a panel are links.
 'use client';
 import gsap from "gsap";
 import { ChevronDown, Menu, X } from "lucide-react";
@@ -29,6 +30,7 @@ export interface DirectionalMenuItem {
   label?: string;
   customContent?: ReactNode;
   href?: string;
+  newTab?: boolean;
 }
 
 const hasDropdownContent = (item?: DirectionalMenuItem): boolean => Boolean(item?.customContent);
@@ -586,11 +588,14 @@ export function DirectionalMegaMenu({
         <div className="pointer-events-auto flex items-center justify-center gap-8">
           {items.map((item, index) => {
             const isActive = highlightedIndex === index;
+            const isLink = !hasDropdownContent(item);
+            const Tag = isLink ? "a" : "button";
 
             return (
-              <button
-                key={item.label || index}
-                type="button"
+              <Tag
+                key={index}
+                {...(isLink ? { href: item.href || "#", ...(item.newTab ? { target: "_blank", rel: "noopener" } : {}) } : { type: "button" as const })}
+                data-active={isActive || undefined}
                 onMouseEnter={() => onItemEnter(index)}
                 style={isActive ? activeNavItemStyle : navItemStyle}
                 className={`relative flex cursor-pointer items-center gap-1 text-sm font-medium text-white transition-colors duration-300 hover:text-white motion-reduce:text-white motion-reduce:transition-none max-lg:text-lg max-md:text-sm ${navItemClassName} ${isActive ? activeClassName : inactiveClassName
@@ -604,7 +609,7 @@ export function DirectionalMegaMenu({
                       }`}
                   />
                 )}
-              </button>
+              </Tag>
             );
           })}
         </div>
@@ -674,51 +679,85 @@ const PREVIEW_IMAGES = [
   },
 ];
 
-export function Menu1() {
+export interface PanelLink {
+  label: string;
+  href: string;
+  description?: string;
+  newTab?: boolean;
+}
+
+const blank = (link: { newTab?: boolean }) => (link.newTab ? { target: "_blank", rel: "noopener" } : {});
+
+/** Panel heading: small eyebrow line and title. */
+function PanelHeading({ eyebrow, title, className }: { eyebrow?: string; title?: string; className: string }) {
+  if (!eyebrow && !title) return null;
+  return (
+    <div className={className}>
+      {eyebrow && (
+        <p data-panel-eyebrow className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-800 max-lg:text-base max-md:text-xs">
+          {eyebrow}
+        </p>
+      )}
+      {title && (
+        <h3 data-panel-title className="text-2xl text-neutral-800 font-semibold max-lg:text-4xl max-md:text-2xl">
+          {title}
+        </h3>
+      )}
+    </div>
+  );
+}
+
+export function Menu1({
+  eyebrow = "Product Navigation",
+  title = "Explore the product suite",
+  links = PRODUCT_LINKS.map((item) => ({ ...item, description: `Learn more about ${item.label.toLowerCase()}.` })),
+  images = PREVIEW_IMAGES,
+}: {
+  eyebrow?: string;
+  title?: string;
+  links?: PanelLink[];
+  images?: { src: string; alt?: string; heightClassName?: string }[];
+} = {}) {
   return (
     <div className="flex justify-between gap-8 max-lg:flex-wrap max-md:flex-col">
-      <div className="flex w-[65%] flex-col gap-6 max-lg:w-[70%] max-md:w-full">
-        <div className="flex flex-col gap-2 max-lg:gap-3 max-md:gap-2">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-800 max-lg:text-base max-md:text-xs">
-            Product Navigation
-          </p>
-          <h3 className="text-2xl text-neutral-800 font-semibold max-lg:text-4xl max-md:text-2xl">
-            Explore the product suite
-          </h3>
-        </div>
+      <div className={`flex ${images.length ? "w-[65%]" : "w-full"} flex-col gap-6 max-lg:w-[70%] max-md:w-full`}>
+        <PanelHeading eyebrow={eyebrow} title={title} className="flex flex-col gap-2 max-lg:gap-3 max-md:gap-2" />
 
         <div className="flex flex-col max-md:flex-wrap gap-4">
-          {PRODUCT_LINKS.map((item) => (
+          {links.map((item, index) => (
             <a
-              key={item.label}
+              key={index}
               href={item.href}
+              {...blank(item)}
               className="flex flex-col gap-1 rounded-lg border border-neutral-200 p-4 transition-colors duration-200 hover:bg-neutral-100 motion-reduce:bg-transparent motion-reduce:transition-none"
             >
               <div className="text-lg font-medium text-neutral-700 max-lg:text-2xl max-md:text-xl">{item.label}</div>
-              <div className="text-sm text-neutral-600 max-lg:text-lg max-md:text-base">
-                Learn more about {item.label.toLowerCase()}.
-              </div>
+              {item.description && (
+                <div className="text-sm text-neutral-600 max-lg:text-lg max-md:text-base">
+                  {item.description}
+                </div>
+              )}
             </a>
           ))}
         </div>
       </div>
 
-      <div className="flex w-[30%] max-lg:hidden flex-col justify-end gap-4  max-lg:w-full max-lg:grid-cols-2 max-lg:gap-4  ">
-        {PREVIEW_IMAGES.map((image) => (
+      {images.length > 0 && <div className="flex w-[30%] max-lg:hidden flex-col justify-end gap-4  max-lg:w-full max-lg:grid-cols-2 max-lg:gap-4  ">
+        {images.map((image, index) => (
           <div
-            key={image.src}
-            className={`${image.heightClassName} overflow-hidden rounded-lg `}
+            key={index}
+            className={`${image.heightClassName ?? "h-54 max-lg:h-60 max-md:h-40"} overflow-hidden rounded-lg `}
           >
             <img
               src={image.src}
-              alt={image.alt}
+              alt={image.alt ?? ""}
               width={600}
               height={400}
               className="h-full w-full object-cover"
             />
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }
@@ -746,29 +785,29 @@ const SOLUTION_BLOCKS = [
   },
 ];
 
-export function Menu2() {
+export function Menu2({
+  eyebrow = "Solutions",
+  title = "Built for different teams",
+  links = SOLUTION_BLOCKS.map((block) => ({ label: block.title, href: block.href, description: block.description })),
+}: { eyebrow?: string; title?: string; links?: PanelLink[] } = {}) {
   return (
     <div className="flex flex-col gap-6 max-lg:gap-10">
-      <div className="flex flex-col gap-2 max-lg:gap-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.14em] text-neutral-800 max-lg:text-base max-md:text-xs">
-          Solutions
-        </p>
-        <h3 className="text-2xl text-neutral-800 font-semibold max-lg:text-4xl max-md:text-2xl">
-          Built for different teams
-        </h3>
-      </div>
+      <PanelHeading eyebrow={eyebrow} title={title} className="flex flex-col gap-2 max-lg:gap-3" />
 
       <div className="grid grid-cols-3 gap-6 max-lg:grid-cols-2">
-        {SOLUTION_BLOCKS.map((block) => (
+        {links.map((block, index) => (
           <a
-            key={block.title}
+            key={index}
             href={block.href}
+            {...blank(block)}
             className="flex flex-col gap-3 rounded-lg border border-neutral-200 p-6 transition-all duration-200 hover:bg-neutral-100 max-md:p-4 motion-reduce:bg-transparent motion-reduce:transition-none"
           >
-            <h4 className="text-lg font-semibold text-neutral-800 max-lg:text-3xl max-md:text-xl">{block.title}</h4>
-            <p className="text-sm leading-6 text-neutral-600 max-lg:text-xl max-md:text-base max-md:leading-[1.2]">
-              {block.description}
-            </p>
+            <h4 className="text-lg font-semibold text-neutral-800 max-lg:text-3xl max-md:text-xl">{block.label}</h4>
+            {block.description && (
+              <p className="text-sm leading-6 text-neutral-600 max-lg:text-xl max-md:text-base max-md:leading-[1.2]">
+                {block.description}
+              </p>
+            )}
           </a>
         ))}
       </div>
@@ -805,20 +844,25 @@ const LINK_GROUPS = [
   },
 ];
 
-export function Menu3() {
-  return (
+export function Menu3({
+  eyebrow,
+  title,
+  groups = LINK_GROUPS,
+}: { eyebrow?: string; title?: string; groups?: { heading: string; links: PanelLink[] }[] } = {}) {
+  const grid = (
     <div className="grid grid-cols-3 gap-10 max-lg:grid-cols-2">
-      {LINK_GROUPS.map((group) => (
-        <div key={group.heading} className="flex flex-col gap-4">
-          <h4 className="text-sm font-semibold uppercase tracking-[0.08em] text-neutral-800 max-lg:text-2xl max-md:text-sm">
+      {groups.map((group, groupIndex) => (
+        <div key={groupIndex} className="flex flex-col gap-4">
+          {group.heading && <h4 className="text-sm font-semibold uppercase tracking-[0.08em] text-neutral-800 max-lg:text-2xl max-md:text-sm">
             {group.heading}
-          </h4>
+          </h4>}
 
           <div className="flex flex-col gap-3">
-            {group.links.map((link) => (
+            {group.links.map((link, index) => (
               <a
-                key={link.label}
+                key={index}
                 href={link.href}
+                {...blank(link)}
                 className="block text-sm font-medium text-neutral-600 transition-opacity duration-200 hover:text-black max-lg:text-xl max-md:text-base motion-reduce:text-neutral-600 motion-reduce:transition-none"
               >
                 {link.label}
@@ -829,6 +873,75 @@ export function Menu3() {
       ))}
     </div>
   );
+  if (!eyebrow && !title) return grid;
+  return (
+    <div className="flex flex-col gap-6 max-lg:gap-10">
+      <PanelHeading eyebrow={eyebrow} title={title} className="flex flex-col gap-2 max-lg:gap-3" />
+      {grid}
+    </div>
+  );
+}
+
+/* ---- Bricks: panels described by settings ---- */
+
+export type DirectionalPanel = "none" | "list" | "cards" | "columns";
+
+/** A menu item as Bricks sends it (repeater row or WordPress menu item). */
+export interface DirectionalMenuSetting {
+  label?: string;
+  link?: string;
+  newTab?: boolean;
+  panel?: DirectionalPanel;
+  eyebrow?: string;
+  title?: string;
+  /** One per line: `Label | URL | Description`; in columns, a line without `|` starts a column. */
+  entries?: string[];
+  image1?: string;
+  image1Alt?: string;
+  image2?: string;
+  image2Alt?: string;
+  children?: { label?: string; link?: string; newTab?: boolean }[];
+}
+
+const parseEntry = (line: string): PanelLink => {
+  const [label = "", href = "", ...rest] = line.split("|").map((part) => part.trim());
+  return { label, href: href || "#", description: rest.join(" | ") };
+};
+
+function panelOf(item: DirectionalMenuSetting): ReactNode {
+  const children = (item.children ?? []).filter((child) => child.label);
+  const entries = (item.entries ?? []).filter((line) => line.trim());
+  const panel = item.panel ?? (children.length ? "list" : entries.length ? "list" : "none");
+  if (panel === "none") return null;
+  const links: PanelLink[] = children.length
+    ? children.map((child) => ({ label: child.label ?? "", href: child.link || "#", newTab: child.newTab }))
+    : entries.filter((line) => line.includes("|")).map(parseEntry);
+  if (panel === "cards") return <Menu2 eyebrow={item.eyebrow ?? ""} title={item.title ?? ""} links={links} />;
+  if (panel === "columns") {
+    const groups: { heading: string; links: PanelLink[] }[] = [];
+    if (children.length) groups.push({ heading: "", links });
+    else
+      for (const line of entries) {
+        if (!line.includes("|")) groups.push({ heading: line.trim(), links: [] });
+        else {
+          if (!groups.length) groups.push({ heading: "", links: [] });
+          groups[groups.length - 1].links.push(parseEntry(line));
+        }
+      }
+    return <Menu3 eyebrow={item.eyebrow} title={item.title} groups={groups} />;
+  }
+  const images = [
+    { src: item.image1 ?? "", alt: item.image1Alt },
+    { src: item.image2 ?? "", alt: item.image2Alt },
+  ].filter((image) => image.src);
+  return <Menu1 eyebrow={item.eyebrow ?? ""} title={item.title ?? ""} links={links} images={images} />;
+}
+
+/** Repeater rows or WordPress menu items → items of the menu. */
+function toMenuItems(list: DirectionalMenuSetting[]): DirectionalMenuItem[] {
+  return list
+    .filter((item) => item.label)
+    .map((item) => ({ label: item.label, href: item.link || "#", newTab: item.newTab, customContent: panelOf(item) || undefined }));
 }
 
 
@@ -988,9 +1101,14 @@ const hasMobileDropdownContent = (item?: DirectionalMenuItem): boolean => Boolea
 interface MobileDirectionalMenuProps {
   items?: DirectionalMenuItem[];
   backgroundColor?: string;
+  logo?: ReactNode;
+  logoLink?: string;
+  labelOpen?: string;
+  labelClose?: string;
+  cta?: ReactNode;
 }
 
-export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" }: MobileDirectionalMenuProps) {
+export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff", logo, logoLink = "/", labelOpen = "Open menu", labelClose = "Close menu", cta }: MobileDirectionalMenuProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -1029,8 +1147,8 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
   return (
     <div ref={containerRef} className="relative hidden max-lg:block px-6 py-4">
       <div className="flex items-center justify-between gap-4">
-        <a href="/" className="flex items-center  gap-3 cursor-pointer">
-          <svg width="35" height="35" viewBox="0 0 58 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <a href={logoLink} data-logo-mobile className="flex items-center  gap-3 cursor-pointer">
+          {logo ?? <><svg width="35" height="35" viewBox="0 0 58 65" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M0 0H9.02977V28.5943H0V0Z" fill="#ffffff"/>
             <path d="M57.1895 64.7134H48.1597V36.1192H57.1895V64.7134Z" fill="#ffffff"/>
             <path d="M0.0195312 36.1192V64.7135H9.0493V42.139L21.5405 37.4737V28.7449L0.0195312 36.1192Z" fill="#ffffff"/>
@@ -1054,7 +1172,7 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
             <rect width="6.62183" height="42.1389" fill="white"/>
             <rect x="35.5166" width="6.62183" height="42.1389" fill="white"/>
             <rect x="6.62305" y="17.7585" width="28.8953" height="6.62183" fill="white"/>
-          </svg>
+          </svg></>}
         </a>
 
         <button
@@ -1063,7 +1181,7 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
           onClick={onToggleMenu}
           className="flex h-11 w-11 items-center justify-center rounded-full  text-white transition-colors duration-200 hover:bg-white/10 motion-reduce:bg-transparent motion-reduce:transition-none"
           aria-expanded={isMenuOpen}
-          aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+          aria-label={isMenuOpen ? labelClose : labelOpen}
         >
           {isMenuOpen ? <X className="max-md:h-5 max-md:w-5 h-10 w-10" /> : <Menu className=" max-md:h-7 max-md:w-7 h-10 w-10" />}
         </button>
@@ -1086,8 +1204,9 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
               if (!isDropdown) {
                 return (
                   <a
-                    key={item.label}
+                    key={index}
                     href={item.href || "#"}
+                    {...(item.newTab ? { target: "_blank", rel: "noopener" } : {})}
                     className="rounded-lg border border-neutral-200 bg-transparent px-4 py-4 max-md:text-sm max-lg:text-lg font-semibold uppercase tracking-[0.14em] text-neutral-500 transition-all duration-300 ease-in-out hover:bg-black/5 motion-reduce:transition-none max-lg:rounded-none max-lg:border-x-0 max-lg:border-t-0"
                     onClick={() => setIsMenuOpen(false)}
                   >
@@ -1098,7 +1217,7 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
 
               return (
                 <section
-                  key={item.label}
+                  key={index}
                   className="rounded-lg border border-neutral-200 bg-transparent transition-all duration-300 ease-in-out motion-reduce:transition-none max-lg:rounded-none max-lg:border-x-0 max-lg:border-t-0"
                 >
                   <button
@@ -1132,6 +1251,7 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
                 </section>
               );
             })}
+            {cta}
           </div>
       </div>
     </div>
@@ -1146,7 +1266,7 @@ export function MobileDirectionalMenu({ items = [], backgroundColor = "#ffffff" 
 
 
 
-const menuItems = [
+const menuItems: DirectionalMenuItem[] = [
   {
     label: "Products",
     customContent: <Menu1 />,
@@ -1167,6 +1287,27 @@ const menuItems = [
 
 const MENU_EASE = "power2.inOut";
 
+export interface DirectionalMenuProps {
+  activeColor?: string;
+  inactiveColor?: string;
+  panelGap?: number;
+  closeDelay?: number;
+  duration?: number;
+  menuBgColor?: string;
+  /** Menu items (empty: the demo menu). */
+  items?: DirectionalMenuSetting[];
+  /** Items of a WordPress menu: they replace `items`. */
+  menu?: DirectionalMenuSetting[];
+  logo?: string;
+  logoText?: string;
+  logoLink?: string;
+  ctaLabel?: string;
+  ctaLink?: string;
+  ctaNewTab?: boolean;
+  labelOpen?: string;
+  labelClose?: string;
+}
+
 export default function DirectionalMenu({
   activeColor = "#ffffff",
   inactiveColor = "#ffffff",
@@ -1174,7 +1315,29 @@ export default function DirectionalMenu({
   closeDelay = 80,
   duration = 0.35,
   menuBgColor = "#ffffff",
-}) {
+  items,
+  menu,
+  logo,
+  logoText,
+  logoLink = "/",
+  ctaLabel,
+  ctaLink = "#",
+  ctaNewTab,
+  labelOpen,
+  labelClose,
+}: DirectionalMenuProps) {
+  const list = useMemo(() => {
+    const source = menu?.length ? menu : items;
+    return source?.length ? toMenuItems(source) : menuItems;
+  }, [items, menu]);
+  // Logo image, else logo text, else the Hyperiux logo.
+  const customLogo = logo ? (
+    <img data-logo-image src={logo} alt={logoText ?? ""} className="block h-[30px] w-auto" />
+  ) : logoText ? (
+    <span data-logo-text className="text-xl font-semibold text-white">{logoText}</span>
+  ) : undefined;
+  const ctaProps = { href: ctaLink, ...(ctaNewTab ? { target: "_blank", rel: "noopener" } : {}) };
+
   return (
     <div className="relative h-screen overflow-hidden bg-black text-white max-md:h-full max-md:overflow-visible">
       {/* Navbar */}
@@ -1182,8 +1345,8 @@ export default function DirectionalMenu({
         <div className="max-w-7xl mx-auto max-lg:hidden h-19 flex items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-3">
-            <a href="/" className="flex items-center gap-3 cursor-pointer">
-              <svg width="30" height="30" viewBox="0 0 58 65" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <a href={logoLink} data-logo className="flex items-center gap-3 cursor-pointer">
+              {customLogo ?? <><svg width="30" height="30" viewBox="0 0 58 65" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M0 0H9.02977V28.5943H0V0Z" fill="#ffffff"/>
                 <path d="M57.1895 64.7134H48.1597V36.1192H57.1895V64.7134Z" fill="#ffffff"/>
                 <path d="M0.0195312 36.1192V64.7135H9.0493V42.139L21.5405 37.4737V28.7449L0.0195312 36.1192Z" fill="#ffffff"/>
@@ -1210,13 +1373,19 @@ export default function DirectionalMenu({
                   <rect x="35.5166" width="6.62183" height="42.1389" fill="white"/>
                   <rect x="6.62305" y="17.7585" width="28.8953" height="6.62183" fill="white"/>
                 </svg>
-              </div>
+              </div></>}
             </a>
           </div>
 
+          {ctaLabel && (
+            <a {...ctaProps} data-cta className="relative z-[51] inline-flex items-center rounded-full bg-white px-5 py-2.5 text-sm font-medium text-black transition-opacity duration-200 hover:opacity-85">
+              {ctaLabel}
+            </a>
+          )}
+
           {/* Menu */}
           <DirectionalMegaMenu
-            items={menuItems}
+            items={list}
             closeDelay={closeDelay}
             panelGap={panelGap}
             activeClassName=""
@@ -1238,7 +1407,19 @@ export default function DirectionalMenu({
             }}
           />
         </div>
-        <MobileDirectionalMenu items={menuItems} backgroundColor={menuBgColor} />
+        <MobileDirectionalMenu
+          items={list}
+          backgroundColor={menuBgColor}
+          logo={customLogo}
+          logoLink={logoLink}
+          labelOpen={labelOpen}
+          labelClose={labelClose}
+          cta={ctaLabel ? (
+            <a {...ctaProps} data-cta-mobile className="rounded-lg bg-black px-4 py-4 text-center font-semibold uppercase tracking-[0.14em] text-white max-md:text-sm max-lg:text-lg">
+              {ctaLabel}
+            </a>
+          ) : null}
+        />
       </header>
 
     </div>

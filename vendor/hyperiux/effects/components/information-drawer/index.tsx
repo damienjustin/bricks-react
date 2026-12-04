@@ -1,18 +1,19 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: heading, description, empty text, close label, social icon and team members are props; team members may omit fields.
 "use client";
 
 import { gsap } from "gsap/dist/gsap";
 import { useLenis } from "lenis/react";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 
 export interface TeamMember {
   id: string;
-  slug: string;
-  title: string;
-  content: string;
-  featuredImage: string | { node: { sourceUrl: string } };
-  teams: {
-    designation: string;
+  slug?: string;
+  title?: string;
+  content?: string | ReactNode;
+  featuredImage?: string | { node: { sourceUrl: string } };
+  teams?: {
+    designation?: string;
     linkedin?: string;
     blackWhitePicture?: { node: { sourceUrl: string } };
     profilePicture?: string | { node: { sourceUrl: string } };
@@ -53,6 +54,13 @@ export interface InformationDrawerCompProps {
   overlayOpacity?: number;
   contentDuration?: number;
   contentDelay?: number;
+  title?: string;
+  description?: string;
+  textEmpty?: string;
+  labelClose?: string;
+  socialIcon?: ReactNode;
+  /** Pieces left out: "heading", "intro". */
+  contentHidden?: string[];
 }
 
 function InformationDrawerComp({
@@ -66,6 +74,12 @@ function InformationDrawerComp({
   overlayOpacity = 0.2,
   contentDuration = 0.25,
   contentDelay = 0.4,
+  title = "Built by Different Minds",
+  description = "A multidisciplinary team of designers, developers, strategists, and creative thinkers working together to turn ambitious ideas into thoughtful digital experiences. We bring different perspectives, skills, and creative energy to every project.",
+  textEmpty = "No team members yet.",
+  labelClose = "Close",
+  socialIcon,
+  contentHidden = [],
 }: InformationDrawerCompProps) {
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedMember, setSelectedMember] = useState<TeamMember | null>(null);
@@ -77,11 +91,12 @@ function InformationDrawerComp({
   const closeTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
   const prefersReducedMotion = usePrefersReducedMotion();
 
-  const teamInfo: TeamMember[] = Array.isArray(teams)
+  const teamInfo: TeamMember[] = (Array.isArray(teams)
     ? teams
     : Array.isArray((teams as { teams?: TeamMember[] })?.teams)
       ? (teams as { teams: TeamMember[] }).teams
-      : [];
+      : []
+  ).map((member, index) => ({ ...member, id: member.id ?? String(index + 1), teams: member.teams ?? {} }));
 
   const handleDetail = (member: TeamMember) => {
     if (closeTimeout.current) {
@@ -179,18 +194,18 @@ function InformationDrawerComp({
         style={sectionStyle}
       >
         <div className={`container ${detailOpen ? "pointer-events-none" : "pointer-events-auto"}`}>
-          <h2
+          {!contentHidden.includes("heading") && <h2
             data-title-anim
             className="text-[5.7vw] w-fit font-display leading-[1.1] uppercase max-md:text-[10vw] max-lg:text-[6.5vw] mb-[3vw] max-md:pt-[10vw]"
           >
-           Built by Different Minds
-          </h2>
-          <p
+           {title}
+          </h2>}
+          {!contentHidden.includes("intro") && <p
             data-para-anim
             className="text-[1.9vw] w-[70%] font-medium leading-[1.3] max-md:w-[90%] max-md:text-[3vw] max-lg:w-[85%] max-lg:text-[2.5vw]"
           >
-            A multidisciplinary team of designers, developers, strategists, and creative thinkers working together to turn ambitious ideas into thoughtful digital experiences. We bring different perspectives, skills, and creative energy to every project.
-          </p>
+            {description}
+          </p>}
 
           <div className="w-full overflow-hidden max-md:overflow-x-scroll max-md:overflow-y-hidden max-md:mt-[5vw] max-md:fadeup max-lg:overflow-x-scroll max-lg:overflow-y-hidden">
             <div
@@ -263,7 +278,7 @@ function InformationDrawerComp({
                   );
                 })
               ) : (
-                <p className="col-span-full py-10">No team members yet.</p>
+                <p className="col-span-full py-10">{textEmpty}</p>
               )}
             </div>
           </div>
@@ -289,7 +304,7 @@ function InformationDrawerComp({
             style={drawerStyle}
           >
             <div ref={contentRef} className="flex flex-col gap-[2vw] max-md:gap-[5vw] max-lg:gap-[3vw] opacity-0">
-              <TeamDetail teams={teamInfo} member={selectedMember} handleClose={handleClose} textColor={textColor} />
+              <TeamDetail teams={teamInfo} member={selectedMember} handleClose={handleClose} textColor={textColor} labelClose={labelClose} socialIcon={socialIcon} />
             </div>
           </div>
         </div>
@@ -303,24 +318,29 @@ function TeamDetail({
   handleClose,
   teams,
   textColor,
+  labelClose,
+  socialIcon,
 }: {
   member: TeamMember | null;
   handleClose: () => void;
   teams: TeamMember[];
   textColor: string;
+  labelClose: string;
+  socialIcon?: ReactNode;
 }) {
   if (!member) return null;
 
   const memberIndex = teams.findIndex((item) => item.id === member.id);
+  const linkStyle = { color: textColor };
   const featuredImageSource = getImageSource(member.featuredImage);
-  const profileImageSource = getImageSource(member.teams.profilePicture);
+  const profileImageSource = getImageSource(member.teams?.profilePicture);
 
   return (
     <>
       <div className="w-full flex justify-between pt-[10%] max-md:pt-[20%]">
         <button
           type="button"
-          aria-label="Close"
+          aria-label={labelClose}
           className="w-[3vw] h-[3vw] cursor-pointer relative flex items-center justify-center rounded-full border border-current max-md:w-[11vw] max-md:h-[11vw] max-lg:w-[7vw] max-lg:h-[7vw] "
           onClick={handleClose}
         >
@@ -348,26 +368,30 @@ function TeamDetail({
             {member.title}
           </h2>
           <p className="text-[1.2vw] font-medium max-md:text-[5.5vw] max-lg:text-[3vw]">
-            {member.teams.designation}
+            {member.teams?.designation}
           </p>
         </div>
       </div>
       <div className="flex flex-col gap-[1.5vw] text-[1.5vw] font-medium max-md:text-[5.5vw] max-md:gap-[4vw] max-lg:text-[3vw] max-lg:gap-[2vw]">
-        <div className="space-y-[1.5vw] max-md:space-y-[3vw] leading-[1.4]" dangerouslySetInnerHTML={{ __html: member.content }} />
+        {typeof member.content === "string" || member.content == null ? (
+          <div data-bio className="space-y-[1.5vw] max-md:space-y-[3vw] leading-[1.4]" dangerouslySetInnerHTML={{ __html: member.content ?? "" }} />
+        ) : (
+          <div data-bio className="space-y-[1.5vw] max-md:space-y-[3vw] leading-[1.4]">{member.content}</div>
+        )}
 
         <div className="flex gap-[2vw] items-end mt-[1vw] mb-[5%] max-md:mb-[10%] max-lg:mb-[10%] max-md:gap-[6vw] max-lg:gap-[4vw]">
-          {member.teams.linkedin && (
+          {member.teams?.linkedin && (
             <a
               target="_blank"
               href={member.teams.linkedin}
               className="opacity-55 hover:opacity-100 duration-300 w-[1.5vw] max-lg:w-[4vw] max-md:w-[6vw]"
-              style={{ color: textColor }}
+              style={linkStyle}
             >
-              <svg viewBox="0 0 37 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              {socialIcon ? <span className="block [&_svg]:h-auto [&_svg]:w-full [&_svg]:fill-current">{socialIcon}</span> : <svg viewBox="0 0 37 36" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
                 <path d="M12.8072 35.3548C12.7917 35.2159 12.7686 35.0769 12.7686 34.938C12.7686 27.2802 12.7686 19.6146 12.7686 11.9568C12.7686 11.8178 12.7686 11.6789 12.7686 11.5091C15.4241 11.5091 18.0487 11.5091 20.7043 11.5091C20.7043 12.5975 20.7043 13.6783 20.7043 14.7667C20.7352 14.7822 20.7583 14.7976 20.7892 14.813C20.9127 14.6664 21.0362 14.5197 21.1675 14.3807C22.6496 12.7287 24.3711 11.4087 26.602 11.0536C30.2688 10.4824 34.4374 11.895 36.1434 16.4882C36.5835 17.6847 36.8382 18.9199 36.9231 20.1936C36.9308 20.3171 36.9694 20.4406 37.0003 20.5641C37.0003 25.4969 37.0003 30.422 37.0003 35.3548C34.3525 35.3548 31.7124 35.3548 29.0646 35.3548C29.0646 35.185 29.0569 35.0229 29.0569 34.8531C29.0569 30.8543 29.0646 26.8479 29.0492 22.8491C29.0414 22.0617 28.972 21.2589 28.833 20.4792C28.3775 17.9858 26.4168 16.7352 23.9542 17.3296C22.225 17.7465 20.766 19.5297 20.7506 21.3438C20.7274 25.991 20.7352 30.6305 20.7352 35.2776C20.7352 35.3008 20.7429 35.3317 20.7506 35.3548C18.0951 35.3548 15.455 35.3548 12.8072 35.3548Z" />
                 <path d="M0.478818 35.355C0.471098 35.2006 0.463379 35.0462 0.463379 34.8918C0.463379 27.2571 0.463379 19.6147 0.463379 11.9801C0.463379 11.8257 0.463379 11.679 0.463379 11.5015C3.1112 11.5015 5.72813 11.5015 8.41455 11.5015C8.41455 19.4526 8.41455 27.4038 8.41455 35.355C5.77445 35.355 3.12663 35.355 0.478818 35.355Z" />
                 <path d="M4.59731e-05 4.12196C0.00776555 2.05311 1.40501 0.416562 3.45842 0.0923393C4.79391 -0.116089 6.08308 -0.00801527 7.21014 0.794821C8.62282 1.80609 9.13231 3.24965 8.83897 4.91708C8.54562 6.60767 7.44944 7.64981 5.80517 8.08211C4.70127 8.37545 3.59737 8.32913 2.52435 7.91228C0.957274 7.29471 -0.00767361 5.83571 4.59731e-05 4.12196Z" />
-              </svg>
+              </svg>}
             </a>
           )}
         </div>
@@ -450,6 +474,7 @@ export const DEFAULT_TEAM: TeamMember[] = [
   }
 ];
 
-export default function InformationDrawer(props: Omit<InformationDrawerCompProps, "teams">) {
-  return <InformationDrawerComp teams={DEFAULT_TEAM} {...props} />;
+export default function InformationDrawer({ teams, ...props }: InformationDrawerCompProps) {
+  const list = Array.isArray(teams) ? teams : (teams as { teams?: TeamMember[] } | undefined)?.teams;
+  return <InformationDrawerComp teams={list?.length ? list : DEFAULT_TEAM} {...props} />;
 }

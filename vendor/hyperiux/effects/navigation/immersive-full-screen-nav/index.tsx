@@ -1,4 +1,5 @@
 // Built using Hyperiux Vault: https://vault.hyperiux.com
+// Modified by Bloomin: links, images, social links (custom icons), logo, agency name, tagline, location and labels are props.
 "use client";
 
 import gsap from "gsap";
@@ -55,6 +56,7 @@ const ANIM_GLIDE = "cubic-bezier(0.625, 0.05, 0, 1)";
 interface LinkAnimProps {
   label: string;
   href: string;
+  newTab?: boolean;
   className?: string;
   restColor?: string;
   activeColor?: string;
@@ -67,6 +69,7 @@ interface LinkAnimProps {
 function LinkAnim({
   label,
   href,
+  newTab,
   className = "",
   restColor,
   activeColor,
@@ -114,10 +117,12 @@ function LinkAnim({
   }, [isActive, isReduced]);
 
   const chars = [...label];
+  const linkStyle = { color: isActive ? activeColor : restColor };
 
   return (
     <a
       href={href}
+      {...(newTab ? { target: "_blank", rel: "noopener" } : {})}
       tabIndex={tabIndex}
       onClick={onClick}
       onMouseEnter={() => {
@@ -131,7 +136,7 @@ function LinkAnim({
       onTouchStart={() => {
         isTouchRef.current = true;
       }}
-      style={{ color: isActive ? activeColor : restColor }}
+      style={linkStyle}
       className={`inline-flex items-center no-underline transition-colors duration-500 motion-reduce:transition-none ${className}`.trim()}
     >
       <span className="relative inline-block w-fit">
@@ -179,16 +184,22 @@ function LinkAnim({
 export interface CustomNavbarLink {
   label: string;
   href: string;
+  newTab?: boolean;
 }
 
 export interface CustomNavbarSocial {
-  type: string;
-  href: string;
+  type?: string;
+  href?: string;
+  /** Replaces the icon of `type`. */
+  icon?: ReactNode;
+  label?: string;
+  newTab?: boolean;
 }
 
 export interface CustomNavbarProps {
   links?: CustomNavbarLink[];
   images?: string[];
+  imageAlts?: string[];
   agencyName?: string;
   socials?: CustomNavbarSocial[];
   location?: string;
@@ -212,6 +223,7 @@ export interface CustomNavbarProps {
 function CustomNavbar({
   links = [],
   images = ["https://picsum.photos/seed/h05/1600/1200", "https://picsum.photos/seed/h07/1600/1200"],
+  imageAlts = [],
   agencyName = "Hyperiux®",
   socials = [
     { type: "instagram", href: "#" },
@@ -392,7 +404,7 @@ function CustomNavbar({
         <div className="flex flex-col gap-0">
           {links.map((link, index) => (
             <div
-              key={link.label}
+              key={index}
               ref={setLinkRef(index)}
               className="text-[6vw] max-sm:text-[11vw] max-md:text-[7vw] z-60"
               style={{ opacity: 0, transform: `translateY(${linkOffsetY}px)` }}
@@ -401,6 +413,7 @@ function CustomNavbar({
               <LinkAnim
                 label={link.label}
                 href={link.href}
+                newTab={link.newTab}
                 restColor={linkColor}
                 activeColor={linkHoverColor}
               />
@@ -419,7 +432,7 @@ function CustomNavbar({
               >
                 <img
                   src={src}
-                  alt={`img-${index}`}
+                  alt={imageAlts[index] ?? `img-${index}`}
                   className="object-cover transition duration-500 hover:scale-105 motion-reduce:scale-100 motion-reduce:hover:scale-100 motion-reduce:transition-none absolute inset-0 w-full h-full"
                 />
               </div>
@@ -430,14 +443,27 @@ function CustomNavbar({
       </div>
 
       <div className="flex gap-10 items-end justify-end max-lg:justify-start max-lg:pb-10 max-md:pt-5">
+        {(agencyName || tagline || location) && (
+          <div data-nav-info className="mr-auto flex flex-col gap-1 max-lg:mr-0">
+            {agencyName && <strong ref={agencyRef} data-nav-agency className="text-2xl font-semibold" style={{ opacity: 0 }}>{agencyName}</strong>}
+            {tagline && <span ref={taglineRef} data-nav-tagline className="text-lg" style={{ opacity: 0 }}>{tagline}</span>}
+            {location && <span ref={locationRef} data-nav-location className="text-sm opacity-70" style={{ opacity: 0 }}>{location}</span>}
+          </div>
+        )}
         {socials.map((social, index) => (
           <a
             key={index}
-            href={social.href}
+            href={social.href || "#"}
+            {...(social.newTab ? { target: "_blank", rel: "noopener" } : {})}
+            aria-label={social.label || social.type}
             ref={setSocialRef(index)}
             style={{ opacity: 0, transform: `translateY(${socialOffsetY}px)` }}
           >
-            {SOCIAL_ICONS[social.type]}
+            {social.icon ? (
+              <span className="flex h-6 w-6 items-center justify-center text-2xl max-lg:h-8 max-lg:w-8 max-md:h-6 max-md:w-6 [&_svg]:h-full [&_svg]:w-full [&_svg]:fill-current">{social.icon}</span>
+            ) : (
+              SOCIAL_ICONS[social.type ?? ""]
+            )}
           </a>
         ))}
       </div>
@@ -625,6 +651,9 @@ export interface FullscreenNavProps {
   closeDuration?: number;
   ease?: string;
   headerOpenColor?: string;
+  logo?: string;
+  logoText?: string;
+  labelToggle?: string;
   onOpen?: () => void;
   onClose?: () => void;
   children?: (isOpen: boolean) => ReactNode;
@@ -644,6 +673,9 @@ function FullscreenNav({
   closeDuration = 1.2,
   ease = "power4.inOut",
   headerOpenColor = "#ffffff",
+  logo,
+  logoText,
+  labelToggle = "Toggle menu",
   onOpen,
   onClose,
   children,
@@ -808,8 +840,12 @@ function FullscreenNav({
         className={`fixed top-6 max-md:top-6 left-0 right-0 z-70 flex h-20 items-center justify-between px-8 ${headerClassName}`}
       >
         <div className="flex items-center gap-3">
-          <a href="/" className="flex items-center gap-3 cursor-pointer">
-          <svg width="30" height="30" viewBox="0 0 58 65" fill="none" xmlns="http://www.w3.org/2000/svg" className={` ${isReducedMotion ? "transition-none" : "transition-all duration-300 delay-700"} ${isOpen ? "brightness-100" : "brightness-0"}`}>
+          <a href={brandHref} data-logo className="flex items-center gap-3 cursor-pointer">
+          {logo ? (
+            <img data-logo-image src={logo} alt={logoText ?? ""} className="block h-[30px] w-auto" />
+          ) : logoText ? (
+            <span data-logo-text className={`text-2xl font-semibold ${isReducedMotion ? "transition-none" : "transition-colors duration-300 delay-700"}`} style={{ color: isOpen ? headerOpenColor : "#000000" }}>{logoText}</span>
+          ) : <><svg width="30" height="30" viewBox="0 0 58 65" fill="none" xmlns="http://www.w3.org/2000/svg" className={` ${isReducedMotion ? "transition-none" : "transition-all duration-300 delay-700"} ${isOpen ? "brightness-100" : "brightness-0"}`}>
             <path d="M0 0H9.02977V28.5943H0V0Z" fill="#ffffff"/>
             <path d="M57.1895 64.7134H48.1597V36.1192H57.1895V64.7134Z" fill="#ffffff"/>
             <path d="M0.0195312 36.1192V64.7135H9.0493V42.139L21.5405 37.4737V28.7449L0.0195312 36.1192Z" fill="#ffffff"/>
@@ -836,14 +872,14 @@ function FullscreenNav({
               <rect x="35.5166" width="6.62183" height="42.1389" fill="white"/>
               <rect x="6.62305" y="17.7585" width="28.8953" height="6.62183" fill="white"/>
             </svg>
-          </div>
+          </div></>}
           </a>
         </div>
 
         <button
           ref={toggleButtonRef}
           onClick={onToggleMenu}
-          aria-label="Toggle menu"
+          aria-label={labelToggle}
           aria-expanded={isOpen}
           className="flex size-10 cursor-pointer flex-col items-center justify-center gap-1.5 max-lg:size-14 max-md:size-10"
         >
@@ -891,7 +927,7 @@ function FullscreenNav({
         >
           {children
             ? children(isOpen)
-            : (links as FullscreenNavLink[]).map(({ label, href }) => (
+            : (links ?? []).map(({ label, href }) => (
               <LinkAnim
                 key={label}
                 label={label}
@@ -923,8 +959,8 @@ const NAV_CONFIG: Partial<FullscreenNavProps> = {
 
 const NAV_CONTENT: Partial<CustomNavbarProps> = {
   agencyName: "",
-  tagline: "Crafting digital experiences.",
-  location: "Noida, India",
+  tagline: "",
+  location: "",
   links: [
     { label: "Home", href: "#" },
     { label: "Work", href: "#" },
@@ -960,13 +996,43 @@ export interface ImmersiveFullscreenNavProps {
   socialDuration?: number;
   socialStagger?: number;
   socialOffsetY?: number;
+  /** Links (empty: the demo links). */
+  links?: { label?: string; link?: string; newTab?: boolean }[];
+  /** Items of a WordPress menu: they replace `links`. */
+  menu?: { label?: string; link?: string; newTab?: boolean }[];
+  images?: string[];
+  socials?: { type?: string; icon?: ReactNode; link?: string; label?: string; newTab?: boolean }[];
+  logo?: string;
+  logoText?: string;
+  logoLink?: string;
+  agencyName?: string;
+  tagline?: string;
+  location?: string;
+  labelToggle?: string;
 }
 
 export default function ImmersiveFullscreenNav({
   navConfig,
   navContent,
+  links,
+  menu,
+  images,
+  socials,
+  logo,
+  logoText,
+  logoLink,
+  agencyName,
+  tagline,
+  location,
+  labelToggle,
   ...props
 }: ImmersiveFullscreenNavProps) {
+  const linkList = (menu?.length ? menu : links ?? [])
+    .filter((link) => link.label)
+    .map((link) => ({ label: link.label as string, href: link.link || "#", newTab: link.newTab }));
+  const socialList = (socials ?? [])
+    .filter((social) => social.type || social.icon)
+    .map((social) => ({ type: social.type, icon: social.icon, href: social.link || "#", label: social.label, newTab: social.newTab }));
   const {
     overlayBg,
     headerOpenColor,
@@ -997,6 +1063,10 @@ export default function ImmersiveFullscreenNav({
     ...(clipOrigin !== undefined ? { clipOrigin } : {}),
     ...(openDuration !== undefined ? { openDuration } : {}),
     ...(closeDuration !== undefined ? { closeDuration } : {}),
+    ...(logo ? { logo } : {}),
+    ...(logoText ? { logoText } : {}),
+    ...(logoLink ? { brandHref: logoLink } : {}),
+    ...(labelToggle ? { labelToggle } : {}),
   };
   const content = {
     ...NAV_CONTENT,
@@ -1010,6 +1080,12 @@ export default function ImmersiveFullscreenNav({
     ...(socialDuration !== undefined ? { socialDuration } : {}),
     ...(socialStagger !== undefined ? { socialStagger } : {}),
     ...(socialOffsetY !== undefined ? { socialOffsetY } : {}),
+    ...(linkList.length ? { links: linkList } : {}),
+    ...(images?.length ? { images } : {}),
+    ...(socialList.length ? { socials: socialList } : {}),
+    ...(agencyName ? { agencyName } : {}),
+    ...(tagline ? { tagline } : {}),
+    ...(location ? { location } : {}),
   };
 
   return (
